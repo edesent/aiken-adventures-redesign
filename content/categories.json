@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Disney With Toddlers",
+    "slug": "disneywithtoddlers",
+    "image": "/images/category-disney-toddlers.png",
+    "sourceUrl": "https://aikenadventures.com/category/disneywithtoddlers/",
+    "description": "Advice for visiting Walt Disney World Orlando with toddlers, preschoolers, kindergarteners, and small children."
+  },
+  {
+    "title": "Theme Park Guides",
+    "slug": "themeparkguides",
+    "image": "/images/category-theme-parks.png",
+    "sourceUrl": "https://aikenadventures.com/category/themeparkguides/",
+    "description": "Guides and tips for Legoland Florida Resort, Peppa Pig Theme Park, SeaWorld, Busch Gardens, Universal, and more."
+  },
+  {
+    "title": "Florida City Guides",
+    "slug": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/floridaguides/",
+    "description": "The best things in the best places around Florida, gathered from family trips across the state."
+  },
+  {
+    "title": "Travel With Toddlers",
+    "slug": "toddlertravel",
+    "image": "/images/category-toddler-travel.png",
+    "sourceUrl": "https://aikenadventures.com/category/toddlertravel/",
+    "description": "Ideas, lessons, and practical help for traveling with babies, toddlers, preschoolers, and little children."
+  },
+  {
+    "title": "Packing Guides",
+    "slug": "packing-lists",
+    "image": "/images/category-packing-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/packing-lists/",
+    "description": "Essentials for theme parks, beaches, cruises, and more family adventures."
+  },
+  {
+    "title": "Pricing Guides",
+    "slug": "pricing-guides",
+    "image": "/images/category-pricing-guides.png",
+    "sourceUrl": "https://aikenadventures.com/florida-attractions-pricing-guides/",
+    "description": "Budget-minded attraction guides for planning what to do and what to spend."
+  },
+  {
+    "title": "Content Creation",
+    "slug": "content-creation",
+    "image": "/images/category-theme-parks.png",
+    "sourceUrl": "https://aikenadventures.com/category/content-creation/",
+    "description": "Lessons from creating travel content since 2020."
+  }
+]

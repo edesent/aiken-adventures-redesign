@@ -1,0 +1,158 @@
+[
+  {
+    "title": "Cheapest Places to Travel in Florida",
+    "slug": "cheapest-places-to-travel-in-florida",
+    "date": "2023-10-30",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/cheapest-places-to-travel-in-florida/",
+    "excerpt": "Florida is full of theme parks, beaches, and cities for every age group, but the state can get expensive fast. This guide starts with the budget-friendly places worth considering first.",
+    "body": [
+      "Florida is one of the most popular states for family travel, and it has options for almost every pace and price point.",
+      "Use this page as a starter outline for budget travel ideas. Add more sections, links, and photos in content/posts.json as the guide grows."
+    ]
+  },
+  {
+    "title": "Best Honeymoon Cities in Florida",
+    "slug": "best-honeymoon-cities-in-florida",
+    "date": "2023-10-23",
+    "category": "floridaguides",
+    "image": "/images/post-honeymoon-cities.png",
+    "sourceUrl": "https://aikenadventures.com/best-honeymoon-cities-in-florida/",
+    "excerpt": "Florida has historic towns, beach escapes, and sunny city stays that work beautifully for honeymooners.",
+    "body": [
+      "From Saint Augustine history to beach-town quiet, Florida gives newlyweds plenty of ways to shape a trip.",
+      "Expand this entry with hotel picks, activity ideas, and sample weekend itineraries."
+    ]
+  },
+  {
+    "title": "Best Things to Do in Sanibel, Florida",
+    "slug": "best-things-to-do-in-sanibel-florida",
+    "date": "2023-10-16",
+    "category": "floridaguides",
+    "image": "/images/post-sanibel.png",
+    "sourceUrl": "https://aikenadventures.com/best-things-to-do-in-sanibel-florida/",
+    "excerpt": "Sanibel is known for beaches, shell hunting, and slow island days near Fort Myers.",
+    "body": [
+      "Sanibel is a classic Florida island stop for families who want beaches, nature, and relaxed exploration.",
+      "Add favorite beaches, parking notes, food stops, and kid-friendly timing tips here."
+    ]
+  },
+  {
+    "title": "Best Children's Museums in Florida",
+    "slug": "best-childrens-museums-in-florida",
+    "date": "2023-10-09",
+    "category": "floridaguides",
+    "image": "/images/post-childrens-museums.png",
+    "sourceUrl": "https://aikenadventures.com/best-childrens-museums-in-florida/",
+    "excerpt": "Interactive museums across Florida give kids room to explore, learn, and play.",
+    "body": [
+      "Florida has strong options for hands-on learning, rainy-day plans, and trips that mix education with play.",
+      "Use the JSON body array for museum highlights, addresses, age notes, and ticket details."
+    ]
+  },
+  {
+    "title": "Best Florida Springs",
+    "slug": "best-florida-springs",
+    "date": "2023-10-02",
+    "category": "floridaguides",
+    "image": "/images/post-springs.png",
+    "sourceUrl": "https://aikenadventures.com/best-florida-springs/",
+    "excerpt": "Florida's springs are some of the prettiest natural places in the state for swimming, paddling, and exploring.",
+    "body": [
+      "Clear water, shade, and wild Florida scenery make the springs an easy favorite for families.",
+      "Add seasonal notes, reservation links, parking details, and safety tips as the guide is updated."
+    ]
+  },
+  {
+    "title": "Best Florida Beach Towns",
+    "slug": "best-florida-beach-towns",
+    "date": "2023-09-25",
+    "category": "floridaguides",
+    "image": "/images/post-beach-towns.png",
+    "sourceUrl": "https://aikenadventures.com/best-florida-beach-towns/",
+    "excerpt": "Beach towns across the Sunshine State offer sand, city life, nature reserves, and family-friendly rhythms.",
+    "body": [
+      "Whether the goal is a quiet weekend or a packed family itinerary, Florida beach towns can fit the moment.",
+      "Grow this guide with town-by-town sections, lodging notes, restaurants, and stroller-friendly beach access."
+    ]
+  },
+  {
+    "title": "Best Zoos in Florida",
+    "slug": "best-zoos-in-florida",
+    "date": "2023-09-18",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/best-zoos-in-florida/",
+    "excerpt": "Florida zoos make it easy to build animal encounters into a family trip.",
+    "body": [
+      "From sea turtles and dolphins to larger wildlife habitats, Florida has memorable animal experiences around the state.",
+      "Add zoo comparisons, ticket tips, and best ages for each stop."
+    ]
+  },
+  {
+    "title": "Best Things to Do in Mount Dora, Florida",
+    "slug": "best-things-to-do-in-mount-dora-florida",
+    "date": "2023-09-11",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/best-things-to-do-in-mount-dora-florida/",
+    "excerpt": "Mount Dora has shopping, dining, lakes, and small-town charm for residents and visitors.",
+    "body": [
+      "Mount Dora is a compact Florida destination with enough character for an easy family day trip.",
+      "Add restaurants, seasonal events, parking tips, and stroller notes."
+    ]
+  },
+  {
+    "title": "Best Resorts in Miami, Florida",
+    "slug": "best-resorts-in-miami-florida",
+    "date": "2023-09-04",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/best-resorts-in-miami-florida/",
+    "excerpt": "Miami brings warm weather, beach energy, and resort stays with plenty to do nearby.",
+    "body": [
+      "A Miami resort stay can be relaxed, polished, or activity-heavy depending on the neighborhood and property.",
+      "Add property comparisons, beach access details, and family-friendly amenities."
+    ]
+  },
+  {
+    "title": "Most Family-Friendly Resorts in Destin Florida",
+    "slug": "most-family-friendly-resorts-in-destin-florida",
+    "date": "2023-08-28",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/most-family-friendly-resorts-in-destin-florida/",
+    "excerpt": "Destin is a favorite for family resorts, beach days, and Gulf Coast downtime.",
+    "body": [
+      "Families visiting Destin usually want easy beach access, room to reset, and kid-friendly amenities close by.",
+      "Add resort pros and cons, pool notes, beach logistics, and nearby meal options."
+    ]
+  },
+  {
+    "title": "Best Family-Friendly Resorts in Panama City Beach, Florida",
+    "slug": "best-family-friendly-resorts-in-panama-city-beach-florida",
+    "date": "2023-08-21",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/best-family-friendly-resorts-in-panama-city-beach-florida/",
+    "excerpt": "Panama City Beach is a family-friendly destination for spring break, summer vacation, or a winter weekend getaway.",
+    "body": [
+      "Panama City Beach gives families beaches, activities, and resort options that can work across seasons.",
+      "Add walkability, dining, kid activities, and room-type details as the content develops."
+    ]
+  },
+  {
+    "title": "Best Resorts in Panama City Beach, Florida",
+    "slug": "best-resorts-in-panama-city-beach-florida",
+    "date": "2023-08-14",
+    "category": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/best-resorts-in-panama-city-beach-florida/",
+    "excerpt": "Panama City Beach is one of the country's popular vacation destinations, with white sand and warm Gulf water.",
+    "body": [
+      "Resort selection in Panama City Beach depends on whether the trip needs pools, beach access, quiet, or a central location.",
+      "Add price ranges, amenities, and best-fit traveler notes."
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "AikenAdventures",
+  "tagline": "All the best things in all the best places all around Florida and beyond.",
+  "url": "https://aikenadventures.com",
+  "logo": "/images/logo.png",
+  "favicon": "/images/favicon.png",
+  "hero": {
+    "desktopImage": "/images/hero-desktop.png",
+    "mobileImage": "/images/hero-mobile.png",
+    "buttonText": "YouTube | Watch Now!",
+    "buttonUrl": "https://youtube.com/aikenadventures"
+  },
+  "navigation": [
+    { "label": "Disney With Toddlers", "href": "/category/disneywithtoddlers" },
+    { "label": "Theme Park Guides", "href": "/category/themeparkguides" },
+    { "label": "Florida City Guides", "href": "/category/floridaguides" },
+    { "label": "Travel With Toddlers", "href": "/category/toddlertravel" },
+    { "label": "Content Creation", "href": "/category/content-creation" },
+    { "label": "About AikenAdventures", "href": "#about" }
+  ],
+  "about": {
+    "heading": "Family travel, toddler-tested.",
+    "image": "/images/team-adventure.png",
+    "body": "We are the Aiken family, exploring Florida from theme parks to beaches, city guides, packing lists, and toddler-friendly adventures. Our goal is to make family trips feel doable, memorable, and full of the good stuff."
+  },
+  "socials": [
+    { "label": "YouTube", "href": "https://youtube.com/aikenadventures", "image": "/images/icon-youtube.png" },
+    { "label": "Facebook", "href": "https://www.facebook.com/AikenAdventures", "image": "/images/icon-facebook.png" },
+    { "label": "Twitter", "href": "https://twitter.com/AikenAdventure", "image": "/images/icon-twitter.png" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/aiken-adventures", "image": "/images/icon-linkedin.png" }
+  ],
+  "footerLinks": [
+    { "label": "Contact us!", "href": "https://aikenadventures.com/contact/" },
+    { "label": "Work With Us!", "href": "https://aikenadventures.com/work-with-us/" },
+    { "label": "Discover Jesus", "href": "https://aikenadventures.com/discover-jesus/" }
+  ]
+}
