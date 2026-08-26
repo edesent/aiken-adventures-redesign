@@ -191,6 +191,67 @@ img {
   color: var(--paper);
 }
 
+.intro-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
+  gap: clamp(18px, 4vw, 54px);
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 46px) clamp(18px, 4vw, 42px);
+  background:
+    linear-gradient(90deg, rgba(150, 191, 216, 0.18), rgba(255, 255, 255, 0) 62%),
+    var(--wash);
+}
+
+.intro-band-copy {
+  max-width: 760px;
+}
+
+.intro-band-copy p {
+  margin: 0 0 10px;
+  color: var(--coral);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro-band-copy h1 {
+  margin: 0;
+  color: var(--blue);
+  font-family: "Gagalin", Impact, fantasy;
+  font-size: clamp(30px, 3.7vw, 50px);
+  font-weight: 400;
+  line-height: 0.97;
+}
+
+.intro-band-copy span {
+  display: block;
+  max-width: 700px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+.intro-highlights {
+  display: grid;
+  gap: 10px;
+}
+
+.intro-highlights span {
+  display: block;
+  border-left: 5px solid var(--sun);
+  border-radius: 5px;
+  padding: 12px 15px;
+  background: var(--paper);
+  color: var(--blue-dark);
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 10px 28px rgba(21, 80, 115, 0.08);
+}
+
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -509,7 +570,21 @@ img {
     flex: 0 0 auto;
   }
 
+  .intro-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .intro-highlights span {
+    border-left: 0;
+    border-top: 4px solid var(--sun);
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
   .category-grid,
+  .intro-band,
   .page-grid,
   .archive-grid,
   .archive-header {
@@ -539,6 +614,10 @@ img {
 
   .button.large {
     width: 100%;
+  }
+
+  .intro-band-copy h1 {
+    font-size: 29px;
   }
 
   .category-card {

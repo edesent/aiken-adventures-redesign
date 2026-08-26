@@ -10,6 +10,16 @@
     "buttonText": "YouTube | Watch Now!",
     "buttonUrl": "https://youtube.com/aikenadventures"
   },
+  "intro": {
+    "eyebrow": "Florida family travel guides",
+    "heading": "Choose your next Florida family adventure.",
+    "body": "Start with the kind of trip you are planning, then dig into guides built from our family's parks, beaches, cities, resorts, and memory-making stops.",
+    "highlights": [
+      "Theme parks with little kids",
+      "Florida cities, beaches, and springs",
+      "Packing, pricing, and planning help"
+    ]
+  },
   "navigation": [
     { "label": "Disney With Toddlers", "href": "/category/disneywithtoddlers" },
     { "label": "Theme Park Guides", "href": "/category/themeparkguides" },

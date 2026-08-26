@@ -21,6 +21,7 @@ export default async function Home({ searchParams }: HomeProps) {
     <main>
       <SiteHeader />
       <Hero />
+      <IntroBand />
       <FeaturedCategories />
       <section className="page-grid section-wrap">
         <div className="content-column">
@@ -35,6 +36,23 @@ export default async function Home({ searchParams }: HomeProps) {
       </section>
       <SiteFooter />
     </main>
+  );
+}
+
+function IntroBand() {
+  return (
+    <section className="intro-band">
+      <div className="intro-band-copy">
+        <p>{site.intro.eyebrow}</p>
+        <h1>{site.intro.heading}</h1>
+        <span>{site.intro.body}</span>
+      </div>
+      <div className="intro-highlights" aria-label="Featured guide types">
+        {site.intro.highlights.map((highlight) => (
+          <span key={highlight}>{highlight}</span>
+        ))}
+      </div>
+    </section>
   );
 }
 
