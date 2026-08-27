@@ -21,27 +21,121 @@
     ]
   },
   "navigation": [
-    { "label": "Disney With Toddlers", "href": "/category/disneywithtoddlers" },
-    { "label": "Theme Park Guides", "href": "/category/themeparkguides" },
-    { "label": "Florida City Guides", "href": "/category/floridaguides" },
-    { "label": "Travel With Toddlers", "href": "/category/toddlertravel" },
-    { "label": "Content Creation", "href": "/category/content-creation" },
-    { "label": "About AikenAdventures", "href": "#about" }
+    {
+      "label": "Disney With Toddlers",
+      "href": "/category/disneywithtoddlers"
+    },
+    {
+      "label": "Theme Park Guides",
+      "href": "/category/themeparkguides"
+    },
+    {
+      "label": "Florida City Guides",
+      "href": "/category/floridaguides"
+    },
+    {
+      "label": "Travel With Toddlers",
+      "href": "/category/toddlertravel"
+    },
+    {
+      "label": "Packing Lists",
+      "href": "/category/packing-lists"
+    },
+    {
+      "label": "Content Creation",
+      "href": "/category/content-creation"
+    },
+    {
+      "label": "About",
+      "href": "/about-us"
+    }
+  ],
+  "featuredTiles": [
+    {
+      "title": "Disney With Toddlers",
+      "href": "/category/disneywithtoddlers",
+      "image": "/images/category-disney-toddlers.png"
+    },
+    {
+      "title": "Theme Park Guides",
+      "href": "/category/themeparkguides",
+      "image": "/images/category-theme-parks.png"
+    },
+    {
+      "title": "Florida City Guides",
+      "href": "/category/floridaguides",
+      "image": "/images/category-florida-guides.png"
+    },
+    {
+      "title": "Travel with Toddlers",
+      "href": "/category/toddlertravel",
+      "image": "/images/category-toddler-travel.png"
+    },
+    {
+      "title": "Packing Guides",
+      "href": "/category/packing-lists",
+      "image": "/images/category-packing-guides.png"
+    },
+    {
+      "title": "Pricing Guides",
+      "href": "/florida-attractions-pricing-guides",
+      "image": "/images/category-pricing-guides.png"
+    }
   ],
   "about": {
     "heading": "Family travel, toddler-tested.",
     "image": "/images/team-adventure.png",
-    "body": "We are the Aiken family, exploring Florida from theme parks to beaches, city guides, packing lists, and toddler-friendly adventures. Our goal is to make family trips feel doable, memorable, and full of the good stuff."
+    "body": "We are the Aiken family, exploring Florida from theme parks to beaches, city guides, packing lists, and toddler-friendly adventures. Our goal is to make family trips feel doable, memorable, and full of the good stuff.",
+    "linkHref": "/about-us",
+    "linkText": "About us"
   },
   "socials": [
-    { "label": "YouTube", "href": "https://youtube.com/aikenadventures", "image": "/images/icon-youtube.png" },
-    { "label": "Facebook", "href": "https://www.facebook.com/AikenAdventures", "image": "/images/icon-facebook.png" },
-    { "label": "Twitter", "href": "https://twitter.com/AikenAdventure", "image": "/images/icon-twitter.png" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/aiken-adventures", "image": "/images/icon-linkedin.png" }
+    {
+      "label": "YouTube",
+      "href": "https://youtube.com/aikenadventures",
+      "image": "/images/icon-youtube.png"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/AikenAdventures",
+      "image": "/images/icon-facebook.png"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/AikenAdventure",
+      "image": "/images/icon-twitter.png"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/aiken-adventures",
+      "image": "/images/icon-linkedin.png"
+    }
   ],
   "footerLinks": [
-    { "label": "Contact us!", "href": "https://aikenadventures.com/contact/" },
-    { "label": "Work With Us!", "href": "https://aikenadventures.com/work-with-us/" },
-    { "label": "Discover Jesus", "href": "https://aikenadventures.com/discover-jesus/" }
-  ]
+    {
+      "label": "All Articles",
+      "href": "/blog"
+    },
+    {
+      "label": "About AikenAdventures",
+      "href": "/about-us"
+    },
+    {
+      "label": "Work With Us!",
+      "href": "/work-with-us"
+    },
+    {
+      "label": "Best Deals & Attraction Tickets",
+      "href": "/best-deals-attraction-tickets"
+    },
+    {
+      "label": "Discover Jesus",
+      "href": "/discover-jesus"
+    },
+    {
+      "label": "Contact us!",
+      "href": "/contact"
+    }
+  ],
+  "affiliateDisclosure": "This site is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. We are compensated for referring traffic and business to Amazon and other companies linked to on this site."
 }

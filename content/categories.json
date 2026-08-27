@@ -1,51 +1,74 @@
 [
   {
-    "title": "Disney With Toddlers",
-    "slug": "disneywithtoddlers",
-    "image": "/images/category-disney-toddlers.png",
-    "sourceUrl": "https://aikenadventures.com/category/disneywithtoddlers/",
-    "description": "Advice for visiting Walt Disney World Orlando with toddlers, preschoolers, kindergarteners, and small children."
-  },
-  {
-    "title": "Theme Park Guides",
-    "slug": "themeparkguides",
-    "image": "/images/category-theme-parks.png",
-    "sourceUrl": "https://aikenadventures.com/category/themeparkguides/",
-    "description": "Guides and tips for Legoland Florida Resort, Peppa Pig Theme Park, SeaWorld, Busch Gardens, Universal, and more."
-  },
-  {
-    "title": "Florida City Guides",
-    "slug": "floridaguides",
-    "image": "/images/category-florida-guides.png",
-    "sourceUrl": "https://aikenadventures.com/category/floridaguides/",
-    "description": "The best things in the best places around Florida, gathered from family trips across the state."
-  },
-  {
-    "title": "Travel With Toddlers",
-    "slug": "toddlertravel",
-    "image": "/images/category-toddler-travel.png",
-    "sourceUrl": "https://aikenadventures.com/category/toddlertravel/",
-    "description": "Ideas, lessons, and practical help for traveling with babies, toddlers, preschoolers, and little children."
-  },
-  {
-    "title": "Packing Guides",
-    "slug": "packing-lists",
-    "image": "/images/category-packing-guides.png",
-    "sourceUrl": "https://aikenadventures.com/category/packing-lists/",
-    "description": "Essentials for theme parks, beaches, cruises, and more family adventures."
-  },
-  {
-    "title": "Pricing Guides",
-    "slug": "pricing-guides",
-    "image": "/images/category-pricing-guides.png",
-    "sourceUrl": "https://aikenadventures.com/florida-attractions-pricing-guides/",
-    "description": "Budget-minded attraction guides for planning what to do and what to spend."
-  },
-  {
+    "id": 24,
     "title": "Content Creation",
     "slug": "content-creation",
     "image": "/images/category-theme-parks.png",
     "sourceUrl": "https://aikenadventures.com/category/content-creation/",
-    "description": "Lessons from creating travel content since 2020."
+    "count": 4,
+    "description": "We have been creating content since 2020, and we have learned a few things by trial and error! Here is our best advice for anyone getting started in content creation."
+  },
+  {
+    "id": 85,
+    "title": "Disney With Toddlers",
+    "slug": "disneywithtoddlers",
+    "image": "/images/category-disney-toddlers.png",
+    "sourceUrl": "https://aikenadventures.com/category/disneywithtoddlers/",
+    "count": 11,
+    "description": "[caption id=\"attachment_2840\" align=\"aligncenter\" width=\"300\"] AikenAdventures | Disney With Toddlers[/caption] Here is our best advice for visiting Walt Disney World Orlando with toddlers, preschoolers, kindergarteners, and small children."
+  },
+  {
+    "id": 87,
+    "title": "Florida City Guides",
+    "slug": "floridaguides",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/floridaguides/",
+    "count": 76,
+    "description": "[caption id=\"attachment_2841\" align=\"aligncenter\" width=\"300\"] Florida City Guides | AikenAdventures[/caption] This section of our website is dedicated to all the best things in all the best places all around Florida. Since 2020, our family has been exploring Florida from coast to coast to discover all of the exciting places and attractions scattered across our state. Here, we share our perspective on all of the places we have encountered."
+  },
+  {
+    "id": 3,
+    "title": "General Info",
+    "slug": "general-info",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/general-info/",
+    "count": 0,
+    "description": "These are general blog posts"
+  },
+  {
+    "id": 92,
+    "title": "Packing Lists",
+    "slug": "packing-lists",
+    "image": "/images/category-packing-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/packing-lists/",
+    "count": 3,
+    "description": "[caption id=\"attachment_2856\" align=\"alignnone\" width=\"300\"] AikenAdventures | Packing Guides[/caption] Get the run down on all of the items that we think are essential for traveling to theme parks, beaches, cruises, and more as a family."
+  },
+  {
+    "id": 86,
+    "title": "Theme Park Guides",
+    "slug": "themeparkguides",
+    "image": "/images/category-theme-parks.png",
+    "sourceUrl": "https://aikenadventures.com/category/themeparkguides/",
+    "count": 20,
+    "description": "[caption id=\"attachment_2839\" align=\"aligncenter\" width=\"300\"] AikenAdventures Theme Park Guides | Theme Parks With Toddlers[/caption] In this section, you'll find our best guides and tips for Legoland Florida Resort, Peppa Pig Theme Park, SeaWorld, Busch Gardens, Universal, and more!"
+  },
+  {
+    "id": 88,
+    "title": "Travel With Toddlers",
+    "slug": "toddlertravel",
+    "image": "/images/category-toddler-travel.png",
+    "sourceUrl": "https://aikenadventures.com/category/toddlertravel/",
+    "count": 5,
+    "description": "[caption id=\"attachment_2842\" align=\"aligncenter\" width=\"300\"] Travel with Toddlers[/caption] When we were first married, we did so much travel together as a couple, but once we had our first child, we weren't really sure how to navigate everything, so we parked for a few months waiting until we felt \"ready,\" but eventually, we decided that it was time that we find a way to make it happen. We got out and started exploring together as a family. Now, we would like to share with you some of the things that we have learned to make traveling with babies, toddlers, preschoolers, and little children easier!"
+  },
+  {
+    "id": 1,
+    "title": "Uncategorized",
+    "slug": "uncategorized",
+    "image": "/images/category-florida-guides.png",
+    "sourceUrl": "https://aikenadventures.com/category/uncategorized/",
+    "count": 0,
+    "description": ""
   }
 ]

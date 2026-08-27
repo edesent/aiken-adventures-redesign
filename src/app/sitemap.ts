@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+import { categories, pages, posts, site, tags } from "@/lib/content";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => new URL(path, site.url).toString();
+
+  return [
+    { url: url("/"), changeFrequency: "weekly", priority: 1 },
+    { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
+    ...posts.map((post) => ({
+      url: url(`/${post.slug}`),
+      lastModified: new Date(`${post.modified || post.date}T12:00:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...pages.map((page) => ({
+      url: url(`/${page.slug}`),
+      lastModified: new Date(`${page.modified || page.date}T12:00:00`),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+    ...categories.map((category) => ({
+      url: url(`/category/${category.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+    ...tags.map((tag) => ({ url: url(`/tag/${tag.slug}`), changeFrequency: "monthly" as const, priority: 0.3 })),
+  ];
+}

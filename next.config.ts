@@ -2,6 +2,29 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "aikenadventures.com",
+        pathname: "/wp-content/uploads/**",
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      /* The first build served every post at a second URL; keep those out of
+         circulation rather than letting them 404. */
+      { source: "/posts/:slug", destination: "/:slug", permanent: true },
+      /* Matches the 301 the live WordPress site already serves. */
+      {
+        source: "/our-surviving-disney-essentials-kit",
+        destination: "/surviving-disney-essentials-kit",
+        permanent: true,
+      },
+      { source: "/privacy-policy-2", destination: "/privacy-policy", permanent: true },
+    ];
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },

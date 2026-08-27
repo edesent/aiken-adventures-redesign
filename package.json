@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "import:wp": "node scripts/import-wordpress-content.mjs",
+    "images:mirror": "node scripts/mirror-featured-images.mjs",
+    "images:optimize": "node scripts/optimize-featured-images.mjs"
   },
   "dependencies": {
     "next": "^16.3.3",

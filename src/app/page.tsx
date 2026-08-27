@@ -1,96 +1,54 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, formatDate, getCategoryTitle, posts, site } from "@/lib/content";
+import { categories, posts, site } from "@/lib/content";
+import { PostCard } from "@/components/post-card";
 
-type HomeProps = {
-  searchParams: Promise<{ q?: string }>;
-};
+const RECENT_COUNT = 12;
 
-export default async function Home({ searchParams }: HomeProps) {
-  const query = (await searchParams).q?.trim().toLowerCase() ?? "";
-  const visiblePosts = query
-    ? posts.filter((post) =>
-        [post.title, post.excerpt, getCategoryTitle(post.category)]
-          .join(" ")
-          .toLowerCase()
-          .includes(query),
-      )
-    : posts;
+export default function Home() {
+  const recent = posts.slice(0, RECENT_COUNT);
 
   return (
-    <main>
-      <SiteHeader />
+    <>
       <Hero />
-      <IntroBand />
+      <Intro />
       <FeaturedCategories />
-      <section className="page-grid section-wrap">
-        <div className="content-column">
-          <SectionTitle eyebrow="Recent Posts" title={query ? `Search: ${query}` : "Recent Posts"} />
-          <div className="post-list">
-            {visiblePosts.map((post) => (
-              <PostPreview key={post.slug} post={post} />
+
+      <div className="section-wrap home-grid">
+        <div>
+          <div className="section-heading">
+            <p className="eyebrow">Recent posts</p>
+            <h2>Fresh from the road</h2>
+          </div>
+
+          <div className="card-grid card-grid-two">
+            {recent.map((post, index) => (
+              <PostCard key={post.slug} post={post} priority={index < 2} />
             ))}
           </div>
+
+          <div className="center-row">
+            <Link className="button" href="/blog">
+              View all {posts.length} guides
+            </Link>
+          </div>
         </div>
+
         <Sidebar />
-      </section>
-      <SiteFooter />
-    </main>
-  );
-}
-
-function IntroBand() {
-  return (
-    <section className="intro-band">
-      <div className="intro-band-copy">
-        <p>{site.intro.eyebrow}</p>
-        <h1>{site.intro.heading}</h1>
-        <span>{site.intro.body}</span>
       </div>
-      <div className="intro-highlights" aria-label="Featured guide types">
-        {site.intro.highlights.map((highlight) => (
-          <span key={highlight}>{highlight}</span>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function SiteHeader() {
-  return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link href="/" className="menu-word" aria-label="Open menu">
-          Menu
-        </Link>
-        <Link href="/" className="logo-link" aria-label={`${site.name} home`}>
-          <Image src={site.logo} alt={site.name} width={360} height={180} priority />
-        </Link>
-        <form className="search-form" action="/">
-          <label htmlFor="site-search">Search</label>
-          <input id="site-search" name="q" type="search" placeholder="Search ..." />
-        </form>
-      </div>
-      <nav className="main-nav" aria-label="Main navigation">
-        {site.navigation.map((item) => (
-          <Link key={item.label} href={item.href}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+    </>
   );
 }
 
 function Hero() {
   return (
-    <section className="hero" aria-label="AikenAdventures featured video">
+    <section className="hero">
       <picture>
-        <source media="(max-width: 640px)" srcSet={site.hero.mobileImage} />
-        <img src={site.hero.desktopImage} alt="" />
+        <source media="(max-width: 640px)" srcSet={site.hero.mobileImage} width={480} height={400} />
+        <img src={site.hero.desktopImage} alt={site.tagline} width={1200} height={400} fetchPriority="high" />
       </picture>
       <div className="hero-action">
-        <a className="button large" href={site.hero.buttonUrl}>
+        <a className="button large" href={site.hero.buttonUrl} rel="noopener noreferrer" target="_blank">
           {site.hero.buttonText}
         </a>
       </div>
@@ -98,93 +56,75 @@ function Hero() {
   );
 }
 
-function FeaturedCategories() {
+function Intro() {
   return (
-    <section className="category-grid" aria-label="Featured travel categories">
-      {categories.slice(0, 6).map((category) => (
-        <Link key={category.slug} href={`/category/${category.slug}`} className="category-card">
-          <Image src={category.image} alt="" fill sizes="(max-width: 820px) 100vw, 33vw" />
-          <span>{category.title}</span>
-        </Link>
-      ))}
+    <section className="intro-band">
+      <div className="section-wrap intro-band-inner">
+        <div className="intro-copy">
+          <p className="eyebrow">{site.intro.eyebrow}</p>
+          <h1>{site.intro.heading}</h1>
+          <p>{site.intro.body}</p>
+        </div>
+        <ul className="intro-highlights">
+          {site.intro.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+/**
+ * The tile artwork already carries its own lettering, so the link name lives in
+ * aria-label rather than a caption printed on top of the words in the image.
+ */
+function FeaturedCategories() {
   return (
-    <div className="section-title">
-      <p>{eyebrow}</p>
-      <h1>{title}</h1>
-    </div>
-  );
-}
-
-function PostPreview({ post }: { post: (typeof posts)[number] }) {
-  return (
-    <article className="post-preview">
-      <Link href={`/posts/${post.slug}`} className="post-image" aria-label={post.title}>
-        <Image src={post.image} alt="" fill sizes="(max-width: 720px) 100vw, 220px" />
-      </Link>
-      <div className="post-copy">
-        <div className="post-meta">
-          <span>{formatDate(post.date)}</span>
-          <span>{getCategoryTitle(post.category)}</span>
-        </div>
-        <h2>
-          <Link href={`/posts/${post.slug}`}>{post.title}</Link>
-        </h2>
-        <p>{post.excerpt}</p>
-        <Link className="button reverse" href={`/posts/${post.slug}`}>
-          View Post
-        </Link>
+    <section className="section-wrap" aria-label="Browse by guide type">
+      <div className="tile-grid">
+        {site.featuredTiles.map((tile) => (
+          <Link key={tile.title} href={tile.href} className="tile" aria-label={tile.title}>
+            <Image src={tile.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
+          </Link>
+        ))}
       </div>
-    </article>
+    </section>
   );
 }
 
 function Sidebar() {
   return (
-    <aside id="about" className="sidebar">
-      <section className="about-panel">
-        <Image src={site.about.image} alt="The Aiken family" width={500} height={500} />
+    <aside className="sidebar">
+      <section className="panel">
+        <Image src={site.about.image} alt="The Aiken family" width={500} height={500} className="panel-image" />
         <h2>{site.about.heading}</h2>
         <p>{site.about.body}</p>
+        <Link className="button reverse" href={site.about.linkHref}>
+          {site.about.linkText}
+        </Link>
       </section>
-      <section className="follow-panel">
+
+      <section className="panel">
         <h2>Follow along</h2>
         <div className="social-links">
           {site.socials.map((social) => (
-            <a key={social.label} href={social.href} aria-label={social.label}>
-              <Image src={social.image} alt="" width={50} height={50} />
+            <a key={social.label} href={social.href} aria-label={social.label} rel="noopener noreferrer" target="_blank">
+              <Image src={social.image} alt="" width={44} height={44} />
             </a>
           ))}
         </div>
       </section>
-      <section className="guide-panel">
+
+      <section className="panel panel-links">
         <h2>Explore guides</h2>
         {categories.map((category) => (
           <Link key={category.slug} href={`/category/${category.slug}`}>
             {category.title}
+            <span>{category.count}</span>
           </Link>
         ))}
       </section>
     </aside>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <Image src={site.logo} alt={site.name} width={240} height={120} />
-      <p>{site.tagline}</p>
-      <nav aria-label="Footer navigation">
-        {site.footerLinks.map((link) => (
-          <a key={link.label} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
-    </footer>
   );
 }

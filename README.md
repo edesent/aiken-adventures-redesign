@@ -1,42 +1,94 @@
-# AikenAdventures Redesign
+# AikenAdventures — Redesign
 
-Editable JSON-powered Next.js rebuild for AikenAdventures.
+A Next.js rebuild of [aikenadventures.com](https://aikenadventures.com), built from
+the live site's own WordPress content. Every page is statically generated; there
+is no database and no server to keep running.
 
-## Edit Content
+**This build is `noindex` on purpose.** It re-hosts AikenAdventures' real
+articles, so letting search engines crawl it would put a duplicate of their
+content in the index competing with the original. `src/app/robots.ts` disallows
+everything and the root layout sets `noindex, nofollow`. Remove both only when
+this becomes the live site on their own domain.
 
-- Site settings, navigation, hero, social links, and footer links live in `content/site.json`.
-- Homepage/category tiles live in `content/categories.json`.
-- Blog previews and post pages live in `content/posts.json`.
-- Images live in `public/images`. Add a new image there, then reference it as `/images/file-name.png` in JSON.
+## Editing content
 
-## Add A Post
+All copy and imagery is JSON, no code required:
 
-Add a new object to `content/posts.json`:
+| File | What lives there |
+| --- | --- |
+| `content/site.json` | Site name, tagline, hero, navigation, homepage tiles, About panel, social links, footer links, affiliate disclosure |
+| `content/posts.json` | Every article |
+| `content/pages.json` | Standalone pages (About, Contact, Work With Us, Privacy Policy…) |
+| `content/categories.json` | Category names and descriptions |
+| `content/tags.json` | Tags |
+
+Images live in `public/images`. Add a file there and reference it as
+`/images/file-name.png`.
+
+### Adding a post
+
+Append an object to `content/posts.json`:
 
 ```json
 {
+  "id": 9001,
   "title": "New Florida Guide",
   "slug": "new-florida-guide",
   "date": "2026-08-26",
+  "modified": "2026-08-26",
   "category": "floridaguides",
-  "image": "/images/category-florida-guides.png",
-  "sourceUrl": "https://aikenadventures.com/new-florida-guide/",
-  "excerpt": "Short preview text for archive pages.",
-  "body": ["First paragraph.", "Second paragraph."]
+  "categories": ["floridaguides"],
+  "tags": [],
+  "image": "/images/posts/new-florida-guide.webp",
+  "sourceUrl": "",
+  "excerpt": "Short preview text for cards and the meta description.",
+  "contentHtml": "<p>First paragraph.</p><p>Second paragraph.</p>"
 }
 ```
 
-The `category` value must match a category `slug` from `content/categories.json`.
+`category` must match a `slug` in `content/categories.json`. A category with zero
+posts is hidden from the navigation and footer automatically.
 
-## Run Locally
+## Refreshing from WordPress
+
+```bash
+npm run import:wp        # pull posts, pages, categories, tags from the live site
+npm run images:mirror    # download the new featured images locally
+npm run images:optimize  # re-encode them as capped-width WebP
+```
+
+Run all three in that order. The import overwrites `content/*.json`, so any hand
+edits to imported posts are lost — make lasting changes on the WordPress side, or
+stop importing once this build goes live.
+
+## How imported content is cleaned
+
+The WordPress export needs repairs, all applied at build time so re-importing
+never reintroduces them:
+
+- **YouTube embeds** arrive as a lazy-load placeholder whose only visible content
+  is the raw share URL. `src/lib/article.ts` turns each into a click-to-play
+  poster card (`src/components/youtube-embed.tsx`), so a post with a dozen videos
+  still loads fast.
+- **`[caption]` shortcodes** in category and tag descriptions are stripped.
+- **Excerpts** are trimmed to a sentence boundary, and email addresses are removed
+  so they can't leak into a meta description.
+- **Email addresses** in article bodies are split across data attributes and
+  reassembled in the browser, so the served HTML holds nothing a scraper matches.
+- **Dead internal links** are unwrapped to plain text. Several articles link to a
+  nested category scheme (`/category/theme-parks/...`) that 404s on the live
+  WordPress site too; `internalPaths` in `src/lib/content.ts` is the allowlist.
+- **Theme demo pages** (`sample-page`, `full-width-page`, `project-24`) and empty
+  categories are excluded.
+
+Body images inside articles still load from `aikenadventures.com`. Featured
+images are mirrored locally.
+
+## Commands
 
 ```bash
 npm install
-npm run dev
-```
-
-## Build
-
-```bash
+npm run dev     # http://localhost:3000
 npm run build
+npm run lint
 ```
