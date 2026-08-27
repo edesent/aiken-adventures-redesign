@@ -98,6 +98,13 @@ function tidyExcerpt(value: string, limit = 190) {
        plain text no matter how carefully the page body masks it. */
     .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "")
     .replace(/^Introduction\s+/i, "")
+    /* Where a heading butts against the paragraph beneath it, the auto-excerpt
+       runs the two together: "…your honeymoon: Saint Augustine Saint Augustine
+       is a historic city". Collapse the doubled phrase. */
+    .replace(
+      /\b((?:[A-Z][\w'’-]*)(?:\s+(?:[A-Z][\w'’-]*|of|the|and|in|at)){0,3})\s+\1\b/g,
+      "$1",
+    )
     .replace(/\s*\[?…\]?\s*$/, "")
     .replace(/\s*\.\.\.$/, "")
     .trim();
