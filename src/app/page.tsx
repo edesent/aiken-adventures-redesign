@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloridaMap } from "@/components/florida-map";
 import { PostCard } from "@/components/post-card";
+import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
 import { getPost, posts, site, type Post } from "@/lib/content";
 import { places } from "@/lib/places";
@@ -16,14 +17,15 @@ export default async function Home() {
     <>
       <Hero feature={feature} />
       <Stats />
+      <TicketStrip />
       <FreshVideos videos={rest.slice(0, 6)} />
       <TripTypes />
       <MapSection />
+      <WorkWithUs />
       <StartHere />
       <Shows shows={shows} />
       <Family />
       <WrittenGuides />
-      <WorkWithUs />
     </>
   );
 }
@@ -45,10 +47,10 @@ function Hero({ feature }: { feature?: Video }) {
           <p className="hero-body">{hero.body}</p>
           <div className="hero-buttons">
             <Link className="button large" href={hero.primaryHref}>
-              <span className="play-glyph" aria-hidden="true" />
               {hero.primaryText}
             </Link>
             <Link className="button large light" href={hero.secondaryHref}>
+              <span className="play-glyph" aria-hidden="true" />
               {hero.secondaryText}
             </Link>
           </div>
@@ -78,10 +80,10 @@ function Hero({ feature }: { feature?: Video }) {
 function Stats() {
   const { channel } = site;
   const stats = [
+    { value: channel.totalViews, label: "video views" },
     { value: channel.subscribers, label: "YouTube subscribers" },
     { value: channel.videoCount, label: `videos since ${channel.since}` },
     { value: String(posts.length), label: "written guides" },
-    { value: String(places.length), label: "Florida places on the map" },
   ];
 
   return (
@@ -299,16 +301,30 @@ function WrittenGuides() {
 }
 
 function WorkWithUs() {
-  const { workWithUs } = site;
+  const { workWithUs, channel } = site;
 
   return (
     <section className="section-wrap">
       <div className="partner-band">
         <div>
-          <p className="eyebrow">Work with us</p>
+          <p className="eyebrow">For brands and destinations</p>
           <h2>{workWithUs.heading}</h2>
           <p>{workWithUs.body}</p>
-          <Link className="button" href={workWithUs.linkHref}>
+          <dl className="partner-stats">
+            <div>
+              <dt>video views</dt>
+              <dd>{channel.totalViews}</dd>
+            </div>
+            <div>
+              <dt>subscribers</dt>
+              <dd>{channel.subscribers}</dd>
+            </div>
+            <div>
+              <dt>videos</dt>
+              <dd>{channel.videoCount}</dd>
+            </div>
+          </dl>
+          <Link className="button large" href={workWithUs.linkHref}>
             {workWithUs.linkText}
           </Link>
         </div>

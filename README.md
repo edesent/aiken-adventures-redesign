@@ -22,6 +22,16 @@ A new upload shows up on the site by itself.
 - `content/videos.json` is a saved copy served only if YouTube can't be reached.
   Refresh it with `npm run videos:snapshot`.
 
+## The two pages that earn money
+
+- **`/best-deals-attraction-tickets`** is built from the WordPress page of the same
+  name: each H2 becomes a park, and every affiliate link is used exactly as written
+  there (`src/lib/deals.ts`). The homepage ticket strip, the header button and the
+  ticket box on each article all read from it, so editing that one page updates them all.
+- **`/work-with-us`** is the brand-partnership page. Partners, quotes, case-study and
+  media-kit links are in `content/partners.json`; the headline numbers come from
+  `channel` in `content/site.json` (`totalViews`, `subscribers`, `videoCount`).
+
 ## The Florida map
 
 `content/places.json` lists each pin: name, latitude, longitude, region, and the

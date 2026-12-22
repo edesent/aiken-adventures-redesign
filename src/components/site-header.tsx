@@ -11,7 +11,8 @@ type NavItem = { label: string; href: string; children?: { label: string; href: 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const navigation = site.navigation as NavItem[];
+  /* Tickets is the header button, so it is not repeated in the link row. */
+  const navigation = (site.navigation as NavItem[]).filter((item) => item.label !== "Park Tickets");
   /* The layout stays mounted across navigations, so the tray is dismissed on
      click rather than on a pathname effect. */
   const close = () => setMenuOpen(false);
@@ -53,9 +54,9 @@ export function SiteHeader() {
               <path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
             </svg>
           </Link>
-          <a className="button subscribe" href={site.channel.subscribeUrl} rel="noopener noreferrer" target="_blank">
-            Subscribe
-          </a>
+          <Link className="button tickets" href="/best-deals-attraction-tickets" onClick={close}>
+            Park Tickets
+          </Link>
           <button
             type="button"
             className="menu-toggle"

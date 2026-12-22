@@ -10,12 +10,16 @@
     "eyebrow": "Florida family travel, on camera since 2020",
     "heading": "Motivating families to make meaningful memories",
     "body": "We're the Aikens, a Florida family with young children. Every week we film the best things in the best places around Florida and beyond, then write down what we'd tell a friend before they go.",
-    "primaryText": "Watch the latest",
-    "primaryHref": "/videos",
-    "secondaryText": "Find a Florida guide",
-    "secondaryHref": "/#map"
+    "primaryText": "Get park tickets for less",
+    "primaryHref": "/best-deals-attraction-tickets",
+    "secondaryText": "Watch the latest",
+    "secondaryHref": "/videos"
   },
   "navigation": [
+    {
+      "label": "Park Tickets",
+      "href": "/best-deals-attraction-tickets"
+    },
     {
       "label": "Watch",
       "href": "/videos"
@@ -61,10 +65,6 @@
           "href": "/blog"
         }
       ]
-    },
-    {
-      "label": "Deals & Tickets",
-      "href": "/best-deals-attraction-tickets"
     },
     {
       "label": "About",
@@ -216,7 +216,9 @@
         "blurb": "Savannah, the Bahamas, the Gulf Coast and wherever else the road goes.",
         "playlistId": "PLSFZG5mY-IVM"
       }
-    ]
+    ],
+    "totalViews": "4M+",
+    "totalViewsExact": "4,017,733"
   },
   "startHere": [
     "a-beginners-guide-to-planning-a-florida-family-vacation",
@@ -229,12 +231,14 @@
     "heading": "A destination, resort or attraction families should know about?",
     "body": "We make sponsored videos and posts, UGC, blog features, photography and full video production for places that make it easier for families to make memories together.",
     "partners": [
+      "Busch Gardens Tampa Bay",
+      "Daytona Beach Area CVB",
+      "Florida’s Historic Coast",
+      "Edison & Ford Winter Estates",
       "Weeki Wachee Springs",
-      "Colonial Experience, Saint Augustine",
-      "DVCReservations.com",
-      "Daytona Beach Area CVB"
+      "DVCReservations.com"
     ],
-    "linkText": "See past partnerships",
+    "linkText": "See our stats and past work",
     "linkHref": "/work-with-us"
   }
 }

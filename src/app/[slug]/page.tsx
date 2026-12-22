@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article-body";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
+import { TicketPrompt } from "@/components/ticket-deals";
+import { dealForTitle } from "@/lib/deals";
 import { articleToc, articleVideoIds, readingMinutes } from "@/lib/article";
 import { FLORIDA_PATH, FLORIDA_VIEWBOX } from "@/lib/florida-shape";
 import { getNearbyGuides, getPlaceForPost, regionLabel } from "@/lib/places";
@@ -27,7 +29,9 @@ type EntryPageProps = {
 };
 
 export function generateStaticParams() {
-  return [...posts, ...pages].map((entry) => ({ slug: entry.slug }));
+  /* These two have their own purpose-built routes. */
+  const custom = new Set(["best-deals-attraction-tickets", "work-with-us"]);
+  return [...posts, ...pages].filter((entry) => !custom.has(entry.slug)).map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({ params }: EntryPageProps): Promise<Metadata> {
@@ -77,7 +81,7 @@ function PostArticle({ post }: { post: Post }) {
   const videoCount = articleVideoIds(post.contentHtml).length;
   const place = getPlaceForPost(post.slug);
   const nearby = getNearbyGuides(post.slug);
-  const { channel } = site;
+  const park = dealForTitle(post.title);
 
   return (
     <article className="post">
@@ -123,9 +127,14 @@ function PostArticle({ post }: { post: Post }) {
               </div>
             </div>
           ) : null}
+
+          <div className="post-end-deal">
+            <TicketPrompt park={park} />
+          </div>
         </div>
 
         <aside className="post-aside">
+          <TicketPrompt park={park} />
           {toc.length > 1 ? (
             <nav className="aside-card toc" aria-label="In this guide">
               <h2>In this guide</h2>
@@ -169,15 +178,6 @@ function PostArticle({ post }: { post: Post }) {
             </div>
           ) : null}
 
-          <div className="aside-card aside-subscribe">
-            <h2>We film these trips</h2>
-            <p>
-              {channel.videoCount} videos and counting. Subscribe and see the places before you go.
-            </p>
-            <a className="button" href={channel.subscribeUrl} rel="noopener noreferrer" target="_blank">
-              Subscribe on YouTube
-            </a>
-          </div>
         </aside>
       </div>
 

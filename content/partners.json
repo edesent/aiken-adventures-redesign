@@ -1,0 +1,82 @@
+{
+  "mediaKitUrl": "https://www.canva.com/design/DAFQoad6oJA/TqtCdw_LINdlMPxdLf6dfw/view",
+  "services": [
+    "Sponsored videos and posts",
+    "UGC content creation",
+    "Blog features",
+    "Talent",
+    "Video production",
+    "Photography"
+  ],
+  "mostWatched": [
+    { "id": "U168ruPumuU", "title": "Peppa Pig Theme Park Florida Ultimate Tour | Everything You Need to Know" },
+    { "id": "qLzfJ69i-Iw", "title": "Magic Kingdom with a toddler | Best Rides, Tips, and Advice" },
+    { "id": "L6JmZ3zQg14", "title": "Genius Tips for Visiting Legoland Resort in Florida" },
+    { "id": "lfSXpKXYph8", "title": "Genius Tips for Visiting SeaWorld Orlando, Florida" },
+    { "id": "zDpaIHoejTA", "title": "Best Things to do in Cocoa Beach, Florida & Port Canaveral" },
+    { "id": "3JXD3jOIaNs", "title": "Best Places to Eat on International Drive | Orlando, Florida" }
+  ],
+  "partners": [
+    {
+      "name": "Daytona Beach Area Convention & Visitors Bureau",
+      "place": "Daytona Beach, Florida",
+      "videos": [
+        { "id": "x5pKjStfTjE", "title": "48 Hours in Daytona Beach, FL" },
+        { "id": "K9jBHS-TbxI", "title": "Daytona’s Water Park" }
+      ],
+      "quote": "It was a great experience working with Aiken Adventures and the Aiken family on their visit to the Daytona Beach area. We appreciate the engaging content that was produced and enjoyed great communication throughout their visit. Thank you for visiting Daytona Beach.",
+      "quoteBy": "Andrew, Director of Communications, Daytona Beach Area Convention & Visitors Bureau",
+      "caseStudyUrl": "https://www.canva.com/design/DAFfSSe3AL0/e50vCYvXfaprMRWcSgLAtg/view"
+    },
+    {
+      "name": "Edison & Ford Winter Estates",
+      "place": "Fort Myers, Florida",
+      "videos": [{ "id": "90sNTsOuTYk", "title": "Edison - Ford Winter Estates" }],
+      "quote": "It was a pleasure working with the Aiken family! Communication was easy and concise beforehand, and the tour of the Edison & Ford Estates went smoothly. They knew exactly what they wanted and were efficient and friendly throughout the way. Plus, the kids were adorable!",
+      "quoteBy": "Breanna Petgrave, Edison & Ford Winter Estates"
+    },
+    {
+      "name": "Carson Springs Wildlife Conservation Foundation",
+      "place": "Gainesville, Florida",
+      "videos": [{ "id": "kpp6XVNSr-s", "title": "Up Close Animal Encounters at Carson Springs Wildlife Conservation Foundation" }],
+      "quote": "We had a wonderful experience filming with Aiken Adventures. They were very professional and respectful of the animals.",
+      "quoteBy": "Christine Janks, President, Carson Springs Wildlife Foundation"
+    },
+    {
+      "name": "Busch Gardens Tampa Bay",
+      "place": "Tampa, Florida",
+      "videos": [
+        { "id": "9eMJevyqnDo", "title": "How much can you do in ONE DAY at Busch Gardens?" },
+        { "id": "qp6sqclVhJc", "title": "Riding and Ranking Every Roller Coaster at Busch Gardens Tampa Bay" }
+      ],
+      "caseStudyUrl": "https://www.canva.com/design/DAFfR_2o3FY/DxyoHz0XzLve0dWQIOEvFg/view"
+    },
+    {
+      "name": "DVCReservations.com",
+      "place": "Walt Disney World",
+      "videos": [
+        { "id": "N4dwP6cytnI", "title": "Animal Kingdom Lodge Room Tour and More" },
+        { "id": "qLzfJ69i-Iw", "title": "Magic Kingdom with a toddler | Best Rides, Tips, and Advice" },
+        { "id": "tV1dRojQC5U", "title": "We Went to Disney World and Spent Nothing" }
+      ],
+      "caseStudyUrl": "https://www.canva.com/design/DAF84WP4ZoA/f31v-UHysqfNKJowaUa3uw/view"
+    },
+    {
+      "name": "Florida’s Historic Coast",
+      "place": "Saint Augustine, Florida",
+      "videos": [{ "id": "2S-rdu0yHQo", "title": "60 Hours in America's Oldest City" }],
+      "caseStudyUrl": "https://www.canva.com/design/DAFpISv7lzI/30MWViEaGnU--6S47A595A/view"
+    },
+    {
+      "name": "Colonial Experience",
+      "place": "Saint Augustine, Florida",
+      "videos": [{ "id": "P6776IU8lr8", "title": "Exploring Saint Augustine, Florida | Colonial Experience and More" }],
+      "caseStudyUrl": "https://www.canva.com/design/DAGCfqwczPg/1pCzJ-6RJKY3p45r6uAzSA/view"
+    },
+    {
+      "name": "Weeki Wachee Springs",
+      "place": "Weeki Wachee, Florida",
+      "videos": [{ "id": "3MhuLulB54c", "title": "Florida’s Historic Mermaid Show! | Weeki Wachee Springs" }]
+    }
+  ]
+}
