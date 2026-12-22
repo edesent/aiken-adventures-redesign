@@ -10,6 +10,8 @@ type ArchiveProps = {
   posts: Post[];
   categorySlug?: string;
   emptyMessage?: string;
+  /** Rendered between the header and the grid, e.g. the Florida map. */
+  children?: React.ReactNode;
 };
 
 export function Archive({
@@ -20,6 +22,7 @@ export function Archive({
   posts,
   categorySlug,
   emptyMessage = "New guides are on the way.",
+  children,
 }: ArchiveProps) {
   return (
     <>
@@ -27,13 +30,15 @@ export function Archive({
         <div className="section-wrap archive-header-inner">
           <Breadcrumbs trail={trail} />
           <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
+          <h1 className="sticker sticker-md">{title}</h1>
           {description ? <p className="archive-description">{description}</p> : null}
           <p className="archive-count">
             {posts.length} {posts.length === 1 ? "guide" : "guides"}
           </p>
         </div>
       </header>
+
+      {children}
 
       <section className="section-wrap">
         {posts.length ? (

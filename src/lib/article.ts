@@ -92,8 +92,58 @@ function lazyLoadImages(html: string) {
   return html.replace(/<img\s+(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async" ');
 }
 
+const H2 = /<h2([^>]*)>([\s\S]*?)<\/h2>/gi;
+
+function headingText(inner: string) {
+  return decodeEntities(inner.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+}
+
+function headingSlug(text: string, index: number) {
+  const base = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+
+  return `${base || "section"}-${index + 1}`;
+}
+
+/** Gives every H2 an anchor so the "In this guide" list can link to it. */
+function anchorHeadings(html: string) {
+  let index = 0;
+
+  return html.replace(H2, (match, attributes: string, inner: string) => {
+    const id = headingSlug(headingText(inner), index++);
+    return /\bid=/.test(attributes) ? match : `<h2${attributes} id="${id}">${inner}</h2>`;
+  });
+}
+
+export type TocEntry = { id: string; label: string };
+
+/**
+ * The section list for a post. "Introduction" opens nearly every article and
+ * tells a reader nothing, so it is left out of the list (its anchor still exists).
+ */
+export function articleToc(contentHtml: string): TocEntry[] {
+  return [...contentHtml.matchAll(H2)]
+    .map((match, index) => {
+      const label = headingText(match[2]);
+      const existing = match[1].match(/\bid="([^"]+)"/)?.[1];
+      return { id: existing ?? headingSlug(label, index), label };
+    })
+    .filter((entry) => entry.label && !/^(introduction|conclusion)$/i.test(entry.label));
+}
+
+/** YouTube ids embedded in a post, in reading order. */
+export function articleVideoIds(contentHtml: string) {
+  const ids = [...contentHtml.matchAll(/lazy-load-youtube[^>]*href="([^"]+)"/gi)].map((match) => youtubeId(match[1]));
+  return [...new Set(ids.filter(Boolean))];
+}
+
 export function toArticleBlocks(contentHtml: string): ArticleBlock[] {
-  const source = maskEmails(repairInternalLinks(lazyLoadImages(contentHtml.replace(HIDDEN_EMBED_IFRAME, ""))));
+  const source = maskEmails(
+    repairInternalLinks(lazyLoadImages(anchorHeadings(contentHtml.replace(HIDDEN_EMBED_IFRAME, "")))),
+  );
   const blocks: ArticleBlock[] = [];
   let cursor = 0;
 

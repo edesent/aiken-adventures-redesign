@@ -1,75 +1,128 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, posts, site } from "@/lib/content";
+import { FloridaMap } from "@/components/florida-map";
 import { PostCard } from "@/components/post-card";
+import { VideoCard } from "@/components/video-card";
+import { getPost, posts, site, type Post } from "@/lib/content";
+import { places } from "@/lib/places";
+import { formatViews, getLatestVideos, getShows, thumbnail, timeAgo, type Show, type Video } from "@/lib/youtube";
 
-const RECENT_COUNT = 12;
-
-export default function Home() {
-  const recent = posts.slice(0, RECENT_COUNT);
+export default async function Home() {
+  const [latest, shows] = await Promise.all([getLatestVideos(), getShows()]);
+  const longForm = latest.filter((video) => !video.isShort);
+  const [feature, ...rest] = longForm;
 
   return (
     <>
-      <Hero />
-      <Intro />
-      <FeaturedCategories />
-
-      <div className="section-wrap home-grid">
-        <div>
-          <div className="section-heading">
-            <p className="eyebrow">Recent posts</p>
-            <h2>Fresh from the road</h2>
-          </div>
-
-          <div className="card-grid card-grid-two">
-            {recent.map((post, index) => (
-              <PostCard key={post.slug} post={post} priority={index < 2} />
-            ))}
-          </div>
-
-          <div className="center-row">
-            <Link className="button" href="/blog">
-              View all {posts.length} guides
-            </Link>
-          </div>
-        </div>
-
-        <Sidebar />
-      </div>
+      <Hero feature={feature} />
+      <Stats />
+      <FreshVideos videos={rest.slice(0, 6)} />
+      <TripTypes />
+      <MapSection />
+      <StartHere />
+      <Shows shows={shows} />
+      <Family />
+      <WrittenGuides />
+      <WorkWithUs />
     </>
   );
 }
 
-function Hero() {
+function Hero({ feature }: { feature?: Video }) {
+  const { hero } = site;
+
   return (
     <section className="hero">
-      <picture>
-        <source media="(max-width: 640px)" srcSet={site.hero.mobileImage} width={480} height={400} />
-        <img src={site.hero.desktopImage} alt={site.tagline} width={1200} height={400} fetchPriority="high" />
+      <picture className="hero-plate">
+        <source media="(max-width: 700px)" srcSet={hero.mobileImage} />
+        <img src={hero.image} alt="" fetchPriority="high" />
       </picture>
-      <div className="hero-action">
-        <a className="button large" href={site.hero.buttonUrl} rel="noopener noreferrer" target="_blank">
-          {site.hero.buttonText}
-        </a>
+
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="hero-eyebrow">{hero.eyebrow}</p>
+          <h1 className="sticker">{hero.heading}</h1>
+          <p className="hero-body">{hero.body}</p>
+          <div className="hero-buttons">
+            <Link className="button large" href={hero.primaryHref}>
+              <span className="play-glyph" aria-hidden="true" />
+              {hero.primaryText}
+            </Link>
+            <Link className="button large light" href={hero.secondaryHref}>
+              {hero.secondaryText}
+            </Link>
+          </div>
+        </div>
+
+        {feature ? (
+          <div className="hero-feature">
+            <VideoCard
+              id={feature.id}
+              title={feature.title}
+              meta={`${timeAgo(feature.published)} on YouTube`}
+              flag="Newest video"
+              variant="feature"
+              eager
+            />
+            <Link href="/about-us" className="hero-family">
+              <Image src={site.about.image} alt="The Aiken family" width={220} height={220} priority />
+              <span>Hi, we&rsquo;re the Aikens!</span>
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function Intro() {
+function Stats() {
+  const { channel } = site;
+  const stats = [
+    { value: channel.subscribers, label: "YouTube subscribers" },
+    { value: channel.videoCount, label: `videos since ${channel.since}` },
+    { value: String(posts.length), label: "written guides" },
+    { value: String(places.length), label: "Florida places on the map" },
+  ];
+
   return (
-    <section className="intro-band">
-      <div className="section-wrap intro-band-inner">
-        <div className="intro-copy">
-          <p className="eyebrow">{site.intro.eyebrow}</p>
-          <h1>{site.intro.heading}</h1>
-          <p>{site.intro.body}</p>
+    <section className="stats" aria-label="AikenAdventures in numbers">
+      <dl className="section-wrap stats-inner">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function FreshVideos({ videos }: { videos: Video[] }) {
+  if (!videos.length) {
+    return null;
+  }
+
+  return (
+    <section className="section-wrap">
+      <div className="section-heading split">
+        <div>
+          <p className="eyebrow">Straight from the channel</p>
+          <h2>What we&rsquo;ve been up to lately</h2>
         </div>
-        <ul className="intro-highlights">
-          {site.intro.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
+        <Link className="text-link" href="/videos">
+          All videos and shows
+        </Link>
+      </div>
+      <div className="video-grid">
+        {videos.map((video) => (
+          <VideoCard
+            key={video.id}
+            id={video.id}
+            title={video.title}
+            meta={`${timeAgo(video.published)} · ${formatViews(video.views)}`}
+          />
+        ))}
       </div>
     </section>
   );
@@ -79,52 +132,195 @@ function Intro() {
  * The tile artwork already carries its own lettering, so the link name lives in
  * aria-label rather than a caption printed on top of the words in the image.
  */
-function FeaturedCategories() {
+function TripTypes() {
   return (
-    <section className="section-wrap" aria-label="Browse by guide type">
-      <div className="tile-grid">
-        {site.featuredTiles.map((tile) => (
-          <Link key={tile.title} href={tile.href} className="tile" aria-label={tile.title}>
-            <Image src={tile.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
+    <section className="trip-types" aria-labelledby="trip-types-heading">
+      <div className="section-wrap">
+        <div className="section-heading center">
+          <p className="eyebrow">Written guides</p>
+          <h2 id="trip-types-heading">What kind of trip are you planning?</h2>
+        </div>
+        <div className="tile-grid">
+          {site.featuredTiles.map((tile) => (
+            <Link key={tile.title} href={tile.href} className="tile" aria-label={tile.title}>
+              <Image src={tile.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MapSection() {
+  return (
+    <section className="map-section" id="map">
+      <div className="section-wrap">
+        <div className="section-heading on-dark">
+          <p className="eyebrow">Florida, pin by pin</p>
+          <h2 className="sticker sticker-md">Pick a spot on the map</h2>
+          <p>
+            Every dot is somewhere we&rsquo;ve written up, from Pensacola to Key West. Tap one to see what to do there
+            with kids.
+          </p>
+        </div>
+        <FloridaMap places={places} />
+      </div>
+    </section>
+  );
+}
+
+function StartHere() {
+  const steps = (site.startHere as string[]).map((slug) => getPost(slug)).filter((post): post is Post => Boolean(post));
+
+  if (!steps.length) {
+    return null;
+  }
+
+  const [first, ...others] = steps;
+
+  return (
+    <section className="section-wrap start-here">
+      <div className="section-heading">
+        <p className="eyebrow">First Florida trip?</p>
+        <h2>Read these before you book anything</h2>
+      </div>
+      <div className="start-grid">
+        <Link href={`/${first.slug}`} className="start-lead">
+          <span className="start-lead-image">
+            <Image src={first.image} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
+          </span>
+          <span className="start-number">1</span>
+          <h3>{first.title}</h3>
+          <p>{first.excerpt}</p>
+        </Link>
+        <ol className="start-list" start={2}>
+          {others.map((post, index) => (
+            <li key={post.slug}>
+              <Link href={`/${post.slug}`}>
+                <span className="start-number">{index + 2}</span>
+                <span>
+                  <strong>{post.title}</strong>
+                  <span>{post.excerpt}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Shows({ shows }: { shows: Show[] }) {
+  const ready = shows.filter((show) => show.videos.length >= 3);
+
+  if (!ready.length) {
+    return null;
+  }
+
+  return (
+    <section className="shows">
+      <div className="section-wrap">
+        <div className="section-heading split">
+          <div>
+            <p className="eyebrow">Binge by topic</p>
+            <h2>Our shows</h2>
+          </div>
+          <Link className="text-link" href="/videos">
+            Browse every show
           </Link>
+        </div>
+        <div className="show-grid">
+          {ready.slice(0, 6).map((show) => (
+            <Link key={show.slug} href={`/videos#${show.slug}`} className="show-card">
+              <span className="show-stack" aria-hidden="true">
+                {show.videos.slice(0, 3).map((video) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- YouTube poster, already sized
+                  <img key={video.id} src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
+                ))}
+              </span>
+              <h3>{show.title}</h3>
+              <p>{show.blurb}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Family() {
+  const { about, channel } = site;
+
+  return (
+    <section className="family">
+      <div className="section-wrap family-inner">
+        <div className="family-photo">
+          <Image src={about.image} alt="Anthony and Alaina Aiken with their two children" width={900} height={900} sizes="(max-width: 900px) 80vw, 420px" />
+        </div>
+        <div className="family-copy">
+          <p className="eyebrow">Meet the Aikens</p>
+          <h2>{about.heading}</h2>
+          <p>{about.body}</p>
+          <div className="hero-buttons">
+            <Link className="button" href={about.linkHref}>
+              {about.linkText}
+            </Link>
+            <a className="text-link" href={`https://www.youtube.com/watch?v=${channel.originVideoId}`} rel="noopener noreferrer" target="_blank">
+              Watch &ldquo;How YouTube Changed Our Lives&rdquo;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WrittenGuides() {
+  return (
+    <section className="section-wrap">
+      <div className="section-heading split">
+        <div>
+          <p className="eyebrow">From the blog</p>
+          <h2>Guides to read on the drive down</h2>
+        </div>
+        <Link className="text-link" href="/blog">
+          All {posts.length} guides
+        </Link>
+      </div>
+      <div className="card-grid">
+        {posts.slice(0, 6).map((post) => (
+          <PostCard key={post.slug} post={post} />
         ))}
       </div>
     </section>
   );
 }
 
-function Sidebar() {
+function WorkWithUs() {
+  const { workWithUs } = site;
+
   return (
-    <aside className="sidebar">
-      <section className="panel">
-        <Image src={site.about.image} alt="The Aiken family" width={500} height={500} className="panel-image" />
-        <h2>{site.about.heading}</h2>
-        <p>{site.about.body}</p>
-        <Link className="button reverse" href={site.about.linkHref}>
-          {site.about.linkText}
-        </Link>
-      </section>
-
-      <section className="panel">
-        <h2>Follow along</h2>
-        <div className="social-links">
-          {site.socials.map((social) => (
-            <a key={social.label} href={social.href} aria-label={social.label} rel="noopener noreferrer" target="_blank">
-              <Image src={social.image} alt="" width={44} height={44} />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="panel panel-links">
-        <h2>Explore guides</h2>
-        {categories.map((category) => (
-          <Link key={category.slug} href={`/category/${category.slug}`}>
-            {category.title}
-            <span>{category.count}</span>
+    <section className="section-wrap">
+      <div className="partner-band">
+        <div>
+          <p className="eyebrow">Work with us</p>
+          <h2>{workWithUs.heading}</h2>
+          <p>{workWithUs.body}</p>
+          <Link className="button" href={workWithUs.linkHref}>
+            {workWithUs.linkText}
           </Link>
-        ))}
-      </section>
-    </aside>
+        </div>
+        <div className="partner-list">
+          <p>We&rsquo;ve filmed with</p>
+          <ul>
+            {workWithUs.partners.map((partner) => (
+              <li key={partner}>{partner}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }

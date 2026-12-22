@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { FloridaMap } from "@/components/florida-map";
+import { places } from "@/lib/places";
 import { categories, getCategory, getPostsByCategory, site } from "@/lib/content";
 
 type CategoryPageProps = {
@@ -43,6 +45,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       trail={[{ label: category.title }]}
       posts={getPostsByCategory(category.slug)}
       categorySlug={category.slug}
-    />
+    >
+      {category.slug === "floridaguides" ? (
+        <section className="map-section map-section-inline">
+          <div className="section-wrap">
+            <FloridaMap places={places} />
+          </div>
+        </section>
+      ) : null}
+    </Archive>
   );
 }

@@ -5,49 +5,74 @@
   "logo": "/images/logo.png",
   "favicon": "/images/favicon.png",
   "hero": {
-    "desktopImage": "/images/hero-desktop.png",
-    "mobileImage": "/images/hero-mobile.png",
-    "buttonText": "YouTube | Watch Now!",
-    "buttonUrl": "https://youtube.com/aikenadventures"
-  },
-  "intro": {
-    "eyebrow": "Florida family travel guides",
-    "heading": "Choose your next Florida family adventure.",
-    "body": "Start with the kind of trip you are planning, then dig into guides built from our family's parks, beaches, cities, resorts, and memory-making stops.",
-    "highlights": [
-      "Theme parks with little kids",
-      "Florida cities, beaches, and springs",
-      "Packing, pricing, and planning help"
-    ]
+    "image": "/images/hero-plate.webp",
+    "mobileImage": "/images/hero-plate-mobile.webp",
+    "eyebrow": "Florida family travel, on camera since 2020",
+    "heading": "Motivating families to make meaningful memories",
+    "body": "We're the Aikens, a Florida family with young children. Every week we film the best things in the best places around Florida and beyond, then write down what we'd tell a friend before they go.",
+    "primaryText": "Watch the latest",
+    "primaryHref": "/videos",
+    "secondaryText": "Find a Florida guide",
+    "secondaryHref": "/#map"
   },
   "navigation": [
     {
-      "label": "Disney With Toddlers",
-      "href": "/category/disneywithtoddlers"
+      "label": "Watch",
+      "href": "/videos"
     },
     {
-      "label": "Theme Park Guides",
-      "href": "/category/themeparkguides"
+      "label": "Florida Map",
+      "href": "/#map"
     },
     {
-      "label": "Florida City Guides",
-      "href": "/category/floridaguides"
+      "label": "Guides",
+      "href": "/blog",
+      "children": [
+        {
+          "label": "Disney With Toddlers",
+          "href": "/category/disneywithtoddlers"
+        },
+        {
+          "label": "Theme Park Guides",
+          "href": "/category/themeparkguides"
+        },
+        {
+          "label": "Florida City Guides",
+          "href": "/category/floridaguides"
+        },
+        {
+          "label": "Travel With Toddlers",
+          "href": "/category/toddlertravel"
+        },
+        {
+          "label": "Packing Lists",
+          "href": "/category/packing-lists"
+        },
+        {
+          "label": "Pricing Guides",
+          "href": "/florida-attractions-pricing-guides"
+        },
+        {
+          "label": "Content Creation",
+          "href": "/category/content-creation"
+        },
+        {
+          "label": "All guides",
+          "href": "/blog"
+        }
+      ]
     },
     {
-      "label": "Travel With Toddlers",
-      "href": "/category/toddlertravel"
-    },
-    {
-      "label": "Packing Lists",
-      "href": "/category/packing-lists"
-    },
-    {
-      "label": "Content Creation",
-      "href": "/category/content-creation"
+      "label": "Deals & Tickets",
+      "href": "/best-deals-attraction-tickets"
     },
     {
       "label": "About",
       "href": "/about-us"
+    },
+    {
+      "label": "Work With Us",
+      "href": "/work-with-us"
     }
   ],
   "featuredTiles": [
@@ -83,32 +108,32 @@
     }
   ],
   "about": {
-    "heading": "Family travel, toddler-tested.",
-    "image": "/images/team-adventure.png",
-    "body": "We are the Aiken family, exploring Florida from theme parks to beaches, city guides, packing lists, and toddler-friendly adventures. Our goal is to make family trips feel doable, memorable, and full of the good stuff.",
+    "heading": "“The whole world vacations in our back yard.”",
+    "image": "/images/aiken-family.webp",
+    "body": "In 2020 the world shut down, and Anthony found himself on the sofa on Saturdays watching Vivian watch cartoons. “Is this how I’m going to remember my daughter’s childhood?” So the two of them got up and started exploring Florida with a camera. The family has grown since, and they are still out there every week.",
     "linkHref": "/about-us",
-    "linkText": "About us"
+    "linkText": "Our story"
   },
   "socials": [
     {
       "label": "YouTube",
-      "href": "https://youtube.com/aikenadventures",
-      "image": "/images/icon-youtube.png"
+      "href": "https://www.youtube.com/@AikenAdventures"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/AikenAdventures"
     },
     {
       "label": "Facebook",
-      "href": "https://www.facebook.com/AikenAdventures",
-      "image": "/images/icon-facebook.png"
+      "href": "https://www.facebook.com/AikenAdventures"
     },
     {
       "label": "Twitter",
-      "href": "https://twitter.com/AikenAdventure",
-      "image": "/images/icon-twitter.png"
+      "href": "https://twitter.com/AikenAdventure"
     },
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/company/aiken-adventures",
-      "image": "/images/icon-linkedin.png"
+      "href": "https://www.linkedin.com/company/aiken-adventures"
     }
   ],
   "footerLinks": [
@@ -137,5 +162,79 @@
       "href": "/contact"
     }
   ],
-  "affiliateDisclosure": "This site is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. We are compensated for referring traffic and business to Amazon and other companies linked to on this site."
+  "affiliateDisclosure": "This site is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. We are compensated for referring traffic and business to Amazon and other companies linked to on this site.",
+  "description": "Florida family travel from the Aikens: weekly videos, 100+ written guides and a map of everywhere we've taken our kids.",
+  "channel": {
+    "id": "UCiNsFXwqQDK-VlrtIVc8KFA",
+    "url": "https://www.youtube.com/@AikenAdventures",
+    "subscribeUrl": "https://www.youtube.com/@AikenAdventures?sub_confirmation=1",
+    "subscribers": "14.2K",
+    "videoCount": "748",
+    "since": "2020",
+    "statsAsOf": "December 2026",
+    "originVideoId": "17JaVJucUQA",
+    "shows": [
+      {
+        "slug": "florida-city-tours",
+        "title": "Florida City Tours",
+        "blurb": "One town at a time: where to eat, what to skip and what the kids loved.",
+        "playlistId": "PLM-9HV1TlCTE"
+      },
+      {
+        "slug": "theme-parks",
+        "title": "Florida Theme Parks and Disney World",
+        "blurb": "Disney, Legoland, Peppa Pig, SeaWorld and the smaller parks, with little ones in tow.",
+        "playlistId": "PLEQb1SPMFOqwt6RI66yCqYFZyexrHQfGT"
+      },
+      {
+        "slug": "cruises",
+        "title": "AikenAdventures Cruises",
+        "blurb": "Ship tours, honest reviews and what cruising with kids is really like.",
+        "playlistId": "PLEQb1SPMFOqydQUrmLC-gj7PaJmAonrnB"
+      },
+      {
+        "slug": "toddler-travel-tips",
+        "title": "Toddler Travel Tips",
+        "blurb": "Road trips, flights, cruises and parks with a toddler.",
+        "playlistId": "PLEQb1SPMFOqwkFmDA1gkIfFVuwSZhNllF"
+      },
+      {
+        "slug": "pack-and-prep",
+        "title": "Pack & Prep Videos",
+        "blurb": "How we pack for the beach, a cruise or a week at the parks.",
+        "playlistId": "PLEQb1SPMFOqxhU1AIWCt--k2GKUpPJ-Jr"
+      },
+      {
+        "slug": "perfect-family-days",
+        "title": "Perfect Family Days",
+        "blurb": "A full day planned start to finish at one park.",
+        "playlistId": "PLEQb1SPMFOqwrHDRfv8V_bOXCOsp8O34T"
+      },
+      {
+        "slug": "beyond-florida",
+        "title": "Beyond Florida",
+        "blurb": "Savannah, the Bahamas, the Gulf Coast and wherever else the road goes.",
+        "playlistId": "PLSFZG5mY-IVM"
+      }
+    ]
+  },
+  "startHere": [
+    "a-beginners-guide-to-planning-a-florida-family-vacation",
+    "when-is-the-best-season-to-visit-florida",
+    "how-to-actually-afford-your-next-florida-vacation",
+    "eight-things-to-look-for-when-booking-a-hotel",
+    "must-have-items-for-a-visit-to-florida-with-small-children"
+  ],
+  "workWithUs": {
+    "heading": "A destination, resort or attraction families should know about?",
+    "body": "We make sponsored videos and posts, UGC, blog features, photography and full video production for places that make it easier for families to make memories together.",
+    "partners": [
+      "Weeki Wachee Springs",
+      "Colonial Experience, Saint Augustine",
+      "DVCReservations.com",
+      "Daytona Beach Area CVB"
+    ],
+    "linkText": "See past partnerships",
+    "linkHref": "/work-with-us"
+  }
 }

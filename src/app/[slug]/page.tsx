@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article-body";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { readingMinutes } from "@/lib/article";
+import { articleToc, articleVideoIds, readingMinutes } from "@/lib/article";
+import { FLORIDA_PATH, FLORIDA_VIEWBOX } from "@/lib/florida-shape";
+import { getNearbyGuides, getPlaceForPost, regionLabel } from "@/lib/places";
 import {
   formatDate,
   getCategoryTitle,
@@ -71,40 +73,112 @@ export default async function EntryPage({ params }: EntryPageProps) {
 function PostArticle({ post }: { post: Post }) {
   const related = getRelatedPosts(post);
   const category = getCategoryTitle(post.category);
+  const toc = articleToc(post.contentHtml);
+  const videoCount = articleVideoIds(post.contentHtml).length;
+  const place = getPlaceForPost(post.slug);
+  const nearby = getNearbyGuides(post.slug);
+  const { channel } = site;
 
   return (
     <article className="post">
-      <header className="post-header section-wrap">
-        <Breadcrumbs trail={[{ label: category, href: `/category/${post.category}` }, { label: post.title }]} />
-        <p className="eyebrow">{category}</p>
-        <h1>{post.title}</h1>
-        <p className="meta-line">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{readingMinutes(post.contentHtml)} min read</span>
-        </p>
+      <header className="post-header">
+        <div className="section-wrap post-header-inner">
+          <div className="post-header-copy">
+            <Breadcrumbs trail={[{ label: category, href: `/category/${post.category}` }, { label: post.title }]} />
+            <Link className="chip" href={`/category/${post.category}`}>
+              {category}
+            </Link>
+            <h1>{post.title}</h1>
+            <p className="meta-line">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span>{readingMinutes(post.contentHtml)} min read</span>
+              {videoCount ? (
+                <span>
+                  {videoCount} {videoCount === 1 ? "video" : "videos"} inside
+                </span>
+              ) : null}
+            </p>
+          </div>
+          <div className="post-hero">
+            <Image src={post.image} alt="" fill sizes="(max-width: 1000px) 100vw, 620px" priority />
+          </div>
+        </div>
       </header>
 
-      <div className="post-hero">
-        <Image src={post.image} alt="" fill sizes="(max-width: 1000px) 100vw, 960px" priority />
-      </div>
+      <div className="section-wrap post-layout">
+        {/* The imported excerpt is the article's own opening paragraph, so it is
+            deliberately not repeated here as a lead. */}
+        <div className="post-body">
+          <ArticleBody html={post.contentHtml} />
 
-      {/* The imported excerpt is the article's own opening paragraph, so it is
-          deliberately not repeated here as a lead. */}
-      <div className="post-body">
-        <ArticleBody html={post.contentHtml} />
-
-        {post.tags.length ? (
-          <div className="tag-row">
-            <h2>Tagged</h2>
-            <div>
-              {post.tags.map((tag) => (
-                <Link key={tag} href={`/tag/${tag}`}>
-                  {getTagTitle(tag)}
-                </Link>
-              ))}
+          {post.tags.length ? (
+            <div className="tag-row">
+              <h2>Tagged</h2>
+              <div>
+                {post.tags.map((tag) => (
+                  <Link key={tag} href={`/tag/${tag}`}>
+                    {getTagTitle(tag)}
+                  </Link>
+                ))}
+              </div>
             </div>
+          ) : null}
+        </div>
+
+        <aside className="post-aside">
+          {toc.length > 1 ? (
+            <nav className="aside-card toc" aria-label="In this guide">
+              <h2>In this guide</h2>
+              <ol>
+                {toc.map((entry) => (
+                  <li key={entry.id}>
+                    <a href={`#${entry.id}`}>{entry.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+
+          {place ? (
+            <div className="aside-card locator">
+              <h2>Where this is</h2>
+              <svg viewBox={`-14 -6 ${FLORIDA_VIEWBOX.width + 28} ${FLORIDA_VIEWBOX.height + 20}`} aria-hidden="true">
+                <path className="fmap-land" d={FLORIDA_PATH} />
+                <circle className="fmap-ring" cx={place.x} cy={place.y} r={30} />
+                <circle className="fmap-dot" cx={place.x} cy={place.y} r={15} />
+              </svg>
+              <p>
+                <strong>{place.name}</strong>
+                {regionLabel(place.region)}
+              </p>
+              {nearby.length ? (
+                <>
+                  <h3>Close by</h3>
+                  <ul>
+                    {nearby.map(({ place: neighbour, guide }) => (
+                      <li key={guide.slug}>
+                        <Link href={`/${guide.slug}`}>{neighbour.name}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              <Link className="text-link" href="/#map">
+                Open the full map
+              </Link>
+            </div>
+          ) : null}
+
+          <div className="aside-card aside-subscribe">
+            <h2>We film these trips</h2>
+            <p>
+              {channel.videoCount} videos and counting. Subscribe and see the places before you go.
+            </p>
+            <a className="button" href={channel.subscribeUrl} rel="noopener noreferrer" target="_blank">
+              Subscribe on YouTube
+            </a>
           </div>
-        ) : null}
+        </aside>
       </div>
 
       {related.length ? (
@@ -127,11 +201,32 @@ function PostArticle({ post }: { post: Post }) {
 function ContentPage({ page }: { page: Page }) {
   return (
     <article className="post">
-      <header className="post-header section-wrap">
-        <Breadcrumbs trail={[{ label: page.title }]} />
-        <h1>{page.title}</h1>
+      <header className="archive-header">
+        <div className="section-wrap archive-header-inner">
+          <Breadcrumbs trail={[{ label: page.title }]} />
+          <h1 className="sticker sticker-md">{page.title}</h1>
+        </div>
       </header>
-      <div className="post-body">
+      {page.slug === "about-us" ? (
+        <div className="section-wrap about-lead">
+          <Image src={site.about.image} alt="Anthony and Alaina Aiken with their two children" width={900} height={900} sizes="(max-width: 800px) 70vw, 340px" priority />
+          <dl>
+            <div>
+              <dt>Filming since</dt>
+              <dd>{site.channel.since}</dd>
+            </div>
+            <div>
+              <dt>Videos</dt>
+              <dd>{site.channel.videoCount}</dd>
+            </div>
+            <div>
+              <dt>Subscribers</dt>
+              <dd>{site.channel.subscribers}</dd>
+            </div>
+          </dl>
+        </div>
+      ) : null}
+      <div className="post-body post-body-solo">
         <ArticleBody html={page.contentHtml} />
       </div>
     </article>

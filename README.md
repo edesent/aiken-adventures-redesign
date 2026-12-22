@@ -10,13 +10,38 @@ content in the index competing with the original. `src/app/robots.ts` disallows
 everything and the root layout sets `noindex, nofollow`. Remove both only when
 this becomes the live site on their own domain.
 
+## Videos come straight from YouTube
+
+The blog's last post is from 2023, but the channel posts most weeks, so the homepage
+and `/videos` read YouTube's public feeds (no API key) and re-check them every hour.
+A new upload shows up on the site by itself.
+
+- Channel id, subscriber/video counts and the list of shows (playlists) live in
+  `content/site.json` under `channel`. The two counts are typed in by hand; update
+  them now and then.
+- `content/videos.json` is a saved copy served only if YouTube can't be reached.
+  Refresh it with `npm run videos:snapshot`.
+
+## The Florida map
+
+`content/places.json` lists each pin: name, latitude, longitude, region, and the
+slugs of the guides that belong to it. Add a place or a slug there and the map,
+the "Where this is" box on that article, and the region counts all follow.
+`src/lib/florida-shape.ts` is the state outline and should not need editing.
+
+## Demo tracking
+
+`src/app/layout.tsx` loads `https://www.elijahdesent.com/demo.js` while this is a
+demo. Delete that script and its comment when the site is paid for or goes live on
+its own domain.
+
 ## Editing content
 
 All copy and imagery is JSON, no code required:
 
 | File | What lives there |
 | --- | --- |
-| `content/site.json` | Site name, tagline, hero, navigation, homepage tiles, About panel, social links, footer links, affiliate disclosure |
+| `content/site.json` | Site name, tagline, hero, navigation, homepage tiles, "read these first" list, About panel, channel + shows, work-with-us band, social links, footer links, affiliate disclosure |
 | `content/posts.json` | Every article |
 | `content/pages.json` | Standalone pages (About, Contact, Work With Us, Privacy Policy…) |
 | `content/categories.json` | Category names and descriptions |

@@ -5,22 +5,22 @@ import { site } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  /* The demo's own address, so share images resolve here rather than on the live site. */
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://aikenadventures.elijahdesent.com"),
   title: {
     default: `${site.name} | Florida Family Travel Guides`,
     template: `%s | ${site.name}`,
   },
-  description: site.tagline,
+  description: site.description,
   openGraph: {
     type: "website",
     title: site.name,
-    description: site.tagline,
-    url: site.url,
+    description: site.description,
     siteName: site.name,
-    images: [{ url: site.hero.desktopImage, width: 1200, height: 400 }],
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: site.favicon, shortcut: site.favicon },
+  icons: { icon: site.favicon, shortcut: site.favicon, apple: "/apple-icon.png" },
   /**
    * This build is an unpublished redesign of a live site. It re-hosts
    * AikenAdventures' own articles, so it must never compete with the original
@@ -49,6 +49,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        {/* Demo tracking (CRM → Demo Tracking). Remove at go-live. */}
+        <script async src="https://www.elijahdesent.com/demo.js" />
       </body>
     </html>
   );

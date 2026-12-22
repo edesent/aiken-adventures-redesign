@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate, getCategoryTitle, type Post } from "@/lib/content";
+import { getCategoryTitle, type Post } from "@/lib/content";
 
 type PostCardProps = {
   post: Post;
@@ -25,7 +25,6 @@ export function PostCard({ post, categorySlug, priority = false }: PostCardProps
       </Link>
       <div className="post-card-body">
         <p className="meta-line">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
           <Link href={`/category/${slug}`}>{getCategoryTitle(slug)}</Link>
         </p>
         <h3>
