@@ -21,12 +21,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: site.favicon, shortcut: site.favicon, apple: "/apple-icon.png" },
-  /**
-   * This build is an unpublished redesign of a live site. It re-hosts
-   * AikenAdventures' own articles, so it must never compete with the original
-   * in search results.
-   */
-  robots: { index: false, follow: false, nocache: true },
 };
 
 export const viewport: Viewport = {
