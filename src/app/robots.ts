@@ -4,6 +4,7 @@ import { site } from "@/lib/content";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: new URL("/sitemap.xml", site.url).toString(),
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }

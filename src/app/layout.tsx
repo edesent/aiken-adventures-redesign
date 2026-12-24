@@ -5,13 +5,13 @@ import { site } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  /* The demo's own address, so share images resolve here rather than on the live site. */
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://aikenadventures.elijahdesent.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? site.url),
   title: {
     default: `${site.name} | Florida Family Travel Guides`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: site.name,
@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: site.favicon, shortcut: site.favicon, apple: "/apple-icon.png" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
 };
 
 export const viewport: Viewport = {
