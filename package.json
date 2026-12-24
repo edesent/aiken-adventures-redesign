@@ -9,6 +9,7 @@
     "lint": "eslint",
     "import:wp": "node scripts/import-wordpress-content.mjs",
     "images:mirror": "node scripts/mirror-featured-images.mjs",
+    "images:mirror-inline": "node scripts/mirror-inline-images.mjs",
     "images:optimize": "node scripts/optimize-featured-images.mjs",
     "videos:snapshot": "node scripts/snapshot-videos.mjs"
   },
