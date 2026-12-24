@@ -39,12 +39,6 @@ slugs of the guides that belong to it. Add a place or a slug there and the map,
 the "Where this is" box on that article, and the region counts all follow.
 `src/lib/florida-shape.ts` is the state outline and should not need editing.
 
-## Demo tracking
-
-`src/app/layout.tsx` loads `https://www.elijahdesent.com/demo.js` while this is a
-demo. Delete that script and its comment when the site is paid for or goes live on
-its own domain.
-
 ## Editing content
 
 All copy and imagery is JSON, no code required:
