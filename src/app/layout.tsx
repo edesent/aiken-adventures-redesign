@@ -43,8 +43,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        {/* Demo tracking (CRM → Demo Tracking). Remove at go-live. */}
-        <script async src="https://www.elijahdesent.com/demo.js" />
       </body>
     </html>
   );
