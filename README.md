@@ -4,11 +4,9 @@ A Next.js rebuild of [aikenadventures.com](https://aikenadventures.com), built f
 the live site's own WordPress content. Every page is statically generated; there
 is no database and no server to keep running.
 
-**This build is `noindex` on purpose.** It re-hosts AikenAdventures' real
-articles, so letting search engines crawl it would put a duplicate of their
-content in the index competing with the original. `src/app/robots.ts` disallows
-everything and the root layout sets `noindex, nofollow`. Remove both only when
-this becomes the live site on their own domain.
+**This is the live site.** It has gone live on aikenadventures.com, replacing
+the old WordPress build — `src/app/robots.ts` allows crawling and the root
+layout no longer sets `noindex, nofollow`.
 
 ## Videos come straight from YouTube
 
