@@ -142,7 +142,7 @@ function TripTypes() {
         <div className="section-heading center">
           <p className="eyebrow">Written guides &amp; stories</p>
           <h2 id="trip-types-heading">What kind of adventure are you planning?</h2>
-          <p>Browse our stories by topic, or choose your destination on the map below.</p>
+          <p>Browse our stories by topic, or choose your destination on the map.</p>
         </div>
         <div className="ticket-grid">
           {topics.map(topic=>{
