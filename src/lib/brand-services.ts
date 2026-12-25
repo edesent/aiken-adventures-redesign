@@ -70,7 +70,7 @@ export const photographyCollections: {title:string;description:string;photos:Por
       {
         "src": "/images/portfolio/seaworld-anthony-vivian.jpg",
         "alt": "Anthony wearing sunglasses and carrying Vivian on his shoulders beside SeaWorld’s blue-green water",
-        "caption": "Editorial family travel photography · SeaWorld Orlando, May 11, 2022. Separate from the 2026 campaign.",
+        "caption": "Editorial family travel photography · SeaWorld Orlando, May 11, 2022. Visit Orlando requested permission to use this photograph from our Instagram, and we granted it.",
         "width": 1200,
         "height": 1600
       },
