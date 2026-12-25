@@ -1,19 +1,151 @@
 export type PortfolioPhoto = {src: string; alt: string; caption: string; width: number; height: number};
 
-export const photographyPortfolio: PortfolioPhoto[] = [
-  {src:"/images/case-study-marg-menu.jpg",alt:"Alaina in a sunhat reading the Margaritaville menu beside the turquoise Caribbean sea",caption:"Editorial hospitality photography · Margaritaville Ocho Rios, Jamaica · Original April 30, 2025 campaign photograph.",width:900,height:1200},
-  {src:"/images/content/2022-05-30-23-28-28-1-046356a17a.webp",alt:"A blue lighthouse and waterfront framed by tropical leaves",caption:"Destination photography · Waterfront scenery",width:1024,height:769},
-  {src:"/images/content/2022-11-19-12-37-47-2-c129a4b34e.webp",alt:"Cinderella Castle illuminated in festive red and green lights",caption:"Attraction photography · Nighttime celebrations",width:1024,height:576},
-  {src:"/images/content/2022-03-21-18-42-18-8f712dc215.webp",alt:"A pier silhouetted against the sun setting over the ocean",caption:"Destination photography · Golden hour",width:1024,height:768},
-  {src:"/images/content/2022-11-18-10-21-27-7cd4e5c40a.webp",alt:"Resort architecture and lush landscaping under a blue sky",caption:"Resort photography · Architecture and atmosphere",width:1024,height:768},
-  {src:"/images/content/2022-05-30-14-54-35-91ba3d8ea4.webp",alt:"Blue roller coaster sweeping above water and flowering landscaping",caption:"Attraction photography · Theme parks",width:1024,height:768},
-  {src:"/images/content/2017-03-03-14-29-03-183dc015be.webp",alt:"Ornate golden dome and archways photographed from below",caption:"Architectural photography · Interior details",width:768,height:1024},
-  {src:"/images/content/2017-03-03-13-56-55-HDR-2-fa1c5d8e7d.webp",alt:"Historic church tower and colorful architectural detail",caption:"Architectural photography · Historic landmarks",width:1019,height:1024},
-  {src:"/images/content/2019-12-03-10-49-00-cb8eaf1c0d.webp",alt:"Tropical landscaping and the distinctive pink Atlantis resort architecture",caption:"Resort photography · A sense of place",width:768,height:1024},
-  {src:"/images/content/2022-03-25-19-43-50-28a8e93a09.webp",alt:"Golden sunset across the beach and reflections in the surf",caption:"Landscape photography · Coastal experiences",width:1024,height:768},
-  {src:"/images/content/2022-11-18-10-13-06-5789085915.webp",alt:"A warm resort lobby with vaulted ceiling and decorative chandeliers",caption:"Hospitality photography · Interior spaces",width:1024,height:768},
-  {src:"/images/content/2017-08-10-17-42-36-5d1e3fa8aa.webp",alt:"A red and white lifeguard tower on a sandy beach",caption:"Destination photography · Beach life",width:1024,height:1024},
+export const photographyCollections: {title:string;description:string;photos:PortfolioPhoto[]}[] = [
+  {
+    "title": "Editorial & hospitality",
+    "description": "Lifestyle portraits, resort architecture, interiors and inviting places to stay.",
+    "photos": [
+      {
+        "src": "/images/case-study-marg-menu.jpg",
+        "alt": "Alaina in a sunhat reading the Margaritaville menu beside the turquoise Caribbean sea",
+        "caption": "Editorial hospitality photography · Margaritaville Ocho Rios, Jamaica · Original April 30, 2025 campaign photograph.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/images/content/2019-12-03-10-49-00-cb8eaf1c0d.webp",
+        "alt": "Pink Atlantis resort rising above tropical greenery",
+        "caption": "Resort and destination photography · Tropical hospitality",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "src": "/images/content/2022-11-18-10-21-27-7cd4e5c40a.webp",
+        "alt": "Distinctive arched entrance of Disney’s Animal Kingdom Lodge",
+        "caption": "Hospitality photography · Resort architecture",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/images/content/2022-11-18-10-13-06-5789085915.webp",
+        "alt": "Vaulted lodge lobby with decorative chandeliers and warm furnishings",
+        "caption": "Hospitality photography · Interior design",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/images/content/2022-07-01-12-43-52-085a564c28.webp",
+        "alt": "A sunlit landscaped courtyard with fountain and colorful foliage",
+        "caption": "Hospitality photography · Landscaped spaces",
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  },
+  {
+    "title": "Theme parks & attractions",
+    "description": "Iconic attractions, vivid storytelling and a sense of place.",
+    "photos": [
+      {
+        "src": "/images/content/2022-05-30-23-28-28-1-046356a17a.webp",
+        "alt": "SeaWorld Orlando lighthouse framed by palms and blue water",
+        "caption": "SeaWorld Orlando · Original 2022 destination photograph; separate from the 2026 campaign",
+        "width": 1024,
+        "height": 769
+      },
+      {
+        "src": "/images/content/2022-05-30-14-54-35-91ba3d8ea4.webp",
+        "alt": "Sweeping blue roller coaster track over water and flowering landscaping",
+        "caption": "SeaWorld Orlando · Original 2022 attraction photograph; separate from the 2026 campaign",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/images/content/2022-11-19-12-37-47-2-c129a4b34e.webp",
+        "alt": "Cinderella Castle illuminated for Christmas with fireworks and stage lighting",
+        "caption": "Theme park photography · Holiday celebrations",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "src": "/images/content/2022-08-19-19-54-26-f18e958eff.webp",
+        "alt": "Ornate red and gold pavilion surrounded by a landscaped pond and garden",
+        "caption": "Theme park photography · Architectural storytelling",
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  },
+  {
+    "title": "Architecture & culture",
+    "description": "Historic landmarks, distinctive design and local details.",
+    "photos": [
+      {
+        "src": "/images/content/2017-03-03-14-24-06-1-1-2b5a7532cf.webp",
+        "alt": "Grand historic St. Augustine architecture and manicured palm-lined lawn",
+        "caption": "Historic architecture · St. Augustine",
+        "width": 1024,
+        "height": 767
+      },
+      {
+        "src": "/images/content/2017-03-03-14-34-50-1-2-054cf16ad4.webp",
+        "alt": "Historic St. Augustine building framed by gardens and palms",
+        "caption": "Historic architecture · Gardens and courtyards",
+        "width": 1024,
+        "height": 1020
+      },
+      {
+        "src": "/images/content/2017-03-03-13-56-55-HDR-2-fa1c5d8e7d.webp",
+        "alt": "Ornate church façade and tower framed against a blue sky",
+        "caption": "Historic architecture · Architectural detail",
+        "width": 1019,
+        "height": 1024
+      },
+      {
+        "src": "/images/content/2017-03-03-14-29-03-183dc015be.webp",
+        "alt": "Ornate golden cupola and arches photographed from below",
+        "caption": "Historic architecture · Interior detail",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "src": "/images/content/2021-07-16-16-23-05-56d590da6a.webp",
+        "alt": "Large colorful marine-life mural on a building",
+        "caption": "Destination photography · Public art",
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  },
+  {
+    "title": "Coast & landscapes",
+    "description": "Golden-hour light, Florida beaches and waterfront scenery.",
+    "photos": [
+      {
+        "src": "/images/content/2022-03-25-19-43-50-28a8e93a09.webp",
+        "alt": "Sunset reflecting across ocean waves and wet sand",
+        "caption": "Coastal photography · Golden hour",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/images/content/2022-03-21-18-42-18-8f712dc215.webp",
+        "alt": "Pier silhouetted against an ocean sunset and breaking waves",
+        "caption": "Coastal photography · Golden hour",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/images/content/2017-08-10-17-42-36-5d1e3fa8aa.webp",
+        "alt": "Red and white lifeguard tower on a sandy beach",
+        "caption": "Coastal photography · Beach life",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  }
 ];
+export const photographyPortfolio: PortfolioPhoto[] = photographyCollections.flatMap(collection=>collection.photos);
 
 export const talentPortfolio: PortfolioPhoto[] = [
   {src:"/images/portfolio/shinn-family-seaside.webp",alt:"The Aiken family posing together beside the water",caption:"2025 family portrait · Photography by Paul Shinn; on-camera family talent: AikenAdventures.",width:1067,height:1600},
