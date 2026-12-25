@@ -205,9 +205,58 @@
           "https://www.nhc.noaa.gov/climo/"
         ],
         "notes": "Corrected Florida geography, tropical weather and hurricane season dates, hotel location and conditional perks. Added practical planning and direct internal pricing/map/travel resources; preserved existing RVshare banner in relevant lodging section. Reclassified beginner guide as Destination Guides with Family Travel Tips, not exclusively Disney."
+      },
+      {
+        "slug": "visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.legoland.com/florida/plan-your-visit/know-before-you-go/accessibility-information/",
+          "https://florida-support.legoland.com/hc/en-us/articles/115000611492-What-is-the-HERO-Access-Pass-at-LEGOLAND-Florida",
+          "https://www.legoland.com/florida/security-privacy/terms-conditions/",
+          "https://www.peppapigthemepark.com/florida/plan-your-visit/know-before-you-go/accessibility-sensory-guide/",
+          "https://www.peppapigthemepark.com/florida/faqs/",
+          "https://www.legoland.com/florida/blog/legoland-accessibility-guide/"
+        ],
+        "notes": "Corrected different HERO policies, party size, one return time vs repeat rides, water park exclusion, caregiver eligibility, quiet room and sensory policies. Removed outdated blanket service animal and Groupon claims."
+      },
+      {
+        "slug": "visiting-busch-gardens-with-a-disability",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://buschgardens.com/tampa/park-info/accessibility-guide/",
+          "https://buschgardens.com/tampa/park-info/ride-accessibility-program/",
+          "https://buschgardens.com/tampa/park-info/service-animals/",
+          "https://buschgardens.com/tampa/upgrades/more-add-ons/",
+          "https://buschgardens.com/tampa/faq/"
+        ],
+        "notes": "Removed unsupported visitor rankings, outdated ride/service animal permissions and blanket queue/medical advice. Updated RAP, rental, transfer, dietary and service animal guidance."
+      },
+      {
+        "slug": "a-quick-guide-for-visiting-seaworld-with-a-disability",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://seaworld.com/orlando/help/guests-with-disabilities/",
+          "https://seaworld.com/orlando/help/allergen-information/",
+          "https://seaworld.com/orlando/sesame-street/food-and-shopping/parent-resources/",
+          "https://seaworld.com/orlando/-/media/commercial/seaworld-orlando/files/pdfs/swo_accessibility_guide_may_2026-1.pdf",
+          "https://seaworld.com/orlando/upgrades/parking-and-rentals/"
+        ],
+        "notes": "Corrected separate parks, outdated visitor ranking, queue conditions, quiet area location, ride and service animal restrictions. Removed guarantee of allergy-free dining and obsolete Groupon links."
+      },
+      {
+        "slug": "visiting-universal-studios-with-disabilities",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.universalorlando.com/web/en/us/plan-your-visit/accessibility-information",
+          "https://www.accessibilitycard.org/",
+          "https://www.universalorlando.com/contentdata/uor/en/us/files/Documents/epic-universe-guide-for-safety-and-accessibility.pdf",
+          "https://www.universalorlando.com/web/en/us/faqs/park-information",
+          "https://www.universalorlando.com/web/en/us/plan-your-visit/retired-attractions"
+        ],
+        "notes": "Updated AAP/card registration, accessible queues, mobile app/wristband and new Epic Universe guidance; removed closed Poseidon's Fury advice and outdated rental specifics. Preserved original author's mobility perspective without attributing it to Anthony."
       }
     ],
-    "pending": "90 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "86 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
