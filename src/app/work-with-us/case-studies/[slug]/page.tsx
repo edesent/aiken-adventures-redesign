@@ -22,7 +22,7 @@ export default async function CasePage({params}:Props){
         <p className="hero-eyebrow">{entry.type} · {partner.place}</p>
         <h1 className="sticker sticker-md">{partner.name}</h1><p className="brand-lead">{entry.summary}</p>
         <div className="hero-buttons"><EmailButton user="anthony" domain="aikenadventures.com" subject="Partnership with AikenAdventures">Plan your campaign</EmailButton></div>
-      </div><div className="brand-photo"><img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${partner.videos[0].id}/hqdefault.jpg`} width={entry.campaignPhoto ? 1400 : 480} height={entry.campaignPhoto ? 1050 : 360} alt={entry.campaignPhoto?.alt ?? `Video thumbnail for ${partner.name}`} style={{width:"100%",height:"auto",borderRadius:16}} /></div>
+      </div><div className="brand-photo"><img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${partner.videos[0].id}/hqdefault.jpg`} width={entry.campaignPhoto?.width ?? (entry.campaignPhoto ? 1400 : 480)} height={entry.campaignPhoto?.height ?? (entry.campaignPhoto ? 1050 : 360)} alt={entry.campaignPhoto?.alt ?? `Video thumbnail for ${partner.name}`} style={{width:"100%",height:"auto",borderRadius:16}} /></div>
     </div></header>
     <section className="stats brand-stats"><dl className="section-wrap stats-inner"><div><dt>{entry.scope}</dt><dd>{entry.headline}</dd></div></dl><p className="stats-source">{entry.note}</p></section>
     <section className="section-wrap brand-split"><div><p className="eyebrow">Campaign details</p><h2>What we accomplished</h2><ul>{entry.results.map(result=><li key={result}>{result}</li>)}</ul></div>
