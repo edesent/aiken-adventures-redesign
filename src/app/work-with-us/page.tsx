@@ -24,6 +24,7 @@ const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:s
   "rapids-waterpark": {src:"/images/portfolio/rapids-mega-mayhem-slide.jpg",alt:"Mega Mayhem dueling water coaster and yellow rafts during the April 4, 2024 Rapids Waterpark launch campaign"},
   "kanapaha-botanical-gardens": {src:"/images/portfolio/kanapaha-gazebo.webp",alt:"The white gazebo surrounded by flowers and tropical foliage at Kanapaha Botanical Gardens during the original August 2022 hosted visit",position:"50% 48%"},
   "imag-history-science-center": {src:"/images/portfolio/imag-vivian-aquarium.jpg",alt:"Vivian exploring the large aquarium exhibit at IMAG History and Science Center during the August 4, 2022 hosted visit"},
+  "bulk-n-natural": {src:"/images/portfolio/bulk-n-natural-vivian-aisle.jpg",alt:"Vivian examining local honey with the shelves of products around her during the June 19, 2026 Bulk N Natural collaboration"},
   "kekes-breakfast-cafe": {src:"/images/portfolio/kekes-breakfast-plate.webp",alt:"Colorful breakfast entrée and branded Keke’s drink from the July 20, 2026 hosted Sarasota visit",position:"50% 58%"},
   "dvc-reservations": {src:"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",alt:"Disney's BoardWalk Inn entrance with vivid red flowers from the October 5, 2023 DVCReservations resort collaboration",position:"50% 56%"},
 };
@@ -37,6 +38,7 @@ const portfolioCoverLabels: Record<string,{title?:string;subtitle:string}> = {
   "rapids-waterpark": {title:"Rapids Waterpark",subtitle:"Mega Mayhem · New water coaster launch"},
   "kanapaha-botanical-gardens": {title:"Kanapaha Botanical Gardens",subtitle:"Gainesville · Botanical destination"},
   "imag-history-science-center": {title:"IMAG History & Science Center",subtitle:"Fort Myers · Hands-on family science"},
+  "bulk-n-natural": {title:"Bulk N Natural",subtitle:"Pinecraft · Community retail storytelling"},
   "kekes-breakfast-cafe": {title:"Keke’s Breakfast Cafe",subtitle:"Sarasota · Family dining experience"},
   "dvc-reservations": {title:"DVCReservations.com",subtitle:"Disney resort stays · Multi-year partnership"},
   "dvc-rental-store": {title:"DVC Rental Store",subtitle:"Animal Kingdom Lodge · Hosted resort stay"},
