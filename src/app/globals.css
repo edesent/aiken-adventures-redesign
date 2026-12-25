@@ -1645,6 +1645,17 @@ p {
 .partner-list li + li {
   border-top: 1px solid var(--line);
 }
+.partner-list li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  padding-block: 3px;
+}
+.partner-list li a span { color: var(--blue); flex-shrink: 0; }
+.partner-list li a:hover { color: var(--coral-ink); text-decoration: underline; }
+.partner-list .partner-all { display: inline-block; margin-top: 12px; }
 
 /* ---------------------------------------------------------------- cards --- */
 
