@@ -56,6 +56,7 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
 export const campaignViewsAsOf = "December 25, 2026";
 export const campaignVideoViews: Record<string,number> = {
   "DFJJbdIYwPo": 1407,
+  "IBP_AzS4wr4": 1909,
   "7Mu7et18TFk": 429,
   "he0YO0Zu0kw": 479,
   "YfwF2x4xgYU": 63,
