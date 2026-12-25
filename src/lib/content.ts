@@ -3,6 +3,7 @@ import pagesJson from "../../content/pages.json";
 import postsJson from "../../content/posts.json";
 import videoPostsJson from "../../content/video-posts.json";
 import guideUpdatesJson from "../../content/guide-updates.json";
+import originalAuthorsJson from "../../content/original-authors.json";
 import coverUpdatesJson from "../../content/cover-updates.json";
 import affiliateLinkUpdates from "../../content/affiliate-link-updates.json";
 import { parkGuides } from "@/lib/park-guides";
@@ -33,6 +34,7 @@ export type Post = {
   videoId?: string;
   placeNames?: string[];
   reviewedDate?: string;
+  originalAuthor?: string;
   title: string;
   slug: string;
   date: string;
@@ -147,10 +149,11 @@ function refreshAffiliateLinks(html: string) {
   return html;
 }
 const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
+const originalAuthors = originalAuthorsJson as Record<string,string>;
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
 const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[])]
-  .map((post) => withTitleFix({ ...post, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
+  .map((post) => withTitleFix({ ...post, originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const allPages: Page[] = (pagesJson as Page[])
