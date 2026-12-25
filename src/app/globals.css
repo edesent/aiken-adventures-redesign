@@ -870,6 +870,85 @@ p {
   gap: 34px 26px;
 }
 
+/* Homepage: a compact gateway to the full video library, not another feed. */
+.recent-preview {
+  padding-block: clamp(28px, 4.8vw, 58px);
+}
+.recent-preview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wash);
+  box-shadow: var(--shadow-sm);
+}
+.recent-preview-thumbnail {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+  background: var(--night);
+  box-shadow: var(--shadow-sm);
+}
+.recent-preview-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+.recent-preview-thumbnail:hover img {
+  transform: scale(1.035);
+}
+.recent-preview-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.recent-preview-play .play-glyph {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--blue-dark);
+  color: #fff;
+  box-shadow: 0 3px 18px #0005;
+}
+.recent-preview-play .play-glyph::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #fff;
+  margin-left: 3px;
+}
+.recent-preview-copy h2 {
+  font-size: clamp(27px, 3.2vw, 40px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.recent-preview-copy p:not(.eyebrow) {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.recent-preview-copy .recent-preview-meta {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.recent-preview-copy .button { margin-top: 4px; }
+@media (max-width: 680px) {
+  .recent-preview-card { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .recent-preview-copy .button { width: 100%; }
+}
+
+
 .video-rail {
   display: grid;
   grid-auto-flow: column;
