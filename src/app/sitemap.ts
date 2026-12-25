@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories, pages, posts, site, tags } from "@/lib/content";
+import { parkGuides } from "@/lib/park-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, site.url).toString();
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/videos"), changeFrequency: "daily", priority: 0.9 },
+    ...parkGuides.map(park => ({ url: url(`/parks/${park.slug}`), changeFrequency: "weekly" as const, priority: 0.9 })),
     ...posts.map((post) => ({
       url: url(`/${post.slug}`),
       lastModified: new Date(`${post.modified || post.date}T12:00:00`),
