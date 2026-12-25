@@ -146,15 +146,6 @@ export const caseAudienceFeedback: Record<string,AudienceFeedback[]> = {
       "kind": "excerpt"
     }
   ],
-  "edison-ford": [
-    {
-      "videoId": "90sNTsOuTYk",
-      "videoTitle": "Edison - Ford Winter Estates",
-      "commentId": "UgxItEOlfSKfwDISU7B4AaABAg",
-      "text": "Interesting to see how people would have lived",
-      "kind": "excerpt"
-    }
-  ],
   "imag-history-science-center": [
     {
       "videoId": "FO7bFi9XsNU",
