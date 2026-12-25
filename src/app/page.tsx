@@ -4,7 +4,7 @@ import { FloridaMap } from "@/components/florida-map";
 import { PostCard } from "@/components/post-card";
 import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
-import { getPost, posts, site, type Post } from "@/lib/content";
+import { getCategory, getPost, posts, site, type Post } from "@/lib/content";
 import { places } from "@/lib/places";
 import { formatViews, getLatestVideos, getShows, thumbnail, timeAgo, type Show, type Video } from "@/lib/youtube";
 
@@ -135,20 +135,38 @@ function FreshVideos({ videos }: { videos: Video[] }) {
  * aria-label rather than a caption printed on top of the words in the image.
  */
 function TripTypes() {
+  const topics=[
+    {slug:"floridaguides",heading:"Destination guides",description:"Cities, restaurants, beaches, hidden gems and places to explore."},
+    {slug:"themeparkguides",heading:"Theme parks",description:"Disney, Universal, LEGOLAND, SeaWorld and more."},
+    {slug:"toddlertravel",heading:"Family travel tips",description:"Practical advice for babies and kids, budgets and packing."},
+    {slug:"cruises",heading:"Cruises",description:"Ships, excursions, food and family cruise adventures."},
+    {slug:"family-adventures",heading:"Family adventures",description:"Our family traditions, vlogs and stories behind the trip."},
+  ];
   return (
     <section className="trip-types" aria-labelledby="trip-types-heading">
       <div className="section-wrap">
         <div className="section-heading center">
-          <p className="eyebrow">Written guides</p>
-          <h2 id="trip-types-heading">What kind of trip are you planning?</h2>
+          <p className="eyebrow">Written guides &amp; stories</p>
+          <h2 id="trip-types-heading">What kind of adventure are you planning?</h2>
+          <p>Browse our stories by topic, or choose your destination on the map below.</p>
         </div>
-        <div className="tile-grid">
-          {site.featuredTiles.map((tile) => (
-            <Link key={tile.title} href={tile.href} className="tile" aria-label={tile.title}>
-              <Image src={tile.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
-            </Link>
-          ))}
+        <div className="ticket-grid">
+          {topics.map(topic=>{
+            const category=getCategory(topic.slug);
+            return category ? <article className="ticket-card" key={topic.slug}><div className="ticket-card-body">
+              <p className="eyebrow">{category.count} {category.count===1?"article":"articles"}</p>
+              <h3><Link href={`/category/${topic.slug}`}>{topic.heading}</Link></h3>
+              <p>{topic.description}</p>
+              <Link className="button deal-primary" href={`/category/${topic.slug}`}>Explore articles</Link>
+            </div></article> : null;
+          })}
+          <article className="ticket-card"><div className="ticket-card-body">
+            <p className="eyebrow">Plan and save</p><h3><Link href="/best-deals-attraction-tickets">Tickets &amp; pricing</Link></h3>
+            <p>Compare current prices and options for Florida attractions.</p>
+            <Link className="button deal-primary" href="/best-deals-attraction-tickets">Compare tickets</Link>
+          </div></article>
         </div>
+        <div className="center-row"><Link className="text-link" href="/blog">Browse every article</Link></div>
       </div>
     </section>
   );
