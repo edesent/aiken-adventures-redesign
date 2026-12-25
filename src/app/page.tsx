@@ -19,11 +19,11 @@ export default async function Home() {
       <Stats />
       <TicketStrip />
       <FreshVideos video={recent ?? feature} />
+      <Shows shows={shows} />
       <StartHere />
       <MapSection />
       <TripTypes />
       <WorkWithUs />
-      <Shows shows={shows} />
       <Family />
       <WrittenGuides />
     </>
