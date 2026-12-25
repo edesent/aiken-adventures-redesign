@@ -267,6 +267,54 @@ export const ticketPrices: TicketPrice[] = [
     "expiresAt": "2026-12-26T04:00:00Z"
   },
   {
+    "park": "typhoon-lagoon",
+    "offerLabel": "Undercover Tourist – 1-day water park (blockout dates)",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
+    "amount": 69.94,
+    "unit": "per person",
+    "description": "1-day water park adult admission (age 10+); child age 3–9 $59.64; May 29–Sep 25, 2027 blockouts",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/1-day-disney-water-park-with-blockout-dates-ticket/",
+    "checkedAt": "2026-12-25T03:20:27.823Z",
+    "expiresAt": "2026-12-26T05:20:27.824Z"
+  },
+  {
+    "park": "typhoon-lagoon",
+    "offerLabel": "Undercover Tourist – 1-day water park (no blockout dates)",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
+    "amount": 80.54,
+    "unit": "per person",
+    "description": "1-day water park adult admission (age 10+); child age 3–9 $70.20; no blockout dates",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/1-day-disney-water-park-ticket/",
+    "checkedAt": "2026-12-25T03:20:27.823Z",
+    "expiresAt": "2026-12-26T05:20:27.824Z"
+  },
+  {
+    "park": "blizzard-beach",
+    "offerLabel": "Undercover Tourist – 1-day water park (blockout dates)",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
+    "amount": 69.94,
+    "unit": "per person",
+    "description": "1-day water park adult admission (age 10+); child age 3–9 $59.64; May 29–Sep 25, 2027 blockouts",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/1-day-disney-water-park-with-blockout-dates-ticket/",
+    "checkedAt": "2026-12-25T03:20:27.823Z",
+    "expiresAt": "2026-12-26T05:20:27.824Z"
+  },
+  {
+    "park": "blizzard-beach",
+    "offerLabel": "Undercover Tourist – 1-day water park (no blockout dates)",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
+    "amount": 80.54,
+    "unit": "per person",
+    "description": "1-day water park adult admission (age 10+); child age 3–9 $70.20; no blockout dates",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/1-day-disney-water-park-ticket/",
+    "checkedAt": "2026-12-25T03:20:27.823Z",
+    "expiresAt": "2026-12-26T05:20:27.824Z"
+  },
+  {
     "park": "kennedy-space-center",
     "offerLabel": "Compare Groupon tickets",
     "href": "https://www.jdoqocy.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-kennedy-space-center-visitors-complex",
