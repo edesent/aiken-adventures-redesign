@@ -23,8 +23,8 @@ export default async function Home() {
       <StartHere />
       <MapSection />
       <TripTypes />
-      <WorkWithUs />
       <Family />
+      <WorkWithUs />
       <WrittenGuides />
     </>
   );
