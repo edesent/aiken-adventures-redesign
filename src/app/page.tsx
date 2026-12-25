@@ -336,12 +336,20 @@ function WorkWithUs() {
           </Link>
         </div>
         <div className="partner-list">
-          <p>We&rsquo;ve filmed with</p>
+          <p>Partnerships that inspire family adventures</p>
           <ul>
-            {workWithUs.partners.map((partner) => (
-              <li key={partner}>{partner}</li>
+            {[
+              {name:"Busch Gardens Tampa Bay", slug:"busch-gardens"},
+              {name:"Daytona Beach Area CVB", slug:"daytona-beach"},
+              {name:"Florida’s Historic Coast", slug:"floridas-historic-coast"},
+              {name:"Edison & Ford Winter Estates", slug:"edison-ford"},
+              {name:"Weeki Wachee Springs", slug:"weeki-wachee"},
+              {name:"Walt Disney World Rentals (DVCReservations.com)", slug:"dvc-reservations"},
+            ].map((partner) => (
+              <li key={partner.slug}><Link href={`/work-with-us/case-studies/${partner.slug}`} aria-label={`View ${partner.name} case study`}>{partner.name} <span aria-hidden="true">→</span></Link></li>
             ))}
           </ul>
+          <Link className="text-link partner-all" href="/work-with-us">Explore all partnerships</Link>
         </div>
       </div>
     </section>
