@@ -92,6 +92,7 @@ export default function WorkWithUsPage() {
             families to make meaningful memories together through experiences. We do this by educating, equipping, and
             inspiring families to navigate new places with their young children.
           </p>
+          <Image src="/images/media-kit-family-walk.jpg" alt="The Aiken family making memories together" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 650px" style={{width:"100%",height:"auto",borderRadius:18,marginTop:20}} />
         </div>
         <div className="service-list">
           <h3>What we can make for you</h3>
