@@ -5,6 +5,7 @@ import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
 import { partnerData, photography, talent, viewerQuotes } from "@/lib/partners";
+import { caseStudies, audienceSnapshot } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
   title: "Work With Us",
@@ -17,10 +18,10 @@ const EMAIL = { user: "anthony", domain: "aikenadventures.com" };
 
 export default function WorkWithUsPage() {
   const { channel } = site;
-  const { partners, services, mostWatched, mediaKitUrl } = partnerData;
+  const { partners, services, mostWatched } = partnerData;
   const stats = [
     { value: channel.totalViews, label: "video views on YouTube" },
-    { value: channel.subscribers, label: "subscribers" },
+    { value: audienceSnapshot.subscribers, label: "YouTube subscribers" },
     { value: channel.videoCount, label: `videos published since ${channel.since}` },
     { value: String(posts.length), label: "written guides on this site" },
   ];
@@ -43,7 +44,7 @@ export default function WorkWithUsPage() {
               <EmailButton {...EMAIL} subject="Partnership with AikenAdventures">
                 Email Anthony
               </EmailButton>
-              <a className="button large light" href={mediaKitUrl} target="_blank" rel="noopener noreferrer">
+              <a className="button large light" href="#media-kit">
                 View our media kit
               </a>
             </div>
@@ -64,9 +65,17 @@ export default function WorkWithUsPage() {
             </div>
           ))}
         </dl>
-        <p className="stats-source">YouTube figures as of {channel.statsAsOf}.</p>
+        <p className="stats-source">Lifetime channel figures: {channel.statsAsOf}. Subscriber count verified {audienceSnapshot.asOf}.</p>
       </section>
 
+      <section className="section-wrap" id="media-kit">
+        <div className="section-heading"><p className="eyebrow">Media kit · YouTube Studio</p><h2>Reach families while they plan their next adventure</h2><p>Our audience comes for practical first-hand travel advice, inspiring adventures and recommendations that help families decide where to go.</p></div>
+        <dl className="stats-inner" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:20,textAlign:"center"}}>
+          {[{value:audienceSnapshot.views,label:"Views in 28 days"},{value:audienceSnapshot.monthlyAudience,label:"Monthly audience"},{value:audienceSnapshot.watchHours,label:"Watch hours in 28 days"},{value:audienceSnapshot.search,label:"Views from YouTube search"},{value:audienceSnapshot.age25to44,label:"Ages 25–44"}].map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"2rem",fontWeight:800}}>{stat.value}</dd></div>)}
+        </dl>
+        <p>Audience demographics (share of views):</p><dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(125px,1fr))",gap:16,textAlign:"center"}}>{audienceSnapshot.demographics.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"1.6rem",fontWeight:700}}>{stat.value}</dd></div>)}</dl>
+        <p className="stats-source">Source: AikenAdventures YouTube Studio, rolling 28-day report accessed {audienceSnapshot.asOf}. Demographics are based on available viewer data.</p>
+      </section>
       <section className="section-wrap brand-split">
         <div>
           <p className="eyebrow">Who you&rsquo;d be working with</p>
@@ -106,29 +115,17 @@ export default function WorkWithUsPage() {
         </section>
       ) : null}
 
-      <section className="section-wrap">
+      <section className="section-wrap" id="partnerships">
         <div className="section-heading">
           <p className="eyebrow">Past partnership projects</p>
-          <h2>Campaigns we&rsquo;ve filmed</h2>
-          <p>Press play on any of them. This is the work a partnership gets you.</p>
+          <h2>From major parks to local hidden gems</h2>
+          <p>Explore our work with destination marketing organizations, theme parks, lodging businesses, historic attractions and conservation partners.</p>
         </div>
-        <div className="campaign-list">
-          {partners.map((partner) => (
-            <article key={partner.name} className="campaign">
-              <header>
-                <p>{partner.place}</p>
-                <h3>{partner.name}</h3>
-                {partner.caseStudyUrl ? (
-                  <a className="text-link" href={partner.caseStudyUrl} target="_blank" rel="noopener noreferrer">
-                    Read the case study
-                  </a>
-                ) : null}
-              </header>
-              <div className="campaign-videos">
-                {partner.videos.map((video) => (
-                  <VideoCard key={video.id} id={video.id} title={video.title} variant="rail" />
-                ))}
-              </div>
+        <div className="video-grid">
+          {caseStudies.map(entry=>(
+            <article key={entry.slug} className="vcard">
+              <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}><img src={`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={`Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/></a>
+              <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p><a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study →</a></div>
             </article>
           ))}
         </div>
@@ -189,7 +186,7 @@ export default function WorkWithUsPage() {
             <EmailButton {...EMAIL} subject="Partnership with AikenAdventures">
               Email Anthony
             </EmailButton>
-            <a className="button large light" href={mediaKitUrl} target="_blank" rel="noopener noreferrer">
+            <a className="button large light" href="#media-kit">
               View our media kit
             </a>
           </div>
