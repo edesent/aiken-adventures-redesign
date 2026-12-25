@@ -7,7 +7,8 @@ import { posts, site } from "@/lib/content";
 import { partnerData, viewerQuotes } from "@/lib/partners";
 import { brandServices, photographyPortfolio, talentPortfolio, serviceHref } from "@/lib/brand-services";
 import { PortfolioSlider } from "@/components/portfolio-slider";
-import { caseStudies, audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
+import { audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
+import { partnershipGroups } from "@/lib/partnership-groups";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
 
@@ -68,18 +69,6 @@ export default function WorkWithUsPage() {
     { value: channel.videoCount, label: `videos published since ${channel.since}` },
     { value: String(posts.length), label: "written guides on this site" },
   ];
-  const classifyPartnership=(type:string)=>{
-    if(/destination marketing/i.test(type))return "destinations";
-    if(/vacation|lodging|accommodation|travel service|marketplace|travel planner/i.test(type))return "travel";
-    if(/product|lifestyle|consumer|retail/i.test(type))return "products";
-    return "attractions";
-  };
-  const partnershipGroups=[
-    {id:"destinations",label:"Destinations & tourism boards",description:"Family itineraries, destination campaigns and experiences that help travelers discover a place."},
-    {id:"attractions",label:"Theme parks & attractions",description:"Authentic family adventures at parks, museums, wildlife attractions and local experiences."},
-    {id:"travel",label:"Accommodations & travel services",description:"Resort stays, vacation rentals and planning services that make family travel easier."},
-    {id:"products",label:"Consumer products & lifestyle",description:"Real-world product storytelling for family travel, outdoor activities, home and everyday life."},
-  ].map(group=>({...group,entries:caseStudies.filter(entry=>classifyPartnership(entry.type)===group.id)}));
   const quoted = partners.filter((partner) => partner.quote);
 
   return (
