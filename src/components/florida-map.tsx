@@ -110,7 +110,7 @@ export function FloridaMap({ places, initial = "Orlando" }: FloridaMapProps) {
                   <span className="fmap-thumb">
                     <Image src={guide.image} alt="" fill sizes="120px" />
                   </span>
-                  <span>{guide.title}</span>
+                  <span><small className="map-article-type">Read article</small>{guide.title}</span>
                 </Link>
               </li>
             ))}
