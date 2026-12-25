@@ -110,34 +110,34 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
     }
   ],
   "united-parks-seaworld": [
-    {
-      "src": "/images/portfolio/seaworld-festival-family.webp",
-      "width": 1200,
-      "height": 900,
-      "alt": "Smiling Aiken family at the Seven Seas Food Festival",
-      "caption": "Original hosted festival visit photograph, March 20, 2026."
-    },
-    {
-      "src": "/images/portfolio/seaworld-festival-lighthouse.webp",
-      "width": 900,
-      "height": 1200,
-      "alt": "Alaina and Pierce beside the SeaWorld lighthouse",
-      "caption": "Original March 20, 2026 campaign photograph."
-    },
-    {
-      "src": "/images/portfolio/seaworld-festival-carousel.webp",
-      "width": 900,
-      "height": 1200,
-      "alt": "The children riding a marine-themed carousel",
-      "caption": "Original March 20, 2026 campaign photograph."
-    },
-    {
-      "src": "/images/portfolio/seaworld-festival-stingray.webp",
-      "width": 640,
-      "height": 853,
-      "alt": "Vivian smiling while reaching into the stingray touch pool",
-      "caption": "Original March 20, 2026 SeaWorld festival visit photograph."
-    }
+      {
+          "src": "/images/portfolio/seaworld-festival-lighthouse.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Alaina and Pierce beside the SeaWorld lighthouse",
+          "caption": "Original March 20, 2026 campaign photograph."
+      },
+      {
+          "src": "/images/portfolio/seaworld-festival-carousel.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "The children riding a marine-themed carousel",
+          "caption": "Original March 20, 2026 campaign photograph."
+      },
+      {
+          "src": "/images/portfolio/seaworld-festival-stingray.webp",
+          "width": 640,
+          "height": 853,
+          "alt": "Vivian smiling while reaching into the stingray touch pool",
+          "caption": "Original March 20, 2026 SeaWorld festival visit photograph."
+      },
+      {
+          "src": "/images/portfolio/seaworld-festival-family.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Smiling Aiken family at the Seven Seas Food Festival",
+          "caption": "Original hosted festival visit photograph, March 20, 2026."
+      }
   ],
   "clearwater-marine-aquarium": [
     {
