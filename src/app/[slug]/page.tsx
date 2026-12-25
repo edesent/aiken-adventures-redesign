@@ -105,7 +105,7 @@ function PostArticle({ post }: { post: Post }) {
             </p>
           </div>
           <div className="post-hero">
-            <Image src={post.image} alt="" fill sizes="(max-width: 1000px) 100vw, 620px" priority />
+            <ArticleCover post={post} sizes="(max-width: 1000px) 100vw, 620px" priority />
           </div>
         </div>
       </header>
