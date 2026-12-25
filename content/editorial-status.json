@@ -81,9 +81,66 @@
           "https://www.kennedyspacecenter.com/launches-and-events/see-a-launch/launch-viewing"
         ],
         "notes": "Corrected erroneous replica/height/number of rockets, tour, launch viewing and lodging claims; outdated Groupon offers replaced by current ticket page. Reconstructed the family's actual 2021 return visit from transcript and kept both videos and existing Titusville mural. Authentic 2021 family photo restored. RVshare banner changed to verified, relevant text referral."
+      },
+      {
+        "slug": "florida-aquarium",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.flaquarium.org/visit/visitor-information/plan-your-visit/",
+          "https://www.flaquarium.org/visit/visitor-information/faqs/",
+          "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
+          "https://www.flaquarium.org/explore/habitats/wetlands-of-florida/",
+          "https://www.flaquarium.org/explore/habitats/moon-bay/",
+          "https://www.flaquarium.org/explore/habitats/the-tide-pool/",
+          "https://www.flaquarium.org/sea-change/",
+          "https://www.citypass.com/tampa-comparison",
+          "https://www.citypass.com/tampa/florida-aquarium"
+        ],
+        "notes": "Removed false beluga claim, corrected splash pad closure and future expansion, refreshed exhibit names and replaced expired 2022 Groupon offer with current official CityPASS and aquarium links. Original opinions/video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
+      },
+      {
+        "slug": "gatorland-orlando-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.gatorland.com/about/about-gatorland/",
+          "https://www.gatorland.com/about/media-kit-2023/",
+          "https://www.gatorland.com/experiences/shows/",
+          "https://www.gatorland.com/experiences/screamin-gator-zip-line/",
+          "https://www.gatorland.com/experiences/new-stompin-gator-off-road-adventure/",
+          "https://www.gatorland.com/plan-your-visit/hours-and-prices/",
+          "https://gocity.com/en/orlando/passes/explorer"
+        ],
+        "notes": "Removed imaginary wild alligator adoption, airboat/boat rides and unsupported animal claims. Verified actual train, shows, splash area, marsh, zipline/off-road rides and current ticket options. Expired Groupon link replaced with official destinations; original video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
+      },
+      {
+        "slug": "wild-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.wildfloridairboats.com/",
+          "https://www.wildfloridairboats.com/tickets",
+          "https://www.wildfloridairboats.com/drive-thru-safari-park",
+          "https://www.wildfloridairboats.com/airboat-tours",
+          "https://www.wildfloridairboats.com/know-before-you-go",
+          "https://www.wildfloridairboats.com/wild-florida-faq"
+        ],
+        "notes": "Verified safari includes Alligator Park, private vehicle requirement, extra giraffe fee, operating days, airboat options and variable package terms. Removed expired six Groupon URLs and fixed 2022 package prices; use maintained monetized Wild Florida pricing guide. Preserved original views/video. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
+      },
+      {
+        "slug": "icon-park",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://iconparkorlando.com/about/",
+          "https://iconparkorlando.com/attractions/the-orlando-eye-at-icon-park/",
+          "https://iconparkorlando.com/attractions/madame-tussauds-wax-museum-orlando/",
+          "https://iconparkorlando.com/attractions/sea-life-orlando-aquarium/",
+          "https://iconparkorlando.com/attractions/",
+          "https://iconparkorlando.com/deals/attraction-combos/",
+          "https://gocity.com/en/orlando/passes/explorer"
+        ],
+        "notes": "Corrected attraction name, free complex admission, variable individual and bundle ticket terms, verified current exhibits rather than promising specific wax figures. Replaced obsolete Groupon links and unverified old ICON Park CJ tracking code with maintained pricing guide. Original family opinions, photograph and video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
       }
     ],
-    "pending": "98 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "94 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -109,6 +166,30 @@
       "slug": "kennedy-space-center",
       "status": "published",
       "source": "Aug 8, 2021 public video, entire English auto-caption transcript exported Dec 25; current ticket and attraction advice separately verified; existing article rewritten with authentic family experience."
+    },
+    {
+      "videoId": "xwGTJhs9H0M",
+      "slug": "icon-park",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2020-11-20; English auto-generated transcript exported and read in full Dec 25, historical family observations merged into existing corrected article, original video disclosure preserved where flagged."
+    },
+    {
+      "videoId": "wkVq3RyUZfM",
+      "slug": "florida-aquarium",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2021-08-02; English auto-generated transcript exported and read in full Dec 25, historical family observations merged into existing corrected article, original video disclosure preserved where flagged."
+    },
+    {
+      "videoId": "3v2_NzkJM_s",
+      "slug": "gatorland-orlando-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2021-09-11; English auto-generated transcript exported and read in full Dec 25, historical family observations merged into existing corrected article, original video disclosure preserved where flagged."
+    },
+    {
+      "videoId": "5hvPZyIuNTg",
+      "slug": "wild-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2021-10-02; English auto-generated transcript exported and read in full Dec 25, historical family observations merged into existing corrected article, original video disclosure preserved where flagged."
     }
   ],
   "unavailableCaptions": [],
