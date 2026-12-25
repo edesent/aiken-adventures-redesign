@@ -1,4 +1,8 @@
 import records from "../../content/case-studies.json";
+import socialRecords from "../../content/campaign-social-posts.json";
+
+type SocialCampaignPost = {platform:string;format:string;label:string;url:string;published:string;views?:number;likes?:number;comments?:number;shares?:number;saves?:number;interactions?:number;asOf:string};
+const campaignSocialPosts = socialRecords as Record<string,SocialCampaignPost[]>;
 import { partnerData, type Partner } from "@/lib/partners";
 
 type CaseRecord = {
@@ -49,6 +53,7 @@ export const caseStudies = (records as CaseRecord[]).map(record => {
     partner,
     campaignPhoto: campaignPhotos[record.slug] || null,
     campaignGallery: campaignGalleries[record.slug] || [],
+    socialPosts: campaignSocialPosts[record.slug] || [],
     featuredViewCount: measured.length,
     featuredViews: measured.reduce((total,video)=>total+campaignVideoViews[video.id],0),
   };
