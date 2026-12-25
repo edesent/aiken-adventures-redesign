@@ -125,7 +125,7 @@ export default function WorkWithUsPage() {
           {caseStudies.map(entry=>(
             <article key={entry.slug} className="vcard">
               <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}><img src={`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={`Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/></a>
-              <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p><a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study →</a></div>
+              <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p><a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study</a></div>
             </article>
           ))}
         </div>
