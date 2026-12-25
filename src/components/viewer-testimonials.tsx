@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type Quote = { quote: string; by?: string };
+
+export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const current = useRef(0);
+  const count = quotes.length;
+
+  const move = (index: number, smooth = true) => {
+    const el = track.current;
+    if (!el || count < 1) return;
+    const next = (index + count) % count;
+    current.current = next;
+    setActive(next);
+    el.scrollTo({ left: next * el.clientWidth, behavior: smooth ? "smooth" : "instant" });
+  };
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches || paused || interacting || count < 2) return;
+    const interval = window.setInterval(() => {
+      const el = track.current;
+      if (!el || document.hidden) return;
+      const next = (current.current + 1) % count;
+      current.current = next;
+      setActive(next);
+      el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+    }, 8000);
+    return () => window.clearInterval(interval);
+  }, [paused, interacting, count]);
+
+  if (!count) return null;
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label="Viewer testimonials"
+      onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)} onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) setInteracting(false);
+      }} style={{ borderRadius: 22, background: "#fff5e4", border: "1px solid #f3dfcf", overflow: "hidden" }}>
+      <div ref={track} tabIndex={0} aria-label="Swipe through viewer testimonials"
+        onScroll={() => {
+          const el = track.current;
+          if (el && el.clientWidth > 0) {
+            const index = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth)));
+            current.current = index;
+            setActive(index);
+          }
+        }}
+        onTouchStart={() => setPaused(true)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            setPaused(true);
+            move(current.current + (event.key === "ArrowRight" ? 1 : -1), !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          }
+        }}
+        style={{ display:"flex", overflowX:"auto", scrollSnapType:"x mandatory", scrollbarWidth:"none", overscrollBehaviorX:"contain" }}>
+        {quotes.map((entry, index) => (
+          <figure key={index} role="group" aria-roledescription="slide" aria-label={`${index+1} of ${count}`}
+            style={{ flex:"0 0 100%", minWidth:0, margin:0, boxSizing:"border-box", scrollSnapAlign:"start",
+              display:"flex",flexDirection:"column",justifyContent:"center", minHeight:230, padding:"clamp(24px,5vw,54px)", color:"#153f55" }}>
+            <span aria-hidden="true" style={{ color:"#d66545", fontSize:"3.75rem",lineHeight:".75",fontFamily:"Georgia,serif" }}>“</span>
+            <blockquote style={{ margin:"14px 0 18px",fontSize:"clamp(1.1rem,2.5vw,1.8rem)",fontWeight:650,lineHeight:1.45,overflowWrap:"anywhere" }}>{entry.quote}</blockquote>
+            {entry.by ? <figcaption style={{ fontSize:".93rem",color:"#4b6271",fontWeight:600 }}>{entry.by}</figcaption> : null}
+          </figure>
+        ))}
+      </div>
+      <div style={{ display:"flex",justifyContent:"center",alignItems:"center",flexWrap:"wrap",gap:12,padding:"0 16px 18px" }}>
+        <button type="button" aria-label="Previous testimonial" className="button light" onClick={() => {setPaused(true);move(current.current-1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>←</button>
+        <span style={{ fontSize:".88rem",fontWeight:700,color:"#153f55" }}>{active+1} / {count}</span>
+        <button type="button" aria-label="Next testimonial" className="button light" onClick={() => {setPaused(true);move(current.current+1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>→</button>
+        <button type="button" aria-label={paused ? "Resume automatic rotation" : "Pause automatic rotation"} className="button light" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
+      </div>
+    </div>
+  );
+}
