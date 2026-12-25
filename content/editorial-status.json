@@ -712,6 +712,52 @@
           "https://www.cicis.com/locations/fl-orlando-7437-international-dr"
         ],
         "notes": "Corrected McDonald's fictitious laser tag and mini golf, Hash House location and daytime hours, current TGI Fridays location, unverified daily specials/price claims, old Groupon sales; retained authentic family opinions, original YouTube embed, exact original Amazon product (pending Amazon validation) and RVshare banner."
+      },
+      {
+        "slug": "best-things-to-do-on-international-drive-in-orlando",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.youtube.com/watch?v=nwMXqNgO3ps",
+          "https://iconparkorlando.com/attractions/",
+          "https://fun-spot.com/policies-and-frequently-asked-questions/",
+          "https://www.wonderworksonline.com/orlando/",
+          "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando",
+          "https://www.internationaldriveorlando.com/things-to-do/orlando-attractions/titanic-the-artifact-exhibition.html",
+          "https://www.premiumoutlets.com/outlet/orlando-international/about",
+          "https://www.chocolatekingdom.com/",
+          "https://wocorlando.com/visit-the-museum/",
+          "https://www.idrivedistrict.com/i-ride-trolley/",
+          "https://dezerlandpark.com/attractions/",
+          "https://www.cocokeyorlando.com/water-park",
+          "https://piratesdinneradventure.com/fl/showtimes"
+        ],
+        "notes": "Correct north–south geography, current Orlando Eye, free Fun Spot entry vs paid rides, CoCo Key acreage/arcade, current trolley route; restore true ranked family opinions, DVCReservations sponsorship, all nine videos and nine original photos; retired old Groupon deep links."
+      },
+      {
+        "slug": "where-are-kid-friendly-places-to-eat-in-orlando",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.trexcafe.com/faqs/",
+          "https://www.rainforestcafe.com/faqs/",
+          "https://disneyworld.disney.go.com/dining/animal-kingdom-lodge/boma-flavors-of-africa/",
+          "https://disneyworld.disney.go.com/dining/magic-kingdom/cinderella-royal-table/",
+          "https://www.universalorlando.com/web/en/us/things-to-do/dining/bread-box-handcrafted-sandwiches",
+          "https://www.universalorlando.com/web/en/us/things-to-do/dining/antojitos-authentic-mexican-food",
+          "https://www.americangirl.com/pages/retail-orlando",
+          "https://alcapones-shop.com/pages/location",
+          "https://mail.alcapones.com/orlando-dinner-theaters.php",
+          "https://locations.friendlysrestaurants.com/site-map/US/FL/Orlando/",
+          "https://dixiebellescafe.com/menu",
+          "https://www.kekes.com/locations/kekes-millenia",
+          "https://www.mrspotatorestaurant.com/",
+          "https://www.flipperspizzaco.com/i-drive",
+          "https://www.medievaltimes.com/orlando",
+          "https://www.bosphorousrestaurant.com/locations",
+          "https://www.agaveazulcocinamex.com/",
+          "https://www.ginthersswirls.com/about-us.html",
+          "https://www.grillsseafood.com/wp-content/uploads/2024/03/Grills-Lakeside-Menu-0324.pdf"
+        ],
+        "notes": "Correct Boma resort location, Cinderella's prepaid meal plus separate park admission, Rainforest outside entrance, CityWalk, verified new Capone's address and American Girl current dining, remove unverified old Cirque Magique/Hot Krust, Friendly's current locator and Dixie Belle's actual service. Linda's original byline and RVshare preserved."
       }
     ],
     "pending": "67 of 103 original posts remain to be fact-checked."
@@ -931,6 +977,27 @@
         "https://www.internationaldriveorlando.com/things-to-do/orlando-dining/mcdonalds-at-sand-lake-rd.html",
         "https://www.cicis.com/locations/fl-orlando-7437-international-dr",
         "https://cafemineirosteakhouse.us/menu/"
+      ]
+    },
+    {
+      "videoId": "nwMXqNgO3ps",
+      "slug": "best-things-to-do-on-international-drive-in-orlando",
+      "status": "merged",
+      "source": "Complete original English auto captions 10:01, AikenAdventures Oct 14 2021. Original five ranked choices and two chocolate bonus stops; actual family opinions and DVCReservations sponsorship. Retrieved Dec 25 2026.",
+      "sources": [
+        "https://www.youtube.com/watch?v=nwMXqNgO3ps",
+        "https://iconparkorlando.com/attractions/",
+        "https://fun-spot.com/policies-and-frequently-asked-questions/",
+        "https://www.wonderworksonline.com/orlando/",
+        "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando",
+        "https://www.internationaldriveorlando.com/things-to-do/orlando-attractions/titanic-the-artifact-exhibition.html",
+        "https://www.premiumoutlets.com/outlet/orlando-international/about",
+        "https://www.chocolatekingdom.com/",
+        "https://wocorlando.com/visit-the-museum/",
+        "https://www.idrivedistrict.com/i-ride-trolley/",
+        "https://dezerlandpark.com/attractions/",
+        "https://www.cocokeyorlando.com/water-park",
+        "https://piratesdinneradventure.com/fl/showtimes"
       ]
     }
   ],
