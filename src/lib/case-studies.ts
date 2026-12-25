@@ -12,7 +12,9 @@ const hosted: Partner = {
   videos: [{id:"U168ruPumuU", title:"Peppa Pig Theme Park Florida Ultimate Tour | Everything You Need to Know"}]
 };
 
-const campaignPhotos: Record<string,{src:string;alt:string}> = {
+const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
+  "dvc-reservations": {src:"/images/case-study-dvc-castle.jpg",alt:"Cinderella Castle photographed for the original DVCReservations campaign report",width:1400,height:1050},
+  "busch-gardens": {src:"/images/case-study-busch-video.jpg",alt:"Original published Busch Gardens campaign video artwork featuring the Aiken family",width:1280,height:720},
   "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
   "floridas-historic-coast": {src:"/images/case-study-historic-coast.jpg",alt:"Historic St. Augustine streetscape photographed during the original campaign"},
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
