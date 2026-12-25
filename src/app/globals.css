@@ -3417,3 +3417,9 @@ p {
     gap: 22px;
   }
 }
+
+
+/* Brighten the original campaign photo in its website presentation only. */
+img[src="/images/case-study-dvc-castle.jpg"] {
+  filter: contrast(0.92) brightness(1.15) saturate(1.24);
+}
