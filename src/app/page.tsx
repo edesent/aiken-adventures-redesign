@@ -327,7 +327,7 @@ function WorkWithUs() {
               {name:"Edison & Ford Winter Estates", slug:"edison-ford"},
               {name:"Weeki Wachee Springs", slug:"weeki-wachee"},
               {name:"Walt Disney World Rentals (DVCReservations.com)", slug:"dvc-reservations"},
-              {name:"World of DVC · DVC Resale Market & DVC Rental Store", slug:"dvc-resale-market"},
+              {name:"DVC Rental Store", slug:"dvc-rental-store"},
             ].map((partner) => (
               <li key={partner.slug}><Link href={`/work-with-us/case-studies/${partner.slug}`} aria-label={`View ${partner.name} case study`}>{partner.name} <span aria-hidden="true">→</span></Link></li>
             ))}
