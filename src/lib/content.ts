@@ -3,6 +3,7 @@ import pagesJson from "../../content/pages.json";
 import postsJson from "../../content/posts.json";
 import videoPostsJson from "../../content/video-posts.json";
 import guideUpdatesJson from "../../content/guide-updates.json";
+import coverUpdatesJson from "../../content/cover-updates.json";
 import { parkGuides } from "@/lib/park-guides";
 import site from "../../content/site.json";
 import tagsJson from "../../content/tags.json";
