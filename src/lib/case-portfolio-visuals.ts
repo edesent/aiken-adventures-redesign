@@ -406,5 +406,65 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "alt": "Anthony holding hands with the children as they explore Busch Gardens",
       "caption": "Original March 3, 2023 campaign photograph."
     }
+  ],
+  "panama-city-beach": [
+    {
+      "src": "/images/portfolio/pcb-campaign.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "All four Aikens riding the SkyWheel in Panama City Beach",
+      "caption": "Original March 10, 2025 hosted campaign photograph."
+    },
+    {
+      "src": "/images/portfolio/pcb-ripleys.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "The ship-shaped Ripley’s Believe It or Not! attraction in Panama City Beach",
+      "caption": "Original Ripley’s exterior photography from the March 10, 2025 hosted visit."
+    },
+    {
+      "src": "/images/portfolio/pcb-wonderworks.webp",
+      "width": 1050,
+      "height": 1400,
+      "alt": "Vivian creating a giant bubble at an interactive WonderWorks exhibit",
+      "caption": "The family explores WonderWorks during the original March 10, 2025 campaign."
+    },
+    {
+      "src": "/images/portfolio/pcb-minigolf.webp",
+      "width": 1050,
+      "height": 1400,
+      "alt": "Pierce preparing for a miniature-golf putt while Vivian watches",
+      "caption": "Original family photography at miniature golf from the March 10, 2025 campaign."
+    }
+  ],
+  "this-magic-moment-travel-planners": [
+    {
+      "src": "/images/portfolio/magic-moment-disney-castle.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Cinderella Castle as shown in the sponsored Disney park comparison",
+      "caption": "Still from the original sponsored Disney park comparison video at 0:10."
+    },
+    {
+      "src": "/images/portfolio/magic-moment-character-encounter.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Vivian being hugged by Belle during an EPCOT character encounter",
+      "caption": "Still from the original sponsored Disney park comparison at 2:40."
+    },
+    {
+      "src": "/images/portfolio/magic-moment-sponsor-opening.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "This Magic Moment Travel Planner sponsorship opening graphic",
+      "caption": "Original sponsored Disney park comparison video opening at 0:02."
+    },
+    {
+      "src": "/images/portfolio/magic-moment-park-scenery.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "EPCOT’s Spaceship Earth amid flowers",
+      "caption": "Still from the original sponsored Disney park comparison video at 0:13."
+    }
   ]
 };
