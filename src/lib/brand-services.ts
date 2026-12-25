@@ -12,8 +12,20 @@ export const photographyCollections: {title:string;description:string;photos:Por
         "width": 900,
         "height": 1200
       },
-      {"src":"/images/portfolio/staug-2023-local-welcome-mural.jpg","alt":"Alaina posing in front of The Local’s pink Welcome to St. Augustine mural","caption":"Editorial hotel lifestyle photography · The Local – St. Augustine, original May 2023 hosted campaign.","width":900,"height":1200},
-      {"src":"/images/case-study-glamper-exterior-bright.jpg","alt":"Alaina standing outside the pink Jacksonville glamper","caption":"Editorial accommodation photography · Jacksonville pink glamper, original 2023 hosted visit.","width":1400,"height":1050},
+      {
+        "src": "/images/portfolio/staug-2023-local-welcome-mural.jpg",
+        "alt": "Alaina posing in front of The Local’s pink Welcome to St. Augustine mural",
+        "caption": "Editorial hotel lifestyle photography · The Local – St. Augustine, original May 2023 hosted campaign.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/images/case-study-glamper-exterior-bright.jpg",
+        "alt": "Alaina standing outside the pink Jacksonville glamper",
+        "caption": "Editorial accommodation photography · Jacksonville pink glamper, original 2023 hosted visit.",
+        "width": 1400,
+        "height": 1050
+      },
       {
         "src": "/images/content/2019-12-03-10-49-00-cb8eaf1c0d.webp",
         "alt": "Pink Atlantis resort rising above tropical greenery",
@@ -49,18 +61,18 @@ export const photographyCollections: {title:string;description:string;photos:Por
     "description": "Iconic attractions, vivid storytelling and a sense of place.",
     "photos": [
       {
-        "src": "/images/content/2022-05-30-23-28-28-1-046356a17a.webp",
-        "alt": "SeaWorld Orlando lighthouse framed by palms and blue water",
-        "caption": "SeaWorld Orlando · Original 2022 destination photograph; separate from the 2026 campaign",
-        "width": 1024,
-        "height": 769
-      },
-      {
         "src": "/images/content/2022-05-30-14-54-35-91ba3d8ea4.webp",
         "alt": "Sweeping blue roller coaster track over water and flowering landscaping",
         "caption": "SeaWorld Orlando · Original 2022 attraction photograph; separate from the 2026 campaign",
         "width": 1024,
         "height": 768
+      },
+      {
+        "src": "/images/content/2022-05-30-23-28-28-1-046356a17a.webp",
+        "alt": "SeaWorld Orlando lighthouse framed by palms and blue water",
+        "caption": "SeaWorld Orlando · Original 2022 destination photograph; separate from the 2026 campaign",
+        "width": 1024,
+        "height": 769
       },
       {
         "src": "/images/content/2022-11-19-12-37-47-2-c129a4b34e.webp",
