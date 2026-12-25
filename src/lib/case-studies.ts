@@ -50,7 +50,27 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
 
 // Public video lifetime view counts observed in the owner's YouTube Studio.
 export const campaignViewsAsOf = "December 25, 2026";
-export const campaignVideoViews: Record<string,number> = {\n  "7Mu7et18TFk": 429,\n  "he0YO0Zu0kw": 479,\n  "YfwF2x4xgYU": 63,\n  "M5bi1oohNIk": 433,\n  "WD1sZPvf-6M": 102,\n  "KnBic1Y5hOU": 692,\n  "qBRtOVFbzR4": 649,\n  "Li9MGy4wUTQ": 560,\n  "yO0Vo1LGYC0": 255,\n  "dklhHgFNV9k": 451,\n  "E55-7xV0DkM": 470,\n  "eaKyfj5iDBw": 2116,\n  "Br9Nooj2_Yg": 1236,\n  "INpFSEv159Y": 392,\n  "6otSxM1BKzE": 169,\n  "kRixh2cvcxg": 177,\n  "s2GR3QYkX_Y": 369,\n  "MeX4Pw7r8Ko": 200,\n  "LDijDCZ9eP0": 12896,\n  "WRI_5hIMU68": 1327,
+export const campaignVideoViews: Record<string,number> = {
+  "7Mu7et18TFk": 429,
+  "he0YO0Zu0kw": 479,
+  "YfwF2x4xgYU": 63,
+  "M5bi1oohNIk": 433,
+  "WD1sZPvf-6M": 102,
+  "KnBic1Y5hOU": 692,
+  "qBRtOVFbzR4": 649,
+  "Li9MGy4wUTQ": 560,
+  "yO0Vo1LGYC0": 255,
+  "dklhHgFNV9k": 451,
+  "E55-7xV0DkM": 470,
+  "eaKyfj5iDBw": 2116,
+  "Br9Nooj2_Yg": 1236,
+  "INpFSEv159Y": 392,
+  "6otSxM1BKzE": 169,
+  "kRixh2cvcxg": 177,
+  "s2GR3QYkX_Y": 369,
+  "MeX4Pw7r8Ko": 200,
+  "LDijDCZ9eP0": 12896,
+  "WRI_5hIMU68": 1327,
   "U168ruPumuU": 329733,
   "dC_RTE2Q15s": 284,
   "uXwN9bhrAR0": 899,
