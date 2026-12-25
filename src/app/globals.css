@@ -1914,6 +1914,48 @@ p {
   object-fit: cover;
 }
 
+/* Editorial artwork uses the same photographic base, real logo and Gagalin type
+   as the original designed guide covers. Only formerly plain photos get this. */
+.post-hero, .post-card-image { container-type: inline-size; }
+.editorial-cover-brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5% 7% 10%;
+  background: linear-gradient(180deg,rgba(13,47,69,.12) 0%,transparent 30%,rgba(13,47,69,.13) 48%,rgba(13,47,69,.85) 100%);
+  pointer-events: none;
+}
+.editorial-cover-logo {
+  width: 24%;
+  min-width: 66px;
+  max-width: 140px;
+  filter: drop-shadow(0 1px 3px #0005);
+}
+.editorial-cover-logo img { width:100%; height:auto; object-fit:contain; display:block; }
+.editorial-cover-title {
+  max-width: 100%;
+  color: #fff;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(19px, 3vw, 38px);
+  font-size: clamp(15px, 6.3cqw, 42px);
+  font-weight:400;
+  line-height:1.06;
+  text-transform:uppercase;
+  text-shadow:0 2px 5px #000a;
+  overflow-wrap: anywhere;
+}
+.post-card-image:has(.editorial-cover-brand) .content-kind-article { top: 9px; bottom: auto; left: 9px; }
+.post-card-image:has(.editorial-cover-brand) .content-kind-article svg { width:13px; height:13px; }
+@media (max-width: 380px) {
+  .editorial-cover-brand { padding-bottom: 8%; }
+  .post-card-image:has(.editorial-cover-brand) .content-kind-article { font-size:10px; padding:5px 7px; }
+}
+
+
 .post-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
