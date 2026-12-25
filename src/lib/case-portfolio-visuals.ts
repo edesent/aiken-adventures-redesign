@@ -260,6 +260,20 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "height": 1400,
       "alt": "Blue Shibumi Shade sheltering the family on Hollywood Beach",
       "caption": "Original edited April 4, 2025 beach campaign photograph."
+    },
+    {
+      "src": "/images/portfolio/shibumi-parkvista-installed.webp",
+      "width": 788,
+      "height": 1400,
+      "alt": "Completed Shibumi Park Vista shade pitched on grass",
+      "caption": "Still from the original May 30, 2026 gifted-product campaign."
+    },
+    {
+      "src": "/images/portfolio/shibumi-parkvista-setup.webp",
+      "width": 788,
+      "height": 1400,
+      "alt": "Anthony holding the folded Park Vista shade at the family outing",
+      "caption": "Still from the May 30, 2026 outdoor setup demonstration."
     }
   ],
   "wekiva-island": [
@@ -276,6 +290,77 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "height": 1400,
       "alt": "Pierce admiring illuminated Christmas trees",
       "caption": "Original December 15, 2023 campaign photograph."
+    }
+  ],
+  "kiwifotos": [
+    {
+      "src": "/images/portfolio/kiwifotos-grip-demo.webp",
+      "width": 1400,
+      "height": 788,
+      "alt": "Anthony demonstrating the magnetic KIWIFOTOS phone camera grip inside Clearwater Marine Aquarium",
+      "caption": "Still from the original January 17, 2025 product-review footage, used in the February 14, 2025 video."
+    },
+    {
+      "src": "/images/portfolio/kiwifotos-grip-remote.webp",
+      "width": 1400,
+      "height": 788,
+      "alt": "Anthony presenting the detachable Bluetooth shutter remote for the magnetic phone grip",
+      "caption": "Still from the original January 17, 2025 campaign footage."
+    }
+  ],
+  "insta360": [
+    {
+      "src": "/images/portfolio/insta360-go3-review.webp",
+      "width": 1400,
+      "height": 788,
+      "alt": "Anthony holding the Insta360 GO 3 action camera during the hands-on review",
+      "caption": "Still from the original April 15, 2024 review footage."
+    },
+    {
+      "src": "/images/portfolio/insta360-camera-screen.webp",
+      "width": 788,
+      "height": 1400,
+      "alt": "Close-up of the camera screen during initial product testing",
+      "caption": "April 5, 2024 archived campaign video still."
+    }
+  ],
+  "floridas-historic-coast": [
+    {
+      "src": "/images/portfolio/staug-family.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "The Aiken family smiling together during their hosted St. Augustine visit",
+      "caption": "Family photography from the May 17, 2023 St. Augustine campaign."
+    },
+    {
+      "src": "/images/portfolio/staug-flamingo.webp",
+      "width": 1050,
+      "height": 1400,
+      "alt": "Vivian floating on the pink flamingo at The Local St. Augustine motel",
+      "caption": "The family's May 16, 2023 hosted stay at The Local."
+    },
+    {
+      "src": "/images/portfolio/staug-local.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "Vivian beneath a pink Stay Local sign and palm-print wallpaper at The Local St. Augustine",
+      "caption": "Original photography from the May 17, 2023 hosted motel stay."
+    }
+  ],
+  "sample-mcdougald-house": [
+    {
+      "src": "/images/portfolio/sample-house-exterior.webp",
+      "width": 1400,
+      "height": 788,
+      "alt": "Historic white Sample-McDougald House with a landscaped front garden and blue sky",
+      "caption": "Exterior still from the original March 17, 2023 hosted visit footage."
+    },
+    {
+      "src": "/images/portfolio/sample-house-interior.webp",
+      "width": 1400,
+      "height": 788,
+      "alt": "Period living room at Sample-McDougald House with historic furnishings and wood floors",
+      "caption": "Interior still from the original hosted visit footage."
     }
   ]
 };
