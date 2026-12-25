@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
-import { parkGuides, parkPath } from "@/lib/park-guides";
+import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
 
@@ -46,7 +46,7 @@ export function TicketStrip() {
             <p>Pick a park for our video guide and compare current tickets, passes and packages.</p>
           </div>
           <Link className="button large" href={DEALS_PATH}>
-            All {parkGuides.length} park guides
+            All {pricingGuides.length} pricing guides
           </Link>
         </div>
         <div className="ticket-grid">
