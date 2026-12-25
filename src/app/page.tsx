@@ -323,6 +323,7 @@ function WorkWithUs() {
               {name:"United Parks & Resorts · SeaWorld Orlando", slug:"united-parks-seaworld"},
               {name:"Shibumi Shade", slug:"shibumi-shade"},
               {name:"Daytona Beach Area CVB", slug:"daytona-beach"},
+              {name:"Visit Panama City Beach", slug:"panama-city-beach"},
               {name:"Florida’s Historic Coast", slug:"floridas-historic-coast"},
               {name:"Edison & Ford Winter Estates", slug:"edison-ford"},
               {name:"Weeki Wachee Springs", slug:"weeki-wachee"},
