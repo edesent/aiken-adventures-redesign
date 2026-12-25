@@ -155,8 +155,17 @@ const allPages: Page[] = (pagesJson as Page[])
 
 const postCountBySlug = new Map<string, number>();
 
+const categoryAliases: Record<string,string[]> = {"themeparkguides":["disneywithtoddlers"],"toddlertravel":["packing-lists"]};
+function postCategorySlugs(post:Post) {
+  const slugs = new Set([post.category,...post.categories]);
+  for (const [parent,children] of Object.entries(categoryAliases)) {
+    if (children.some(child=>slugs.has(child))) slugs.add(parent);
+  }
+  return slugs;
+}
+
 for (const post of allPosts) {
-  for (const slug of new Set([post.category, ...post.categories])) {
+  for (const slug of postCategorySlugs(post)) {
     postCountBySlug.set(slug, (postCountBySlug.get(slug) ?? 0) + 1);
   }
 }
@@ -229,7 +238,7 @@ export function getTag(slug: string) {
 }
 
 export function getPostsByCategory(slug: string) {
-  return allPosts.filter((post) => post.category === slug || post.categories.includes(slug));
+  return allPosts.filter((post) => postCategorySlugs(post).has(slug));
 }
 
 export function getPostsByTag(slug: string) {
