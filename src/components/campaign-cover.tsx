@@ -1,5 +1,11 @@
 // Authentic frames and photographs from the original campaigns.
 const covers = {
+  "western-rise": {
+    title: "Western Rise",
+    subtitle: "Gifted apparel · Lifestyle storytelling",
+    main: { src: "/images/portfolio/western-rise-apparel.webp", alt: "Anthony modeling light trousers at the Virginia wedding venue", position: "50% 55%" },
+    detail: { src: "/images/portfolio/western-rise-family.webp", alt: "Anthony and Pierce outdoors on the original campaign day", position: "50% 58%" },
+  },
   "bulk-n-natural": {
     title: "Bulk N Natural",
     subtitle: "Pinecraft · Community retail storytelling",
