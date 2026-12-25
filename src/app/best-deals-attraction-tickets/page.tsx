@@ -1,79 +1,41 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import type {Metadata} from "next";
 import Link from "next/link";
-import { ArticleBody } from "@/components/article-body";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { DealButtons } from "@/components/ticket-deals";
-import { site } from "@/lib/content";
-import { DEALS_PATH, deals } from "@/lib/deals";
+import Image from "next/image";
+import {Breadcrumbs} from "@/components/breadcrumbs";
+import {DEALS_PATH,deals} from "@/lib/deals";
+import {parkGuides,legacyParkSlugs,parkPath} from "@/lib/park-guides";
 
-export const metadata: Metadata = {
-  title: "Best Deals on Florida Theme Park & Attraction Tickets",
-  description:
-    "The best prices the Aiken family has found on tickets for Disney World, Universal, Legoland, SeaWorld, Busch Gardens, Kennedy Space Center and more.",
-  alternates: { canonical: DEALS_PATH },
-};
+export const metadata:Metadata={title:"Florida Theme Park & Attraction Ticket Guides",description:"Compare Florida theme park admission, passes, and packages with AikenAdventures family videos and current ticket links.",alternates:{canonical:DEALS_PATH}};
 
 export default function DealsPage() {
-  const { intro, parks, outro } = deals;
-
-  return (
-    <>
-      <header className="archive-header">
-        <div className="section-wrap archive-header-inner">
-          <Breadcrumbs trail={[{ label: "Ticket Deals" }]} />
-          <p className="eyebrow">Theme parks and attractions</p>
-          <h1 className="sticker sticker-md">Best deals on park tickets</h1>
-          <p className="archive-description">
-            A full menu of the best ticket prices we have found for the major Florida theme parks and attractions.
-            Tap a park to jump to its deals.
-          </p>
-          <nav className="show-jump" aria-label="Jump to a park">
-            {parks.map((park) => (
-              <a key={park.id} href={`#${park.id}`}>
-                {park.name}
-              </a>
-            ))}
-          </nav>
-          <p className="disclosure">{site.affiliateDisclosure}</p>
-        </div>
-      </header>
-
-      <div className="section-wrap deals-wrap">
-        {intro ? (
-          <section className="deal-intro" aria-label="Save on everything">
-            <ArticleBody html={intro} />
-          </section>
-        ) : null}
-
-        <div className="deal-list">
-          {parks.map((park) => (
-            <section key={park.id} id={park.id} className={`deal${park.image ? "" : " deal-plain"}`}>
-              <div className="deal-media">
-                {park.image ? (
-                  <Image src={park.image} alt={park.name} fill sizes="(max-width: 900px) 100vw, 360px" />
-                ) : (
-                  <span aria-hidden="true">{park.name}</span>
-                )}
+  const groups=[...new Set(parkGuides.map(p=>p.group))];
+  return <>
+    <header className="archive-header"><div className="section-wrap archive-header-inner">
+      <Breadcrumbs trail={[{label:"Ticket Deals"}]} />
+      <p className="eyebrow">Theme parks and attractions</p>
+      <h1 className="sticker sticker-md">Find your next adventure</h1>
+      <p className="archive-description">Choose a park for a family travel video guide, admission options, passes and current pricing links. Compare the complete cost for the dates you plan to visit.</p>
+      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+group.toLowerCase().replaceAll(" ","-")}>{group}</a>)}</nav>
+      <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
+    </div></header>
+    <div className="section-wrap">
+      {groups.map(group=><section key={group} id={group.toLowerCase().replaceAll(" ","-")} style={{marginBottom:48}}>
+        <div className="section-heading"><h2>{group}</h2></div>
+        <div className="ticket-grid">
+          {parkGuides.filter(p=>p.group===group).map(park=>{
+            const legacy=Object.entries(legacyParkSlugs).find(([,slug])=>slug===park.slug)?.[0]??park.slug;
+            const image=deals.parks.find(p=>parkPath(p.id)==="/parks/"+park.slug)?.image;
+            return <article id={legacy} className="ticket-card" key={park.slug}>
+              {image ? <Link href={"/parks/"+park.slug} className="ticket-card-image" tabIndex={-1} aria-hidden="true"><Image src={image} alt="" fill sizes="(max-width:700px) 100vw, 350px"/></Link>:null}
+              <div className="ticket-card-body">
+                <h3><Link href={"/parks/"+park.slug}>{park.name}</Link></h3>
+                <p>{park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
+                <Link className="button deal-primary" href={"/parks/"+park.slug}>View ticket guide</Link>
               </div>
-              <div className="deal-body">
-                <h2>{park.name}</h2>
-                <DealButtons park={park} />
-                <ArticleBody html={park.html} />
-              </div>
-            </section>
-          ))}
+            </article>;
+          })}
         </div>
-
-        {outro ? (
-          <aside className="deal-outro">
-            <ArticleBody html={outro} />
-            <Link className="button" href="/best-deals-for-florida-family-travel">
-              Multi-attraction passes
-            </Link>
-          </aside>
-        ) : null}
-      </div>
-    </>
-  );
+      </section>)}
+    </div>
+  </>;
 }
