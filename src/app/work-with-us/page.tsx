@@ -127,7 +127,7 @@ export default function WorkWithUsPage() {
         <div className="section-heading">
           <p className="eyebrow">Past partnership projects</p>
           <h2>From major parks to local hidden gems</h2>
-          <p>Explore our work with destination marketing organizations, theme parks, lodging businesses, historic attractions and conservation partners.</p>
+          <p>Explore our work with destination marketing organizations, theme parks, lodging businesses, historic attractions and conservation partners. Featured video lifetime views are verified as of {campaignViewsAsOf}; original campaign results are separately labeled.</p>
         </div>
         <div className="video-grid">
           {caseStudies.map(entry=>(
