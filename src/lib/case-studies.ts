@@ -54,6 +54,182 @@ export const caseStudies = (records as CaseRecord[]).map(record => {
   };
 });
 
+// Original deliverables and historical views from the February 15, 2024 sponsorship report.
+type DvcCampaignVideo = {id:string;title:string;historicalViews:number|null;channel?:string};
+export const dvcCampaigns: {name:string;reportedViews:number;videos:DvcCampaignVideo[]}[] = [
+  {
+    "name": "2021 campaign",
+    "reportedViews": 114495,
+    "videos": [
+      {
+        "id": "nwMXqNgO3ps",
+        "title": "Best Things to Do on International Drive",
+        "historicalViews": 12329
+      },
+      {
+        "id": "3JXD3jOIaNs",
+        "title": "Best Places to Eat on International Drive | Orlando, Florida",
+        "historicalViews": 60621
+      },
+      {
+        "id": "EmnsvW_x0qI",
+        "title": "Best Things to Do with a Toddler at Disney Springs",
+        "historicalViews": 14582
+      },
+      {
+        "id": "BDAgf2IRPQg",
+        "title": "What to Do in Orlando Besides Theme Parks",
+        "historicalViews": 10789
+      },
+      {
+        "id": "qcbvpcr3ay0",
+        "title": "Best Things to Do in Kissimmee, Florida",
+        "historicalViews": 16174
+      }
+    ]
+  },
+  {
+    "name": "April 2022 campaign",
+    "reportedViews": 130901,
+    "videos": [
+      {
+        "id": "qLzfJ69i-Iw",
+        "title": "Magic Kingdom with a Toddler | Best Rides, Tips, and Advice",
+        "historicalViews": 73112
+      },
+      {
+        "id": "bT1gyw07k0w",
+        "title": "EPCOT | Best Rides and Things to Do with a Toddler",
+        "historicalViews": 26977
+      },
+      {
+        "id": "B7p0kdcfSwU",
+        "title": "Magic Kingdom Best Counter Service / Quick Service Restaurants",
+        "historicalViews": 2307
+      },
+      {
+        "id": "Mpjjtm3dWow",
+        "title": "Sunshine Seasons EPCOT Full Review",
+        "historicalViews": 2021
+      },
+      {
+        "id": "rK5cnpniIBc",
+        "title": "EPCOT Food Ranked | Best Counter Service Restaurants",
+        "historicalViews": 1557
+      },
+      {
+        "id": "1lbQXkXK1tg",
+        "title": "Mickey’s Very Merry Christmas Party",
+        "historicalViews": 661
+      },
+      {
+        "id": "HYxZsuz5OKA",
+        "title": "Best Things to Do with a Toddler at Animal Kingdom",
+        "historicalViews": 16042
+      },
+      {
+        "id": "ScP-8LTWgow",
+        "title": "Be Our Guest HONEST Review",
+        "historicalViews": 3598
+      },
+      {
+        "id": "i-B4Ceu6SGg",
+        "title": "Roundup Rodeo BBQ & 4-Year-Old’s First Time on Slinky Dog Dash",
+        "historicalViews": 720
+      },
+      {
+        "id": "ShPqvGlL5fI",
+        "title": "Secret Paths | EPCOT’s Big Secret",
+        "historicalViews": 848
+      },
+      {
+        "id": "aRNcqQVzVpI",
+        "title": "What We Loved and One Thing We Hated About Typhoon Lagoon",
+        "historicalViews": 1190
+      },
+      {
+        "id": "3kuQti0X1iM",
+        "title": "10 Things We Are Never Doing Again in Disney World",
+        "historicalViews": 1868
+      }
+    ]
+  },
+  {
+    "name": "Resort stay collaborations",
+    "reportedViews": 6638,
+    "videos": [
+      {
+        "id": "Blbf-yy4QC0",
+        "title": "Riviera Resort Tour",
+        "historicalViews": 338,
+        "channel": "DVCReservations channel"
+      },
+      {
+        "id": "E_J5uqsAIHA",
+        "title": "Our First Ever Stay on Disney Property | Disney’s Riviera Resort & Topolino’s Terrace",
+        "historicalViews": 1527
+      },
+      {
+        "id": "N4dwP6cytnI",
+        "title": "Animal Kingdom Lodge Room Tour and More",
+        "historicalViews": 448,
+        "channel": "DVCReservations channel"
+      },
+      {
+        "id": "8juWPIovuVM",
+        "title": "Our First Stay in Animal Kingdom Lodge | Kidani Village",
+        "historicalViews": 2319
+      },
+      {
+        "id": "-XsWaLQD6ps",
+        "title": "Exploring Disney’s Boardwalk Villas",
+        "historicalViews": 1840
+      },
+      {
+        "id": "fAGpAti1ikA",
+        "title": "Disney’s Boardwalk Resort | Full Tour",
+        "historicalViews": 166
+      }
+    ]
+  },
+  {
+    "name": "November 2022 campaign",
+    "reportedViews": 3419,
+    "videos": [
+      {
+        "id": "Oyn5cT_nMSc",
+        "title": "7 Nightmare Meals at Disney World",
+        "historicalViews": 1079
+      },
+      {
+        "id": "lLSyQr-GMRU",
+        "title": "What’s New at EPCOT? | World Celebration, Moana Journey of Water",
+        "historicalViews": 395
+      },
+      {
+        "id": "aqKF26xQhwc",
+        "title": "$100 Disney Food Challenge at Animal Kingdom",
+        "historicalViews": 352
+      },
+      {
+        "id": "tV1dRojQC5U",
+        "title": "We Went to Disney World and Spent Nothing",
+        "historicalViews": 1393
+      },
+      {
+        "id": "JbadF3588t8",
+        "title": "What Can You Get for $100 at Hollywood Studios?",
+        "historicalViews": 200
+      },
+      {
+        "id": "gu-L-4WEkGM",
+        "title": "Our Favorite Ride Hacks",
+        "historicalViews": null
+      }
+    ]
+  }
+];
+
 export const getCaseStudy = (slug: string) => caseStudies.find(record=>record.slug===slug);
 
 export const audienceSnapshot = {
