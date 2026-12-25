@@ -877,7 +877,10 @@ export const parkGuides: ParkGuide[] = [
       "Check child prices and age rules."
     ],
     "stroller": false,
-    "featured": null,
+    "featured": {
+      "id": "HQdj8rRPu1Y",
+      "title": "Is Ripley’s Good for Small Children?"
+    },
     "playlist": null
   }
 ];
