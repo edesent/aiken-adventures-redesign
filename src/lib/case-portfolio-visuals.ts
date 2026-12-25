@@ -157,6 +157,13 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
   ],
   "weeki-wachee": [
     {
+      "src": "/images/portfolio/weeki-springs-editorial.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Weeki Wachee Springs and Buccaneer Bay framed by Florida greenery",
+      "caption": "Original March 25, 2024 hosted campaign photograph of the springs."
+    },
+    {
       "src": "/images/portfolio/weeki-wachee-family.webp",
       "width": 1200,
       "height": 900,
@@ -457,6 +464,20 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
     }
   ],
   "panama-city-beach": [
+    {
+      "src": "/images/portfolio/pcb-skywheel-editorial.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "SkyWheel Panama City Beach framed by blue skies",
+      "caption": "Original March 10, 2025 campaign photograph of the SkyWheel entrance."
+    },
+    {
+      "src": "/images/portfolio/pcb-gulf-view.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Panama City Beach skyline and Gulf viewed from the SkyWheel",
+      "caption": "Original March 10, 2025 campaign photograph from the SkyWheel."
+    },
     {
       "src": "/images/portfolio/pcb-campaign.webp",
       "width": 1400,
