@@ -33,32 +33,32 @@
       "href": "/blog",
       "children": [
         {
-          "label": "Disney With Toddlers",
-          "href": "/category/disneywithtoddlers"
+          "label": "Destination Guides",
+          "href": "/category/floridaguides"
         },
         {
           "label": "Theme Park Guides",
           "href": "/category/themeparkguides"
         },
         {
-          "label": "Florida City Guides",
-          "href": "/category/floridaguides"
-        },
-        {
-          "label": "Travel With Toddlers",
+          "label": "Baby & Toddler Travel Tips",
           "href": "/category/toddlertravel"
         },
         {
-          "label": "Packing Lists",
-          "href": "/category/packing-lists"
+          "label": "Cruises",
+          "href": "/category/cruises"
+        },
+        {
+          "label": "Lifestyle & Family Adventures",
+          "href": "/category/family-adventures"
+        },
+        {
+          "label": "YouTube & Vlogging",
+          "href": "/category/content-creation"
         },
         {
           "label": "Pricing Guides",
-          "href": "/florida-attractions-pricing-guides"
-        },
-        {
-          "label": "Content Creation",
-          "href": "/category/content-creation"
+          "href": "/best-deals-attraction-tickets"
         },
         {
           "label": "All guides",
@@ -168,7 +168,7 @@
     "id": "UCiNsFXwqQDK-VlrtIVc8KFA",
     "url": "https://www.youtube.com/@AikenAdventures",
     "subscribeUrl": "https://www.youtube.com/@AikenAdventures?sub_confirmation=1",
-    "subscribers": "14.2K",
+    "subscribers": "14.3K",
     "videoCount": "748",
     "since": "2020",
     "statsAsOf": "December 2026",
