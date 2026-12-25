@@ -1,7 +1,7 @@
 import records from "../../content/case-studies.json";
 import socialRecords from "../../content/campaign-social-posts.json";
 
-type SocialCampaignPost = {platform:string;format:string;label:string;url:string;published:string;views?:number;likes?:number;comments?:number;shares?:number;saves?:number;interactions?:number;asOf:string};
+type SocialCampaignPost = {platform:string;format:string;label:string;url:string;published:string;views?:number;viewsApproximate?:boolean;likes?:number;comments?:number;shares?:number;saves?:number;interactions?:number;asOf:string};
 const campaignSocialPosts = socialRecords as Record<string,SocialCampaignPost[]>;
 import { partnerData, type Partner } from "@/lib/partners";
 
@@ -27,6 +27,10 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "carnival-cruise-line": [
+    {src:"/images/campaign-carnival-family.jpg",alt:"The Aiken family posing with the Carnival gifts",caption:"Original gifted merchandise family photo from June 10, 2025.",width:1050,height:1400},
+    {src:"/images/campaign-carnival-fan.jpg",alt:"Vivian holding a gifted Carnival fan",caption:"A second original photograph from the gifted merchandise photo shoot.",width:1050,height:1400},
+  ],
   "margaritaville-ocho-rios": [
     {src:"/images/case-study-marg-menu.jpg",alt:"Alaina reading the menu at the beachfront visit",caption:"Original photography from the April 30, 2025 dining experience.",width:900,height:1200},
     {src:"/images/case-study-marg-beach.jpg",alt:"Vivian at the beach in Ocho Rios",caption:"A family beach experience during the cruise port day.",width:900,height:1200},
@@ -51,6 +55,7 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
 // Public video lifetime view counts observed in the owner's YouTube Studio.
 export const campaignViewsAsOf = "December 25, 2026";
 export const campaignVideoViews: Record<string,number> = {
+  "DFJJbdIYwPo": 1407,
   "7Mu7et18TFk": 429,
   "he0YO0Zu0kw": 479,
   "YfwF2x4xgYU": 63,
