@@ -36,6 +36,7 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
     {src:"/images/portfolio/edison-family.webp",alt:"The Aiken family standing together in lush grounds of Edison and Ford Winter Estates",caption:"The Aiken family during the August 5, 2022 hosted visit.",width:1400,height:1050},
   ],
   "peppa-pig-legoland": [
+    {src:"/images/portfolio/peppa-park-establishing.jpg",alt:"Colorful Peppa Pig Theme Park rides against a blue sky",caption:"Original March 11, 2022 hosted visit establishing photograph.",width:1600,height:1600},
     {src:"/images/portfolio/peppa-family.webp",alt:"The Aiken family making playful surprised faces during their March 11, 2022 hosted Peppa Pig Theme Park visit",caption:"Original family photo from the March 11, 2022 hosted visit.",width:1400,height:1050},
     {src:"/images/portfolio/peppa-splash.webp",alt:"Vivian posing with Peppa and George Pig statues at the splash area during the March 11, 2022 visit",caption:"Vivian exploring the splash area on the original campaign day.",width:1050,height:1400},
   ],
