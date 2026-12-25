@@ -17,6 +17,7 @@ const hosted: Partner = {
 };
 
 const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
+  "peppa-pig-legoland": {src:"/images/portfolio/peppa-family.webp",alt:"The Aiken family making playful surprised faces during their March 11, 2022 hosted Peppa Pig Theme Park visit",width:1400,height:1050},
   "cayman-islands-turtle-centre": {src:"/images/case-study-cayman-hero.jpg",alt:"Vivian enjoying the Cayman Turtle Centre encounter in the original May 2025 campaign photograph",width:1400,height:1050},
   "jacksonville-pink-glamper": {src:"/images/case-study-glamper-exterior-bright.jpg",alt:"Alaina outside the pink Jacksonville glamper, color-enhanced from the original September 2023 campaign photograph",width:1400,height:1050},
   "panama-city-beach": {src:"/images/portfolio/pcb-campaign.webp",alt:"The Aiken family riding the SkyWheel in Panama City Beach during their March 10, 2025 hosted partnership",width:1400,height:1050},
@@ -27,6 +28,10 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "peppa-pig-legoland": [
+    {src:"/images/portfolio/peppa-family.webp",alt:"The Aiken family making playful surprised faces during their March 11, 2022 hosted Peppa Pig Theme Park visit",caption:"Original family photo from the March 11, 2022 hosted visit.",width:1400,height:1050},
+    {src:"/images/portfolio/peppa-splash.webp",alt:"Vivian posing with Peppa and George Pig statues at the splash area during the March 11, 2022 visit",caption:"Vivian exploring the splash area on the original campaign day.",width:1050,height:1400},
+  ],
   "carnival-cruise-line": [
     {src:"/images/campaign-carnival-family.jpg",alt:"The Aiken family posing with the Carnival gifts",caption:"Original gifted merchandise family photo from June 10, 2025.",width:1050,height:1400},
     {src:"/images/campaign-carnival-fan.jpg",alt:"Vivian holding a gifted Carnival fan",caption:"A second original photograph from the gifted merchandise photo shoot.",width:1050,height:1400},
