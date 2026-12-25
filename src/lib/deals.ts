@@ -1,4 +1,5 @@
 import { getPage } from "@/lib/content";
+import { getParkGuide, legacyParkSlugs, parkPath } from "@/lib/park-guides";
 
 /**
  * The ticket deals are read out of the "Best Deals & Attraction Tickets" page
@@ -7,7 +8,7 @@ import { getPage } from "@/lib/content";
  * to that park.
  */
 
-export type DealLink = { vendor: string; href: string };
+export type DealLink = { vendor: string; href: string; affiliate?: boolean };
 
 export type ParkDeal = {
   id: string;
@@ -140,7 +141,15 @@ function parse() {
     });
   });
 
-  return { intro: tidy(parts[0]), parks, outro };
+  for (const park of parks) {
+    const guide = getParkGuide(legacyParkSlugs[park.id] ?? park.id);
+    if (guide) {
+      park.links = guide.offers.map(offer => ({vendor:offer.label, href:offer.href, affiliate:offer.affiliate}));
+      // Legacy copy included expired promotional prices. The guide has current options.
+      park.html = "";
+    }
+  }
+  return { intro: "", parks, outro: "" };
 }
 
 export const deals = parse();
@@ -148,17 +157,36 @@ export const deals = parse();
 /** The park a given article is about, if it has a deals entry. */
 export function dealForTitle(title: string): ParkDeal | undefined {
   const rules: [RegExp, string][] = [
-    [/typhoon|disney/i, "walt-disney-world"],
+    [/peppa/i, "peppa-pig"],
+    [/magic kingdom/i, "magic-kingdom"],
+    [/epcot/i, "epcot"],
+    [/animal kingdom/i, "animal-kingdom"],
+    [/hollywood studios/i, "hollywood-studios"],
+    [/typhoon lagoon/i, "typhoon-lagoon"],
+    [/blizzard beach/i, "blizzard-beach"],
+    [/disney/i, "disney-world"],
+    [/epic universe/i, "epic-universe"],
+    [/islands of adventure/i, "islands-of-adventure"],
+    [/volcano bay/i, "volcano-bay"],
+    [/universal studios/i, "universal-studios-florida"],
     [/universal/i, "universal-orlando"],
-    [/legoland|peppa/i, "legoland"],
+    [/legoland.*water park/i, "legoland-water-park"],
+    [/legoland/i, "legoland"],
     [/discovery cove/i, "discovery-cove"],
-    [/aquatica/i, "aquatica"],
+    [/aquatica/i, "aquatica-orlando"],
     [/seaworld/i, "seaworld-orlando"],
-    [/busch gardens/i, "busch-gardens-tampa-bay"],
+    [/busch gardens/i, "busch-gardens-tampa"],
+    [/adventure island/i, "adventure-island"],
     [/kennedy space/i, "kennedy-space-center"],
     [/wild florida/i, "wild-florida"],
+    [/fun spot/i, "fun-spot"],
     [/icon park/i, "icon-park"],
+    [/ripley/i, "ripleys"],
   ];
-  const id = rules.find(([pattern]) => pattern.test(title))?.[1];
-  return id ? deals.parks.find((park) => park.id === id) : undefined;
+  const slug = rules.find(([pattern]) => pattern.test(title))?.[1];
+  if (!slug) return undefined;
+  const guide=getParkGuide(slug);
+  if (!guide) return undefined;
+  const original=deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug);
+  return {id:slug,name:guide.name,image:original?.image??null,html:"",links:guide.offers.map(o=>({vendor:o.label,href:o.href,affiliate:o.affiliate}))};
 }
