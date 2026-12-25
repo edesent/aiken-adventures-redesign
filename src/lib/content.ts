@@ -1,6 +1,9 @@
 import categoriesJson from "../../content/categories.json";
 import pagesJson from "../../content/pages.json";
 import postsJson from "../../content/posts.json";
+import videoPostsJson from "../../content/video-posts.json";
+import guideUpdatesJson from "../../content/guide-updates.json";
+import { parkGuides } from "@/lib/park-guides";
 import site from "../../content/site.json";
 import tagsJson from "../../content/tags.json";
 
@@ -25,6 +28,9 @@ export type Tag = {
 
 export type Post = {
   id: number;
+  videoId?: string;
+  placeNames?: string[];
+  reviewedDate?: string;
   title: string;
   slug: string;
   date: string;
@@ -130,7 +136,10 @@ function withTitleFix<T extends { title: string }>(entry: T): T {
   return TITLE_FIXES[entry.title] ? { ...entry, title: TITLE_FIXES[entry.title] } : entry;
 }
 
-const allPosts: Post[] = (postsJson as Post[])
+const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
+// Keep original imported WordPress content intact; publish reviewed revisions and
+// transcript-derived video stories from separate editorial files.
+const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[])]
   .map((post) => withTitleFix({ ...post, excerpt: tidyExcerpt(post.excerpt) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
@@ -195,6 +204,8 @@ export const internalPaths: ReadonlySet<string> = new Set([
   "/",
   "/blog",
   "/search",
+  "/videos",
+  ...parkGuides.map(park=>`/parks/${park.slug}`),
   ...allPosts.map((post) => `/${post.slug}`),
   ...allPages.map((page) => `/${page.slug}`),
   ...allCategories.map((category) => `/category/${category.slug}`),
