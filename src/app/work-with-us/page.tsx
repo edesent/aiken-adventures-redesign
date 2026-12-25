@@ -47,6 +47,7 @@ export default function WorkWithUsPage() {
                 View our media kit
               </a>
             </div>
+            <p style={{ marginTop: 18, color: "inherit" }}>Business inquiries: <a href="mailto:anthony@aikenadventures.com" style={{ textDecoration: "underline", overflowWrap: "anywhere" }}>anthony@aikenadventures.com</a></p>
           </div>
           <div className="brand-photo">
             <Image src={site.about.image} alt="Anthony and Alaina Aiken with their two children" width={900} height={900} sizes="(max-width: 900px) 70vw, 380px" priority />
