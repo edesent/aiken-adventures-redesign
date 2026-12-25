@@ -52,7 +52,16 @@ const unbranded = new Set([
   "best-things-to-do-in-destin-florida",
   "best-things-to-do-in-pensacola-florida",
   "best-things-to-do-in-sarasota-florida"
+,
+  "cheapest-places-to-travel-in-florida",
+  "best-family-friendly-resorts-in-daytona-beach-florida",
+  "no-cost-things-to-do-in-flagler-beach-florida",
+  "which-florida-beaches-allow-dogs",
+  "best-things-to-do-in-marathon-and-islamorada",
+  "best-things-to-do-in-key-largo",
+  "best-things-to-do-in-key-west"
 ]);
+const alreadyLogo = new Set(["best-things-to-do-in-marathon-and-islamorada","best-things-to-do-in-key-largo"]);
 const artworkTitles: Record<string,string> = {
   "visiting-legoland-or-peppa-pig-theme-park-with-disabilities":"LEGOLAND &amp; PEPPA PIG WITH DISABILITIES",
   "visiting-busch-gardens-with-a-disability":"BUSCH GARDENS WITH A DISABILITY",
@@ -71,7 +80,7 @@ export function ArticleCover({post,sizes,priority=false}: {post:Post;sizes:strin
   return <>
     <Image src={post.image} alt="" fill sizes={sizes} priority={priority} />
     {needsBrand ? <span className="editorial-cover-brand" aria-hidden="true">
-      <span className="editorial-cover-logo"><Image src={site.logo} alt="" width={360} height={180} /></span>
+      <span className="editorial-cover-logo">{alreadyLogo.has(post.slug) ? null : <Image src={site.logo} alt="" width={360} height={180} />}</span>
       <span className="editorial-cover-title">{(artworkTitles[post.slug] ?? post.title).replaceAll("&amp;","&")}</span>
     </span> : null}
   </>;
