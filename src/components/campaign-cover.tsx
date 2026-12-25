@@ -1,5 +1,11 @@
 // Authentic frames and photographs from the original campaigns.
 const covers = {
+  groupon: {
+    title: "Groupon",
+    subtitle: "Paid seasonal campaigns · Family experiences",
+    main: { src: "/images/campaign-groupon-family.jpg", alt: "Original Groupon holiday campaign showing Anthony and Pierce at a family attraction", position: "50% 49%" },
+    detail: { src: "/images/campaign-groupon-seaworld.jpg", alt: "Original branded Groupon SeaWorld campaign footage", position: "50% 54%" },
+  },
   "margaritaville-ocho-rios": {
     title: "Margaritaville",
     subtitle: "Ocho Rios, Jamaica · Cruise-port campaign",
