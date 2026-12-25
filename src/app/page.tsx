@@ -19,8 +19,8 @@ export default async function Home() {
       <Stats />
       <TicketStrip />
       <FreshVideos video={recent ?? feature} />
-      <TripTypes />
       <MapSection />
+      <TripTypes />
       <WorkWithUs />
       <StartHere />
       <Shows shows={shows} />
