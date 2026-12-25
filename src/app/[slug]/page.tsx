@@ -44,13 +44,16 @@ export async function generateMetadata({ params }: EntryPageProps): Promise<Meta
   }
 
   const description = entry.excerpt || site.tagline;
+  const originalAuthor = getPost(slug)?.originalAuthor;
 
   return {
     title: entry.title,
     description,
+    authors: originalAuthor ? [{ name: originalAuthor }] : undefined,
     alternates: { canonical: `/${slug}` },
     openGraph: {
       type: "article",
+      authors: originalAuthor ? [originalAuthor] : undefined,
       title: `${entry.title} | ${site.name}`,
       description,
       images: [{ url: entry.image }],
@@ -94,6 +97,12 @@ function PostArticle({ post }: { post: Post }) {
               {category}
             </Link>
             <h1>{post.title}</h1>
+            {post.originalAuthor ? (
+              <p className="meta-line">
+                <span>Originally written by <strong>{post.originalAuthor}</strong></span>
+                {post.reviewedDate ? <span>Updated by AikenAdventures</span> : null}
+              </p>
+            ) : null}
             <p className="meta-line">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span>{readingMinutes(post.contentHtml)} min read</span>
