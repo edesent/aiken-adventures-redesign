@@ -395,9 +395,39 @@
           "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
         ],
         "notes": "Preserved original eight-point structure and advice, added current mandatory fee disclosure and cancellation/room safety guidance; retired expired Groupon promo and retained disclosed RVshare alternative."
+      },
+      {
+        "slug": "best-family-friendly-resorts-in-panama-city-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://resortcollection.com/edgewater-beach-golf-resort",
+          "https://resortcollection.com/edgewater-leeward",
+          "https://www.ihg.com/holidayinnresorts/hotels/us/en/panama-city-beach/pfnbh/hoteldetail",
+          "https://www.ihg.com/holidayinnresorts/hotels/us/en/panama-city-beach/pfnbh/hoteldetail/amenities",
+          "https://www.hilton.com/en/hotels/ecpbsgv-hilton-vacation-club-bayside-resort-panama-city-beach/",
+          "https://boardwalkbeachhotel.com/",
+          "https://sterlingbreezeresort.com/",
+          "https://sterlingbreezeresort.com/vacation-rentals/sterling-breeze-resort-1201",
+          "https://www.shoresofpanama.com/"
+        ],
+        "notes": "Removed expired Groupon and Entertainment promotions, wrong Pier Park geography, nonexistent or unverified Harbour Village amenities, outdated Wyndham resort branding, invented Sterling Breeze golf courses and unsupported pools/dining claims. Preserved legitimate RVshare referral and Linda's original authorship; current hotel and condo details verified."
+      },
+      {
+        "slug": "best-resorts-in-panama-city-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.marriott.com/en-us/hotels/pfnle-marriotts-legends-edge-at-bay-point/overview/",
+          "https://www.marriottvacationclubs.com/experiences/resorts/marriotts-legends-edge-at-bay-point.html",
+          "https://www.southerncoastflorida.com/resort/ocean-reef",
+          "https://www.hilton.com/en/hotels/ecpbsgv-hilton-vacation-club-bayside-resort-panama-city-beach/",
+          "https://majesticbeachresortpcb.com/amenities",
+          "https://www.shoresofpanama.com/",
+          "https://www.ihg.com/holidayinnresorts/hotels/us/en/panama-city-beach/pfnbh/hoteldetail"
+        ],
+        "notes": "Corrected Marriott location and amenities, Ocean Reef lazy river and arcade, duplicate defunct Wyndham/Sheraton names now Hilton Bayside, false Majestic all-inclusive and Shores water park claims, plus incorrect nearby-attraction and driving distance claims. Removed expired Groupon/Entertainment and retained RVshare referral; Linda attribution preserved."
       }
     ],
-    "pending": "81 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "75 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -516,6 +546,12 @@
         "https://dvcreservations.com/",
         "https://dvcreservations.com/cost.php"
       ]
+    },
+    {
+      "videoId": "L6JmZ3zQg14",
+      "slug": "genius-tips-for-visiting-legoland-florida-with-kids",
+      "status": "published",
+      "source": "Complete English auto-caption transcript exported Dec25, real first visit with two-year-old, Undercover Tourist disclosed; current park map, operating time, food, height, hotel dining and ticket inclusions verified via official LEGOLAND sources."
     }
   ],
   "unavailableCaptions": [],
