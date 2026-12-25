@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {DEALS_PATH,deals} from "@/lib/deals";
-import {parkGuides,legacyParkSlugs,parkPath} from "@/lib/park-guides";
+import {pricingGuides,disneyThemeParkSlugs,legacyParkSlugs,parkPath} from "@/lib/park-guides";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
 
@@ -24,14 +24,15 @@ export default function DealsPage() {
       {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
         <div className="section-heading"><h2>{group}</h2></div>
         <div className="ticket-grid">
-          {parkGuides.filter(p=>p.group===group).map(park=>{
+          {pricingGuides.filter(p=>p.group===group).map(park=>{
             const legacy=Object.entries(legacyParkSlugs).find(([,slug])=>slug===park.slug)?.[0]??park.slug;
             const image=deals.parks.find(p=>parkPath(p.id)==="/parks/"+park.slug)?.image;
             return <article id={legacy} className="ticket-card" key={park.slug}>
               {image ? <Link href={"/parks/"+park.slug} className="ticket-card-image" tabIndex={-1} aria-hidden="true"><Image src={image} alt="" fill sizes="(max-width:700px) 100vw, 350px"/></Link>:null}
               <div className="ticket-card-body">
                 <h3><Link href={"/parks/"+park.slug}>{park.name} Pricing Guide</Link></h3>
-                <p>{park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
+                <p>{park.slug==="disney-world" ? "One ticket guide for Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom and both Disney water parks." : park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
+                {park.slug==="disney-world" ? <div style={{display:"flex",flexWrap:"wrap",gap:"6px 12px",fontSize:"0.88rem",marginBottom:10}}>{disneyThemeParkSlugs.map((slug,index)=><Link key={slug} id={slug} href={"/parks/"+slug}>{["Magic Kingdom","EPCOT","Hollywood Studios","Animal Kingdom"][index]}</Link>)}</div>:null}
                 <GuidePriceLink href={"/parks/"+park.slug} quotes={guidePriceQuotes(park)} />
               </div>
             </article>;
