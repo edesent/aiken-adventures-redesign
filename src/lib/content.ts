@@ -178,7 +178,7 @@ const allCategories: Category[] = (categoriesJson as Category[])
     description: stripShortcodes(category.description),
   }))
   /* "Uncategorized" and "General Info" survived the import with zero posts. */
-  .filter((category) => category.count > 0)
+  .filter((category) => category.count > 0 || ["cruises", "family-adventures"].includes(category.slug))
   .sort((a, b) => b.count - a.count);
 
 const tagCountBySlug = new Map<string, number>();
