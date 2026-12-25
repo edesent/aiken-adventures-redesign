@@ -27,6 +27,33 @@ const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:s
   "dvc-reservations": {src:"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",alt:"Disney's BoardWalk Inn entrance with vivid red flowers from the October 5, 2023 DVCReservations resort collaboration",position:"50% 56%"},
 };
 
+const portfolioCoverLabels: Record<string,{title?:string;subtitle:string}> = {
+  "floridas-historic-coast": {title:"Florida’s Historic Coast",subtitle:"St. Augustine · Destination storytelling"},
+  "panama-city-beach": {title:"Visit Panama City Beach",subtitle:"Family attractions · Destination campaign"},
+  "peppa-pig-legoland": {title:"Peppa Pig Theme Park",subtitle:"LEGOLAND Florida · Family travel"},
+  "weeki-wachee": {title:"Weeki Wachee Springs",subtitle:"Florida’s historic mermaids · Hosted visit"},
+  "united-parks-seaworld": {title:"SeaWorld Orlando",subtitle:"Seven Seas Food Festival · Seasonal campaign"},
+  "rapids-waterpark": {title:"Rapids Waterpark",subtitle:"Mega Mayhem · New water coaster launch"},
+  "kanapaha-botanical-gardens": {title:"Kanapaha Botanical Gardens",subtitle:"Gainesville · Botanical destination"},
+  "imag-history-science-center": {title:"IMAG History & Science Center",subtitle:"Fort Myers · Hands-on family science"},
+  "dvc-reservations": {title:"DVCReservations.com",subtitle:"Disney resort stays · Multi-year partnership"},
+  "dvc-rental-store": {title:"DVC Rental Store",subtitle:"Animal Kingdom Lodge · Hosted resort stay"},
+  "this-magic-moment-travel-planners": {title:"This Magic Moment",subtitle:"Original mid-roll ad · Disney travel planning"},
+  "daytona-beach": {title:"Visit Daytona Beach",subtitle:"Destination storytelling · Family attractions"},
+  "cayman-islands-turtle-centre": {title:"Cayman Turtle Centre",subtitle:"Grand Cayman · Wildlife encounter"},
+  "sample-mcdougald-house": {title:"Sample-McDougald House",subtitle:"Historic house · Original cinematography"},
+  "edison-ford": {title:"Edison and Ford Winter Estates",subtitle:"Fort Myers · Historic attraction"},
+};
+function PortfolioPhotoCover({src,alt,title,subtitle,position}:{src?:string;alt:string;title:string;subtitle:string;position?:string}){
+  return <div style={{width:"100%",aspectRatio:"16 / 9",background:"#153f55",position:"relative",isolation:"isolate",overflow:"hidden",borderRadius:14}}>
+    {src?<img src={src} alt={alt} loading="lazy" width={480} height={270} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:position??"center"}}/>:null}
+    <div style={{position:"absolute",inset:"auto 0 0",padding:"clamp(10px, 2vw, 18px)",color:"#fff",background:"linear-gradient(transparent,rgba(10,40,53,.96))",textShadow:"0 1px 4px #133143",pointerEvents:"none"}}>
+      <div style={{fontSize:"clamp(1.2rem, 2.6vw, 2rem)",fontWeight:800,lineHeight:1.08,overflowWrap:"anywhere"}}>{title}</div>
+      <div style={{fontSize:"clamp(.68rem, 1.2vw, .85rem)",fontWeight:600,marginTop:3}}>{subtitle}</div>
+    </div>
+  </div>;
+}
+
 const recentViewerQuotes = [
   {
     "quote": "This is my go to channel for planning our vacations",
@@ -202,7 +229,7 @@ export default function WorkWithUsPage() {
         {partnershipGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}><div className="section-heading"><h3 style={{fontSize:"clamp(1.5rem,3vw,2rem)",marginBottom:8}}>{group.label}</h3><p>{group.description}</p></div><div className="video-grid">
           {group.entries.map(entry=>(
             <article key={entry.slug} className="vcard">
-              <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{portfolioCoverOverrides[entry.slug] ? <img src={portfolioCoverOverrides[entry.slug].src} alt={portfolioCoverOverrides[entry.slug].alt} width={480} height={270} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover",objectPosition:portfolioCoverOverrides[entry.slug].position??"center"}}/> : hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : entry.campaignPhoto || entry.partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={entry.campaignPhoto?.alt ?? `Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/> : <div style={{background:"#fff5e4",color:"#173f54",aspectRatio:"16/9",padding:"24px",display:"grid",alignContent:"center"}}><p className="eyebrow">Social campaign</p><h3>{entry.partner.name}</h3></div>}</a>
+              <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{!portfolioCoverOverrides[entry.slug] && hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : <PortfolioPhotoCover src={portfolioCoverOverrides[entry.slug]?.src ?? entry.campaignPhoto?.src ?? (entry.partner.videos.length ? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg` : undefined)} alt={portfolioCoverOverrides[entry.slug]?.alt ?? entry.campaignPhoto?.alt ?? `Original campaign imagery: ${entry.partner.name}`} title={portfolioCoverLabels[entry.slug]?.title ?? entry.partner.name} subtitle={portfolioCoverLabels[entry.slug]?.subtitle ?? entry.type} position={portfolioCoverOverrides[entry.slug]?.position}/>} </a>
               <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p>{entry.featuredViewCount ? <p><strong>{entry.featuredViews.toLocaleString("en-US")} lifetime views</strong> on {entry.featuredViewCount} featured AikenAdventures {entry.featuredViewCount===1?"video":"videos"}</p>:null}<a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study</a></div>
             </article>
 
