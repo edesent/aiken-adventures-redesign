@@ -61,7 +61,7 @@
           "https://disneyworld.disney.go.com/dining/animal-kingdom-lodge/mara/",
           "https://disneyworld.disney.go.com/tickets-visit-guide/"
         ],
-        "notes": "Updated attraction names and closures, checked height requirements, distinguished resort dining from park dining, corrected alcohol claim, preserved 28 original gallery photos and family opinions, added verified video embed without marking transcript reviewed."
+        "notes": "Updated attraction names and closures, checked height requirements, distinguished resort dining from park dining, corrected alcohol claim, preserved 28 original gallery photos and family opinions, added verified video embed without marking transcript reviewed. Later enriched with actual 2024 transcript and sponsorship disclosure."
       }
     ],
     "pending": "99 of 103 original posts remain to be fact-checked; category-only edits do not count."
@@ -78,6 +78,12 @@
       "slug": "gaylord-palms-christmas-ice-with-kids-2026",
       "status": "published",
       "source": "YouTube auto-caption transcript; verified 2026 event details on Marriott official site; actual visit cost identified as historical"
+    },
+    {
+      "videoId": "zCC5cnTvR4U",
+      "slug": "which-is-the-best-disney-world-park",
+      "status": "published",
+      "source": "Full English auto-caption transcript exported Dec 24; merged authentic family experiences into existing audited article rather than duplicate, original This Magic Moment Travel Planner sponsorship disclosed; 28 archive photos preserved."
     }
   ],
   "unavailableCaptions": [],
