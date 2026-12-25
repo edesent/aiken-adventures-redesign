@@ -1,5 +1,11 @@
 // Authentic frames and photographs from the original campaigns.
 const covers = {
+  "bulk-n-natural": {
+    title: "Bulk N Natural",
+    subtitle: "Pinecraft · Community retail storytelling",
+    main: { src: "/images/portfolio/bulk-vivian-aisle-vertical.jpg", alt: "Vivian surrounded by shelves of products in the Bulk N Natural shop on the original collaboration day", position: "50% 70%" },
+    detail: { src: "/images/portfolio/bulk-vivian-products-vertical.jpg", alt: "Vivian pointing to the local honey display during the campaign", position: "50% 70%" },
+  },
   "carnival-cruise-line": {
     title: "Carnival Cruise Line",
     subtitle: "Gifted merchandise · Family cruise memories",
