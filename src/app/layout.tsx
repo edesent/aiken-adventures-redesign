@@ -50,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <SiteAnalytics measurementId="G-XPCYNWMSRJ" privacyHref="/privacy-policy" />
       </body>
     </html>
   );
