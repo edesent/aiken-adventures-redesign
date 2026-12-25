@@ -7,6 +7,7 @@ type Case = (typeof caseStudies)[number];
 
 // Choose destination-establishing photographs for the photography service; the case study covers remain independent.
 const photographyHighlights: Record<string,{src:string;alt:string;width:number;height:number;isVideoStill:boolean;note?:string}> = {
+  "daytona-beach": {src:"/images/portfolio/daytona-canva-collage.webp",alt:"Original edited Daytona Beach campaign photography collage featuring the lighthouse, family activities, speedway, Bass Pro Shops, The Daytona hotel and destination signage",width:1600,height:900,isVideoStill:false,note:"Original photography collage from the campaign report."},
   "floridas-historic-coast": {src:"/images/portfolio/staug-2023-flagler-college.jpg",alt:"Historic Flagler College architecture and landscaped courtyard in St. Augustine",width:1200,height:900,isVideoStill:false},
   "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-editorial.jpg",alt:"SkyWheel Panama City Beach framed by blue skies and sweeping clouds during the March 10, 2025 campaign",width:1600,height:1200,isVideoStill:false},
   "peppa-pig-legoland": {src:"/images/portfolio/peppa-park-establishing.jpg",alt:"Colorful Peppa Pig Theme Park rides against a blue sky during the original March 11, 2022 campaign visit",width:1600,height:1600,isVideoStill:false},
@@ -34,16 +35,19 @@ function selectPhoto(entry:Case){
   return null;
 }
 
+// Select only campaigns with meaningful authentic photo coverage, rather than every video-first or product collaboration.
+const photographyCaseSlugs = new Set(["daytona-beach","floridas-historic-coast","panama-city-beach","cayman-islands-turtle-centre","peppa-pig-legoland","busch-gardens","weeki-wachee","dvc-rental-store","jacksonville-pink-glamper","margaritaville-ocho-rios","carnival-cruise-line"]);
 export function CampaignPortfolio({mode}:{mode:"video"|"photography"}){
   const video=mode==="video";
+  const displayGroups=video?partnershipGroups:partnershipGroups.map(group=>({...group,entries:group.entries.filter(entry=>photographyCaseSlugs.has(entry.slug))}));
   return <section className="section-wrap" id="examples">
     <div className="section-heading">
       <p className="eyebrow">Past partnership projects</p>
       <h2>{video?"See how we capture each experience":"See our photography from past partnerships"}</h2>
-      <p>{video?"Explore our original destination and brand filmmaking. Each campaign tells a different story; watch the reel and discover the full project.":"Explore our original family travel, destination, hospitality and lifestyle imagery. Each example comes from the corresponding campaign; see the full case study for more."}</p>
+      <p>{video?"Explore our original destination and brand filmmaking. Each campaign tells a different story; watch the reel and discover the full project.":"Selected partnerships with strong original photo coverage, including destination, hospitality, attraction and lifestyle projects. Explore the full case studies for more."}</p>
     </div>
-    <nav aria-label="Partnership categories" style={{display:"flex",flexWrap:"wrap",gap:12,margin:"0 0 32px"}}>{partnershipGroups.filter(group=>group.entries.length).map(group=><a key={group.id} className="button" href={`#partnership-${group.id}`}>{group.label} ({group.entries.length})</a>)}</nav>
-    {partnershipGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}>
+    <nav aria-label="Partnership categories" style={{display:"flex",flexWrap:"wrap",gap:12,margin:"0 0 32px"}}>{displayGroups.filter(group=>group.entries.length).map(group=><a key={group.id} className="button" href={`#partnership-${group.id}`}>{group.label} ({group.entries.length})</a>)}</nav>
+    {displayGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}>
       <div className="section-heading"><h3 style={{fontSize:"clamp(1.5rem,3vw,2rem)",marginBottom:8}}>{group.label}</h3><p>{group.description}</p></div>
       <div className="video-grid">{group.entries.map(entry=>{
         const href="/work-with-us/case-studies/"+entry.slug;
@@ -55,7 +59,7 @@ export function CampaignPortfolio({mode}:{mode:"video"|"photography"}){
           <div className="vcard-body" style={{display:"flex",flexDirection:"column",flex:1}}>
             <p className="eyebrow">{entry.type}</p><h3>{title}</h3>
             {title!==entry.partner.name?<p style={{fontSize:".92rem",fontWeight:600,marginTop:0}}>{entry.partner.name}</p>:null}
-            {!reel&&photo?.isVideoStill?<p style={{fontSize:".85rem",marginTop:0}}>Original campaign video frame</p>:null}
+            {!reel&&photo?.isVideoStill?<p style={{fontSize:".85rem",marginTop:0}}>Original campaign video frame</p>:null}{!video&&photographyHighlights[entry.slug]?.note?<p style={{fontSize:".85rem",marginTop:0}}>{photographyHighlights[entry.slug].note}</p>:null}
             <p>{entry.summary}</p>
             <p style={{marginTop:"auto",paddingTop:12,marginBottom:0}}><Link href={href} className="button" style={{display:"inline-block",textAlign:"center"}}>View case study →</Link></p>
           </div>
