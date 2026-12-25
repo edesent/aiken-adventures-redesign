@@ -121,6 +121,13 @@ export const caseAudienceFeedback: Record<string,AudienceFeedback[]> = {
       "commentId": "Ugz46Cnt2gaWRcqC2fl4AaABAg",
       "text": "Thinking about bringing our kids",
       "kind": "excerpt"
+    },
+    {
+      "videoId": "HQdj8rRPu1Y",
+      "videoTitle": "Is Ripley’s Good for Small Children?",
+      "commentId": "UgzCb7oQCJz8SKYVvqZ4AaABAg",
+      "text": "titanic exhibit looks fun",
+      "kind": "excerpt"
     }
   ],
   "rapids-waterpark": [
