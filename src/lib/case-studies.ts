@@ -17,6 +17,7 @@ const hosted: Partner = {
 };
 
 const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
+  "jacksonville-pink-glamper": {src:"/images/case-study-glamper-exterior.jpg",alt:"Alaina outside the pink Jacksonville glamper, photographed during the original September 2023 hosted stay",width:1400,height:1050},
   "panama-city-beach": {src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original AikenAdventures miniature-golf campaign video artwork from the March 2025 Visit Panama City Beach partnership",width:480,height:360},
   "dvc-reservations": {src:"/images/case-study-dvc-castle.jpg",alt:"Cinderella Castle photographed for the original DVCReservations campaign report",width:1400,height:1050},
   "busch-gardens": {src:"/images/case-study-busch-video.jpg",alt:"Original published Busch Gardens campaign video artwork featuring the Aiken family",width:1280,height:720},
@@ -25,6 +26,12 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "jacksonville-pink-glamper": [
+    {src:"/images/case-study-glamper-interior.jpg",alt:"Alaina relaxing on the pink glamper’s sofa",caption:"The bright, thoughtfully styled camper interior.",width:900,height:1200},
+    {src:"/images/case-study-glamper-patio.jpg",alt:"The Aiken family enjoying the outdoor seating by the glamper",caption:"Outdoor living and family time during the original hosted stay.",width:900,height:1200},
+    {src:"/images/case-study-glamper-hammock.jpg",alt:"Alaina enjoying the hammock outside the glamper",caption:"Making the accommodation itself part of the adventure.",width:900,height:1200},
+    {src:"/images/case-study-glamper-decor.jpg",alt:"Original photo of the pink camper interior and pastel decor",caption:"Details that made the stay memorable.",width:900,height:1200},
+  ],
   "panama-city-beach": [{src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original miniature-golf video thumbnail",caption:"Original artwork from the hosted SkyWheel and miniature-golf visit."},{src:"https://i.ytimg.com/vi/uXwN9bhrAR0/hqdefault.jpg",alt:"Original WonderWorks video thumbnail",caption:"Original artwork from the hosted WonderWorks visit."}],
   "dvc-reservations": [{src:"/images/case-study-dvc-report.jpg",alt:"Original 2024 DVCReservations social report cover",caption:"Original February 2024 campaign report cover artwork.",width:596,height:336}],
   "busch-gardens": [{src:"/images/case-study-busch-report.jpg",alt:"Original Busch Gardens Tampa Bay social report cover",caption:"Original campaign report cover artwork.",width:596,height:336}],
