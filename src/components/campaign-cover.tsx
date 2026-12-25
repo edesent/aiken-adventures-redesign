@@ -1,5 +1,11 @@
 // Authentic frames and photographs from the original campaigns.
 const covers = {
+  "carnival-cruise-line": {
+    title: "Carnival Cruise Line",
+    subtitle: "Gifted merchandise · Family cruise memories",
+    main: { src: "/images/campaign-carnival-family.jpg", alt: "The Aiken family with Carnival gifted merchandise", position: "50% 37%" },
+    detail: { src: "/images/campaign-carnival-fan.jpg", alt: "Vivian holding a gifted fan", position: "50% 43%" },
+  },
   groupon: {
     title: "Groupon",
     subtitle: "Paid seasonal campaigns · Family experiences",
