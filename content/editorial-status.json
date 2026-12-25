@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-24",
+  "audit": {
+    "originalCount": 103,
+    "reviewed": [
+      {
+        "slug": "ultimate-guide-to-seaworld-pricing-aquatica",
+        "reviewed": "2026-12-24",
+        "sources": [
+          "https://seaworld.com/orlando/tickets/",
+          "https://seaworld.com/orlando/annual-pass/",
+          "https://seaworld.com/orlando/park-info/park-policies/",
+          "https://aquatica.com/orlando/tickets/",
+          "https://aquatica.com/orlando/annual-pass/",
+          "https://discoverycove.com/orlando/faq/",
+          "https://seaworld.com/orlando/vacation-packages/"
+        ],
+        "notes": "Removed 2023 price claims; corrected food exception, pass/parking details and hotel partner wording; linked park guides."
+      }
+    ],
+    "pending": "All other original posts; category-only edits do not count as fact checks."
+  },
+  "videoPosts": [
+    {
+      "videoId": "U168ruPumuU",
+      "slug": "peppa-pig-theme-park-with-a-preschooler",
+      "status": "published",
+      "source": "YouTube auto-caption transcript; verified official park ticket and accessibility details; hosting disclosure preserved"
+    },
+    {
+      "videoId": "S3Ffz_KhNFY",
+      "slug": "gaylord-palms-christmas-ice-with-kids-2026",
+      "status": "published",
+      "source": "YouTube auto-caption transcript; verified 2026 event details on Marriott official site; actual visit cost identified as historical"
+    }
+  ],
+  "unavailableCaptions": [],
+  "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims."
+}
