@@ -681,6 +681,37 @@
           "https://www.visitflorida.com/places-to-go/northwest/carrabelle/",
           "https://www.florabama.com/mullet-toss"
         ]
+      },
+      {
+        "slug": "best-places-to-eat-on-international-drive",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://senorfrogs.com/what-to-do-in-orlando/",
+          "https://www.oreganatta.com/pages/our-story",
+          "https://orlando.hashhouseagogo.com/faqs/",
+          "https://www.bostonlobsterfeast.com/menus/feast-menu?location=boston-lobster-feast-i-drive",
+          "https://www.bostonlobsterfeast.com/faqs",
+          "https://piratesdinneradventure.com/orlando/showtimes-tickets",
+          "https://www.piratesdinneradventure.com/fl/faqs",
+          "https://www.internationaldriveorlando.com/things-to-do/orlando-dining/mcdonalds-at-sand-lake-rd.html",
+          "https://www.cicis.com/locations/fl-orlando-7437-international-dr",
+          "https://cafemineirosteakhouse.us/menu/"
+        ],
+        "notes": "Corrected restaurant spelling, hours and menus, king crab not guaranteed, false McDonald's laser tag/mini golf, old Groupon rate, actual ranked transcript opinions and DVCReservations historical sponsorship. Retained all four original video embeds and added current official sources."
+      },
+      {
+        "slug": "best-american-style-restaurants-on-international-drive",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://locations.dennys.com/fl/orlando/",
+          "https://www.olivegarden.com/",
+          "https://locations.tgifridays.com/fl/orlando/10811-international-dr.html",
+          "https://www.internationaldriveorlando.com/things-to-do/orlando-dining/mcdonalds-at-sand-lake-rd.html",
+          "https://orlando.hashhouseagogo.com/",
+          "https://www.chilis.com/locations/us/florida/orlando/i-drive",
+          "https://www.cicis.com/locations/fl-orlando-7437-international-dr"
+        ],
+        "notes": "Corrected McDonald's fictitious laser tag and mini golf, Hash House location and daytime hours, current TGI Fridays location, unverified daily specials/price claims, old Groupon sales; retained authentic family opinions, original YouTube embed, exact original Amazon product (pending Amazon validation) and RVshare banner."
       }
     ],
     "pending": "67 of 103 original posts remain to be fact-checked."
@@ -881,6 +912,25 @@
         "https://disneyworld.disney.go.com/faq/parks/height-requirements/",
         "https://disneyworld.disney.go.com/o/kid-friendly-rides-at-disneys-animal-kingdom-park.html",
         "https://www.kingdomstrollers.com/?ref=mwuynmf"
+      ]
+    },
+    {
+      "videoId": "3JXD3jOIaNs",
+      "slug": "best-places-to-eat-on-international-drive",
+      "status": "merged",
+      "source": "Complete original 10:27 AikenAdventures English auto-caption transcript, exported Dec 25 2026; actual ranked restaurant picks, food preferences, pirate food critique and Vivian's memory, $15–20 historical Hash House range omitted as current, genuine DVCReservations sponsorship at about 0:59.",
+      "sources": [
+        "https://www.youtube.com/watch?v=3JXD3jOIaNs",
+        "https://senorfrogs.com/what-to-do-in-orlando/",
+        "https://www.oreganatta.com/pages/our-story",
+        "https://orlando.hashhouseagogo.com/faqs/",
+        "https://www.bostonlobsterfeast.com/menus/feast-menu?location=boston-lobster-feast-i-drive",
+        "https://www.bostonlobsterfeast.com/faqs",
+        "https://piratesdinneradventure.com/orlando/showtimes-tickets",
+        "https://www.piratesdinneradventure.com/fl/faqs",
+        "https://www.internationaldriveorlando.com/things-to-do/orlando-dining/mcdonalds-at-sand-lake-rd.html",
+        "https://www.cicis.com/locations/fl-orlando-7437-international-dr",
+        "https://cafemineirosteakhouse.us/menu/"
       ]
     }
   ],
