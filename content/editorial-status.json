@@ -16,9 +16,39 @@
           "https://seaworld.com/orlando/vacation-packages/"
         ],
         "notes": "Removed 2023 price claims; corrected food exception, pass/parking details and hotel partner wording; linked park guides."
+      },
+      {
+        "slug": "visiting-disney-worlds-typhoon-lagoon-with-a-small-child",
+        "reviewed": "2026-12-24",
+        "sources": [
+          "https://disneyworld.disney.go.com/destinations/water-parks/",
+          "https://disneyworld.disney.go.com/destinations/typhoon-lagoon/",
+          "https://disneyworld.disney.go.com/faq/parks/outside-food-and-drink/",
+          "https://disneyworld.disney.go.com/attractions/typhoon-lagoon/ketchakiddee-creek/",
+          "https://disneyworld.disney.go.com/attractions/typhoon-lagoon/bay-slides/",
+          "https://disneyworld.disney.go.com/attractions/typhoon-lagoon/typhoon-lagoon-surf-pool/",
+          "https://disneyworld.disney.go.com/dining/typhoon-lagoon/leaning-palms/",
+          "https://disneyworld.disney.go.com/dining/typhoon-lagoon/typhoon-tilly/"
+        ],
+        "notes": "Corrected seasonal closure, age/height limits, bring-your-own food and safety details. Preserved original opinions, photos and video; linked current pricing."
+      },
+      {
+        "slug": "visiting-disney-world-with-a-disability",
+        "reviewed": "2026-12-24",
+        "sources": [
+          "https://disneyworld.disney.go.com/guest-services/guests-with-disabilities/",
+          "https://disneyworld.disney.go.com/guest-services/disability-access-service/",
+          "https://disneyworld.disney.go.com/guest-services/accessing-attractions-queues/",
+          "https://disneyworld.disney.go.com/guest-services/mobility/",
+          "https://disneyworld.disney.go.com/guest-services/wheelchair-rentals/",
+          "https://disneyworld.disney.go.com/guest-services/ecv-rentals/",
+          "https://disneyworld.disney.go.com/guest-services/service-animals/",
+          "https://disneyworld.disney.go.com/guest-services/parking/"
+        ],
+        "notes": "Corrected outdated DAS eligibility, advance registration and alternative access; verified mobility, service animal and parking information. Linked Disney pricing guide."
       }
     ],
-    "pending": "All other original posts; category-only edits do not count as fact checks."
+    "pending": "100 of 103 original posts not yet fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
