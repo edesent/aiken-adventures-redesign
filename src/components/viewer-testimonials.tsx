@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Quote = { quote: string; by?: string };
+type Quote = { quote: string; by?: string; sourceUrl?: string };
 
 export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
   const track = useRef<HTMLDivElement>(null);
@@ -79,15 +79,16 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
             <span aria-hidden="true" style={{ color:"#d66545", fontSize:"3.75rem",lineHeight:".75",fontFamily:"Georgia,serif" }}>“</span>
             <blockquote style={{ margin:"14px 0 18px",fontSize:"clamp(1.1rem,2.5vw,1.8rem)",fontWeight:650,lineHeight:1.45,overflowWrap:"anywhere" }}>{entry.quote}</blockquote>
             {entry.by ? <figcaption style={{ fontSize:".93rem",color:"#4b6271",fontWeight:600 }}>{entry.by}</figcaption> : null}
+            {entry.sourceUrl ? <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link" style={{alignSelf:"flex-start",marginTop:16,fontSize:".93rem"}}>Read full comment on YouTube</a> : null}
           </figure>
         ))}
       </div>
-      <div style={{ display:"flex",justifyContent:"center",alignItems:"center",flexWrap:"wrap",gap:12,padding:"0 16px 18px" }}>
+      {count>1?<div style={{ display:"flex",justifyContent:"center",alignItems:"center",flexWrap:"wrap",gap:12,padding:"0 16px 18px" }}>
         <button type="button" aria-label="Previous testimonial" className="button light" onClick={() => {setPaused(true);move(current.current-1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>←</button>
         <span style={{ fontSize:".88rem",fontWeight:700,color:"#153f55" }}>{active+1} / {count}</span>
         <button type="button" aria-label="Next testimonial" className="button light" onClick={() => {setPaused(true);move(current.current+1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>→</button>
         <button type="button" aria-label={paused ? "Resume automatic rotation" : "Pause automatic rotation"} className="button light" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
-      </div>
+      </div>:null}
     </div>
   );
 }
