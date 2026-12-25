@@ -12,6 +12,8 @@ export const photographyCollections: {title:string;description:string;photos:Por
         "width": 900,
         "height": 1200
       },
+      {"src":"/images/portfolio/staug-2023-local-welcome-mural.jpg","alt":"Alaina posing in front of The Local’s pink Welcome to St. Augustine mural","caption":"Editorial hotel lifestyle photography · The Local – St. Augustine, original May 2023 hosted campaign.","width":900,"height":1200},
+      {"src":"/images/case-study-glamper-exterior-bright.jpg","alt":"Alaina standing outside the pink Jacksonville glamper","caption":"Editorial accommodation photography · Jacksonville pink glamper, original 2023 hosted visit.","width":1400,"height":1050},
       {
         "src": "/images/content/2019-12-03-10-49-00-cb8eaf1c0d.webp",
         "alt": "Pink Atlantis resort rising above tropical greenery",
