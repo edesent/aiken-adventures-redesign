@@ -541,6 +541,95 @@
           "https://www.legoland.com/florida/things-to-do/theme-park/rides-attractions/botanical-gardens/",
           "https://florida-support.legoland.com/hc/en-us/articles/29195414941213-When-did-LEGOLAND-Florida-Resort-open-and-where-is-it-located"
         ]
+      },
+      {
+        "slug": "are-the-florida-keys-worth-visiting",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected length, climate, southernmost claim, cannon artifacts vs wreck, Bahia Honda location, Pigeon Key train/access and Dry Tortugas transport; preserved eight photos and RVshare.",
+        "sources": [
+          "https://floridakeys.com/overseas-highway/",
+          "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park/experiences-amenities",
+          "https://africanqueenflkeys.com/Cruise",
+          "https://www.hemingwayhome.com/rates-info/",
+          "https://keywestbutterfly.com/",
+          "https://www.trumanlittlewhitehouse.org/",
+          "https://www.sunsetcelebration.org/",
+          "https://theaterofthesea.com/attractions/general-admission/",
+          "https://www.robbies.com/tarpon.htm",
+          "https://www.islamorada.fl.us/260/Parks-Beaches",
+          "https://www.floridastateparks.org/LignumvitaeKey",
+          "https://visitfloridakeys.com/business-directory/the-turtle-hospital",
+          "https://pigeonkey.net/about/pigeon-key-visitors-center/",
+          "https://www.nps.gov/drto/planyourvisit/directions.htm",
+          "https://www.nps.gov/drto/planyourvisit/camping.htm",
+          "https://www.fws.gov/locations/national-key-deer-refuge",
+          "https://www.floridastateparks.org/BahiaHonda",
+          "https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park/experiences-amenities"
+        ]
+      },
+      {
+        "slug": "best-things-to-do-in-key-largo",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected Spiegel Grove artificial reef vs natural coral, current sanctuary expansion, 1948 film exterior, 90-minute canal cruises, mainland Everglades access, removed outdated party and prices; preserved five original images and RVshare.",
+        "sources": [
+          "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park/experiences-amenities",
+          "https://sanctuaries.noaa.gov/science/conservation/pdfs/artificial_reef.pdf",
+          "https://floridakeys.noaa.gov/blueprint/",
+          "https://floridakeys.noaa.gov/mbuoy/",
+          "https://myfwc.com/license/recreational/saltwater-fishing/",
+          "https://africanqueenflkeys.com/Cruise",
+          "https://visitfloridakeys.com/discover-the-keys/see-the-keys/florida-keys-in-movies-tv",
+          "https://www.floridastateparks.org/parks-and-trails/dagny-johnson-key-largo-hammock-botanical-state-park",
+          "https://www.nps.gov/ever/planyourvisit/visitorcenters.htm",
+          "https://www.nps.gov/ever/planyourvisit/shark-valley-tamiami.htm",
+          "https://www.nps.gov/ever/faqs.htm"
+        ]
+      },
+      {
+        "slug": "best-things-to-do-in-key-west",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected southernmost marker actual location and temporary repair relocation, butterfly artist, 175-day Truman presidency detail/DoD creation, Hemingway card payment, Vandenberg artificial reef; preserved two photos and RVshare.",
+        "sources": [
+          "https://www.sunsetcelebration.org/",
+          "https://keywestbutterfly.com/plan-your-visit/",
+          "https://keywestbutterfly.com/",
+          "https://www.cityofkeywest-fl.gov/Facilities/Facility/Details/Southernmost-Point-Bouy-44",
+          "https://www.cityofkeywest-fl.gov/m/newsflash/home/detail/1244",
+          "https://www.trumanlittlewhitehouse.org/faqs",
+          "https://www.trumanlittlewhitehouse.org/key-west/history-little-white-house-museum",
+          "https://www.hemingwayhome.com/rates-info/",
+          "https://www.hemingwayhome.com/his-life",
+          "https://floridakeys.com/key-west/",
+          "https://www.cityofkeywest-fl.gov/facilities/facility/details/smathersbeach-5",
+          "https://www.cityofkeywest-fl.gov/facilities/facility/details/Clarence-S-Higgs-Memorial-Beach-26",
+          "https://sanctuaries.noaa.gov/science/socioeconomic/floridakeys/recreation/new_reefs.html",
+          "https://floridakeys.noaa.gov/blueprint/"
+        ]
+      },
+      {
+        "slug": "best-things-to-do-in-marathon-and-islamorada",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected Indian Key from 11 miles to 11 acres, Pigeon Key train instead of ferry and island admission, actual Theater of Sea inclusions, park conditions and local food; retained original images and RVshare.",
+        "sources": [
+          "https://floridakeys.com/marathon-dolphin-encounters/",
+          "https://floridakeysaquariumencounters.com/",
+          "https://visitfloridakeys.com/business-directory/the-turtle-hospital",
+          "https://visitfloridakeys.com/plan-your-trip/plan-book/itineraries/great-walks/crane-point",
+          "https://www.floridastateparks.org/parks-and-trails/curry-hammock-state-park",
+          "https://pigeonkey.net/about/pigeon-key-visitors-center/",
+          "https://pigeonkey.net/about/pigeon-key-faq/",
+          "https://www.islamorada.fl.us/260/Parks-Beaches",
+          "https://www.islamorada.fl.us/249/Founders-Park",
+          "https://divingmuseum.org/",
+          "https://www.floridastateparks.org/IndianKey",
+          "https://www.floridastateparks.org/IndianKey/kayak-indian-key",
+          "https://theaterofthesea.com/attractions/general-admission/",
+          "https://www.robbies.com/",
+          "https://myfwc.com/license/recreational/saltwater-fishing/",
+          "https://floridakeys.com/islamorada-restaurants-bars/"
+        ]
       }
     ],
     "pending": "67 of 103 original posts remain to be fact-checked."
