@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, parkPath } from "@/lib/park-guides";
+import { GuidePriceLink } from "@/components/guide-price-link";
+import { guidePriceQuotes } from "@/lib/ticket-prices";
 
 /** Buttons that go straight to the ticket seller through the family's own links. */
 export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: number }) {
@@ -24,10 +26,10 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
-  const featured = ["peppa-pig","disney-world","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando"].flatMap(slug => {
+  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando"].flatMap(slug => {
     const guide=parkGuides.find(p=>p.slug===slug);
     if(!guide) return [];
-    return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured}];
+    return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured,quotes:guidePriceQuotes(guide)}];
   });
 
   if (!featured.length) {
@@ -40,7 +42,7 @@ export function TicketStrip() {
         <div className="section-heading split">
           <div>
             <p className="eyebrow">Before you pay gate price</p>
-            <h2 id="ticket-strip-heading">Park tickets for less</h2>
+            <h2 id="ticket-strip-heading">Theme park pricing guides</h2>
             <p>Pick a park for our video guide and compare current tickets, passes and packages.</p>
           </div>
           <Link className="button large" href={DEALS_PATH}>
@@ -55,9 +57,9 @@ export function TicketStrip() {
               </Link>
               <div className="ticket-card-body">
                 <h3>
-                  <Link href={parkPath(park.id)}>{park.name}</Link>
+                  <Link href={parkPath(park.id)}>{park.name} Pricing Guide</Link>
                 </h3>
-                <Link className="button deal-primary" href={parkPath(park.id)}>View ticket guide</Link>
+                <GuidePriceLink href={parkPath(park.id)} quotes={park.quotes} />
               </div>
             </article>
           ))}
