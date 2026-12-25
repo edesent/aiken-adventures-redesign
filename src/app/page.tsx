@@ -108,6 +108,7 @@ function FreshVideos({ video }: { video?: Video }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster, already sized */}
           <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
           <span className="recent-preview-play" aria-hidden="true"><span className="play-glyph" /></span>
+          <span className="content-kind content-kind-video">▶ BROWSE VIDEOS</span>
         </Link>
         <div className="recent-preview-copy">
           <p className="eyebrow">Straight from the channel</p>
