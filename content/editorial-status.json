@@ -294,9 +294,67 @@
           "https://myokaloosa.com/sites/default/files/2022images/2023WaterwaySafetySlidePresentation.pdf"
         ],
         "notes": "Removed unsupported store counts, nonexistent/unverified attractions, unsafe implication of shallow Crab Island water for kids and stale Groupon offers. Added new Henderson day-use reservation requirement and original family park, restaurants, shopping tradition and fuel referral. Preserved real sunset photo and RVshare banner."
+      },
+      {
+        "slug": "best-things-to-do-in-fort-walton-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://gulfarium.com/general-admissions/",
+          "https://gulfarium.com/hours-schedule/",
+          "https://gulfarium.com/dolphin-oasis/",
+          "https://gulfarium.com/carecenter/",
+          "https://afarmamentmuseum.com/plan-your-visit/",
+          "https://fwb.org/330/Museum---Heritage-Park-Cultural-Center",
+          "https://www.fwb.org/m/newsflash/Home/Detail/709",
+          "https://wwazone.com/about",
+          "https://stewbys.com/menu/",
+          "https://myokaloosa.com/parks/boardwalk",
+          "https://www.theboardwalkoi.com/",
+          "https://www.alsbeachclub.com/about"
+        ],
+        "notes": "Replaced unsupported animal count and air museum location/founding claims, invented Wild Willy's water park, false heritage center site/admission and mound climbing advice. Confirmed 2026 reopening, new Gulfarium Dolphin Oasis and seasonal Al's. Added transcript-grounded meals, toddler experience and fuel referral; preserved two existing videos."
+      },
+      {
+        "slug": "best-things-to-do-in-melbourne-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.brevardfl.gov/ParksAndRecreation/ParkDirectory/WickhamPark",
+          "https://www.brevardfl.gov/ParksAndRecreation/ParkDirectory/HowardFutch",
+          "https://www.melbourneflorida.org/Services/Downtown-Melbourne-Public-Parking",
+          "https://downtownmelbourne.com/plan/",
+          "https://renningers.net/melbourne/",
+          "https://brevardzoo.org/visit/",
+          "https://brevardzoo.org/animal-feedings/",
+          "https://brevardzoo.org/paws-on-updates/",
+          "https://www.floridastateparks.org/Sebastian-Inlet",
+          "https://www.fit.edu/about/facts-and-figures/",
+          "https://thespacecoastrocket.com/after-28-years-andretti-thrill-park-in-melbourne-closes-its-doors-as-community-landmark-makes-way-for-housing/"
+        ],
+        "notes": "Corrected zoo count, Paws On renovation, Wickham acreage, false Sebastian Inlet mileage and active closures, Florida Tech garden size, removed closed Andretti Thrill Park and expired Groupon. Original transcript top-five narrative with honey tasting, cold beach and funnel cake, zoo and downtown impressions. Kept all seven unique video embeds, family photo and RVshare link."
+      },
+      {
+        "slug": "best-things-to-do-in-daytona-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.daytonainternationalspeedway.com/tours/",
+          "https://www.daytonainternationalspeedway.com/nascar-racing-experience/",
+          "https://www.onedaytona.com/play/",
+          "https://www.tanger.com/daytona",
+          "https://www.volusia.org/services/public-protection/beach-safety/beach-driving-and-parking.stml",
+          "https://www.volusia.org/services/public-protection/beach-safety/beach-rules.stml",
+          "https://www.daytonabeach.com/things-to-do/attractions/boardwalk-and-pier/",
+          "https://www.daytonabeach.com/things-to-do/districts/beach-street/",
+          "https://buc-ees.com/locations/",
+          "https://daytonalagoon.com/hours-and-location/",
+          "https://www.ponceinlet.org/tour-explore/explore-the-museum/explore-the-ponce-inlet-light-station/lighthouse-tower/",
+          "https://www.moas.org/visit/index",
+          "https://www.cookman.edu/_migration/2026-04-17/mmbhome/index.html",
+          "https://www.daytonabeach.com/blog/post/plan-to-visit-these-national-historic-landmarks-and-places-on-your-next-vacation-to-daytona-beach/"
+        ],
+        "notes": "Corrected race experience type and stale rates, city/boardwalk access, seasonal Daytona Lagoon, paid beach driving rules, inaccurate MOAS statistics and museum expansion closure, false Bethune home first-house claim. Preserved related 2023 partner content with explicit sponsorship context, four old video embeds, 23 original photos, RVshare banner. Full 2021 top-five transcript incorporated."
       }
     ],
-    "pending": "84 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "81 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -376,6 +434,45 @@
       "slug": "best-things-to-do-in-destin-florida",
       "status": "published",
       "source": "Public AikenAdventures video published 2022-04-01; full English auto-caption transcript exported December 25 and reviewed, original personal observations incorporated into audited existing guide, actual video and original photo retained."
+    },
+    {
+      "videoId": "YsIPDuS-g_0",
+      "slug": "best-things-to-do-in-fort-walton-beach-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video 2022-04-01; full English auto-caption transcript exported December 25; original experiences incorporated into fact-checked existing article. Existing additional video embeds retained without marking their transcripts reviewed."
+    },
+    {
+      "videoId": "GWhahFyd6o0",
+      "slug": "best-things-to-do-in-melbourne-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video 2020-12-26; full English auto-caption transcript exported December 25; original experiences incorporated into fact-checked existing article. Existing additional video embeds retained without marking their transcripts reviewed."
+    },
+    {
+      "videoId": "dmxKJ0xgxZw",
+      "slug": "best-things-to-do-in-daytona-beach-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video 2021-03-15; full English auto-caption transcript exported December 25; original experiences incorporated into fact-checked existing article. Existing additional video embeds retained without marking their transcripts reviewed."
+    },
+    {
+      "videoId": "qLzfJ69i-Iw",
+      "slug": "magic-kingdom-with-a-toddler-best-rides-and-tips",
+      "status": "published",
+      "source": "Public owner video premiered 2022-06-26; complete English auto-caption transcript reviewed; original DVCReservations.com paid sponsorship expressly disclosed and linked; current attractions, queue and food policies verified; dated historic Tom Sawyer Island visit not presented as current.",
+      "sources": [
+        "https://disneyworld.disney.go.com/preschool/",
+        "https://disneyparksblog.com/wdw/new-details-revealed-expansion-magic-kingdom/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/dumbo-the-flying-elephant/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/casey-jr-splash-n-soak-station/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/buzz-lightyear-space-ranger-spin/",
+        "https://disneyworld.disney.go.com/faq/parks/height-requirements/",
+        "https://disneyworld.disney.go.com/guest-services/rider-switch/",
+        "https://disneyworld.disney.go.com/faq/parks/outside-food-and-drink/",
+        "https://disneyworld.disney.go.com/guest-services/baby-care-centers/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/country-bear-jamboree/",
+        "https://disneyworld.disney.go.com/destinations/magic-kingdom/",
+        "https://dvcreservations.com/",
+        "https://dvcreservations.com/cost.php"
+      ]
     }
   ],
   "unavailableCaptions": [],
