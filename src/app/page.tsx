@@ -6,19 +6,19 @@ import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
 import { getCategory, getPost, posts, site, type Post } from "@/lib/content";
 import { places } from "@/lib/places";
-import { formatViews, getLatestVideos, getShows, thumbnail, timeAgo, type Show, type Video } from "@/lib/youtube";
+import { getLatestVideos, getShows, thumbnail, timeAgo, type Show, type Video } from "@/lib/youtube";
 
 export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(), getShows()]);
   const longForm = latest.filter((video) => !video.isShort);
-  const [feature, ...rest] = longForm;
+  const [feature, recent] = longForm;
 
   return (
     <>
       <Hero feature={feature} />
       <Stats />
       <TicketStrip />
-      <FreshVideos videos={rest.slice(0, 6)} />
+      <FreshVideos video={recent ?? feature} />
       <TripTypes />
       <MapSection />
       <WorkWithUs />
@@ -100,31 +100,24 @@ function Stats() {
   );
 }
 
-function FreshVideos({ videos }: { videos: Video[] }) {
-  if (!videos.length) {
-    return null;
-  }
+function FreshVideos({ video }: { video?: Video }) {
+  if (!video) return null;
 
   return (
-    <section className="section-wrap">
-      <div className="section-heading split">
-        <div>
-          <p className="eyebrow">Straight from the channel</p>
-          <h2>What we&rsquo;ve been up to lately</h2>
-        </div>
-        <Link className="text-link" href="/videos">
-          All videos and shows
+    <section className="section-wrap recent-preview" aria-labelledby="recent-preview-heading">
+      <div className="recent-preview-card">
+        <Link href="/videos#latest" className="recent-preview-thumbnail" aria-label="Browse our latest videos">
+          {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster, already sized */}
+          <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
+          <span className="recent-preview-play" aria-hidden="true"><span className="play-glyph" /></span>
         </Link>
-      </div>
-      <div className="video-grid">
-        {videos.map((video) => (
-          <VideoCard
-            key={video.id}
-            id={video.id}
-            title={video.title}
-            meta={`${timeAgo(video.published)} · ${formatViews(video.views)}`}
-          />
-        ))}
+        <div className="recent-preview-copy">
+          <p className="eyebrow">Straight from the channel</p>
+          <h2 id="recent-preview-heading">What we&rsquo;ve been up to lately</h2>
+          <p>Follow along with our newest family adventures, park visits and travel discoveries.</p>
+          <p className="recent-preview-meta">Recently posted: <strong>{video.title}</strong></p>
+          <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   );
