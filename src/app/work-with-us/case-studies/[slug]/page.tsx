@@ -36,9 +36,11 @@ export default async function CasePage({params}:Props){
   if(entry.campaignPhoto && entry.campaignPhoto.src.startsWith("/images/") && !entry.campaignPhoto.src.includes("-video.") && !gallery.some(photo=>photo.src===entry.campaignPhoto?.src))gallery.unshift({...entry.campaignPhoto,caption:"Original campaign photograph."});
   const verticalLeadIds=new Set(["KnBic1Y5hOU","s2GRQYkX_Y","MeX4Pw7r8Ko","LDijDCZ9eP0","IBP_AzS4wr4","DFJJbdIYwPo","Ov4VXNYanvk","Zh4Kw0BP2jc"]);
   const leadVertical=lead && verticalLeadIds.has(lead.id);
+  const backdrop=slug==="edison-ford"?"/images/portfolio/edison-estate.webp":entry.campaignPhoto?.src.startsWith("/images/")&&!entry.campaignPhoto.src.includes("-video.")?entry.campaignPhoto.src:undefined;
+  const heroBackground=backdrop?`linear-gradient(90deg,rgba(13,47,69,.95),rgba(13,47,69,.79) 65%,rgba(13,47,69,.65)),url("${backdrop}") center / cover`:"linear-gradient(135deg,#0d2f45,#236483)";
 
   return <>
-    <header className="brand-hero"><div className="section-wrap brand-hero-inner case-hero-inner">
+    <header className="brand-hero" style={{background:heroBackground}}><div className="section-wrap brand-hero-inner case-hero-inner">
       <div><Breadcrumbs trail={[{label:"Work With Us",href:"/work-with-us"},{label:partner.name}]} />
         <p className="hero-eyebrow">{entry.type} · {partner.place}</p>
         <h1 className="sticker sticker-md">{partner.name}</h1><p className="brand-lead">{entry.summary}</p>
