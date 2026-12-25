@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { PlaylistGallery } from "@/components/playlist-gallery";
+import { getParkPlaylistEntries } from "@/lib/youtube";
 import { PriceButton } from "@/components/price-button";
 import { priceForOffer } from "@/lib/ticket-prices";
 import { getParkGuide, parkGuides } from "@/lib/park-guides";
@@ -25,6 +27,7 @@ export default async function ParkGuidePage({params}:Props) {
   const {slug}=await params;
   const park=getParkGuide(slug);
   if(!park) notFound();
+  const playlistVideos=park.playlist ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const relatedVideos=related.filter(p=>p.featured).slice(0,3);
   return (
@@ -63,8 +66,7 @@ export default async function ParkGuidePage({params}:Props) {
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
-          <iframe className={styles.playlist} title={park.playlist.title} loading="lazy" src={"https://www.youtube-nocookie.com/embed/videoseries?list="+park.playlist.id} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-          <a className="text-link" href={"https://www.youtube.com/playlist?list="+park.playlist.id} target="_blank" rel="noopener noreferrer">Watch the playlist on YouTube</a>
+          <PlaylistGallery videos={playlistVideos} playlistId={park.playlist.id} />
         </> : <>{relatedVideos.length ? <div className="video-grid">{relatedVideos.map(p=>p.featured ? <VideoCard key={p.slug} id={p.featured.id} title={p.featured.title}/> : null)}</div>:null}<p><a className="text-link" href="https://www.youtube.com/@AikenAdventures" target="_blank" rel="noopener noreferrer">Explore our channel</a></p></>}
       </section>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
