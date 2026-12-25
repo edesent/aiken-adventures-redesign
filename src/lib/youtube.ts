@@ -112,3 +112,26 @@ export function formatViews(views: number) {
   if (views >= 1_000) return `${(views / 1_000).toFixed(views >= 10_000 ? 0 : 1).replace(/\.0$/, "")}K views`;
   return `${views} views`;
 }
+
+// Public playlist feed includes only recent additions; merge it with the verified
+// full playlist snapshot so older videos remain available even if YouTube is slow.
+export async function getParkPlaylistEntries(playlistId: string) {
+  const { parkPlaylistSnapshot } = await import("@/lib/park-playlists");
+  const prior = parkPlaylistSnapshot[playlistId] ?? [];
+  try {
+    const response = await fetch(`${FEED}?playlist_id=${encodeURIComponent(playlistId)}`, {next:{revalidate:HOUR}});
+    if (!response.ok) return prior;
+    const xml = await response.text();
+    const recent = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([,entry])=>({
+      id: tag(entry,"yt:videoId"),
+      title: tag(entry,"title"),
+      creator: tag(tag(entry,"author"),"name"),
+    })).filter(v=>v.id && v.title && v.creator);
+    const oldIds = new Set(prior.map(v=>v.id));
+    const newEntries = recent.filter(v=>!oldIds.has(v.id));
+    const latestById = new Map(recent.map(v=>[v.id,v]));
+    return [...newEntries, ...prior.map(v=>latestById.get(v.id) ?? v)];
+  } catch {
+    return prior;
+  }
+}
