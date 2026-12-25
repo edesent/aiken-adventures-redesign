@@ -70,5 +70,23 @@
     "description": "A look back at this distinctive hosted camper stay: pink exterior, woodland setting, floral interiors, and genuine family moments. This is historical work, not an available rental listing.",
     "label": "Hospitality cinematography",
     "date": "September 2023"
+  },
+  "floridas-historic-coast": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/O5aOXNKAYDm9o8vH1m6pFmmdvlHgEUOy/floridas-historic-coast-web-NtHDVUh7EbgAbrVyI5E4bsPsmCGCl2.mp4",
+    "poster": "/images/portfolio/floridas-historic-coast-reel-poster.jpg",
+    "title": "Florida’s Historic Coast",
+    "duration": "32 seconds",
+    "description": "St. Augustine’s streets, Castillo de San Marcos, trolley, Fountain of Youth and The Local’s distinctive pink motel, from the May 2023 hosted visit.",
+    "label": "Destination cinematography",
+    "date": "May 2023"
+  },
+  "dvc-reservations": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/7HjJeRyQAh4ugHD63sWIfj6pcTo_wbuQ/dvc-reservations-showreel-C53LR7NNMzcqlBFfTFy898NbHDpw9J.mp4",
+    "poster": "/images/portfolio/dvc-reservations-reel-poster.jpg",
+    "title": "Disney Resort Stays",
+    "duration": "34 seconds",
+    "description": "A showcase of original hospitality filmmaking at Riviera Resort, Kidani Village and BoardWalk Inn from documented 2022–2023 partnerships.",
+    "label": "Resort cinematography",
+    "date": "2022–2023"
   }
 }
