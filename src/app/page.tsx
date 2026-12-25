@@ -321,6 +321,7 @@ function WorkWithUs() {
             {[
               {name:"Busch Gardens Tampa Bay", slug:"busch-gardens"},
               {name:"United Parks & Resorts · SeaWorld Orlando", slug:"united-parks-seaworld"},
+              {name:"Shibumi Shade", slug:"shibumi-shade"},
               {name:"Daytona Beach Area CVB", slug:"daytona-beach"},
               {name:"Florida’s Historic Coast", slug:"floridas-historic-coast"},
               {name:"Edison & Ford Winter Estates", slug:"edison-ford"},
