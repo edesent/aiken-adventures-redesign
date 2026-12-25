@@ -25,12 +25,34 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
   "colonial-experience": [{src:"/images/case-study-colonial-family.jpg",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
 };
 
-export const caseStudies = (records as CaseRecord[]).map(record => ({
-  ...record,
-  partner: record.index === -1 ? hosted : partnerData.partners[record.index],
-  campaignPhoto: campaignPhotos[record.slug] || null,
-  campaignGallery: campaignGalleries[record.slug] || [],
-}));
+// Public video lifetime view counts observed in the owner's YouTube Studio.
+export const campaignViewsAsOf = "December 25, 2026";
+export const campaignVideoViews: Record<string,number> = {
+  "U168ruPumuU": 329732,
+  "x5pKjStfTjE": 7192,
+  "K9jBHS-TbxI": 3526,
+  "90sNTsOuTYk": 1527,
+  "kpp6XVNSr-s": 741,
+  "9eMJevyqnDo": 3625,
+  "qp6sqclVhJc": 1201,
+  "qLzfJ69i-Iw": 149012,
+  "tV1dRojQC5U": 1885,
+  "2S-rdu0yHQo": 1250,
+  "P6776IU8lr8": 1056,
+  "3MhuLulB54c": 814,
+};
+export const caseStudies = (records as CaseRecord[]).map(record => {
+  const partner = record.index === -1 ? hosted : partnerData.partners[record.index];
+  const measured = partner.videos.filter(video => Object.hasOwn(campaignVideoViews,video.id));
+  return {
+    ...record,
+    partner,
+    campaignPhoto: campaignPhotos[record.slug] || null,
+    campaignGallery: campaignGalleries[record.slug] || [],
+    featuredViewCount: measured.length,
+    featuredViews: measured.reduce((total,video)=>total+campaignVideoViews[video.id],0),
+  };
+});
 
 export const getCaseStudy = (slug: string) => caseStudies.find(record=>record.slug===slug);
 
