@@ -352,6 +352,49 @@
           "https://www.daytonabeach.com/blog/post/plan-to-visit-these-national-historic-landmarks-and-places-on-your-next-vacation-to-daytona-beach/"
         ],
         "notes": "Corrected race experience type and stale rates, city/boardwalk access, seasonal Daytona Lagoon, paid beach driving rules, inaccurate MOAS statistics and museum expansion closure, false Bethune home first-house claim. Preserved related 2023 partner content with explicit sponsorship context, four old video embeds, 23 original photos, RVshare banner. Full 2021 top-five transcript incorporated."
+      },
+      {
+        "slug": "best-resorts-in-daytona-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.hilton.com/en/hotels/dabdbgv-hilton-vacation-club-daytona-beach-regency/",
+          "https://www.shoresresort.com/our-resort/amenities/",
+          "https://daytonagrande.com/amenities/",
+          "https://www.hilton.com/en/hotels/dabdhhf-hilton-daytona-beach-oceanfront-resort/resort/",
+          "https://www.sandsbeachclubmb.com/contact"
+        ],
+        "notes": "Removed wrong-state Sands Beach Club and unsupported Hidden Treasure RV location; corrected Regency and Shores amenities, added verified Daytona Grande and Hilton. Removed expired Groupon claims; retained relevant RVshare option."
+      },
+      {
+        "slug": "best-family-friendly-resorts-in-daytona-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.hilton.com/en/hotels/dabdhhf-hilton-daytona-beach-oceanfront-resort/resort/",
+          "https://www.hyatt.com/hyatt-place/en-US/dabzd-hyatt-place-daytona-beach-oceanfront/faqs",
+          "https://www.marriott.com/en-us/hotels/dabdb-residence-inn-daytona-beach-oceanfront/overview/",
+          "https://www.daytonabahamahouse.com/amenities",
+          "https://www.hilton.com/en/hotels/dabdbgv-hilton-vacation-club-daytona-beach-regency/"
+        ],
+        "notes": "Removed duplicate Hilton and unsupported lazy rivers, indoor pools, kitchens and activity claims; replaced unverified condo/renovation listings with verified Regency; corrected meal and parking information, removed stale Entertainment and Groupon promotion."
+      },
+      {
+        "slug": "when-is-the-best-season-to-visit-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.nhc.noaa.gov/climo/",
+          "https://www.weather.gov/tbw/rainyseason",
+          "https://www.weather.gov/mlb/enso_florida_climate_forecast"
+        ],
+        "notes": "Corrected August hurricane season error, clarified regional temperature and seasonal crowd variation, water park operations and storm planning. All four original photos and relevant RVshare banner retained."
+      },
+      {
+        "slug": "eight-things-to-look-for-when-booking-a-hotel",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://consumer.ftc.gov/consumer-alerts/2025/05/what-rule-unfair-or-deceptive-fees-means-you",
+          "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions"
+        ],
+        "notes": "Preserved original eight-point structure and advice, added current mandatory fee disclosure and cancellation/room safety guidance; retired expired Groupon promo and retained disclosed RVshare alternative."
       }
     ],
     "pending": "81 of 103 original posts remain to be fact-checked; category-only edits do not count."
