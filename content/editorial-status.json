@@ -490,7 +490,7 @@
           "https://disneyworld.disney.go.com/special-offers/",
           "https://dvcreservations.com/"
         ],
-        "notes": "Corrected fabricated fixed Acorns return and risk-free-savings implication, removed unverified financial referral and expired bonus, corrected mislabeled Upstart/actual Upside and preserved exact referral code with conditional terms, removed canceled Chase offer and obsolete Entertainment creative; preserved hosted partner and RVshare, current park pricing and original video embed. The original budget video transcript has not yet been incorporated."
+        "notes": "Corrected fabricated fixed Acorns return and risk-free-savings implication, removed unverified financial referral and expired bonus, corrected mislabeled Upstart/actual Upside and preserved exact referral code with conditional terms, removed canceled Chase offer and obsolete Entertainment creative; preserved hosted partner and RVshare, current park pricing and original video embed. Merged the complete original budget video English transcript, preserving the historical pumpkin patch family outing, genuine rewards experience and past $500/week lodging target, without repeating expired rewards or guaranteed savings."
       },
       {
         "slug": "how-we-afford-to-travel-as-content-creators",
@@ -504,9 +504,46 @@
           "https://support.google.com/adsense/answer/6242051/"
         ],
         "notes": "Corrected YPP eligibility and approval conditions, ad revenue not guaranteed per page view, personal vs deductible business travel, outdated claim no tourism clients and current case portfolio; removed Chase referral and expired or unverified unrelated affiliate links, no private revenue or account details exposed."
+      },
+      {
+        "slug": "a-brief-history-of-disney-world",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected EPCOT opening (1982), Disneyland 2005 vs WDW 2021 anniversaries, resort origin, omitted unverified attendance and accommodation counts; updated history through 2026 and retained original RVshare.",
+        "sources": [
+          "https://d23.com/a-to-z/walt-disney-world-resort/",
+          "https://d23.com/disney-history/",
+          "https://d23.com/a-to-z/epcot/",
+          "https://d23.com/a-to-z/river-country/",
+          "https://d23.com/a-to-z/animal-kingdom-disneys/",
+          "https://disneyparksblog.com/wdw/celebrating-walt-disney-world-at-55/"
+        ]
+      },
+      {
+        "slug": "deciding-on-a-disney-world-resort",
+        "reviewed": "2026-12-25",
+        "notes": "Corrected room and category classifications, Saratoga Springs location, hotel transport, amenities and current resort benefits; added DVC cabins/Island Tower, current 8-guest campsite limit and Bourbon Steak, preserved six historical photos and RVshare; replaced unverified old Undercover Tourist banner with maintained Disney pricing guide.",
+        "sources": [
+          "https://disneyworld.disney.go.com/resorts/",
+          "https://disneyworld.disney.go.com/faq/resorts/resort-hotel-list/",
+          "https://disneyworld.disney.go.com/resort-hotels-benefits/",
+          "https://disneyworld.disney.go.com/guest-services/early-entry/",
+          "https://disneyworld.disney.go.com/resorts/campsites-at-fort-wilderness-resort/",
+          "https://swandolphin.com/transportation/",
+          "https://swandolphin.com/dining/bourbonsteak/"
+        ]
+      },
+      {
+        "slug": "what-was-cypress-gardens-like",
+        "reviewed": "2026-12-25",
+        "notes": "Preserved original 2008 personal opinion and all 18 archive photos; confirmed 1936 foundation, historical botanical garden preserved within LEGOLAND, date opened Oct 15 2011; replaced old Groupon pitch with updated park pricing guide.",
+        "sources": [
+          "https://www.legoland.com/florida/blog/cypress-gardens-botanical-gardens/",
+          "https://www.legoland.com/florida/things-to-do/theme-park/rides-attractions/botanical-gardens/",
+          "https://florida-support.legoland.com/hc/en-us/articles/29195414941213-When-did-LEGOLAND-Florida-Resort-open-and-where-is-it-located"
+        ]
       }
     ],
-    "pending": "70 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "67 of 103 original posts remain to be fact-checked."
   },
   "videoPosts": [
     {
@@ -643,6 +680,22 @@
       "slug": "genius-tips-for-taking-toddlers-to-disney-world",
       "status": "published",
       "source": "Complete English transcript (14:39 original AikenAdventures video) exported December 25, 2026. Actual stroller transportation lessons, marker, Kingdom Strollers affiliate, child ride suitability, MouseWatcher, playground countdown, meal/rest buffers, bathroom queue and gentle attractions. Verified current Disney reservation and stroller rules, official AAP safe sleep, CDC heat and FDA sun guidance; no car-seat or stroller infant nap recommendation."
+    },
+    {
+      "videoId": "6AgVWStYXgw",
+      "slug": "how-to-actually-afford-your-next-florida-vacation",
+      "status": "merged",
+      "source": "Complete original AikenAdventures English auto-generated transcript exported and reviewed Dec 25 2026 (7:43). Original historical personal savings, recurring card expenses, lodging target, pass comparisons, Undercover Tourist honeymoon experience, referral and sponsored-history information distinguished from updated financial caution and current offer terms.",
+      "sources": [
+        "https://www.acorns.com/save-invest/",
+        "https://www.acorns.com/pricing/",
+        "https://www.acorns.com/important-disclosures/",
+        "https://www.upside.com/how-upside-works",
+        "https://support.upside.com/hc/en-us/articles/115004598227-How-does-Upside-s-referral-program-work",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+        "https://disneyworld.disney.go.com/special-offers/",
+        "https://dvcreservations.com/"
+      ]
     }
   ],
   "unavailableCaptions": [],
