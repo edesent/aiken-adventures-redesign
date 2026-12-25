@@ -17,6 +17,7 @@ const hosted: Partner = {
 };
 
 const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
+  "cayman-islands-turtle-centre": {src:"/images/case-study-cayman-hero.jpg",alt:"Vivian enjoying the Cayman Turtle Centre encounter in the original May 2025 campaign photograph",width:1400,height:1050},
   "jacksonville-pink-glamper": {src:"/images/case-study-glamper-exterior-bright.jpg",alt:"Alaina outside the pink Jacksonville glamper, color-enhanced from the original September 2023 campaign photograph",width:1400,height:1050},
   "panama-city-beach": {src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original AikenAdventures miniature-golf campaign video artwork from the March 2025 Visit Panama City Beach partnership",width:480,height:360},
   "dvc-reservations": {src:"/images/case-study-dvc-castle.jpg",alt:"Cinderella Castle photographed for the original DVCReservations campaign report",width:1400,height:1050},
@@ -26,6 +27,15 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "margaritaville-ocho-rios": [
+    {src:"/images/case-study-marg-menu.jpg",alt:"Alaina reading the menu at the beachfront visit",caption:"Original photography from the April 30, 2025 dining experience.",width:900,height:1200},
+    {src:"/images/case-study-marg-beach.jpg",alt:"Vivian at the beach in Ocho Rios",caption:"A family beach experience during the cruise port day.",width:900,height:1200},
+    {src:"/images/case-study-marg-couple.jpg",alt:"Anthony and Alaina together by the Caribbean sea",caption:"A memory from the original Ocho Rios campaign day.",width:900,height:1200},
+  ],
+  "cayman-islands-turtle-centre": [
+    {src:"/images/case-study-cayman-kids.jpg",alt:"Vivian and Pierce watching turtles at Cayman Turtle Centre",caption:"Seeing sea turtles up close during the May 1, 2025 visit.",width:900,height:1200},
+    {src:"/images/case-study-cayman-turtles.jpg",alt:"Sea turtles photographed at Cayman Turtle Centre",caption:"Original wildlife photography from the family’s Cayman Turtle Centre visit.",width:900,height:1200},
+  ],
   "jacksonville-pink-glamper": [
     {src:"/images/case-study-glamper-interior.jpg",alt:"Alaina relaxing on the pink glamper’s sofa",caption:"The bright, thoughtfully styled camper interior.",width:900,height:1200},
     {src:"/images/case-study-glamper-patio.jpg",alt:"The Aiken family enjoying the outdoor seating by the glamper",caption:"Outdoor living and family time during the original hosted stay.",width:900,height:1200},
@@ -48,6 +58,8 @@ export const campaignVideoViews: Record<string,number> = {
   "6p9usys1k54": 287,
   "NzCRmfhvgQs": 662,
   "Hi9JTT45huU": 5601,
+  "KQq_b586r6Q": 972,
+  "QLkHczasAng": 558,
   "Vb9ha1wJRd4": 857,
   "qWz3f_5z3D4": 11717,
   "_lWPEwt2Rc4": 1878,
