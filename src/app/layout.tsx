@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  other: { "google-adsense-account": "ca-pub-4509113601963586" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
