@@ -3423,3 +3423,30 @@ p {
 img[src="/images/case-study-dvc-castle.jpg"] {
   filter: contrast(0.92) brightness(1.15) saturate(1.24);
 }
+
+/* Visual-first brand campaign case studies */
+.case-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-block: clamp(32px, 5vw, 66px);
+  gap: clamp(22px, 4vw, 54px);
+}
+.case-feature-video {
+  min-width: 0;
+  scroll-margin-top: 112px;
+}
+.case-feature-video .vcard-feature { color: var(--blue-dark); }
+.case-feature-video .case-video-link {
+  display: inline-block;
+  margin: 12px 0 0;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.case-feature-vertical .vcard-feature { max-width: 340px; margin-inline: auto; }
+.case-feature-vertical .vcard-frame { aspect-ratio: 9 / 16; background: var(--blue-dark); }
+.case-feature-vertical .vcard-frame img { object-fit: contain; }
+.case-feature-vertical > .hero-eyebrow, .case-feature-vertical > .case-video-link { display: block; text-align: center; }
+.section-wrap.case-section { padding-block: clamp(26px, 4vw, 54px); }
+.case-section .card-grid figure figcaption { margin-top: 8px; }
+@media (max-width: 980px) { .case-hero-inner { grid-template-columns: minmax(0,1fr); } .case-feature-video { width: 100%; } }
+@media (max-width: 640px) { .case-feature-vertical .vcard-feature { max-width: min(290px,100%); } }
