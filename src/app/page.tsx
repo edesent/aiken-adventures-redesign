@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FloridaMap } from "@/components/florida-map";
-import { PostCard } from "@/components/post-card";
 import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
 import { getCategory, getPost, posts, site, type Post } from "@/lib/content";
@@ -25,7 +24,6 @@ export default async function Home() {
       <TripTypes />
       <Family />
       <WorkWithUs />
-      <WrittenGuides />
     </>
   );
 }
@@ -281,27 +279,6 @@ function Family() {
             </a>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function WrittenGuides() {
-  return (
-    <section className="section-wrap">
-      <div className="section-heading split">
-        <div>
-          <p className="eyebrow">From the blog</p>
-          <h2>Guides to read on the drive down</h2>
-        </div>
-        <Link className="text-link" href="/blog">
-          All {posts.length} guides
-        </Link>
-      </div>
-      <div className="card-grid">
-        {posts.slice(0, 6).map((post) => (
-          <PostCard key={post.slug} post={post} />
-        ))}
       </div>
     </section>
   );
