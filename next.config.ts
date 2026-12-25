@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/", has: [{ type: "query", key: "park", value: "peppa-pig" }], destination: "/parks/peppa-pig", permanent: true },
+      { source: "/", has: [{ type: "query", key: "park", value: "disney-world" }], destination: "/parks/disney-world", permanent: true },
       /* The first build served every post at a second URL; keep those out of
          circulation rather than letting them 404. */
       { source: "/posts/:slug", destination: "/:slug", permanent: true },
