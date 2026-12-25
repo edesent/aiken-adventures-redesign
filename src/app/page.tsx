@@ -249,6 +249,7 @@ function Shows({ shows }: { shows: Show[] }) {
                   <img key={video.id} src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
                 ))}
               </span>
+              <small className="show-content-kind">▶ Video series</small>
               <h3>{show.title}</h3>
               <p>{show.blurb}</p>
             </Link>
