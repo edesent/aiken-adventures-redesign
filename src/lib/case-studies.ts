@@ -55,6 +55,12 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
 // Public video lifetime view counts observed in the owner's YouTube Studio.
 export const campaignViewsAsOf = "December 25, 2026";
 export const campaignVideoViews: Record<string,number> = {
+  "Zh4Kw0BP2jc": 408,
+  "Ov4VXNYanvk": 242,
+  "ZJuGczbSYB0": 490,
+  "yM6DMra2fXg": 6070,
+  "qdjkVva6cb0": 191,
+  "e4Qqc1TIVS4": 349,
   "DFJJbdIYwPo": 1407,
   "IBP_AzS4wr4": 1909,
   "7Mu7et18TFk": 429,
