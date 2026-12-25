@@ -50,6 +50,14 @@
         {
           "id": "x05-FMn_-4w",
           "title": "Daytona Aquarium"
+        },
+        {
+          "id": "QGuI5D6Uq_U",
+          "title": "MUST DO this when visiting Daytona"
+        },
+        {
+          "id": "6p9usys1k54",
+          "title": "VISIT HERE when in Daytona"
         }
       ],
       "quote": "It was a great experience working with Aiken Adventures and the Aiken family on their visit to the Daytona Beach area. We appreciate the engaging content that was produced and enjoyed great communication throughout their visit. Thank you for visiting Daytona Beach.",
@@ -63,6 +71,10 @@
         {
           "id": "90sNTsOuTYk",
           "title": "Edison - Ford Winter Estates"
+        },
+        {
+          "id": "bdW1yZgGjbw",
+          "title": "Fort Myers, Florida | Best Things to Eat, See, and Do"
         }
       ],
       "quote": "It was a pleasure working with the Aiken family! Communication was easy and concise beforehand, and the tour of the Edison & Ford Estates went smoothly. They knew exactly what they wanted and were efficient and friendly throughout the way. Plus, the kids were adorable!",
@@ -75,6 +87,10 @@
         {
           "id": "kpp6XVNSr-s",
           "title": "Up Close Animal Encounters at Carson Springs Wildlife Conservation Foundation"
+        },
+        {
+          "id": "jJr3pQpEO68",
+          "title": "Best Things to Do in Gainesville, Florida"
         }
       ],
       "quote": "We had a wonderful experience filming with Aiken Adventures. They were very professional and respectful of the animals.",
@@ -91,6 +107,10 @@
         {
           "id": "qp6sqclVhJc",
           "title": "Riding and Ranking Every Roller Coaster at Busch Gardens Tampa Bay"
+        },
+        {
+          "id": "MAnbuHIQFKw",
+          "title": "Busch Gardens with a Toddler | Tampa Bay, Florida"
         }
       ],
       "caseStudyUrl": "https://www.canva.com/design/DAFfR_2o3FY/DxyoHz0XzLve0dWQIOEvFg/view"
@@ -173,6 +193,10 @@
         {
           "id": "qWz3f_5z3D4",
           "title": "Genius Tips to Make the Most of Animal Kingdom Lodge"
+        },
+        {
+          "id": "_lWPEwt2Rc4",
+          "title": "We Stayed at Disney World and Never Went to the Parks"
         }
       ]
     },
@@ -189,7 +213,16 @@
     {
       "name": "Visit Panama City Beach (Convention & Visitors Bureau)",
       "place": "Panama City Beach, Florida",
-      "videos": []
+      "videos": [
+        {
+          "id": "dC_RTE2Q15s",
+          "title": "Our Toddler Tried Mini Golf for the First Time"
+        },
+        {
+          "id": "uXwN9bhrAR0",
+          "title": "Is WonderWorks Good for Small Children?"
+        }
+      ]
     },
     {
       "name": "TOZO",
@@ -205,6 +238,90 @@
       "name": "Labebe",
       "place": "Lifestyle & family content",
       "videos": []
+    },
+    {
+      "name": "Margaritaville Ocho Rios",
+      "place": "Ocho Rios, Jamaica",
+      "videos": [
+        {
+          "id": "Hi9JTT45huU",
+          "title": "Ocho Rios, Jamaica 🇯🇲 What Can You Do in Just a Few Hours?"
+        }
+      ]
+    },
+    {
+      "name": "Clearwater Marine Aquarium",
+      "place": "Clearwater, Florida",
+      "videos": [
+        {
+          "id": "Vb9ha1wJRd4",
+          "title": "Inside the aquarium that inspired 'Dolphin Tale' Movie"
+        }
+      ]
+    },
+    {
+      "name": "KIWIFOTOS",
+      "place": "Florida",
+      "videos": [
+        {
+          "id": "Vb9ha1wJRd4",
+          "title": "Inside the aquarium that inspired 'Dolphin Tale' Movie"
+        }
+      ]
+    },
+    {
+      "name": "Rapids Waterpark",
+      "place": "Riviera Beach, Florida",
+      "videos": [
+        {
+          "id": "ei2bH1KD7bM",
+          "title": "South Florida’s Ultimate Waterpark Experience"
+        }
+      ]
+    },
+    {
+      "name": "Sample-McDougald House",
+      "place": "Pompano Beach, Florida",
+      "videos": [
+        {
+          "id": "NJdhqTPhhDg",
+          "title": "Best things to do in Pompano Beach, Florida"
+        }
+      ]
+    },
+    {
+      "name": "Kanapaha Botanical Gardens",
+      "place": "Gainesville, Florida",
+      "videos": [
+        {
+          "id": "jJr3pQpEO68",
+          "title": "Best Things to Do in Gainesville, Florida"
+        }
+      ]
+    },
+    {
+      "name": "IMAG History & Science Center",
+      "place": "Fort Myers, Florida",
+      "videos": [
+        {
+          "id": "FO7bFi9XsNU",
+          "title": "IMAG Fort Myers"
+        },
+        {
+          "id": "bdW1yZgGjbw",
+          "title": "Fort Myers, Florida | Best Things to Eat, See, and Do"
+        }
+      ]
+    },
+    {
+      "name": "This Magic Moment Travel Planners",
+      "place": "Disney vacation planning",
+      "videos": [
+        {
+          "id": "zCC5cnTvR4U",
+          "title": "Which Disney World Park Is Best for Your Family?"
+        }
+      ]
     }
   ]
 }
