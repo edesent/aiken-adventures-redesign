@@ -7,6 +7,46 @@ import { posts, site } from "@/lib/content";
 import { partnerData, photography, talent, viewerQuotes } from "@/lib/partners";
 import { caseStudies, audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
+import { ViewerTestimonials } from "@/components/viewer-testimonials";
+
+const recentViewerQuotes = [
+  {
+    "quote": "This is my go to channel for planning our vacations",
+    "by": "YouTube viewer · Universal’s Islands of Adventure with a Preschooler, Toddler, or Small Child"
+  },
+  {
+    "quote": "Great video to get us excited for our trip!",
+    "by": "YouTube viewer · SeaWorld Christmas 2026 · December 2026"
+  },
+  {
+    "quote": "That was really helpful! Thank you :)",
+    "by": "YouTube viewer · Genius Tips for Road Trips with Toddlers · December 2026"
+  },
+  {
+    "quote": "Thanks! Floridian here this channel is very helpful 🎉",
+    "by": "YouTube viewer · Genius Tips for Visiting SeaWorld Orlando, Florida · 2026"
+  },
+  {
+    "quote": "You both are awesome! Super helpful and not a long watch.",
+    "by": "YouTube viewer · Best Things to do with a Toddler at Animal Kingdom · 2026"
+  },
+  {
+    "quote": "Ive been planning my first disney trip with my soon to be 2 yr old with your videos . Tysm please keep uploading you have beautiful family",
+    "by": "YouTube viewer · What it's REALLY like to take your children to Disney World"
+  },
+  {
+    "quote": "Thank you for making this video, I now have some insight on planning a vacation with my family to Boca Raton.",
+    "by": "YouTube viewer · Boca Raton, Florida | Top 5 Best Things to Do"
+  },
+  {
+    "quote": "You guys are great! Not annoying - realistic recommendations soothing voices and great parenting tips",
+    "by": "YouTube viewer · Genius tips for taking toddlers to Disney World"
+  },
+  {
+    "quote": "You guys have been so helpful the past year as I’ve fallen down the Disney rabbit hole, but honestly, I don’t need help with Disney anymore so I’m excited to follow along with some of your other explorations.",
+    "by": "YouTube viewer · Here’s Why"
+  }
+];
 
 export const metadata: Metadata = {
   title: "Work With Us",
@@ -169,20 +209,14 @@ export default function WorkWithUsPage() {
         </div>
       </section>
 
-      {viewerQuotes.length ? (
+      {viewerQuotes.length || recentViewerQuotes.length ? (
         <section className="section-wrap">
           <div className="section-heading">
             <p className="eyebrow">The audience</p>
             <h2>What viewers are saying</h2>
           </div>
-          <div className="viewer-quotes">
-            {viewerQuotes.map((entry) => (
-              <figure key={entry.quote.slice(0, 40)}>
-                <blockquote>{entry.quote}</blockquote>
-                {entry.by ? <figcaption>{entry.by}</figcaption> : null}
-              </figure>
-            ))}
-          </div>
+          <p>Real comments from families using our videos to plan trips and make memories. Swipe to explore their feedback.</p>
+          <ViewerTestimonials quotes={[...recentViewerQuotes, ...viewerQuotes.filter(entry => !recentViewerQuotes.some(recent => recent.quote === entry.quote))]} />
         </section>
       ) : null}
 
