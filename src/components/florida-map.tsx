@@ -127,7 +127,7 @@ export function FloridaMap({ places, initial = "Orlando" }: FloridaMapProps) {
               onClick={() => setActiveName(place.name)}
             >
               {place.name}
-              {place.guides.length > 1 ? <span>{place.guides.length}</span> : null}
+              <span>{place.guides.length}</span>
             </button>
           </li>
         ))}
