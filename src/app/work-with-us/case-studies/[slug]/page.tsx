@@ -28,7 +28,7 @@ export default async function CasePage({params}:Props){
     "dvc-reservations":"/images/case-study-dvc-report.jpg",
     "daytona-beach":"/images/portfolio/report-daytona.webp",
     "floridas-historic-coast":"/images/portfolio/report-historic-coast.webp",
-    "colonial-experience":"/images/portfolio/report-colonial-vibrant.webp",
+    "colonial-experience":"/images/portfolio/report-colonial-corrected.webp",
   };
   const reportCover=partner.caseStudyUrl?reportCovers[slug]:undefined;
   type SocialPost=(typeof entry.socialPosts)[number];
