@@ -1,0 +1,37 @@
+// Authentic frames and photographs from the original 2024 campaigns.
+const covers = {
+  tozo: {
+    title: "TOZO",
+    subtitle: "Everyday audio · Product campaign",
+    main: { src: "/images/campaign-tozo-demo.jpg", alt: "Anthony demonstrating the TOZO earbuds in the original campaign footage", position: "50% 40%" },
+    detail: { src: "/images/campaign-tozo-product.jpg", alt: "TOZO earbuds and charging case in the original product demonstration", position: "50% 52%" },
+  },
+  "b-duck": {
+    title: "b.Duck",
+    subtitle: "Family lifestyle · Children's accessories",
+    main: { src: "/images/campaign-duck-family.jpg", alt: "Vivian and Pierce modeling the yellow b.Duck backpacks in the November 2024 photo shoot", position: "50% 42%" },
+    detail: { src: "/images/campaign-duck-product.jpg", alt: "The original yellow b.Duck product packaging", position: "50% 45%" },
+  },
+  labebe: {
+    title: "Labebe",
+    subtitle: "Family lifestyle · Children's toys",
+    main: { src: "/images/campaign-labebe-family.jpg", alt: "Pierce enjoying the Labebe rocking alpaca in the November 2024 campaign", position: "50% 43%" },
+    detail: { src: "/images/campaign-labebe-product.jpg", alt: "A second original campaign photo featuring the rocking alpaca", position: "50% 53%" },
+  },
+};
+type CampaignSlug = keyof typeof covers;
+export function hasCampaignCollage(slug: string): slug is CampaignSlug {
+  return Object.prototype.hasOwnProperty.call(covers, slug);
+}
+export function CampaignCover({ slug }: { slug: CampaignSlug }) {
+  const shot = covers[slug];
+  return <div aria-label={shot.title + " original campaign imagery"} style={{ width: "100%", aspectRatio: "16 / 9", background: "#153f55", position: "relative", display: "grid", gridTemplateColumns: "56% 44%", isolation: "isolate", overflow: "hidden", borderRadius: 14 }}>
+    {[shot.main, shot.detail].map((photo, i) => <div key={photo.src} style={{position:"relative", overflow:"hidden", borderLeft: i ? "4px solid #f48163" : undefined}}>
+      <img src={photo.src} alt={photo.alt} loading="lazy" style={{width:"100%",height:"100%",position:"absolute",inset:0,objectFit:"cover",objectPosition:photo.position}}/>
+    </div>)}
+    <div style={{position:"absolute",inset:"auto 0 0",padding:"clamp(10px, 2vw, 18px)",color:"#fff",background:"linear-gradient(transparent,rgba(10,40,53,.96))",textShadow:"0 1px 4px #133143",pointerEvents:"none"}}>
+      <div style={{fontSize:"clamp(1.3rem, 3vw, 2.25rem)",fontWeight:800,lineHeight:1.08}}>{shot.title}</div>
+      <div style={{fontSize:"clamp(.65rem, 1.2vw, .85rem)",fontWeight:600,marginTop:3}}>{shot.subtitle}</div>
+    </div>
+  </div>;
+}
