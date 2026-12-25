@@ -51,7 +51,7 @@ export default function WorkWithUsPage() {
             <p style={{ marginTop: 18, color: "inherit" }}>Business inquiries: <a href="mailto:anthony@aikenadventures.com" style={{ textDecoration: "underline", overflowWrap: "anywhere" }}>anthony@aikenadventures.com</a></p>
           </div>
           <div className="brand-photo">
-            <Image src={site.about.image} alt="Anthony and Alaina Aiken with their two children" width={900} height={900} sizes="(max-width: 900px) 70vw, 380px" priority />
+            <Image src="/images/media-kit-family-portrait.jpg" alt="Anthony and Alaina Aiken with their children, Vivian and Pierce" width={1500} height={1000} sizes="(max-width: 900px) 70vw, 380px" priority />
           </div>
         </div>
       </header>
