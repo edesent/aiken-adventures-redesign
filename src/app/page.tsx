@@ -154,7 +154,7 @@ function TripTypes() {
             </div></article> : null;
           })}
         </div>
-        <div className="center-row"><Link className="text-link" href="/blog">Browse every article</Link></div>
+        <div className="center-row"><Link className="text-link" href="/blog">Browse all article categories</Link></div>
       </div>
     </section>
   );
