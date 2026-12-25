@@ -88,5 +88,23 @@
     "description": "A showcase of original hospitality filmmaking at Riviera Resort, Kidani Village and BoardWalk Inn from documented 2022–2023 partnerships.",
     "label": "Resort cinematography",
     "date": "2022–2023"
+  },
+  "kanapaha-botanical-gardens": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/XzQfC6AtU5M9SlEk5S_HBWwXwh9d98Ah/kanapaha-botanical-gardens-reel-qjW4iED0Ws8fZbiYSBtg6BDk3ywvVc.mp4",
+    "poster": "/images/portfolio/kanapaha-botanical-gardens-reel-poster.jpg",
+    "title": "Kanapaha Botanical Gardens",
+    "duration": "34 seconds",
+    "description": "Original footage from our hosted visit: bamboo, tropical pathways, colorful botanical details, gazebo, lily pads and ornamental pond.",
+    "label": "Botanical garden cinematography",
+    "date": "August 2022"
+  },
+  "rapids-waterpark": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/Ub9Z81q8IFPGTUnEAXvj_UO7545uCMk_/rapids-waterpark-PevROZ7ZKoV2JCTT4kziC8JRzFRgNu.mp4",
+    "poster": "/images/portfolio/rapids-waterpark-reel-poster.jpg",
+    "title": "Rapids Waterpark Mega Mayhem Launch",
+    "duration": "34 seconds",
+    "description": "Original launch-day footage of the Mega Mayhem dueling water coaster, moving rafts and splashdown, with authentic family waterpark moments.",
+    "label": "Waterpark cinematography",
+    "date": "April 2024"
   }
 }
