@@ -5,7 +5,7 @@ import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
 import { partnerData, photography, talent, viewerQuotes } from "@/lib/partners";
-import { caseStudies, audienceSnapshot } from "@/lib/case-studies";
+import { caseStudies, audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
   title: "Work With Us",
