@@ -5,6 +5,14 @@ import type { caseStudies } from "@/lib/case-studies";
 
 type Case = (typeof caseStudies)[number];
 
+// Choose destination-establishing photographs for the photography service; the case study covers remain independent.
+const photographyHighlights: Record<string,{src:string;alt:string;width:number;height:number;isVideoStill:boolean;note?:string}> = {
+  "floridas-historic-coast": {src:"/images/portfolio/staug-2023-flagler-college.jpg",alt:"Historic Flagler College architecture and landscaped courtyard in St. Augustine",width:1200,height:900,isVideoStill:false},
+  "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-editorial.jpg",alt:"SkyWheel Panama City Beach framed by blue skies and sweeping clouds during the March 10, 2025 campaign",width:1600,height:1200,isVideoStill:false},
+  "peppa-pig-legoland": {src:"/images/portfolio/peppa-park-establishing.jpg",alt:"Colorful Peppa Pig Theme Park rides against a blue sky during the original March 11, 2022 campaign visit",width:1600,height:1600,isVideoStill:false},
+  "weeki-wachee": {src:"/images/portfolio/weeki-springs-editorial.jpg",alt:"Weeki Wachee Springs and water park framed by lush Florida greenery during the March 25, 2024 visit",width:1600,height:1200,isVideoStill:false},
+};
+
 function selectPhoto(entry:Case){
   const gallery=entry.campaignGallery.filter(p=>p.src.startsWith("/images/")&&!/report cover|thumbnail|artwork/i.test(p.caption));
   if(entry.slug==="daytona-beach"){
@@ -40,7 +48,7 @@ export function CampaignPortfolio({mode}:{mode:"video"|"photography"}){
       <div className="video-grid">{group.entries.map(entry=>{
         const href="/work-with-us/case-studies/"+entry.slug;
         const reel=video?caseCinematographyReels[entry.slug]:undefined;
-        const photo=selectPhoto(entry);
+        const photo=(!video&&photographyHighlights[entry.slug])||selectPhoto(entry);
         const title=video&&entry.slug==="dvc-rental-store"?"Hospitality Cinematography—Animal Kingdom Lodge":entry.partner.name;
         return <article key={entry.slug} className="vcard" style={{display:"flex",flexDirection:"column"}}>
           {reel?<div aria-label={entry.partner.name+" original campaign reel"} style={{background:"#0d2f45"}}><CinematographyReel reel={reel} caption={false}/></div>:photo?<Link href={href} style={{display:"block",background:"#e7f2f6"}} aria-label={"View "+entry.partner.name+" case study"}><img src={photo.src} alt={photo.alt} width={photo.width??1200} height={photo.height??900} loading="lazy" style={{display:"block",width:"100%",height:"auto",aspectRatio:video?"16/9":"4/3",objectFit:"contain"}}/></Link>:null}
