@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
@@ -14,7 +14,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   return { title: entry.partner.name + " | Partnership Case Study", description: entry.summary, alternates:{canonical:"/work-with-us/case-studies/"+slug} };
 }
 export default async function CasePage({params}:Props){
-  const {slug}=await params; const entry=getCaseStudy(slug); if(!entry)notFound();
+  const {slug}=await params; if(slug==="dvc-resale-market")permanentRedirect("/work-with-us/case-studies/dvc-rental-store"); const entry=getCaseStudy(slug); if(!entry)notFound();
   const {partner}=entry;
   return <>
     <header className="brand-hero"><div className="section-wrap brand-hero-inner">
