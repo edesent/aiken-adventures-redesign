@@ -138,6 +138,14 @@ function withTitleFix<T extends { title: string }>(entry: T): T {
   return TITLE_FIXES[entry.title] ? { ...entry, title: TITLE_FIXES[entry.title] } : entry;
 }
 
+// Refresh only exact reviewed legacy affiliate URLs. Preserve original WordPress
+// records, link destinations, and approved creative identity.
+function refreshAffiliateLinks(html: string) {
+  for (const [oldUrl, currentUrl] of Object.entries(affiliateLinkUpdates)) {
+    html = html.replaceAll(oldUrl, currentUrl);
+  }
+  return html;
+}
 const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
