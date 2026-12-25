@@ -17,6 +17,7 @@ const hosted: Partner = {
 };
 
 const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
+  "panama-city-beach": {src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original AikenAdventures miniature-golf campaign video artwork from the March 2025 Visit Panama City Beach partnership",width:480,height:360},
   "dvc-reservations": {src:"/images/case-study-dvc-castle.jpg",alt:"Cinderella Castle photographed for the original DVCReservations campaign report",width:1400,height:1050},
   "busch-gardens": {src:"/images/case-study-busch-video.jpg",alt:"Original published Busch Gardens campaign video artwork featuring the Aiken family",width:1280,height:720},
   "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
@@ -24,6 +25,7 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "panama-city-beach": [{src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original miniature-golf video thumbnail",caption:"Original artwork from the hosted SkyWheel and miniature-golf visit."},{src:"https://i.ytimg.com/vi/uXwN9bhrAR0/hqdefault.jpg",alt:"Original WonderWorks video thumbnail",caption:"Original artwork from the hosted WonderWorks visit."}],
   "dvc-reservations": [{src:"/images/case-study-dvc-report.jpg",alt:"Original 2024 DVCReservations social report cover",caption:"Original February 2024 campaign report cover artwork.",width:596,height:336}],
   "busch-gardens": [{src:"/images/case-study-busch-report.jpg",alt:"Original Busch Gardens Tampa Bay social report cover",caption:"Original campaign report cover artwork.",width:596,height:336}],
   "colonial-experience": [{src:"/images/case-study-colonial-family.jpg",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
@@ -32,7 +34,23 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
 // Public video lifetime view counts observed in the owner's YouTube Studio.
 export const campaignViewsAsOf = "December 25, 2026";
 export const campaignVideoViews: Record<string,number> = {
-  "U168ruPumuU": 329732,
+  "U168ruPumuU": 329733,
+  "dC_RTE2Q15s": 284,
+  "uXwN9bhrAR0": 899,
+  "QGuI5D6Uq_U": 1095,
+  "6p9usys1k54": 287,
+  "NzCRmfhvgQs": 662,
+  "Hi9JTT45huU": 5601,
+  "Vb9ha1wJRd4": 857,
+  "qWz3f_5z3D4": 11717,
+  "_lWPEwt2Rc4": 1878,
+  "ei2bH1KD7bM": 8668,
+  "MAnbuHIQFKw": 36441,
+  "NJdhqTPhhDg": 13092,
+  "jJr3pQpEO68": 6056,
+  "FO7bFi9XsNU": 3567,
+  "bdW1yZgGjbw": 19839,
+  "zCC5cnTvR4U": 44270,
   "x5pKjStfTjE": 7192,
   "K9jBHS-TbxI": 3526,
   "90sNTsOuTYk": 1527,
