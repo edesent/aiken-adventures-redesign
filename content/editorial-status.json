@@ -62,9 +62,28 @@
           "https://disneyworld.disney.go.com/tickets-visit-guide/"
         ],
         "notes": "Updated attraction names and closures, checked height requirements, distinguished resort dining from park dining, corrected alcohol claim, preserved 28 original gallery photos and family opinions, added verified video embed without marking transcript reviewed. Later enriched with actual 2024 transcript and sponsorship disclosure."
+      },
+      {
+        "slug": "kennedy-space-center",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.kennedyspacecenter.com/info/while-youre-here/tours-at-kennedy-space-center-visitor-complex/",
+          "https://www.kennedyspacecenter.com/explore-attractions/behind-the-gates/apollo-saturn-v-center/",
+          "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/",
+          "https://www.nasa.gov/mission/apollo-8/",
+          "https://www.kennedyspacecenter.com/info/while-youre-here/dining/",
+          "https://www.kennedyspacecenter.com/explore-attractions/space-shuttle-atlantis",
+          "https://www.kennedyspacecenter.com/explore-attractions/space-shuttle-atlantis/shuttle-launch-experience/",
+          "https://www.kennedyspacecenter.com/explore-attractions/all-attractions/planet-play",
+          "https://www.kennedyspacecenter.com/explore-attractions/all-attractions/imax-theater/",
+          "https://www.kennedyspacecenter.com/info/plan-your-visit/hours-of-operation/",
+          "https://www.kennedyspacecenter.com/info/plan-your-visit/faqs/",
+          "https://www.kennedyspacecenter.com/launches-and-events/see-a-launch/launch-viewing"
+        ],
+        "notes": "Corrected erroneous replica/height/number of rockets, tour, launch viewing and lodging claims; outdated Groupon offers replaced by current ticket page. Reconstructed the family's actual 2021 return visit from transcript and kept both videos and existing Titusville mural. Authentic 2021 family photo restored. RVshare banner changed to verified, relevant text referral."
       }
     ],
-    "pending": "99 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "98 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -84,8 +103,28 @@
       "slug": "which-is-the-best-disney-world-park",
       "status": "published",
       "source": "Full English auto-caption transcript exported Dec 24; merged authentic family experiences into existing audited article rather than duplicate, original This Magic Moment Travel Planner sponsorship disclosed; 28 archive photos preserved."
+    },
+    {
+      "videoId": "X-yNT_3ZtX4",
+      "slug": "kennedy-space-center",
+      "status": "published",
+      "source": "Aug 8, 2021 public video, entire English auto-caption transcript exported Dec 25; current ticket and attraction advice separately verified; existing article rewritten with authentic family experience."
     }
   ],
   "unavailableCaptions": [],
-  "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims."
+  "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims.",
+  "affiliateReviews": {
+    "rvshare": {
+      "reviewed": "2026-12-25",
+      "advertiserId": 5126501,
+      "promotionalProperty": 100656272,
+      "originalBannerPosts": 77,
+      "publishedAffectedPosts": 75,
+      "priorActiveBannerPosts": 75,
+      "priorTextLinkPosts": 1,
+      "refreshedBannerPosts": 74,
+      "refreshedTextLinks": 2,
+      "notes": "CJ search confirmed 13926248 300x250 banner active, generated current HTML with verified website property; old text creative 13414687 no catalog result; created current website deep link 15734916. Exact URL replacement registry preserves originals. One KSC banner replaced with relevant, disclosed text affiliate link. No self-clicks or tracking commissions tested."
+    }
+  }
 }
