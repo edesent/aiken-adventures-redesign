@@ -140,7 +140,8 @@ function TripTypes() {
     {slug:"themeparkguides",heading:"Theme parks",description:"Disney, Universal, LEGOLAND, SeaWorld and more."},
     {slug:"toddlertravel",heading:"Family travel tips",description:"Practical advice for babies and kids, budgets and packing."},
     {slug:"cruises",heading:"Cruises",description:"Ships, excursions, food and family cruise adventures."},
-    {slug:"family-adventures",heading:"Family adventures",description:"Our family traditions, vlogs and stories behind the trip."},
+    {slug:"family-adventures",heading:"Lifestyle & family adventures",description:"Family life, vlogs, traditions, hair, clothes and everyday style."},
+    {slug:"content-creation",heading:"YouTube & vlogging",description:"Filming, editing, storytelling, gear and the business of creating videos."},
   ];
   return (
     <section className="trip-types" aria-labelledby="trip-types-heading">
@@ -160,11 +161,6 @@ function TripTypes() {
               <Link className="button deal-primary" href={`/category/${topic.slug}`}>Explore articles</Link>
             </div></article> : null;
           })}
-          <article className="ticket-card"><div className="ticket-card-body">
-            <p className="eyebrow">Plan and save</p><h3><Link href="/best-deals-attraction-tickets">Tickets &amp; pricing</Link></h3>
-            <p>Compare current prices and options for Florida attractions.</p>
-            <Link className="button deal-primary" href="/best-deals-attraction-tickets">Compare tickets</Link>
-          </div></article>
         </div>
         <div className="center-row"><Link className="text-link" href="/blog">Browse every article</Link></div>
       </div>
