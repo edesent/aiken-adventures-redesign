@@ -42,7 +42,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       eyebrow="Category"
       title={category.title}
       description={category.description}
-      trail={[{ label: category.title }]}
+      trail={[{ label: "Article categories", href: "/blog" }, { label: category.title }]}
       posts={getPostsByCategory(category.slug)}
       categorySlug={category.slug}
     >
