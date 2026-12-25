@@ -44,8 +44,8 @@ export const parkGuides: ParkGuide[] = [
     "offers": [
       {
         "label": "Compare Undercover Tourist tickets",
-        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
-        "note": "Choose Walt Disney World and the dates and options you need.",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
         "affiliate": true
       },
       {
@@ -78,8 +78,8 @@ export const parkGuides: ParkGuide[] = [
     "offers": [
       {
         "label": "Compare Undercover Tourist tickets",
-        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
-        "note": "Choose Walt Disney World and the dates and options you need.",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
         "affiliate": true
       },
       {
@@ -199,8 +199,8 @@ export const parkGuides: ParkGuide[] = [
     "offers": [
       {
         "label": "Compare Undercover Tourist tickets",
-        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
-        "note": "Choose Walt Disney World and the dates and options you need.",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
         "affiliate": true
       },
       {
@@ -234,8 +234,8 @@ export const parkGuides: ParkGuide[] = [
     "offers": [
       {
         "label": "Compare Undercover Tourist tickets",
-        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
-        "note": "Choose Walt Disney World and the dates and options you need.",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
         "affiliate": true
       },
       {
@@ -269,8 +269,8 @@ export const parkGuides: ParkGuide[] = [
     "offers": [
       {
         "label": "Compare Undercover Tourist tickets",
-        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
-        "note": "Choose Walt Disney World and the dates and options you need.",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
         "affiliate": true
       },
       {
