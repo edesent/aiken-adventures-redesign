@@ -11,23 +11,27 @@ type VideoCardProps = {
   flag?: string;
   variant?: "card" | "feature" | "rail";
   eager?: boolean;
+  /** Optional bounded clip of the original published video. */
+  start?: number;
+  end?: number;
+  posterSrc?: string;
 };
 
 /**
  * Poster that turns into the real player on click. YouTube's player is heavy,
  * so nothing from youtube.com loads until someone actually presses play.
  */
-export function VideoCard({ id, title, meta, flag, variant = "card", eager = false }: VideoCardProps) {
+export function VideoCard({ id, title, meta, flag, variant = "card", eager = false, start, end, posterSrc }: VideoCardProps) {
   const [playing, setPlaying] = useState(false);
   const large = variant === "feature";
-  const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${id}/${large ? "maxresdefault" : "sddefault"}.jpg`);
+  const [poster, setPoster] = useState(posterSrc ?? `https://i.ytimg.com/vi/${id}/${large ? "maxresdefault" : "sddefault"}.jpg`);
 
   return (
     <article className={`vcard vcard-${variant}`}>
       <div className="vcard-frame">
         {playing ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start !== undefined ? `&start=${Math.max(0,Math.floor(start))}` : ""}${end !== undefined ? `&end=${Math.floor(end)}` : ""}`}
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
