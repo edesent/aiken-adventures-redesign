@@ -425,9 +425,26 @@
           "https://www.ihg.com/holidayinnresorts/hotels/us/en/panama-city-beach/pfnbh/hoteldetail"
         ],
         "notes": "Corrected Marriott location and amenities, Ocean Reef lazy river and arcade, duplicate defunct Wyndham/Sheraton names now Hilton Bayside, false Majestic all-inclusive and Shores water park claims, plus incorrect nearby-attraction and driving distance claims. Removed expired Groupon/Entertainment and retained RVshare referral; Linda attribution preserved."
+      },
+      {
+        "slug": "best-things-to-do-in-sanibel-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.mysanibel.com/489/Shelling-Regulations",
+          "https://mysanibel.com/543/Lighthouse-Beach-Park-Information",
+          "https://www.history.uscg.mil/Browse-by-Topic/Assets/Land/All/Article/1988594/sanibel-island-lighthouse/",
+          "https://www.fws.gov/locations/jn-ding-darling-national-wildlife-refuge",
+          "https://www.fws.gov/locations/jn-ding-darling-national-wildlife-refuge/auto-tour",
+          "https://captivacruises.com/cruises/",
+          "https://www.aza.org/connect-stories/stories/new-and-expanded-permanent-exhibits-of-shells-now-open-at-national-shell-museum-and-aquarium",
+          "https://sanibelcamping.com/",
+          "https://www.mysanibel.com/546/Bowmans-Beach-Park-Information",
+          "https://www.buylocallee.com/markets/sanibel-island-farmers-market/"
+        ],
+        "notes": "Corrected live shell collection rules, fabricated lighthouse tours, refuge acreage and history, unsupported cruise meals, fictitious shell-museum nature preserve, private campground status, beach facilities and seasonal market. Preserved Linda's authorship."
       }
     ],
-    "pending": "75 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "74 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -552,6 +569,12 @@
       "slug": "genius-tips-for-visiting-legoland-florida-with-kids",
       "status": "published",
       "source": "Complete English auto-caption transcript exported Dec25, real first visit with two-year-old, Undercover Tourist disclosed; current park map, operating time, food, height, hotel dining and ticket inclusions verified via official LEGOLAND sources."
+    },
+    {
+      "videoId": "bT1gyw07k0w",
+      "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
+      "status": "published",
+      "source": "Complete English transcript of original AikenAdventures 2022 EPCOT toddler video. Original family advice and sponsor disclosure retained; current rides, height rules, aquarium, characters, dining and nighttime show verified using official Disney sources."
     }
   ],
   "unavailableCaptions": [],
