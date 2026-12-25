@@ -12,9 +12,15 @@ const hosted: Partner = {
   videos: [{id:"U168ruPumuU", title:"Peppa Pig Theme Park Florida Ultimate Tour | Everything You Need to Know"}]
 };
 
+const campaignPhotos: Record<string,{src:string;alt:string}> = {
+  "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
+  "floridas-historic-coast": {src:"/images/case-study-historic-coast.jpg",alt:"Historic St. Augustine streetscape photographed during the original campaign"},
+};
+
 export const caseStudies = (records as CaseRecord[]).map(record => ({
   ...record,
   partner: record.index === -1 ? hosted : partnerData.partners[record.index],
+  campaignPhoto: campaignPhotos[record.slug] || null,
 }));
 
 export const getCaseStudy = (slug: string) => caseStudies.find(record=>record.slug===slug);
