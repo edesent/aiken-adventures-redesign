@@ -1,0 +1,40 @@
+import records from "../../content/case-studies.json";
+import { partnerData, type Partner } from "@/lib/partners";
+
+type CaseRecord = {
+  slug: string; index: number; type: string; summary: string; headline: string; scope: string;
+  deliverables: string[]; results: string[]; note: string;
+};
+
+const hosted: Partner = {
+  name: "Peppa Pig Theme Park Florida / LEGOLAND Florida",
+  place: "Winter Haven, Florida",
+  videos: [{id:"U168ruPumuU", title:"Peppa Pig Theme Park Florida Ultimate Tour | Everything You Need to Know"}]
+};
+
+export const caseStudies = (records as CaseRecord[]).map(record => ({
+  ...record,
+  partner: record.index === -1 ? hosted : partnerData.partners[record.index],
+}));
+
+export const getCaseStudy = (slug: string) => caseStudies.find(record=>record.slug===slug);
+
+export const audienceSnapshot = {
+  asOf: "December 24, 2026",
+  subscribers: "14,295",
+  views: "33.6K",
+  watchHours: "1.3K",
+  monthlyAudience: "13.7K",
+  search: "60%",
+  age25to44: "78.2%",
+  demographics: [
+    {value:"75.1%",label:"United States"},
+    {value:"7.7%",label:"Canada"},
+    {value:"2.5%",label:"United Kingdom"},
+    {value:"28.4%",label:"Age 25–34"},
+    {value:"49.8%",label:"Age 35–44"},
+    {value:"14.6%",label:"Age 45–54"},
+    {value:"45.8%",label:"Female"},
+    {value:"54.2%",label:"Male"},
+  ],
+};
