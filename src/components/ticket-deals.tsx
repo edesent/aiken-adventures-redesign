@@ -24,7 +24,11 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
-  const featured = deals.parks.filter((park) => park.image && park.links.length).slice(0, 6);
+  const featured = ["peppa-pig","disney-world","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando"].flatMap(slug => {
+    const guide=parkGuides.find(p=>p.slug===slug);
+    if(!guide) return [];
+    return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured}];
+  });
 
   if (!featured.length) {
     return null;
@@ -47,7 +51,7 @@ export function TicketStrip() {
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className="ticket-card-image" tabIndex={-1} aria-hidden="true">
-                <Image src={park.image!} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
+                {park.image ? <Image src={park.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" /> : park.video ? <img src={`https://i.ytimg.com/vi/${park.video.id}/hqdefault.jpg`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}} /> : null}
               </Link>
               <div className="ticket-card-body">
                 <h3>
@@ -76,7 +80,7 @@ export function TicketPrompt({ park }: { park?: ParkDeal }) {
           ? "Compare current admission options before you book."
           : "Disney, Universal, LEGOLAND, SeaWorld and more. Compare current ticket options."}
       </p>
-      {park ? <DealButtons park={park} limit={2} /> : null}
+      {park ? <Link className="button deal-primary" href={parkPath(park.id)}>View {park.name} ticket guide</Link> : null}
       <Link className={park ? "text-link" : "button deal-primary"} href={DEALS_PATH}>
         {park ? "All ticket deals" : "See ticket deals"}
       </Link>
