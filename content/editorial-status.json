@@ -254,9 +254,49 @@
           "https://www.universalorlando.com/web/en/us/plan-your-visit/retired-attractions"
         ],
         "notes": "Updated AAP/card registration, accessible queues, mobile app/wristband and new Epic Universe guidance; removed closed Poseidon's Fury advice and outdated rental specifics. Preserved original author's mobility perspective without attributing it to Anthony."
+      },
+      {
+        "slug": "best-things-to-do-in-cocoa-beach-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.brevardfl.gov/ParksAndRecreation/ParkDirectory/LoriWilsonPark",
+          "https://www.cityofcocoabeach.com/parking",
+          "https://cityofcocoabeach.com/198/Beach-Access-Parks",
+          "https://www.cityofcocoabeach.com/Facilities/Facility/Details/Triangle-Park-68",
+          "https://dinosaurstore.com/museum/",
+          "https://dinosaurstore.com/plan-your-visit/",
+          "https://dinosaurstore.com/adventure-zone/",
+          "https://www.ronjonsurfshop.com/store/cocoa-beach",
+          "https://www.ronjonsurfshop.com/posts/celebrate-60-years-of-the-cocoa-beach-store",
+          "https://floridasurfmuseum.org/about",
+          "https://www.cocoabeachsurf.com/",
+          "https://www.cocoabeachpier.com/",
+          "https://www.cocoabeachpier.com/dining/"
+        ],
+        "notes": "Corrected impossible beach mileage, seasonal guard coverage, parking, museum ticket separation, longest-pier claim and renamed pier restaurant. Removed obsolete Groupon links, preserved RVshare and actual photo. Incorporated original 2020 top-five transcript with real family observations."
+      },
+      {
+        "slug": "best-things-to-do-in-destin-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.floridastateparks.org/parks-and-trails/henderson-beach-state-park",
+          "https://www.floridastateparks.org/learn/frequently-asked-questions-1",
+          "https://cityofdestin.com/Facilities/Facility/Details/Captain-Leonard-Destin-Park-40",
+          "https://www.destinfwb.com/listing/harborwalk-village/65/",
+          "https://www.destinfwb.com/listing/destin-commons/59/",
+          "https://www.baytownewharf.com/frequently_asked_questions.php",
+          "https://www.simon.com/travel/panhandle",
+          "https://grandboulevard.com/about/",
+          "https://www.localmarketdestin.com/menus/",
+          "https://www.fudpucker.com/menu/",
+          "https://www.fudpucker.com/reservations/",
+          "https://www.visitflorida.com/travel-ideas/articles/crab-island-off-destin-beach/",
+          "https://myokaloosa.com/sites/default/files/2022images/2023WaterwaySafetySlidePresentation.pdf"
+        ],
+        "notes": "Removed unsupported store counts, nonexistent/unverified attractions, unsafe implication of shallow Crab Island water for kids and stale Groupon offers. Added new Henderson day-use reservation requirement and original family park, restaurants, shopping tradition and fuel referral. Preserved real sunset photo and RVshare banner."
       }
     ],
-    "pending": "86 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "84 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -324,6 +364,18 @@
       "slug": "best-things-to-do-in-sebring-florida",
       "status": "published",
       "source": "Public owner video published 2021-04-30; full English transcript exported and read Dec 25, merged personal observations with independently verified current planning information."
+    },
+    {
+      "videoId": "LvY5TqO4YYE",
+      "slug": "best-things-to-do-in-cocoa-beach-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2020-12-17; full English auto-caption transcript exported December 25 and reviewed, original personal observations incorporated into audited existing guide, actual video and original photo retained."
+    },
+    {
+      "videoId": "85s66ADlw-A",
+      "slug": "best-things-to-do-in-destin-florida",
+      "status": "published",
+      "source": "Public AikenAdventures video published 2022-04-01; full English auto-caption transcript exported December 25 and reviewed, original personal observations incorporated into audited existing guide, actual video and original photo retained."
     }
   ],
   "unavailableCaptions": [],
