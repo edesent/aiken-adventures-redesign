@@ -779,7 +779,7 @@ export const parkGuides: ParkGuide[] = [
       "Check exclusions and ride heights."
     ],
     "stroller": true,
-    "featured": null,
+    "featured": { "id": "jzD4jFg-H-c", "title": "Perfect Theme Park Alternative or AMUSEMENT PARK NIGHTMARE!?!?" },
     "playlist": {
       "id": "PLEQb1SPMFOqyqciQfvgli4XAESh4k5fKb",
       "title": "Fun Spot Orlando and Old Town Kissimmee"
