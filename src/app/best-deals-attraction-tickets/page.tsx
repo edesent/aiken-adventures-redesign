@@ -4,16 +4,18 @@ import Image from "next/image";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {DEALS_PATH,deals} from "@/lib/deals";
 import {parkGuides,legacyParkSlugs,parkPath} from "@/lib/park-guides";
+import { GuidePriceLink } from "@/components/guide-price-link";
+import { guidePriceQuotes } from "@/lib/ticket-prices";
 
 export const metadata:Metadata={title:"Florida Theme Park & Attraction Ticket Guides",description:"Compare Florida theme park admission, passes, and packages with AikenAdventures family videos and current ticket links.",alternates:{canonical:DEALS_PATH}};
 
 export default function DealsPage() {
-  const groups=[...new Set(parkGuides.map(p=>p.group))];
+  const groups=["Walt Disney World","Universal Orlando","Winter Haven","United Parks","Other Florida attractions"];
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
       <Breadcrumbs trail={[{label:"Ticket Deals"}]} />
       <p className="eyebrow">Theme parks and attractions</p>
-      <h1 className="sticker sticker-md">Find your next adventure</h1>
+      <h1 className="sticker sticker-md">Theme park pricing guides</h1>
       <p className="archive-description">Choose a park for a family travel video guide, admission options, passes and current pricing links. Compare the complete cost for the dates you plan to visit.</p>
       <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}</nav>
       <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
@@ -28,9 +30,9 @@ export default function DealsPage() {
             return <article id={legacy} className="ticket-card" key={park.slug}>
               {image ? <Link href={"/parks/"+park.slug} className="ticket-card-image" tabIndex={-1} aria-hidden="true"><Image src={image} alt="" fill sizes="(max-width:700px) 100vw, 350px"/></Link>:null}
               <div className="ticket-card-body">
-                <h3><Link href={"/parks/"+park.slug}>{park.name}</Link></h3>
+                <h3><Link href={"/parks/"+park.slug}>{park.name} Pricing Guide</Link></h3>
                 <p>{park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
-                <Link className="button deal-primary" href={"/parks/"+park.slug}>View ticket guide</Link>
+                <GuidePriceLink href={"/parks/"+park.slug} quotes={guidePriceQuotes(park)} />
               </div>
             </article>;
           })}
