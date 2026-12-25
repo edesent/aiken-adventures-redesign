@@ -69,7 +69,7 @@ export default function WorkWithUsPage() {
   const classifyPartnership=(type:string)=>{
     if(/destination marketing/i.test(type))return "destinations";
     if(/vacation|lodging|accommodation|travel service|marketplace|travel planner/i.test(type))return "travel";
-    if(/product|lifestyle|consumer/i.test(type))return "products";
+    if(/product|lifestyle|consumer|retail/i.test(type))return "products";
     return "attractions";
   };
   const partnershipGroups=[
