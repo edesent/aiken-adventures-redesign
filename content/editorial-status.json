@@ -663,6 +663,24 @@
           "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Life-Jackets-and-Life-Preservers.aspx",
           "https://www.weather.gov/safety/ripcurrent"
         ]
+      },
+      {
+        "slug": "5-reasons-florida-is-crazy",
+        "reviewed": "2026-12-25",
+        "notes": "Removed false leading cause of death and viral laws, unsupported coast/interstate claims and museum/ranking figures; verified statehood, Census 2025 figures, cold-stunned iguanas, crocodile habitat, fossils, Carrabelle and Mullet Toss. Retained Linda original credit and RVshare.",
+        "sources": [
+          "https://dos.fl.gov/florida-facts/florida-history/a-brief-history/statehood",
+          "https://www.weather.gov/mlb/lightning_info",
+          "https://www.weather.gov/tbw/rainyseason",
+          "https://myfwc.com/news/all-news/wildlife-winter-safety-reminder/",
+          "https://home.nps.gov/ever/learn/nature/crocodile.htm/index.htm",
+          "https://www.census.gov/quickfacts/florida",
+          "https://floridarevenue.com/FAQ/Pages/FAQDetails.aspx?FAQID=1307",
+          "https://myfwc.com/conservation/you-conserve/recreation/pond-management/",
+          "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/fossil-id/",
+          "https://www.visitflorida.com/places-to-go/northwest/carrabelle/",
+          "https://www.florabama.com/mullet-toss"
+        ]
       }
     ],
     "pending": "67 of 103 original posts remain to be fact-checked."
