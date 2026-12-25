@@ -462,9 +462,23 @@
           "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html"
         ],
         "notes": "Removed canceled Chase referral and obsolete discount, corrected Shady Rays program terms, unsafe lightning queue advice, direct-sun battery charging advice, unsafe stroller handle hanging, sunscreen and child heat claims. Preserved original product pictures, owner experience, existing relevant Amazon shortlinks without asserting availability or active tracking; exact product/link audit pending legitimate Amazon Associates access."
+      },
+      {
+        "slug": "how-to-afford-disney-world",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+          "https://www.target.com/c/target-circle-card-program-rules/-/N-4tgj0",
+          "https://www.target.com/p/-/A-54191074",
+          "https://disneyworld.disney.go.com/faq/tickets/multiple-forms-of-payment/",
+          "https://www.undercovertourist.com/authorized-ticket-seller/",
+          "https://disneyworld.disney.go.com/special-offers/",
+          "https://dvcreservations.com/"
+        ],
+        "notes": "Removed canceled Chase referral and fixed claimed $300 promotion, Target RedCard renamed Circle Card with eligible terms, verified Disney gift card accepted payment and actual Disney discounts exist. Corrected DVC rental arrangement, no guaranteed savings; historical sponsor disclosure and relevant RVshare referral preserved. Linked current Disney pricing page with verified Undercover Tourist affiliate choices."
       }
     ],
-    "pending": "73 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "72 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -595,6 +609,12 @@
       "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
       "status": "published",
       "source": "Complete English transcript of original AikenAdventures 2022 EPCOT toddler video. Original family advice and sponsor disclosure retained; current rides, height rules, aquarium, characters, dining and nighttime show verified using official Disney sources."
+    },
+    {
+      "videoId": "eZtr1CoOxOI",
+      "slug": "genius-tips-for-taking-toddlers-to-disney-world",
+      "status": "published",
+      "source": "Complete English transcript (14:39 original AikenAdventures video) exported December 25, 2026. Actual stroller transportation lessons, marker, Kingdom Strollers affiliate, child ride suitability, MouseWatcher, playground countdown, meal/rest buffers, bathroom queue and gentle attractions. Verified current Disney reservation and stroller rules, official AAP safe sleep, CDC heat and FDA sun guidance; no car-seat or stroller infant nap recommendation."
     }
   ],
   "unavailableCaptions": [],
