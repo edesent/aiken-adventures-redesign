@@ -7,7 +7,7 @@ import { PlaylistGallery } from "@/components/playlist-gallery";
 import { getParkPlaylistEntries } from "@/lib/youtube";
 import { PriceButton } from "@/components/price-button";
 import { priceForOffer } from "@/lib/ticket-prices";
-import { getParkGuide, parkGuides } from "@/lib/park-guides";
+import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
 type Props = { params: Promise<{slug:string}> };
@@ -30,6 +30,9 @@ export default async function ParkGuidePage({params}:Props) {
   const playlistVideos=park.playlist ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const relatedVideos=related.filter(p=>p.featured).slice(0,3);
+  const disneyHub=park.slug==="disney-world";
+  const disneyIndividual=isDisneyThemePark(park.slug);
+  const disneyWaterGuide=getParkGuide("typhoon-lagoon");
   return (
     <div className={styles.shell}>
       <Breadcrumbs trail={[{label:"Ticket Deals",href:"/best-deals-attraction-tickets"},{label:park.name}]} />
@@ -42,26 +45,44 @@ export default async function ParkGuidePage({params}:Props) {
         <VideoCard id={park.featured.id} title={park.featured.title} variant="feature" eager />
         <p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links below for current prices and policies.</p>
       </div> : <p className={styles.notice}>We do not have a verified dedicated video for this attraction on this page yet. See related AikenAdventures videos below.</p>}
-      <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a></div>
+      <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{disneyHub ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}</div>
       <section className={styles.block} id="tickets">
         <p className="eyebrow">Compare before you book</p>
-        <h2>{park.name} ticket prices &amp; options</h2>
+        <h2>{disneyHub ? "Disney World theme park tickets & pricing" : park.name+" ticket prices & options"}</h2>
         <p>Prices vary by date, age, residency, promotions and ticket package. Verified starting prices are displayed with their last check time; when unavailable or outdated, use the seller link to check current pricing. Compare the same dates and inclusions.</p>
         <p className={styles.notice}>Disclosure: Some links are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
-        <div className={styles.offers}>
+        {disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href="/parks/disney-world#tickets">Find Disney World tickets & pricing</Link></div>:<><div className={styles.offers}>
           {park.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
             <h3>{offer.label}</h3><p>{offer.note}</p>
             <PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} />
           </article>)}
         </div>
-        <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p>
+        <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p></>}
+        {disneyHub ? <p>Compare tickets for all four theme parks, Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom. One-day prices can vary by both date and park; multi-day tickets and Park Hopper add-ons work differently.</p>:null}
       </section>
+      {disneyHub && disneyWaterGuide ? <section className={styles.block} id="water-parks">
+        <p className="eyebrow">Separate admission or eligible add-on</p>
+        <h2>Disney water park tickets & pricing</h2>
+        <p>Compare standalone tickets for either Blizzard Beach or Typhoon Lagoon when the park is open. These do not include admission to the four Disney theme parks. If you&rsquo;re visiting the theme parks too, compare the water park add-on options above.</p>
+        <div className={styles.offers}>
+          {disneyWaterGuide.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
+            <h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(disneyWaterGuide.slug,offer)} primary={index===1} />
+          </article>)}
+        </div>
+        <div className={styles.related}>{disneyWaterParkSlugs.map(waterSlug=>{const guide=getParkGuide(waterSlug);return guide?<Link key={waterSlug} href={"/parks/"+waterSlug}>{guide.name} pricing guide & videos</Link>:null})}</div>
+      </section>:null}
+      {disneyHub ? <section className={styles.block} id="theme-parks">
+        <p className="eyebrow">Choose your adventure</p>
+        <h2>Explore each Disney World theme park</h2>
+        <p>Our individual park guides include real family experiences, toddler travel tips and video playlists. The shared ticket comparison above works across all four parks.</p>
+        <div className={styles.offers}>{disneyThemeParkSlugs.map(disneySlug=>{const guide=getParkGuide(disneySlug);return guide?<article key={disneySlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
+      </section>:null}
       <section className={styles.block}>
         <h2>What to budget for</h2>
         <ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
-      {related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
+      {!disneyHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
       <section className={styles.block}>
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
