@@ -25,6 +25,7 @@ export const caseStudies = (records as CaseRecord[]).map(record => ({
   ...record,
   partner: record.index === -1 ? hosted : partnerData.partners[record.index],
   campaignPhoto: campaignPhotos[record.slug] || null,
+  campaignGallery: campaignGalleries[record.slug] || [],
 }));
 
 export const getCaseStudy = (slug: string) => caseStudies.find(record=>record.slug===slug);
