@@ -17,7 +17,7 @@ export default function SiteAnalytics({measurementId, privacyHref}: {measurement
 
   useEffect(() => {
     if (choice !== "granted" && choice !== "denied") return;
-    const w = window as Window & {dataLayer?:unknown[];gtag?:(...args:unknown[])=>void;[key:string]:unknown};
+    const w = window as unknown as Window & {dataLayer?:unknown[];gtag?:(...args:unknown[])=>void;[key:string]:unknown};
     const disabledKey = "ga-disable-" + measurementId;
     w[disabledKey] = choice === "denied";
     if (choice === "denied") {
