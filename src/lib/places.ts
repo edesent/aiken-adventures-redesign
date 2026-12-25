@@ -1,5 +1,5 @@
 import placesJson from "../../content/places.json";
-import { getPost, type Post } from "@/lib/content";
+import { getPost, posts, type Post } from "@/lib/content";
 import { project } from "@/lib/florida-shape";
 
 export type RegionKey = "panhandle" | "northeast" | "central" | "space" | "treasure" | "south" | "keys" | "gulf";
@@ -37,7 +37,7 @@ export const places: Place[] = (placesJson as RawPlace[])
       region: place.region,
       x: Math.round(x * 10) / 10,
       y: Math.round(y * 10) / 10,
-      guides: place.posts
+      guides: [...new Set([...place.posts, ...posts.filter(post => post.placeNames?.includes(place.name)).map(post=>post.slug)])]
         .map((slug) => getPost(slug))
         .filter((post): post is Post => Boolean(post))
         .map((post) => ({ slug: post.slug, title: post.title, image: post.image })),
