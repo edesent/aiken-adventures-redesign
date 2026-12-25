@@ -593,6 +593,18 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://disneyworld.disney.go.com/tickets/water-parks/",
         "note": "Confirm which water park is open and any blockout dates.",
         "affiliate": false
+      },
+      {
+        "label": "Undercover Tourist – 1-day water park (blockout dates)",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
+        "note": "Valid at either Blizzard Beach or Typhoon Lagoon, whichever is open. One park per day; 2027 summer blockout dates apply.",
+        "affiliate": true
+      },
+      {
+        "label": "Undercover Tourist – 1-day water park (no blockout dates)",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
+        "note": "Valid at whichever Disney water park is open; no park hopping. Confirm hours and closures before visiting.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -621,6 +633,18 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://disneyworld.disney.go.com/tickets/water-parks/",
         "note": "Confirm which water park is open and any blockout dates.",
         "affiliate": false
+      },
+      {
+        "label": "Undercover Tourist – 1-day water park (blockout dates)",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
+        "note": "Valid at either Blizzard Beach or Typhoon Lagoon, whichever is open. One park per day; 2027 summer blockout dates apply.",
+        "affiliate": true
+      },
+      {
+        "label": "Undercover Tourist – 1-day water park (no blockout dates)",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
+        "note": "Valid at whichever Disney water park is open; no park hopping. Confirm hours and closures before visiting.",
+        "affiliate": true
       }
     ],
     "tips": [
