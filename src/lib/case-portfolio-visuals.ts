@@ -347,11 +347,46 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
   ],
   "floridas-historic-coast": [
     {
-      "src": "/images/portfolio/staug-family.webp",
-      "width": 1400,
-      "height": 1050,
-      "alt": "The Aiken family smiling together during their hosted St. Augustine visit",
-      "caption": "Family photography from the May 17, 2023 St. Augustine campaign."
+      "src": "/images/portfolio/staug-2023-family-portrait.jpg",
+      "width": 1200,
+      "height": 900,
+      "alt": "Aiken family smiling beneath a wooden veranda",
+      "caption": "Aiken family smiling beneath a wooden veranda. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-pirate-vivian.jpg",
+      "width": 900,
+      "height": 1200,
+      "alt": "Vivian wearing an eye patch and holding a souvenir sword outside the Pirate Museum",
+      "caption": "Vivian wearing an eye patch and holding a souvenir sword outside the Pirate Museum. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-local-welcome-mural.jpg",
+      "width": 900,
+      "height": 1200,
+      "alt": "Alaina at the pink Welcome to St. Augustine mural at The Local",
+      "caption": "Alaina at the pink Welcome to St. Augustine mural at The Local. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-local-pool-family.jpg",
+      "width": 900,
+      "height": 1200,
+      "alt": "Alaina and children beneath the striped pool umbrella at The Local",
+      "caption": "Alaina and children beneath the striped pool umbrella at The Local. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-local-tropical-lobby.jpg",
+      "width": 1200,
+      "height": 900,
+      "alt": "Alaina holding her son beside tropical wallpaper and pink neon at The Local",
+      "caption": "Alaina holding her son beside tropical wallpaper and pink neon at The Local. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-local-alaina.jpg",
+      "width": 899,
+      "height": 1200,
+      "alt": "Alaina seated in a pink chair at The Local",
+      "caption": "Alaina seated in a pink chair at The Local. Original campaign photograph, May 17, 2023."
     },
     {
       "src": "/images/portfolio/staug-flamingo.webp",
@@ -361,11 +396,25 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "caption": "The family's May 16, 2023 hosted stay at The Local."
     },
     {
-      "src": "/images/portfolio/staug-local.webp",
-      "width": 1400,
-      "height": 1050,
-      "alt": "Vivian beneath a pink Stay Local sign and palm-print wallpaper at The Local St. Augustine",
-      "caption": "Original photography from the May 17, 2023 hosted motel stay."
+      "src": "/images/portfolio/staug-2023-historic-downtown.jpg",
+      "width": 1200,
+      "height": 900,
+      "alt": "Historic pedestrian street in downtown St. Augustine",
+      "caption": "Historic pedestrian street in downtown St. Augustine. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-flagler-college.jpg",
+      "width": 1200,
+      "height": 900,
+      "alt": "Historic Flagler College architecture and landscaped courtyard",
+      "caption": "Historic Flagler College architecture and landscaped courtyard. Original campaign photograph, May 17, 2023."
+    },
+    {
+      "src": "/images/portfolio/staug-2023-castillo.jpg",
+      "width": 1200,
+      "height": 900,
+      "alt": "Castillo de San Marcos with green lawn and blue sky",
+      "caption": "Castillo de San Marcos with green lawn and blue sky. Original campaign photograph, May 17, 2023."
     }
   ],
   "sample-mcdougald-house": [
