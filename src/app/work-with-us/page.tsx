@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work-with-us" },
 };
 
-const EMAIL = { user: "aikenadventures", domain: "gmail.com" };
+const EMAIL = { user: "anthony", domain: "aikenadventures.com" };
 
 export default function WorkWithUsPage() {
   const { channel } = site;
