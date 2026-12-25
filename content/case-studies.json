@@ -325,16 +325,20 @@
     "slug": "margaritaville-ocho-rios",
     "index": 16,
     "type": "Hosted destination attraction",
-    "summary": "A family cruise-port itinerary that showcased Margaritaville as a place to explore during a short visit to Jamaica.",
-    "headline": "5,601 views",
-    "scope": "Long-form YouTube views · December 25, 2026",
+    "summary": "A hosted Ocho Rios cruise-port experience showcasing Margaritaville through a family itinerary, a verified Instagram Reel and original photography, with additional creator-confirmed social content.",
+    "headline": "11,717 verified video views",
+    "scope": "One YouTube video and one Instagram Reel · December 25, 2026",
     "deliverables": [
-      "Hosted visit featured in a June 2025 cruise-port guide"
+      "Hosted Margaritaville visit April 30, 2025 during the Carnival Sunrise cruise",
+      "Long-form Ocho Rios travel guide published June 30, 2025",
+      "Instagram Reel published May 13, 2025; creator-confirmed cross-platform vertical content and photos"
     ],
     "results": [
-      "5,601 lifetime YouTube views on the itinerary."
+      "The Ocho Rios itinerary reached 5,601 lifetime YouTube views.",
+      "The Instagram Reel reached 6,116 lifetime views, 4,505 accounts reached and 121 interactions (83 likes, 15 comments, 14 shares, 9 saves) as of December 25, 2026.",
+      "The two verified video placements generated 11,717 combined platform-level views. Additional placements are not included in the total."
     ],
-    "note": "Hosted experience acknowledged in the original video description; no paid sponsorship, bookings or sales are claimed."
+    "note": "Hosted experience acknowledged in the original video and confirmed by the creator. Combined video views are not unique audience reach, bookings or sales; additional social post URLs and metrics are being verified."
   },
   {
     "slug": "clearwater-marine-aquarium",
@@ -441,5 +445,40 @@
       "44,270 lifetime YouTube views as of December 25, 2026."
     ],
     "note": "Sponsorship verified in the original video disclosure. Clicks, leads and bookings are not claimed until the historical tracking report is verified."
+  },
+  {
+    "slug": "cayman-islands-turtle-centre",
+    "index": 24,
+    "type": "Destination marketing organization · Hosted attraction",
+    "summary": "A 2025 cruise-port collaboration in Grand Cayman highlighting Cayman Turtle Centre, a family-friendly wildlife encounter and destination experience. The family shared the trip through YouTube, short-form video and photography.",
+    "headline": "972 YouTube views",
+    "scope": "Long-form video lifetime views · December 25, 2026",
+    "deliverables": [
+      "Hosted Cayman Turtle Centre visit May 1, 2025 during the Carnival Sunrise cruise",
+      "Long-form Grand Cayman destination video published July 15, 2025",
+      "Creator-confirmed Reels and photo content across social platforms"
+    ],
+    "results": [
+      "972 lifetime views on the original Grand Cayman YouTube video as of December 25, 2026.",
+      "The video introduced cruise travelers to the turtle encounter and the family’s authentic experience in Grand Cayman.",
+      "Additional social posts are being verified and are not counted in this headline."
+    ],
+    "note": "The visit and tourism collaboration were confirmed by AikenAdventures; the featured attraction is Cayman Turtle Centre. The precise tourism organization contracting name and individual social post URLs are being verified. No paid sponsorship or tourism sales are claimed."
+  },
+  {
+    "slug": "kekes-breakfast-cafe",
+    "index": 25,
+    "type": "Hosted restaurant · Family lifestyle",
+    "summary": "A hometown-discovery video introducing families to Keke’s Breakfast Cafe during a Sarasota adventure, including a local park and bookstore.",
+    "headline": "558 YouTube views",
+    "scope": "Long-form video lifetime views · December 25, 2026",
+    "deliverables": [
+      "Hosted breakfast feature within a Sarasota family adventure video published July 27, 2026"
+    ],
+    "results": [
+      "558 lifetime views on the broader Sarasota itinerary as of December 25, 2026.",
+      "The original video description expressly thanks Keke’s Breakfast Cafe for hosting the family."
+    ],
+    "note": "Hosted restaurant experience within a larger destination video; does not claim a paid sponsorship, sales or views of only the restaurant segment."
   }
 ]
