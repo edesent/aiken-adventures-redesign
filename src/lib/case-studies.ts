@@ -15,6 +15,10 @@ const hosted: Partner = {
 const campaignPhotos: Record<string,{src:string;alt:string}> = {
   "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
   "floridas-historic-coast": {src:"/images/case-study-historic-coast.jpg",alt:"Historic St. Augustine streetscape photographed during the original campaign"},
+  "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
+};
+const campaignGalleries: Record<string,{src:string;alt:string;caption:string}[]> = {
+  "colonial-experience": [{src:"/images/case-study-colonial-family.jpg",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
 };
 
 export const caseStudies = (records as CaseRecord[]).map(record => ({
