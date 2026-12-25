@@ -73,7 +73,14 @@ export default function WorkWithUsPage() {
         <dl className="stats-inner" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:20,textAlign:"center"}}>
           {[{value:audienceSnapshot.views,label:"Views in 28 days"},{value:audienceSnapshot.monthlyAudience,label:"Monthly audience"},{value:audienceSnapshot.watchHours,label:"Watch hours in 28 days"},{value:audienceSnapshot.search,label:"Views from YouTube search"},{value:audienceSnapshot.age25to44,label:"Ages 25–44"}].map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"2rem",fontWeight:800}}>{stat.value}</dd></div>)}
         </dl>
-        <p>Audience demographics (share of views):</p><dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(125px,1fr))",gap:16,textAlign:"center"}}>{audienceSnapshot.demographics.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"1.6rem",fontWeight:700}}>{stat.value}</dd></div>)}</dl>
+        <div style={{margin:"28px 0"}}>
+          <h3>Connect with our community</h3>
+          <p>We create long-form YouTube videos, Instagram Reels and Stories, Facebook posts and short-form TikTok content. Explore our profiles to see our latest family adventures and brand collaborations.</p>
+          <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:14}}>
+            {[{name:"YouTube",url:"https://www.youtube.com/@AikenAdventures"},{name:"Instagram",url:"https://www.instagram.com/aikenadventures/"},{name:"Facebook",url:"https://www.facebook.com/AikenAdventures"},{name:"TikTok",url:"https://www.tiktok.com/@aikenadventures"}].map(profile=><a key={profile.name} className="button" href={profile.url} target="_blank" rel="noopener noreferrer">{profile.name} · @AikenAdventures</a>)}
+          </div>
+        </div>
+        <p>Audience demographics (share of YouTube views):</p><dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(125px,1fr))",gap:16,textAlign:"center"}}>{audienceSnapshot.demographics.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"1.6rem",fontWeight:700}}>{stat.value}</dd></div>)}</dl>
         <p className="stats-source">Source: AikenAdventures YouTube Studio, rolling 28-day report accessed {audienceSnapshot.asOf}. Demographics are based on available viewer data.</p>
       </section>
       <section className="section-wrap brand-split">
