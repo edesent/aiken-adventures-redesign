@@ -51,7 +51,7 @@ export const photographyCollections: {title:string;description:string;photos:Por
       {
         "src": "/images/content/2022-05-30-23-28-28-1-046356a17a.webp",
         "alt": "SeaWorld Orlando lighthouse framed by palms and blue water",
-        "caption": "SeaWorld Orlando · Original 2022 destination photograph; separate from the 2026 campaign",
+        "caption": "SeaWorld Orlando lighthouse · Original 2022 photograph selected by Visit Orlando in a request to use our Instagram imagery. Separate from the 2026 campaign.",
         "width": 1024,
         "height": 769
       },
