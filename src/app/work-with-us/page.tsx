@@ -25,6 +25,18 @@ export default function WorkWithUsPage() {
     { value: channel.videoCount, label: `videos published since ${channel.since}` },
     { value: String(posts.length), label: "written guides on this site" },
   ];
+  const classifyPartnership=(type:string)=>{
+    if(/destination marketing/i.test(type))return "destinations";
+    if(/vacation|lodging|accommodation|travel service|marketplace|travel planner/i.test(type))return "travel";
+    if(/product|lifestyle|consumer/i.test(type))return "products";
+    return "attractions";
+  };
+  const partnershipGroups=[
+    {id:"destinations",label:"Destinations & tourism boards",description:"Family itineraries, destination campaigns and experiences that help travelers discover a place."},
+    {id:"attractions",label:"Theme parks & attractions",description:"Authentic family adventures at parks, museums, wildlife attractions and local experiences."},
+    {id:"travel",label:"Accommodations & travel services",description:"Resort stays, vacation rentals and planning services that make family travel easier."},
+    {id:"products",label:"Consumer products & lifestyle",description:"Real-world product storytelling for family travel, outdoor activities, home and everyday life."},
+  ].map(group=>({...group,entries:caseStudies.filter(entry=>classifyPartnership(entry.type)===group.id)}));
   const quoted = partners.filter((partner) => partner.quote);
   const portfolio = [...new Map([...talent, ...photography].map((image) => [image.src, image])).values()];
 
@@ -126,17 +138,19 @@ export default function WorkWithUsPage() {
       <section className="section-wrap" id="partnerships">
         <div className="section-heading">
           <p className="eyebrow">Past partnership projects</p>
-          <h2>From major parks to local hidden gems</h2>
-          <p>Explore our work with destination marketing organizations, theme parks, lodging businesses, historic attractions and conservation partners. Featured video lifetime views are verified as of {campaignViewsAsOf}; original campaign results are separately labeled.</p>
+          <h2>Explore our work by partnership type</h2>
+          <p>From tourism and attractions to vacation stays and consumer products, see how we help families discover experiences and useful products. Featured video lifetime views are verified as of {campaignViewsAsOf}; historical campaign results and social post data are labeled separately.</p>
         </div>
-        <div className="video-grid">
-          {caseStudies.map(entry=>(
+        <nav aria-label="Partnership categories" style={{display:"flex",flexWrap:"wrap",gap:12,margin:"0 0 32px"}}>{partnershipGroups.filter(group=>group.entries.length).map(group=><a key={group.id} className="button" href={`#partnership-${group.id}`}>{group.label} ({group.entries.length})</a>)}</nav>
+        {partnershipGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}><div className="section-heading"><h3 style={{fontSize:"clamp(1.5rem,3vw,2rem)",marginBottom:8}}>{group.label}</h3><p>{group.description}</p></div><div className="video-grid">
+          {group.entries.map(entry=>(
             <article key={entry.slug} className="vcard">
               <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{entry.campaignPhoto || entry.partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={entry.campaignPhoto?.alt ?? `Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/> : <div style={{background:"#fff5e4",color:"#173f54",aspectRatio:"16/9",padding:"24px",display:"grid",alignContent:"center"}}><p className="eyebrow">Social campaign</p><h3>{entry.partner.name}</h3></div>}</a>
               <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p>{entry.featuredViewCount ? <p><strong>{entry.featuredViews.toLocaleString("en-US")} lifetime views</strong> on {entry.featuredViewCount} featured AikenAdventures {entry.featuredViewCount===1?"video":"videos"}</p>:null}<a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study</a></div>
             </article>
+
           ))}
-        </div>
+        </div></section>)}
       </section>
 
       <section className="shows">
