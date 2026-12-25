@@ -63,6 +63,7 @@ const unbranded = new Set([
 ]);
 const alreadyLogo = new Set(["best-things-to-do-in-marathon-and-islamorada","best-things-to-do-in-key-largo"]);
 const artworkTitles: Record<string,string> = {
+  "kennedy-space-center":"KENNEDY SPACE CENTER WITH A TODDLER",
   "visiting-legoland-or-peppa-pig-theme-park-with-disabilities":"LEGOLAND &amp; PEPPA PIG WITH DISABILITIES",
   "visiting-busch-gardens-with-a-disability":"BUSCH GARDENS WITH A DISABILITY",
   "a-quick-guide-for-visiting-seaworld-with-a-disability":"SEAWORLD WITH A DISABILITY",
