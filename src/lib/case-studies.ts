@@ -43,7 +43,7 @@ export const campaignVideoViews: Record<string,number> = {
 };
 export const caseStudies = (records as CaseRecord[]).map(record => {
   const partner = record.index === -1 ? hosted : partnerData.partners[record.index];
-  const measured = partner.videos.filter(video => Object.hasOwn(campaignVideoViews,video.id));
+  const measured = partner.videos.filter(video => campaignVideoViews[video.id] !== undefined);
   return {
     ...record,
     partner,
