@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { PriceButton } from "@/components/price-button";
+import { priceForOffer } from "@/lib/ticket-prices";
 import { getParkGuide, parkGuides } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
@@ -41,12 +43,12 @@ export default async function ParkGuidePage({params}:Props) {
       <section className={styles.block} id="tickets">
         <p className="eyebrow">Compare before you book</p>
         <h2>{park.name} ticket prices &amp; options</h2>
-        <p>Prices vary by date, age, residency, promotion and ticket package. Use these links for live pricing; compare the final checkout total for the same dates and admission.</p>
+        <p>Prices vary by date, age, residency, promotions and ticket package. Verified starting prices are displayed with their last check time; when unavailable or outdated, use the seller link to check current pricing. Compare the same dates and inclusions.</p>
         <p className={styles.notice}>Disclosure: Some links are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
         <div className={styles.offers}>
           {park.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
             <h3>{offer.label}</h3><p>{offer.note}</p>
-            <a className={`button ${index===0?"deal-primary":"reverse"}`} href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>Check current pricing</a>
+            <PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} />
           </article>)}
         </div>
         <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p>
