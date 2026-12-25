@@ -466,5 +466,49 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "alt": "EPCOT’s Spaceship Earth amid flowers",
       "caption": "Still from the original sponsored Disney park comparison video at 0:13."
     }
+  ],
+  "dvc-reservations": [
+    {
+      "src": "/images/portfolio/dvc-reservations-boardwalk-family.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "All four Aikens smiling during their Disney BoardWalk Inn stay",
+      "caption": "Original October 5, 2023 resort collaboration photograph."
+    },
+    {
+      "src": "/images/portfolio/dvc-reservations-boardwalk-entrance.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Vibrant red flowers and the BoardWalk arch",
+      "caption": "Original October 5, 2023 BoardWalk resort collaboration photograph."
+    },
+    {
+      "src": "/images/portfolio/dvc-reservations-riviera-mickey.webp",
+      "width": 640,
+      "height": 853,
+      "alt": "Pierce meeting Mickey at a character breakfast",
+      "caption": "Original October 3, 2022 Riviera Resort collaboration photograph."
+    },
+    {
+      "src": "/images/portfolio/dvc-reservations-riviera-daisy.webp",
+      "width": 800,
+      "height": 1067,
+      "alt": "Pierce hugging Daisy at character breakfast",
+      "caption": "Original October 3, 2022 resort collaboration photograph."
+    },
+    {
+      "src": "/images/portfolio/dvc-reservations-animal-kingdom-breakfast.webp",
+      "width": 640,
+      "height": 853,
+      "alt": "Vivian smiling over her Animal Kingdom Lodge resort breakfast",
+      "caption": "Original November 18, 2022 resort collaboration photograph."
+    },
+    {
+      "src": "/images/portfolio/dvc-reservations-animal-kingdom-pool.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "The resort's outdoor pool surrounded by palms",
+      "caption": "Original November 18, 2022 resort collaboration photograph."
+    }
   ]
 };
