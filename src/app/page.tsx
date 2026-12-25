@@ -19,10 +19,10 @@ export default async function Home() {
       <Stats />
       <TicketStrip />
       <FreshVideos video={recent ?? feature} />
+      <StartHere />
       <MapSection />
       <TripTypes />
       <WorkWithUs />
-      <StartHere />
       <Shows shows={shows} />
       <Family />
       <WrittenGuides />
