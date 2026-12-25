@@ -1,12 +1,12 @@
 [
   {
     "id": 24,
-    "title": "Content Creation",
+    "title": "YouTube & Vlogging",
     "slug": "content-creation",
     "image": "/images/category-theme-parks.png",
     "sourceUrl": "https://aikenadventures.com/category/content-creation/",
     "count": 4,
-    "description": "We have been creating content since 2020, and we have learned a few things by trial and error! Here is our best advice for anyone getting started in content creation."
+    "description": "What we've learned since starting our channel: filming, editing, storytelling, equipment, content creation and the business of YouTube."
   },
   {
     "id": 85,
@@ -82,11 +82,11 @@
   },
   {
     "id": 10002,
-    "title": "Family Adventures",
+    "title": "Lifestyle & Family Adventures",
     "slug": "family-adventures",
     "image": "/images/category-toddler-travel.png",
     "sourceUrl": "https://aikenadventures.com/category/family-adventures/",
     "count": 0,
-    "description": "The stories behind our adventures, family traditions, memorable days out and lessons along the way."
+    "description": "Family life, traditions, adventures, and Alaina’s hair, clothing and everyday style, alongside the stories behind the places we visit."
   }
 ]
