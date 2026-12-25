@@ -22,6 +22,7 @@ export function PostCard({ post, categorySlug, priority = false }: PostCardProps
           sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px"
           priority={priority}
         />
+        <span className="content-kind content-kind-article"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h7c1 0 2 1 2 2v14c0-2-1-3-3-3H4V5Zm16 0h-7v16c0-2 1-3 3-3h4V5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg> Read article</span>
       </Link>
       <div className="post-card-body">
         <p className="meta-line">
