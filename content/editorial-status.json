@@ -758,6 +758,24 @@
           "https://www.grillsseafood.com/wp-content/uploads/2024/03/Grills-Lakeside-Menu-0324.pdf"
         ],
         "notes": "Correct Boma resort location, Cinderella's prepaid meal plus separate park admission, Rainforest outside entrance, CityWalk, verified new Capone's address and American Girl current dining, remove unverified old Cirque Magique/Hot Krust, Friendly's current locator and Dixie Belle's actual service. Linda's original byline and RVshare preserved."
+      },
+      {
+        "slug": "what-can-you-do-in-orlando-besides-theme-parks",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.youtube.com/watch?v=BDAgf2IRPQg",
+          "https://www.gatorland.com/about/sales-kit/",
+          "https://www.wildfloridairboats.com/wild-florida-faq",
+          "https://www.kennedyspacecenter.com/explore-attractions/behind-the-gates",
+          "https://www.kennedyspacecenter.com/explore-attractions/meet-an-astronaut/astronaut-encounter/",
+          "https://www.idrivedistrict.com/i-ride-trolley/",
+          "https://iconparkorlando.com/attractions/",
+          "https://www.myoldtownusa.com/frequently-asked-questions",
+          "https://www.madametussauds.com/orlando/plan-your-day/before-you-visit/getting-here/",
+          "https://www.leugardens.org/Visit/Admission-Hours",
+          "https://www.leugardens.org/About/Universal-Design"
+        ],
+        "notes": "Linda original attribution, 53 gallery photos and RVshare banner preserved, actual five 2022 picks with current tickets and park locations, Leu historic house currently closed, no incorrect superlatives or expired Groupons."
       }
     ],
     "pending": "67 of 103 original posts remain to be fact-checked."
@@ -998,6 +1016,59 @@
         "https://dezerlandpark.com/attractions/",
         "https://www.cocokeyorlando.com/water-park",
         "https://piratesdinneradventure.com/fl/showtimes"
+      ]
+    },
+    {
+      "videoId": "BDAgf2IRPQg",
+      "slug": "what-can-you-do-in-orlando-besides-theme-parks",
+      "status": "merged",
+      "source": "Complete 9:32 English auto captions from Jan22 2022, original five ranked attractions, family safari and sea turtle favorites, DVCReservations sponsorship. Linda original article separately attributed.",
+      "sources": [
+        "https://www.youtube.com/watch?v=BDAgf2IRPQg",
+        "https://www.gatorland.com/about/sales-kit/",
+        "https://www.wildfloridairboats.com/wild-florida-faq",
+        "https://www.kennedyspacecenter.com/explore-attractions/behind-the-gates",
+        "https://www.kennedyspacecenter.com/explore-attractions/meet-an-astronaut/astronaut-encounter/",
+        "https://www.idrivedistrict.com/i-ride-trolley/",
+        "https://iconparkorlando.com/attractions/",
+        "https://www.myoldtownusa.com/frequently-asked-questions",
+        "https://www.madametussauds.com/orlando/plan-your-day/before-you-visit/getting-here/",
+        "https://www.leugardens.org/Visit/Admission-Hours",
+        "https://www.leugardens.org/About/Universal-Design"
+      ]
+    },
+    {
+      "videoId": "QkXIN-oe2AA",
+      "slug": "surviving-the-beach-family-essentials-kit",
+      "status": "merged",
+      "source": "Complete 7:48 original English captions March7 2023; actual van beach bag, parking, playground, lunch routine, sunscreen and snacks; safety corrections to historic baby powder and rip current advice, current AAP/NOAA/FWC guidance; 17 original images and existing specific links preserved.",
+      "sources": [
+        "https://www.youtube.com/watch?v=QkXIN-oe2AA",
+        "https://www.poison.org/articles/are-diaper-rash-products-dangerous",
+        "https://floridadep.gov/rcp/fcmp/content/beach-warning-flag-program",
+        "https://www.weather.gov/safety/ripcurrent-surviving",
+        "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/beach-safety-for-families-safe-fun-in-the-sun-sand-and-sea.aspx",
+        "https://myfwc.com/news/all-news/sea-turtle-622/"
+      ]
+    },
+    {
+      "videoId": "9pdsDW5ics4",
+      "slug": "central-florida-with-toddlers-best-things-to-do",
+      "status": "published",
+      "source": "Complete 6:09 original English captions March10 2023; seven original attractions plus major parks bonus, actual Vivian airboat reaction, forgotten Gatorland splash pad clothes, child play preference. Verified current admission, restrictions and source locations; Plant City pin added.",
+      "sources": [
+        "https://www.youtube.com/watch?v=9pdsDW5ics4",
+        "https://www.peppapigthemepark.com/florida/plan-your-visit/height-restrictions/",
+        "https://www.legoland.com/florida/plan-your-visit/know-before-you-go/attraction-height-restrictions/",
+        "https://www.crayolaexperience.com/orlando/plan-your-visit/faqs",
+        "https://www.crayolaexperience.com/orlando/things-to-do/attractions",
+        "https://www.dinosaurworld.com/florida/hours-and-directions",
+        "https://www.wildfloridairboats.com/wild-florida-faq",
+        "https://www.gatorland.com/about/sales-kit/",
+        "https://www.osc.org/visit/exhibits/kidstown/",
+        "https://seaworld.com/orlando/sesame-street/",
+        "https://www.universalorlando.com/web/en/us/things-to-do/rides-attractions/caro-seuss-el",
+        "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/0289021"
       ]
     }
   ],
