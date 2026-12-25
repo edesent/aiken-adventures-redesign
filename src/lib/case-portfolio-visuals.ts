@@ -1,6 +1,10 @@
 export type CampaignVisual={src:string;alt:string;caption:string;width?:number;height?:number};
 // Carefully selected imagery from the original campaign archives. Video frames are labeled as stills, not photographs.
 export const caseVisuals: Record<string,CampaignVisual[]> = {
+  "western-rise": [
+    {src:"/images/portfolio/western-rise-apparel.webp",width:900,height:1200,alt:"Anthony wearing light Western Rise trousers and a blue shirt among the outdoor wedding venue seating",caption:"Original September 6, 2024 gifted-apparel photo shoot in Virginia."},
+    {src:"/images/portfolio/western-rise-family.webp",width:900,height:1200,alt:"Anthony wearing the trousers while crouching beside Pierce on the lawn",caption:"Original lifestyle photograph showing the gifted apparel in a family setting."}
+  ],
   "daytona-beach": [
     {
       "src": "/images/portfolio/daytona-canva-collage.webp",
