@@ -6,6 +6,7 @@ import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
 import { partnerData, photography, talent, viewerQuotes } from "@/lib/partners";
 import { caseStudies, audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
+import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 
 export const metadata: Metadata = {
   title: "Work With Us",
@@ -145,7 +146,7 @@ export default function WorkWithUsPage() {
         {partnershipGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}><div className="section-heading"><h3 style={{fontSize:"clamp(1.5rem,3vw,2rem)",marginBottom:8}}>{group.label}</h3><p>{group.description}</p></div><div className="video-grid">
           {group.entries.map(entry=>(
             <article key={entry.slug} className="vcard">
-              <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{entry.campaignPhoto || entry.partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={entry.campaignPhoto?.alt ?? `Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/> : <div style={{background:"#fff5e4",color:"#173f54",aspectRatio:"16/9",padding:"24px",display:"grid",alignContent:"center"}}><p className="eyebrow">Social campaign</p><h3>{entry.partner.name}</h3></div>}</a>
+              <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : entry.campaignPhoto || entry.partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`} alt={entry.campaignPhoto?.alt ?? `Campaign thumbnail: ${entry.partner.name}`} width={480} height={360} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"cover"}}/> : <div style={{background:"#fff5e4",color:"#173f54",aspectRatio:"16/9",padding:"24px",display:"grid",alignContent:"center"}}><p className="eyebrow">Social campaign</p><h3>{entry.partner.name}</h3></div>}</a>
               <div className="vcard-body"><p className="eyebrow">{entry.type}</p><h3>{entry.partner.name}</h3><p>{entry.summary}</p><p><strong>{entry.headline}</strong><br/>{entry.scope}</p>{entry.featuredViewCount ? <p><strong>{entry.featuredViews.toLocaleString("en-US")} lifetime views</strong> on {entry.featuredViewCount} featured AikenAdventures {entry.featuredViewCount===1?"video":"videos"}</p>:null}<a className="text-link" href={`/work-with-us/case-studies/${entry.slug}`}>Read the case study</a></div>
             </article>
 
