@@ -130,9 +130,23 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "height": 1200,
       "alt": "The children riding a marine-themed carousel",
       "caption": "Original March 20, 2026 campaign photograph."
+    },
+    {
+      "src": "/images/portfolio/seaworld-festival-stingray.webp",
+      "width": 640,
+      "height": 853,
+      "alt": "Vivian smiling while reaching into the stingray touch pool",
+      "caption": "Original March 20, 2026 SeaWorld festival visit photograph."
     }
   ],
   "clearwater-marine-aquarium": [
+    {
+      "src": "/images/portfolio/clearwater-aquarium-dolphins.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Vivian and Pierce observing a dolphin through the aquarium viewing window",
+      "caption": "Original January 17, 2025 aquarium visit photograph."
+    },
     {
       "src": "/images/portfolio/clearwater-aquarium-rain-curtain.webp",
       "width": 900,
@@ -155,6 +169,13 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "height": 1200,
       "alt": "The park's outdoor fountain beside the visitor building",
       "caption": "Original Weeki Wachee photograph, March 25, 2024."
+    },
+    {
+      "src": "/images/portfolio/weeki-wachee-mermaid-show.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Underwater mermaids performing in the theater",
+      "caption": "Original March 25, 2024 hosted visit photograph."
     }
   ],
   "groupon": [
@@ -361,6 +382,29 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "height": 788,
       "alt": "Period living room at Sample-McDougald House with historic furnishings and wood floors",
       "caption": "Interior still from the original hosted visit footage."
+    }
+  ],
+  "busch-gardens": [
+    {
+      "src": "/images/portfolio/busch-gardens-colorful-tower.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Brightly colored landmark tower at Busch Gardens Tampa Bay",
+      "caption": "Original March 3, 2023 hosted campaign photograph; this landmark also appears in the original social report artwork."
+    },
+    {
+      "src": "/images/portfolio/busch-gardens-family-entrance.webp",
+      "width": 640,
+      "height": 853,
+      "alt": "Alaina and the children at the Busch Gardens entrance sign",
+      "caption": "Original March 3, 2023 campaign photograph."
+    },
+    {
+      "src": "/images/portfolio/busch-gardens-family-walk.webp",
+      "width": 640,
+      "height": 853,
+      "alt": "Anthony holding hands with the children as they explore Busch Gardens",
+      "caption": "Original March 3, 2023 campaign photograph."
     }
   ]
 };
