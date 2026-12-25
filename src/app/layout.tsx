@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/site-footer";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/content";
 import "./globals.css";
