@@ -342,3 +342,8 @@ export const ticketPrices: TicketPrice[] = [
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
   return ticketPrices.find(p=>p.park===park && p.offerLabel===offer.label && p.href===offer.href);
 }
+
+/** A starting price on a park guide must represent an admission option, never an upgrade alone. */
+export function guidePriceQuotes(park:{slug:string;offers:{label:string;href:string}[]}) {
+  return park.offers.flatMap(offer=>{const q=priceForOffer(park.slug,offer);return q && q.unit==="per person" && !/annual pass|all-day dining|park admission not included/i.test(q.description) ? [q] : [];});
+}
