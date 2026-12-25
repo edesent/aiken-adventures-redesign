@@ -34,5 +34,41 @@
     "description": "Beach views, distinctive attractions, Daytona Lagoon, ONE Daytona and the Daytona Aquarium from our hosted 2023 and 2024 collaborations.",
     "label": "Destination cinematography",
     "date": "2023–2024"
+  },
+  "panama-city-beach": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/lm7JGRyOb2U63zvuzQP5GqCBHU77Amzs/panama-city-beach-web-91p1o4gbCQTkR1fo5Du1rMmlshsvew.mp4",
+    "poster": "/images/portfolio/panama-city-beach-reel-poster.jpg",
+    "title": "Visit Panama City Beach",
+    "duration": "34 seconds",
+    "description": "Our original hosted visit through SkyWheel, miniature golf, Ripley’s and WonderWorks, showcasing a family’s memorable attractions itinerary.",
+    "label": "Destination cinematography",
+    "date": "March 2025"
+  },
+  "peppa-pig-legoland": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/fD4Bn1FKlF1tVZ03oTbYHQyd__G2HD2V/peppa-pig-legoland-reel-C3zTkzvOPaUvv7CGF9LATCb7kk6dUk.mp4",
+    "poster": "/images/portfolio/peppa-pig-legoland-reel-poster.jpg",
+    "title": "Peppa Pig Theme Park family visit",
+    "duration": "34 seconds",
+    "description": "From the colorful entrance to the playground, rides, characters and splash pad, filmed during our March 2022 hosted media visit.",
+    "label": "Theme park cinematography",
+    "date": "March 2022"
+  },
+  "united-parks-seaworld": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/rDy7F3C6gfyGwgs6Xx6-mizr37Zr-0AY/united-parks-seaworld-mS8z7RNbDKaRSAojcZkkrGcjB8MOKh.mp4",
+    "poster": "/images/portfolio/united-parks-seaworld-reel-poster.jpg",
+    "title": "SeaWorld Seven Seas Food Festival",
+    "duration": "34 seconds",
+    "description": "Original festival food stalls, family tastings, marine wildlife and rides captured during the hosted March 2026 visit.",
+    "label": "Festival and attraction cinematography",
+    "date": "March 2026"
+  },
+  "jacksonville-pink-glamper": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/EpnW4aucPRz15OAQbaiXHH9ScNehzAuI/jacksonville-pink-glamper-reel-ux2ekN6eOTzGEMlB4HIMnYnwqp54pg.mp4",
+    "poster": "/images/portfolio/jacksonville-pink-glamper-reel-poster.jpg",
+    "title": "Jacksonville Pink Glamper",
+    "duration": "32 seconds",
+    "description": "A look back at this distinctive hosted camper stay: pink exterior, woodland setting, floral interiors, and genuine family moments. This is historical work, not an available rental listing.",
+    "label": "Hospitality cinematography",
+    "date": "September 2023"
   }
 }
