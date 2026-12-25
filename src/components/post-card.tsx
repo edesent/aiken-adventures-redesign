@@ -29,7 +29,7 @@ export function PostCard({ post, categorySlug, priority = false }: PostCardProps
           <Link href={`/category/${slug}`}>{getCategoryTitle(slug)}</Link>
         </p>
         <h3>
-          <Link href={`/${post.slug}`}>{post.title}</Link>
+          <Link href={`/${post.slug}`} aria-label={`Read article: ${post.title}`}>{post.title}</Link>
         </h3>
         <p className="post-card-excerpt">{post.excerpt}</p>
       </div>
