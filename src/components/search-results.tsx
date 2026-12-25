@@ -48,7 +48,7 @@ export function SearchResults({ index }: { index: SearchEntry[] }) {
                 <Image src={entry.image} alt="" width={120} height={80} />
                 <span>
                   <strong>{entry.title}</strong>
-                  <small>{entry.categoryTitle}</small>
+                  <small>Read article · {entry.categoryTitle}</small>
                   <em>{entry.excerpt}</em>
                 </span>
               </Link>
