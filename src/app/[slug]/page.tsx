@@ -237,7 +237,7 @@ function ContentPage({ page }: { page: Page }) {
         </div>
       ) : null}
       <div className="post-body post-body-solo">
-        <ArticleBody html={page.contentHtml} />
+        <ArticleBody html={page.contentHtml} storySliders={page.slug === "about-us"} />
       </div>
     </article>
   );
