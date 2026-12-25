@@ -913,6 +913,7 @@ p {
 .recent-preview-play .play-glyph {
   display: grid;
   place-items: center;
+  border: 0;
   width: 50px;
   height: 50px;
   border-radius: 50%;
