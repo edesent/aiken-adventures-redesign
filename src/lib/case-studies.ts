@@ -91,6 +91,8 @@ export const campaignVideoViews: Record<string,number> = {
   "6p9usys1k54": 287,
   "NzCRmfhvgQs": 662,
   "Hi9JTT45huU": 5601,
+  "NDiMzINtTcw": 138,
+  "JW_y96Fl_mk": 226,
   "KQq_b586r6Q": 972,
   "QLkHczasAng": 558,
   "Vb9ha1wJRd4": 857,
