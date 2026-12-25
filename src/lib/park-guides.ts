@@ -1,0 +1,862 @@
+// Central park and ticket registry. Groupon destination checks: December 24, 2026.
+export type ParkOffer = { label: string; href: string; note: string; affiliate: boolean };
+export type ParkGuide = { slug: string; name: string; priority: number; group: string; offers: ParkOffer[]; tips: string[]; stroller: boolean; featured: {id:string;title:string} | null; playlist: {id:string;title:string} | null };
+export const parkGuides: ParkGuide[] = [
+  {
+    "slug": "peppa-pig",
+    "name": "Peppa Pig Theme Park",
+    "priority": 1,
+    "group": "Winter Haven",
+    "offers": [
+      {
+        "label": "Peppa Pig tickets & passes",
+        "href": "https://www.peppapigthemepark.com/florida/tickets-passes/tickets/",
+        "note": "Children age 2 and older require admission; compare Peppa-only and eligible combo tickets.",
+        "affiliate": false
+      },
+      {
+        "label": "Compare LEGOLAND resort tickets",
+        "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
+        "note": "Select a ticket expressly including the park you want.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "Preschoolers are the focus; check height requirements.",
+      "Only buy a combo or pass that explicitly includes Peppa Pig.",
+      "Compare parking and hotel packages."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "U168ruPumuU",
+      "title": "Ultimate Tour | Everything You Need to Know"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqzhXJL-gSjV-IrGj899MP0g",
+      "title": "Peppa Pig Theme Park Florida"
+    }
+  },
+  {
+    "slug": "disney-world",
+    "name": "Walt Disney World",
+    "priority": 1,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Compare Undercover Tourist tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
+        "note": "Choose Walt Disney World and the dates and options you need.",
+        "affiliate": true
+      },
+      {
+        "label": "Disney official ticket pricing",
+        "href": "https://disneyworld.disney.go.com/admission/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare date-based one-park-per-day tickets and Park Hopper tickets.",
+      "Children under 3 do not need theme park admission; check age-based rates for older children.",
+      "Budget separately for parking, food, optional Lightning Lane and stroller rental."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "zCC5cnTvR4U",
+      "title": "Which Disney World Park Should I Go To?"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwg096GlE8FciTt2Qc50lZz",
+      "title": "Walt Disney World Resort Florida"
+    }
+  },
+  {
+    "slug": "magic-kingdom",
+    "name": "Magic Kingdom",
+    "priority": 1,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Compare Undercover Tourist tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
+        "note": "Choose Walt Disney World and the dates and options you need.",
+        "affiliate": true
+      },
+      {
+        "label": "Disney official ticket pricing",
+        "href": "https://disneyworld.disney.go.com/admission/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare date-based one-park-per-day tickets and Park Hopper tickets.",
+      "Children under 3 do not need theme park admission; check age-based rates for older children.",
+      "Budget separately for parking, food, optional Lightning Lane and stroller rental.",
+      "Allow time for the trip from parking to the gates."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "qLzfJ69i-Iw",
+      "title": "Magic Kingdom with a toddler"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwZcVNpZCWJbTXoCO-oWKLJ",
+      "title": "Disney World With a Toddler"
+    }
+  },
+  {
+    "slug": "legoland",
+    "name": "LEGOLAND Florida",
+    "priority": 1,
+    "group": "Winter Haven",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-legoland-florida-resort-14",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare LEGOLAND resort tickets",
+        "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
+        "note": "Select a ticket expressly including the park you want.",
+        "affiliate": true
+      },
+      {
+        "label": "LEGOLAND official ticket & pass pricing",
+        "href": "https://www.legoland.com/florida/tickets-passes/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare theme park with multi-park tickets specifically including the water park or Peppa Pig.",
+      "Children ages 2 and older require admission.",
+      "Compare pass tiers and parking benefits."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "L6JmZ3zQg14",
+      "title": "Genius Tips for Visiting Legoland Resort in Florida"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqzp_uvpRVtuH5bZ8wSul_xa",
+      "title": "Legoland Florida Resort"
+    }
+  },
+  {
+    "slug": "seaworld-orlando",
+    "name": "SeaWorld Orlando",
+    "priority": 1,
+    "group": "United Parks",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.tkqlhce.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-seaworld-orlando-54",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "SeaWorld tickets and bundles",
+        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
+        "note": "Compare single-day and multi-park tickets and dining bundles.",
+        "affiliate": true
+      },
+      {
+        "label": "SeaWorld annual passes",
+        "href": "https://seaworld.com/orlando/annual-pass/",
+        "note": "Compare parking, guest tickets, park access and renewal terms.",
+        "affiliate": false
+      },
+      {
+        "label": "SeaWorld dining & encounters",
+        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fupgrades%2F",
+        "note": "Compare optional All-Day Dining, animal encounters and other add-ons.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "Compare daily admission, multi-park tickets, Fun Card and annual pass depending on planned visits.",
+      "Compare dining packages against individual meals and read eligible restaurants and redemption intervals.",
+      "Check pass tier for parking, guest benefits and encounter eligibility."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "lfSXpKXYph8",
+      "title": "Genius Tips for Visiting SeaWorld Orlando, Florida"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwkcpa6V6QDcQYGkbJiy4mD",
+      "title": "SeaWorld Orlando Florida"
+    }
+  },
+  {
+    "slug": "epcot",
+    "name": "EPCOT",
+    "priority": 1,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Compare Undercover Tourist tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
+        "note": "Choose Walt Disney World and the dates and options you need.",
+        "affiliate": true
+      },
+      {
+        "label": "Disney official ticket pricing",
+        "href": "https://disneyworld.disney.go.com/admission/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare date-based one-park-per-day tickets and Park Hopper tickets.",
+      "Children under 3 do not need theme park admission; check age-based rates for older children.",
+      "Budget separately for parking, food, optional Lightning Lane and stroller rental.",
+      "Budget for festival food separately."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "bT1gyw07k0w",
+      "title": "EPCOT | Best Rides and Things to Do With a Toddler"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwZcVNpZCWJbTXoCO-oWKLJ",
+      "title": "Disney World With a Toddler"
+    }
+  },
+  {
+    "slug": "animal-kingdom",
+    "name": "Animal Kingdom",
+    "priority": 1,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Compare Undercover Tourist tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
+        "note": "Choose Walt Disney World and the dates and options you need.",
+        "affiliate": true
+      },
+      {
+        "label": "Disney official ticket pricing",
+        "href": "https://disneyworld.disney.go.com/admission/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare date-based one-park-per-day tickets and Park Hopper tickets.",
+      "Children under 3 do not need theme park admission; check age-based rates for older children.",
+      "Budget separately for parking, food, optional Lightning Lane and stroller rental.",
+      "Allow time for animal viewing and family breaks."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "HYxZsuz5OKA",
+      "title": "Best Things to do with a Toddler at Animal Kingdom"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwKR7eNhw7JAganDkDxUNpy",
+      "title": "Animal Kingdom Adventures"
+    }
+  },
+  {
+    "slug": "hollywood-studios",
+    "name": "Hollywood Studios",
+    "priority": 1,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Compare Undercover Tourist tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2F",
+        "note": "Choose Walt Disney World and the dates and options you need.",
+        "affiliate": true
+      },
+      {
+        "label": "Disney official ticket pricing",
+        "href": "https://disneyworld.disney.go.com/admission/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare date-based one-park-per-day tickets and Park Hopper tickets.",
+      "Children under 3 do not need theme park admission; check age-based rates for older children.",
+      "Budget separately for parking, food, optional Lightning Lane and stroller rental.",
+      "Check ride height limits and show times."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "sumc0PPscoY",
+      "title": "Hollywood Studios with a Toddler"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwZcVNpZCWJbTXoCO-oWKLJ",
+      "title": "Disney World With a Toddler"
+    }
+  },
+  {
+    "slug": "busch-gardens-tampa",
+    "name": "Busch Gardens Tampa Bay",
+    "priority": 1,
+    "group": "United Parks",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-busch-gardens-tampa-14",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Busch Gardens ticket pricing",
+        "href": "https://www.jdoqocy.com/click-100656272-13030689?url=https%3A%2F%2Fbuschgardens.com%2Ftampa%2Ftickets%2Ftheme-park-tickets%2F",
+        "note": "Compare single-day and multi-park tickets.",
+        "affiliate": true
+      },
+      {
+        "label": "Busch Gardens annual passes",
+        "href": "https://buschgardens.com/tampa/annual-pass/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      },
+      {
+        "label": "Dining and upgrades",
+        "href": "https://buschgardens.com/tampa/upgrades/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare daily tickets, Fun Card and annual pass by visits and parking cost.",
+      "Verify multi-park pass includes the desired parks.",
+      "Dining and encounters may cost extra; check height restrictions."
+    ],
+    "stroller": false,
+    "featured": {
+      "id": "MAnbuHIQFKw",
+      "title": "Busch Gardens with a Toddler"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwPPpbMON8CMWj2liLgMKpA",
+      "title": "Busch Gardens Tampa Bay"
+    }
+  },
+  {
+    "slug": "universal-orlando",
+    "name": "Universal Orlando Resort",
+    "priority": 1,
+    "group": "Universal Orlando",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare Universal tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+        "note": "Select a ticket explicitly including your chosen parks.",
+        "affiliate": true
+      },
+      {
+        "label": "Universal official ticket pricing",
+        "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare one-park-per-day and Park-to-Park admission on the same dates.",
+      "Hogwarts Express requires admission permitting same-day access to Universal Studios Florida and Islands of Adventure.",
+      "Check height limits and budget for parking and optional Express."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "fJvte9U7pd4",
+      "title": "Universal’s Islands of Adventure with a Preschooler, Toddler, or Small Child"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "aquatica-orlando",
+    "name": "Aquatica Orlando",
+    "priority": 1,
+    "group": "United Parks",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-aquatica-orlando-11",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Aquatica tickets and multi-park pricing",
+        "href": "https://aquatica.com/orlando/tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      },
+      {
+        "label": "Aquatica annual passes",
+        "href": "https://aquatica.com/orlando/annual-pass/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "vF4VdR3eSRc",
+      "title": "Our First Time at Aquatica with Kids"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwkcpa6V6QDcQYGkbJiy4mD",
+      "title": "SeaWorld Orlando Florida (includes Aquatica)"
+    }
+  },
+  {
+    "slug": "islands-of-adventure",
+    "name": "Islands of Adventure",
+    "priority": 2,
+    "group": "Universal Orlando",
+    "offers": [
+      {
+        "label": "Compare Universal offers",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
+        "note": "Confirm Islands of Adventure is included.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare Universal tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+        "note": "Select a ticket explicitly including your chosen parks.",
+        "affiliate": true
+      },
+      {
+        "label": "Universal official ticket pricing",
+        "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare one-park-per-day and Park-to-Park admission on the same dates.",
+      "Hogwarts Express requires admission permitting same-day access to Universal Studios Florida and Islands of Adventure.",
+      "Check height limits and budget for parking and optional Express."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "fJvte9U7pd4",
+      "title": "Universal’s Islands of Adventure with a Preschooler, Toddler, or Small Child"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "universal-studios-florida",
+    "name": "Universal Studios Florida",
+    "priority": 2,
+    "group": "Universal Orlando",
+    "offers": [
+      {
+        "label": "Compare Universal offers",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
+        "note": "Confirm Universal Studios Florida is included.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare Universal tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+        "note": "Select a ticket explicitly including your chosen parks.",
+        "affiliate": true
+      },
+      {
+        "label": "Universal official ticket pricing",
+        "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare one-park-per-day and Park-to-Park admission on the same dates.",
+      "Hogwarts Express requires admission permitting same-day access to Universal Studios Florida and Islands of Adventure.",
+      "Check height limits and budget for parking and optional Express."
+    ],
+    "stroller": true,
+    "featured": null,
+    "playlist": null
+  },
+  {
+    "slug": "epic-universe",
+    "name": "Universal Epic Universe",
+    "priority": 2,
+    "group": "Universal Orlando",
+    "offers": [
+      {
+        "label": "Compare Universal tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+        "note": "Select a ticket explicitly including your chosen parks.",
+        "affiliate": true
+      },
+      {
+        "label": "Universal official ticket pricing",
+        "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Select a ticket that explicitly includes Epic Universe.",
+      "Compare date and included parks.",
+      "Check ride height limits and optional paid upgrades."
+    ],
+    "stroller": true,
+    "featured": null,
+    "playlist": null
+  },
+  {
+    "slug": "volcano-bay",
+    "name": "Volcano Bay",
+    "priority": 2,
+    "group": "Universal Orlando",
+    "offers": [
+      {
+        "label": "Compare Universal tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+        "note": "Select a ticket explicitly including your chosen parks.",
+        "affiliate": true
+      },
+      {
+        "label": "Universal official ticket pricing",
+        "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Confirm Volcano Bay is open and included in your ticket.",
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included."
+    ],
+    "stroller": false,
+    "featured": null,
+    "playlist": null
+  },
+  {
+    "slug": "legoland-water-park",
+    "name": "LEGOLAND Water Park",
+    "priority": 2,
+    "group": "Winter Haven",
+    "offers": [
+      {
+        "label": "Compare LEGOLAND resort tickets",
+        "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
+        "note": "Select a ticket expressly including the park you want.",
+        "affiliate": true
+      },
+      {
+        "label": "LEGOLAND official ticket & pass pricing",
+        "href": "https://www.legoland.com/florida/tickets-passes/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Choose tickets expressly including LEGOLAND Water Park.",
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "e83dBQK4fGE",
+      "title": "The Perfect Day at Legoland Water Park"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqzp_uvpRVtuH5bZ8wSul_xa",
+      "title": "Legoland Florida Resort"
+    }
+  },
+  {
+    "slug": "typhoon-lagoon",
+    "name": "Disney’s Typhoon Lagoon",
+    "priority": 2,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Disney water park pricing",
+        "href": "https://disneyworld.disney.go.com/tickets/water-parks/",
+        "note": "Confirm which water park is open and any blockout dates.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included."
+    ],
+    "stroller": false,
+    "featured": {
+      "id": "aRNcqQVzVpI",
+      "title": "Visiting Disney World’s Typhoon Lagoon With a Small Child"
+    },
+    "playlist": {
+      "id": "PLEQb1SPMFOqwDiNqd2VgWL2owZUYxT9Jl",
+      "title": "Florida Water Parks"
+    }
+  },
+  {
+    "slug": "blizzard-beach",
+    "name": "Disney’s Blizzard Beach",
+    "priority": 2,
+    "group": "Walt Disney World",
+    "offers": [
+      {
+        "label": "Disney water park pricing",
+        "href": "https://disneyworld.disney.go.com/tickets/water-parks/",
+        "note": "Confirm which water park is open and any blockout dates.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included."
+    ],
+    "stroller": false,
+    "featured": null,
+    "playlist": {
+      "id": "PLEQb1SPMFOqwDiNqd2VgWL2owZUYxT9Jl",
+      "title": "Florida Water Parks"
+    }
+  },
+  {
+    "slug": "discovery-cove",
+    "name": "Discovery Cove",
+    "priority": 2,
+    "group": "United Parks",
+    "offers": [
+      {
+        "label": "Discovery Cove package pricing",
+        "href": "https://www.dpbolvw.net/click-100656272-13030697?url=https%3A%2F%2Fdiscoverycove.com%2Forlando%2Fpricing%2F",
+        "note": "Choose date and compare day resort and dolphin swim packages.",
+        "affiliate": true
+      },
+      {
+        "label": "Discovery Cove upgrades",
+        "href": "https://discoverycove.com/orlando/pricing/upgrades/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Reservations are required; compare dates early.",
+      "Many meals, drinks and gear are included in base admission; check paid upgrades.",
+      "Check age restrictions for encounters."
+    ],
+    "stroller": true,
+    "featured": null,
+    "playlist": null
+  },
+  {
+    "slug": "adventure-island",
+    "name": "Adventure Island Tampa Bay",
+    "priority": 2,
+    "group": "United Parks",
+    "offers": [
+      {
+        "label": "Adventure Island tickets",
+        "href": "https://adventureisland.com/tickets/water-park-tickets/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      },
+      {
+        "label": "Busch Gardens annual passes",
+        "href": "https://buschgardens.com/tampa/annual-pass/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Confirm opening dates, weather policies and height rules.",
+      "Compare single-day and multi-park options if visiting more than once.",
+      "Budget for lockers, parking and meals; check what is included.",
+      "Check whether your chosen Busch Gardens pass includes Adventure Island."
+    ],
+    "stroller": false,
+    "featured": null,
+    "playlist": null
+  },
+  {
+    "slug": "kennedy-space-center",
+    "name": "Kennedy Space Center",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.jdoqocy.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-kennedy-space-center-visitors-complex",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Visitor Complex official admission",
+        "href": "https://tickets.kennedyspacecenter.com/webstore/shop/viewitems.aspx?c=admission&cg=consumer",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare one-day and two-day admission.",
+      "Budget for separately priced tours; check launch-day rules.",
+      "Compare age-based family admission."
+    ],
+    "stroller": false,
+    "featured": {
+      "id": "WGKbozMDKrc",
+      "title": "Kennedy Space Center Tour & Titusville, Florida Adventure"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "wild-florida",
+    "name": "Wild Florida",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Compare safari offers",
+        "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fwild-florida-4-8",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare gator park & airboat options",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fwild-florida-5",
+        "note": "Check whether airboat, gator park, food and extras are included.",
+        "affiliate": true
+      },
+      {
+        "label": "Browse current merchant offers",
+        "href": "https://www.dpbolvw.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fbiz%2Fwild-florida",
+        "note": "Select the exact experience you want.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "Compare safari, gator park, airboat and combinations.",
+      "Read offer inclusions; meals and transport are not guaranteed.",
+      "Check age restrictions on airboat tours."
+    ],
+    "stroller": false,
+    "featured": {
+      "id": "5hvPZyIuNTg",
+      "title": "Florida’s BEST ALL-AROUND Animal Experience!"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "fun-spot",
+    "name": "Fun Spot America",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Compare Fun Spot tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Ffun-spot-america-orlando-kissimee-11",
+        "note": "Select the correct Orlando or Kissimmee location.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "Choose Orlando or Kissimmee.",
+      "Compare unlimited-ride or individual options.",
+      "Check exclusions and ride heights."
+    ],
+    "stroller": true,
+    "featured": null,
+    "playlist": {
+      "id": "PLEQb1SPMFOqyqciQfvgli4XAESh4k5fKb",
+      "title": "Fun Spot Orlando and Old Town Kissimmee"
+    }
+  },
+  {
+    "slug": "icon-park",
+    "name": "ICON Park",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Compare Orlando Eye tickets",
+        "href": "https://www.dpbolvw.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-orlando-eye",
+        "note": "Choose your date, check inclusion, taxes and restrictions before checkout.",
+        "affiliate": true
+      },
+      {
+        "label": "Compare multi-attraction passes",
+        "href": "https://www.jdoqocy.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgo-city-orlando-explorer-pass-3",
+        "note": "Confirm attractions included in your pass.",
+        "affiliate": true
+      },
+      {
+        "label": "Official Orlando Eye information",
+        "href": "https://iconparkorlando.com/attractions/the-orlando-eye-at-icon-park/",
+        "note": "Check live prices for your dates and confirm exact inclusions.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "Compare the Orlando Eye and individually ticketed attractions.",
+      "Compare individual tickets against bundles.",
+      "Check weather-related operations."
+    ],
+    "stroller": true,
+    "featured": {
+      "id": "xwGTJhs9H0M",
+      "title": "ICON Park"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "ripleys",
+    "name": "Ripley’s Believe It or Not!",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Ripley’s Orlando",
+        "href": "https://www.dpbolvw.net/click-100656272-11887516",
+        "note": "Choose the Orlando attraction and compare bundles.",
+        "affiliate": true
+      },
+      {
+        "label": "Ripley’s St. Augustine",
+        "href": "https://www.anrdoezrs.net/click-100656272-11887352",
+        "note": "Check location and inclusions.",
+        "affiliate": true
+      },
+      {
+        "label": "Ripley’s Panama City Beach",
+        "href": "https://www.anrdoezrs.net/click-100656272-11887505",
+        "note": "Check location and inclusions.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "Choose your Florida location before buying.",
+      "Compare single attraction versus combos.",
+      "Check child prices and age rules."
+    ],
+    "stroller": false,
+    "featured": null,
+    "playlist": null
+  }
+];
+export const getParkGuide = (slug: string) => parkGuides.find(park => park.slug === slug);
+export const legacyParkSlugs: Record<string,string> = {"walt-disney-world":"disney-world", "busch-gardens-tampa-bay":"busch-gardens-tampa", "aquatica":"aquatica-orlando", "adventure-island-tampa-bay":"adventure-island", "ripley-s-believe-it-or-not":"ripleys"};
+export const parkPath = (id: string) => `/parks/${legacyParkSlugs[id] ?? id}`;
