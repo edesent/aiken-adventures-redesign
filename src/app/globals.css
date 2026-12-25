@@ -1712,6 +1712,7 @@ p {
 .content-kind svg { width: 16px; height: 16px; flex-shrink: 0; }
 .content-kind-article { background: var(--paper); color: var(--blue-dark); }
 .content-kind-video { background: var(--blue-dark); color: white; }
+.show-content-kind { display: block; margin: 4px 0 6px; font-family: var(--condensed); color: var(--coral-ink); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .map-article-type {
   display: block;
   margin-bottom: 4px;
