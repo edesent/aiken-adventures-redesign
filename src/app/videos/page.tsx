@@ -38,7 +38,7 @@ export default async function VideosPage() {
       </header>
 
       {feature ? (
-        <section className="section-wrap videos-latest">
+        <section id="latest" className="section-wrap videos-latest">
           <div className="section-heading">
             <p className="eyebrow">Just posted</p>
             <h2>Latest uploads</h2>
