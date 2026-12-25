@@ -19,7 +19,7 @@ const hosted: Partner = {
 const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?:number}> = {
   "cayman-islands-turtle-centre": {src:"/images/case-study-cayman-hero.jpg",alt:"Vivian enjoying the Cayman Turtle Centre encounter in the original May 2025 campaign photograph",width:1400,height:1050},
   "jacksonville-pink-glamper": {src:"/images/case-study-glamper-exterior-bright.jpg",alt:"Alaina outside the pink Jacksonville glamper, color-enhanced from the original September 2023 campaign photograph",width:1400,height:1050},
-  "panama-city-beach": {src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original AikenAdventures miniature-golf campaign video artwork from the March 2025 Visit Panama City Beach partnership",width:480,height:360},
+  "panama-city-beach": {src:"/images/portfolio/pcb-campaign.webp",alt:"The Aiken family riding the SkyWheel in Panama City Beach during their March 10, 2025 hosted partnership",width:1400,height:1050},
   "dvc-reservations": {src:"/images/case-study-dvc-castle.jpg",alt:"Cinderella Castle photographed for the original DVCReservations campaign report",width:1400,height:1050},
   "busch-gardens": {src:"/images/case-study-busch-video.jpg",alt:"Original published Busch Gardens campaign video artwork featuring the Aiken family",width:1280,height:720},
   "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
