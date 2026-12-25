@@ -25,7 +25,7 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "busch-gardens": {src:"/images/case-study-busch-video.jpg",alt:"Original published Busch Gardens campaign video artwork featuring the Aiken family",width:1280,height:720},
   "daytona-beach": {src:"/images/case-study-daytona.jpg",alt:"Daytona Beach at sunset, photographed during the original campaign"},
   "floridas-historic-coast": {src:"/images/case-study-historic-coast.jpg",alt:"Historic St. Augustine streetscape photographed during the original campaign"},
-  "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
+  "colonial-experience": {src:"/images/portfolio/colonial-scenic-bright.webp",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
 const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
   "peppa-pig-legoland": [
@@ -54,7 +54,7 @@ const campaignGalleries: Record<string,{src:string;alt:string;caption:string;wid
   "panama-city-beach": [{src:"https://i.ytimg.com/vi/dC_RTE2Q15s/hqdefault.jpg",alt:"Original miniature-golf video thumbnail",caption:"Original artwork from the hosted SkyWheel and miniature-golf visit."},{src:"https://i.ytimg.com/vi/uXwN9bhrAR0/hqdefault.jpg",alt:"Original WonderWorks video thumbnail",caption:"Original artwork from the hosted WonderWorks visit."}],
   "dvc-reservations": [{src:"/images/case-study-dvc-report.jpg",alt:"Original 2024 DVCReservations social report cover",caption:"Original February 2024 campaign report cover artwork.",width:596,height:336}],
   "busch-gardens": [{src:"/images/case-study-busch-report.jpg",alt:"Original Busch Gardens Tampa Bay social report cover",caption:"Original campaign report cover artwork.",width:596,height:336}],
-  "colonial-experience": [{src:"/images/case-study-colonial-family.jpg",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
+  "colonial-experience": [{src:"/images/portfolio/colonial-bright.webp",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
 };
 
 // Public video lifetime view counts observed in the owner's YouTube Studio.
