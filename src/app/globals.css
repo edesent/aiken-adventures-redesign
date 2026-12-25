@@ -3458,3 +3458,6 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .case-stats dd { font-size: clamp(27px,3.5vw,48px); }
 .case-cover-photo { max-width: 100%; width:100%; transform:none; border-bottom-width:9px; }
 .case-cover-photo img { display:block; width:100%; height:auto; }
+
+.case-cover-photo.case-cover-portrait { max-width: min(340px, 100%); }
+.case-cover-photo.case-cover-portrait img { max-height: 460px; object-fit: contain; background: #fff; }
