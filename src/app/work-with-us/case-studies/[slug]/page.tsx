@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
-import { CinematographyReel, cinematographyReels } from "@/components/cinematography-reel";
+import { CinematographyReel, caseCinematographyReels } from "@/components/cinematography-reel";
 import { campaignVideoViews, campaignViewsAsOf, dvcCampaigns, caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { caseAudienceFeedback } from "@/lib/case-audience-feedback";
@@ -23,6 +23,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function CasePage({params}:Props){
   const {slug}=await params; if(slug==="dvc-resale-market")permanentRedirect("/work-with-us/case-studies/dvc-rental-store"); const entry=getCaseStudy(slug); if(!entry)notFound();
   const {partner}=entry;
+  const cinematographyReel=caseCinematographyReels[slug];
   const audienceFeedback=caseAudienceFeedback[slug]??[];
   const reportCovers: Record<string,string> = {
     "busch-gardens":"/images/case-study-busch-report.jpg",
@@ -48,7 +49,7 @@ export default async function CasePage({params}:Props){
   const secondaryVideos=partner.videos.filter(video=>!linkedVideoIds.has(video.id));
   const gallery=entry.campaignGallery.filter(photo=>photo.src!==reportCover&&!photo.src.includes("i.ytimg.com"));
   if(entry.campaignPhoto?.src.startsWith("/images/")&&!gallery.some(photo=>photo.src===entry.campaignPhoto?.src))gallery.unshift({...entry.campaignPhoto,caption:"Original campaign imagery."});
-  const backdrop=slug==="sample-mcdougald-house"?cinematographyReels.house.poster:slug==="edison-ford"?"/images/portfolio/edison-estate.webp":entry.campaignPhoto?.src.startsWith("/images/")&&!entry.campaignPhoto.src.includes("-video.")?entry.campaignPhoto.src:undefined;
+  const backdrop=cinematographyReel?.poster??(slug==="edison-ford"?"/images/portfolio/edison-estate.webp":entry.campaignPhoto?.src.startsWith("/images/")&&!entry.campaignPhoto.src.includes("-video.")?entry.campaignPhoto.src:undefined);
   const heroBackground=backdrop?`linear-gradient(90deg,rgba(13,47,69,.95),rgba(13,47,69,.79) 65%,rgba(13,47,69,.65)),url("${backdrop}") center / cover`:"linear-gradient(135deg,#0d2f45,#236483)";
 
   return <>
@@ -57,7 +58,7 @@ export default async function CasePage({params}:Props){
         <p className="hero-eyebrow">{entry.type} · {partner.place}</p>
         <h1 className="sticker sticker-md">{partner.name}</h1><p className="brand-lead">{entry.summary}</p>
         <div className="hero-buttons"><EmailButton user="anthony" domain="aikenadventures.com" subject="Partnership with AikenAdventures">Plan your campaign</EmailButton></div>
-      </div><div className={`brand-photo case-cover-photo${entry.campaignPhoto?.width&&entry.campaignPhoto?.height&&entry.campaignPhoto.height>entry.campaignPhoto.width?" case-cover-portrait":""}`}>{slug==="sample-mcdougald-house" ? <><p className="hero-eyebrow">Historic home cinematography · 33-second reel</p><CinematographyReel reel={cinematographyReels.house} caption={false}/><p style={{fontSize:".9rem",marginTop:10}}>Original footage filmed in March 2023.</p></> : hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : entry.campaignPhoto || partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${partner.videos[0].id}/hqdefault.jpg`} width={entry.campaignPhoto?.width ?? (entry.campaignPhoto ? 1400 : 480)} height={entry.campaignPhoto?.height ?? (entry.campaignPhoto ? 1050 : 360)} alt={entry.campaignPhoto?.alt ?? `Video thumbnail for ${partner.name}`} style={{width:"100%",height:"auto",borderRadius:16}} /> : <div style={{background:"#fff5e4",color:"#173f54",borderRadius:16,padding:"36px 24px",minHeight:200,display:"grid",alignContent:"center"}}><p className="eyebrow">Original social campaign</p><h2>{partner.name}</h2><p>{entry.type}</p></div>}</div>
+      </div><div className={`brand-photo case-cover-photo${entry.campaignPhoto?.width&&entry.campaignPhoto?.height&&entry.campaignPhoto.height>entry.campaignPhoto.width?" case-cover-portrait":""}`}>{cinematographyReel ? <><p className="hero-eyebrow">{cinematographyReel.label} · {cinematographyReel.duration} reel</p><CinematographyReel reel={cinematographyReel} caption={false}/><p style={{fontSize:".9rem",marginTop:10}}>Original campaign footage · {cinematographyReel.date}.</p></> : hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : entry.campaignPhoto || partner.videos.length ? <img src={entry.campaignPhoto?.src ?? `https://i.ytimg.com/vi/${partner.videos[0].id}/hqdefault.jpg`} width={entry.campaignPhoto?.width ?? (entry.campaignPhoto ? 1400 : 480)} height={entry.campaignPhoto?.height ?? (entry.campaignPhoto ? 1050 : 360)} alt={entry.campaignPhoto?.alt ?? `Video thumbnail for ${partner.name}`} style={{width:"100%",height:"auto",borderRadius:16}} /> : <div style={{background:"#fff5e4",color:"#173f54",borderRadius:16,padding:"36px 24px",minHeight:200,display:"grid",alignContent:"center"}}><p className="eyebrow">Original social campaign</p><h2>{partner.name}</h2><p>{entry.type}</p></div>}</div>
     </div></header>
     <section className="stats brand-stats case-stats"><dl className="section-wrap stats-inner"><div><dt>{entry.scope}</dt><dd>{entry.headline}</dd></div></dl><p className="stats-source">{entry.note}</p></section>
     {(partner.caseStudyUrl || entry.featuredViewCount > 0 || entry.socialPosts.length > 0) ? <section className="section-wrap case-section" aria-label="Original campaign reports and updated measurements">
