@@ -138,7 +138,7 @@ function TripTypes() {
   const topics=[
     {slug:"floridaguides",heading:"Destination guides",description:"Cities, restaurants, beaches, hidden gems and places to explore."},
     {slug:"themeparkguides",heading:"Theme parks",description:"Disney, Universal, LEGOLAND, SeaWorld and more."},
-    {slug:"toddlertravel",heading:"Family travel tips",description:"Practical advice for babies and kids, budgets and packing."},
+    {slug:"toddlertravel",heading:"Baby & toddler travel tips",description:"Practical family travel advice, from packing to park days, road trips and cruises."},
     {slug:"cruises",heading:"Cruises",description:"Ships, excursions, food and family cruise adventures."},
     {slug:"family-adventures",heading:"Lifestyle & family adventures",description:"Family life, vlogs, traditions, hair, clothes and everyday style."},
     {slug:"content-creation",heading:"YouTube & vlogging",description:"Filming, editing, storytelling, gear and the business of creating videos."},
