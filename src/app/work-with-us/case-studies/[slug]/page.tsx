@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
-import { caseStudies, getCaseStudy } from "@/lib/case-studies";
+import { campaignVideoViews, campaignViewsAsOf, caseStudies, getCaseStudy } from "@/lib/case-studies";
 
 type Props = {params: Promise<{slug:string}>};
 export function generateStaticParams(){return caseStudies.map(({slug})=>({slug}));}
