@@ -14,7 +14,25 @@
     "title": "Disney’s Animal Kingdom Lodge",
     "duration": "31 seconds",
     "description": "From the dramatic lobby and savanna views to wildlife, family moments and poolside adventures during our October 2024 resort stay.",
-    "label": "Hospitality cinematography",
+    "label": "Hospitality Cinematography—Animal Kingdom Lodge",
     "date": "October 2024"
+  },
+  "edison-ford": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/l_kMtD6uv-F31EK_prl2S7ok9Bahu6QB/edison-ford-reel-uub15aektw9hJPQTarLMQIq3BCi9xn.mp4",
+    "poster": "/images/portfolio/edison-ford-reel-poster.jpg",
+    "title": "Edison & Ford Winter Estates",
+    "duration": "31 seconds",
+    "description": "A visual tour of the historic estates, palm-lined paths, period rooms and museum, filmed during our hosted August 2022 visit.",
+    "label": "Historic estate cinematography",
+    "date": "August 2022"
+  },
+  "daytona-beach": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/jCycpJNOqMZdQBNg8OpKVeTaGXNusXyU/daytona-beach-showreel-8zmORYS8Fm1aGRPP9zLtCT8yYBecqq.mp4",
+    "poster": "/images/portfolio/daytona-beach-reel-poster.jpg",
+    "title": "Daytona Beach",
+    "duration": "32 seconds",
+    "description": "Beach views, distinctive attractions, Daytona Lagoon, ONE Daytona and the Daytona Aquarium from our hosted 2023 and 2024 collaborations.",
+    "label": "Destination cinematography",
+    "date": "2023–2024"
   }
 }
