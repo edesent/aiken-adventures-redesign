@@ -46,6 +46,7 @@ export function VideoCard({ id, title, meta, flag, variant = "card", eager = fal
               }}
             />
             <span className="vcard-play" aria-hidden="true" />
+            <span className="content-kind content-kind-video" aria-hidden="true">▶ WATCH VIDEO</span>
             {flag ? <span className="vcard-flag">{flag}</span> : null}
           </button>
         )}
