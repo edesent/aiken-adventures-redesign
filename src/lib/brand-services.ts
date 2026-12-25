@@ -1,6 +1,7 @@
 export type PortfolioPhoto = {src: string; alt: string; caption: string; width: number; height: number};
 
 export const photographyPortfolio: PortfolioPhoto[] = [
+  {src:"/images/case-study-marg-menu.jpg",alt:"Alaina in a sunhat reading the Margaritaville menu beside the turquoise Caribbean sea",caption:"Editorial hospitality photography · Margaritaville Ocho Rios, Jamaica · Original April 30, 2025 campaign photograph.",width:900,height:1200},
   {src:"/images/content/2022-05-30-23-28-28-1-046356a17a.webp",alt:"A blue lighthouse and waterfront framed by tropical leaves",caption:"Destination photography · Waterfront scenery",width:1024,height:769},
   {src:"/images/content/2022-11-19-12-37-47-2-c129a4b34e.webp",alt:"Cinderella Castle illuminated in festive red and green lights",caption:"Attraction photography · Nighttime celebrations",width:1024,height:576},
   {src:"/images/content/2022-03-21-18-42-18-8f712dc215.webp",alt:"A pier silhouetted against the sun setting over the ocean",caption:"Destination photography · Golden hour",width:1024,height:768},
