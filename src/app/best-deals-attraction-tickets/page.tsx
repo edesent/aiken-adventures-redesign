@@ -15,11 +15,11 @@ export default function DealsPage() {
       <p className="eyebrow">Theme parks and attractions</p>
       <h1 className="sticker sticker-md">Find your next adventure</h1>
       <p className="archive-description">Choose a park for a family travel video guide, admission options, passes and current pricing links. Compare the complete cost for the dates you plan to visit.</p>
-      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+group.toLowerCase().replaceAll(" ","-")}>{group}</a>)}</nav>
+      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}</nav>
       <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
     </div></header>
     <div className="section-wrap">
-      {groups.map(group=><section key={group} id={group.toLowerCase().replaceAll(" ","-")} style={{marginBottom:48}}>
+      {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
         <div className="section-heading"><h2>{group}</h2></div>
         <div className="ticket-grid">
           {parkGuides.filter(p=>p.group===group).map(park=>{
