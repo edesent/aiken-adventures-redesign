@@ -150,7 +150,7 @@ const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
 const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[])]
-  .map((post) => withTitleFix({ ...post, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt) }))
+  .map((post) => withTitleFix({ ...post, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const allPages: Page[] = (pagesJson as Page[])
