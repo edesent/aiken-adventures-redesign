@@ -1,5 +1,11 @@
-// Authentic frames and photographs from the original 2024 campaigns.
+// Authentic frames and photographs from the original campaigns.
 const covers = {
+  "margaritaville-ocho-rios": {
+    title: "Margaritaville",
+    subtitle: "Ocho Rios, Jamaica · Cruise-port campaign",
+    main: { src: "/images/case-study-marg-menu.jpg", alt: "Alaina enjoying the original Margaritaville Ocho Rios beachside dining experience", position: "50% 47%" },
+    detail: { src: "/images/case-study-marg-beach.jpg", alt: "Vivian enjoying the Caribbean waters during the original Ocho Rios cruise-port visit", position: "50% 57%" },
+  },
   tozo: {
     title: "TOZO",
     subtitle: "Everyday audio · Product campaign",
