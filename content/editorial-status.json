@@ -96,7 +96,7 @@
           "https://www.citypass.com/tampa-comparison",
           "https://www.citypass.com/tampa/florida-aquarium"
         ],
-        "notes": "Removed false beluga claim, corrected splash pad closure and future expansion, refreshed exhibit names and replaced expired 2022 Groupon offer with current official CityPASS and aquarium links. Original opinions/video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
+        "notes": "Removed false beluga claim, corrected splash pad closure and future expansion, refreshed exhibit names and replaced expired 2022 Groupon offer with current official CityPASS and aquarium links. Original opinions/video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present. CJ CityPASS active verified, website-specific Tampa text tracking link regenerated for standard CityPASS; direct C3 comparison retained."
       },
       {
         "slug": "gatorland-orlando-florida",
@@ -138,9 +138,76 @@
           "https://gocity.com/en/orlando/passes/explorer"
         ],
         "notes": "Corrected attraction name, free complex admission, variable individual and bundle ticket terms, verified current exhibits rather than promising specific wax figures. Replaced obsolete Groupon links and unverified old ICON Park CJ tracking code with maintained pricing guide. Original family opinions, photograph and video retained. Full original YouTube transcript subsequently read and authentic family narrative merged; actual publication date verified and paid-promotion flag preserved where present."
+      },
+      {
+        "slug": "seaworld-orlando-florida-first-reaction",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://seaworld.com/orlando/rides/",
+          "https://seaworld.com/orlando/shows/orca-encounter/",
+          "https://seaworld.com/orlando/shows/dolphin-adventures/",
+          "https://seaworld.com/orlando/events/christmas-celebration/",
+          "https://seaworld.com/orlando/park-info/park-map/",
+          "https://seaworld.com/orlando/tickets/",
+          "https://seaworld.com/orlando/annual-pass/"
+        ],
+        "notes": "Removed unsupported animal/species and popularity statistics; verified current ride and event listings, replaced expired discount offers with maintained park pricing guide. Full 2021 transcript grounds original holiday first-visit narrative."
+      },
+      {
+        "slug": "read-this-before-going-to-seaworld",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://seaworld.com/orlando/park-info/park-map/",
+          "https://seaworld.com/orlando/shows/dolphin-adventures/",
+          "https://seaworld.com/orlando/shows/flippers-facts-and-fun/",
+          "https://seaworld.com/orlando/shows/orca-encounter/",
+          "https://seaworld.com/orlando/tickets/",
+          "https://seaworld.com/orlando/annual-pass/",
+          "https://seaworld.com/orlando/tickets/free-florida-teacher-card/",
+          "https://seaworld.com/orlando/tickets/military-discount/",
+          "https://seaworld.com/orlando/dining/all-day-dining-deal/",
+          "https://seaworld.com/orlando/park-info/park-policies/",
+          "https://seaworld.com/orlando/events/seven-seas-food-festival/",
+          "https://seaworld.com/orlando/events/christmas-celebration/",
+          "https://seaworld.com/orlando/vacation-packages/hotel-partners/",
+          "https://seaworld.com/orlando/annual-pass/benefits/unlocking-the-power-of-your-pass/park-experience/"
+        ],
+        "notes": "Removed prohibited dining plan sharing advice, corrected side OR dessert and eligibility, parking tiers, Discovery Cove, food policy and hotel assertions. Current affiliate pricing links replace stale deals. Embedded and incorporated the full 2023 Genius Tips transcript, preserving the family's route and dining opinions, prior Christmas event link, and existing RVshare referral."
+      },
+      {
+        "slug": "best-things-to-do-in-sebring-florida",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://childrensmuseumhighlands.com/explore/plan-a-visit",
+          "https://childrensmuseumhighlands.com/explore/exhibits",
+          "https://visitsebring.com/partners/dees-place/",
+          "https://visitsebring.com/blog/your-guide-to-planning-a-pet-friendly-sebring-getaway/",
+          "https://visitsebring.com/partners/circle-park/",
+          "https://visitsebring.com/cities/sebring/",
+          "https://visitsebring.com/partners/lost-mines-of-atlantis-gem-mine-and-rock-shop/",
+          "https://www.floridastateparks.org/parks-and-trails/highlands-hammock-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/highlands-hammock-state-park/experiences-amenities",
+          "https://www.sebringraceway.com/track-history/"
+        ],
+        "notes": "Corrected distance, campground renovation, raceway history and dated events. Incorporated original 2021 family visit transcript including diners, museum, mayor, actual dated mining cost; preserved cover and RVshare creative with campsite caution."
+      },
+      {
+        "slug": "a-beginners-guide-to-planning-a-florida-family-vacation",
+        "reviewed": "2026-12-25",
+        "sources": [
+          "https://www.visitflorida.com/places-to-go/",
+          "https://www.visitflorida.com/places-to-go/central/orlando/",
+          "https://www.visitflorida.com/travel-ideas/articles/family-vacation-ideas-tampa-st-petersburg-clearwater/",
+          "https://www.visitflorida.com/more/faq/",
+          "https://disneyworld.disney.go.com/guest-services/early-entry/",
+          "https://www.universalorlando.com/web/en/US/places-to-stay/hotels/compare-features",
+          "https://www.weather.gov/tbw/rainyseason",
+          "https://www.nhc.noaa.gov/climo/"
+        ],
+        "notes": "Corrected Florida geography, tropical weather and hurricane season dates, hotel location and conditional perks. Added practical planning and direct internal pricing/map/travel resources; preserved existing RVshare banner in relevant lodging section. Reclassified beginner guide as Destination Guides with Family Travel Tips, not exclusively Disney."
       }
     ],
-    "pending": "94 of 103 original posts remain to be fact-checked; category-only edits do not count."
+    "pending": "90 of 103 original posts remain to be fact-checked; category-only edits do not count."
   },
   "videoPosts": [
     {
@@ -190,6 +257,24 @@
       "slug": "wild-florida",
       "status": "published",
       "source": "Public AikenAdventures video published 2021-10-02; English auto-generated transcript exported and read in full Dec 25, historical family observations merged into existing corrected article, original video disclosure preserved where flagged."
+    },
+    {
+      "videoId": "Hv-8IklUeEQ",
+      "slug": "seaworld-orlando-florida-first-reaction",
+      "status": "published",
+      "source": "Public owner video published 2021-12-28; full English transcript exported and read Dec 25, merged personal observations with independently verified current planning information."
+    },
+    {
+      "videoId": "lfSXpKXYph8",
+      "slug": "read-this-before-going-to-seaworld",
+      "status": "published",
+      "source": "Public owner video published 2023-12-01; full English transcript exported and read Dec 25, merged personal observations with independently verified current planning information."
+    },
+    {
+      "videoId": "P0cSz3oPoPM",
+      "slug": "best-things-to-do-in-sebring-florida",
+      "status": "published",
+      "source": "Public owner video published 2021-04-30; full English transcript exported and read Dec 25, merged personal observations with independently verified current planning information."
     }
   ],
   "unavailableCaptions": [],
@@ -206,6 +291,15 @@
       "refreshedBannerPosts": 74,
       "refreshedTextLinks": 2,
       "notes": "CJ search confirmed 13926248 300x250 banner active, generated current HTML with verified website property; old text creative 13414687 no catalog result; created current website deep link 15734916. Exact URL replacement registry preserves originals. One KSC banner replaced with relevant, disclosed text affiliate link. No self-clicks or tracking commissions tested."
+    },
+    "citypassTampa": {
+      "reviewed": "2026-12-25",
+      "advertiserId": 2805705,
+      "promotionalProperty": 100656272,
+      "creativeId": 11719679,
+      "destination": "https://www.citypass.com/tampa",
+      "trackingLink": "https://www.jdoqocy.com/click-100656272-11719679",
+      "notes": "Active relationship, current text creative updated July 27 2026. Generated with AikenAdventures.com website property in CJ UI; official Tampa destination checked. Florida Aquarium guide links to traditional five-attraction pass as disclosed affiliate; comparison with C3 remains official direct. No self-clicks or sales claimed."
     }
   }
 }
