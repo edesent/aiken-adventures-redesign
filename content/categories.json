@@ -55,12 +55,12 @@
   },
   {
     "id": 88,
-    "title": "Family Travel Tips",
+    "title": "Baby & Toddler Travel Tips",
     "slug": "toddlertravel",
     "image": "/images/category-toddler-travel.png",
     "sourceUrl": "https://aikenadventures.com/category/toddlertravel/",
     "count": 5,
-    "description": "Practical advice from our family’s travels with babies, toddlers and older kids, including what to pack and ways to spend less."
+    "description": "Practical tips from our family's adventures with babies, toddlers, preschoolers and older children: what to pack, navigating attractions, managing meltdowns, saving money and making trips easier."
   },
   {
     "id": 1,
@@ -87,6 +87,6 @@
     "image": "/images/category-toddler-travel.png",
     "sourceUrl": "https://aikenadventures.com/category/family-adventures/",
     "count": 0,
-    "description": "Family life, traditions, adventures, and Alaina’s hair, clothing and everyday style, alongside the stories behind the places we visit."
+    "description": "Family life, traditions, holiday hauls, shopping, adventures, and Alaina’s hair, clothing and everyday style, alongside the stories behind the places we visit."
   }
 ]
