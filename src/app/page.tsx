@@ -197,6 +197,7 @@ function StartHere() {
         <Link href={`/${first.slug}`} className="start-lead">
           <span className="start-lead-image">
             <Image src={first.image} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
+            <span className="content-kind content-kind-article">Read article</span>
           </span>
           <span className="start-number">1</span>
           <h3>{first.title}</h3>
