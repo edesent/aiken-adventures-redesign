@@ -2,6 +2,7 @@ import records from "../../content/cinematography-reels.json";
 export type Reel = {src:string;poster:string;title:string;duration:string;description:string;label:string;date:string;orientation?:"portrait"|"landscape"};
 export const caseCinematographyReels=records as Record<string,Reel>;
 export const cinematographyReels={house:caseCinematographyReels["sample-mcdougald-house"],resort:caseCinematographyReels["dvc-rental-store"]};
+export const signatureCinematographyReel:Reel={src:"https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/hrHFU9KArVXXxO9DSJqYSgUZ80gyk79O/signature-cinematography-reel-KBPRGIdw89ss1ekVShHZ1EsFgHpkCX.mp4",poster:"/images/portfolio/signature-cinematography-reel-poster.jpg",title:"AikenAdventures destination cinematography",duration:"45 seconds",description:"Original footage from Vizcaya, Marie Selby Botanical Gardens, Florida beaches, St. Augustine, Walt Disney World, wildlife encounters and family adventures.",label:"Destination cinematography",date:"Selected archive footage"};
 export function CinematographyReel({reel,caption=true}:{reel:Reel;caption?:boolean}){
   const portrait=reel.orientation==="portrait";
   return <figure style={{margin:0}}>
