@@ -4,7 +4,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
-import { partnerData, photography, talent, viewerQuotes } from "@/lib/partners";
+import { partnerData, viewerQuotes } from "@/lib/partners";
+import { brandServices, photographyPortfolio, talentPortfolio, serviceHref } from "@/lib/brand-services";
+import { PortfolioSlider } from "@/components/portfolio-slider";
 import { caseStudies, audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
@@ -59,7 +61,7 @@ const EMAIL = { user: "anthony", domain: "aikenadventures.com" };
 
 export default function WorkWithUsPage() {
   const { channel } = site;
-  const { partners, services, mostWatched } = partnerData;
+  const { partners, mostWatched } = partnerData;
   const stats = [
     { value: channel.totalViews, label: "video views on YouTube" },
     { value: audienceSnapshot.subscribers, label: "YouTube subscribers" },
@@ -79,7 +81,6 @@ export default function WorkWithUsPage() {
     {id:"products",label:"Consumer products & lifestyle",description:"Real-world product storytelling for family travel, outdoor activities, home and everyday life."},
   ].map(group=>({...group,entries:caseStudies.filter(entry=>classifyPartnership(entry.type)===group.id)}));
   const quoted = partners.filter((partner) => partner.quote);
-  const portfolio = [...new Map([...talent, ...photography].map((image) => [image.src, image])).values()];
 
   return (
     <>
@@ -150,10 +151,21 @@ export default function WorkWithUsPage() {
         <div className="service-list">
           <h3>What we can make for you</h3>
           <ul>
-            {services.map((service) => (
-              <li key={service}>{service}</li>
+            {brandServices.map((service) => (
+              <li key={service.slug}><a href={serviceHref(service.slug)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,textDecoration:"none"}}><span>{service.title}</span><span aria-hidden="true">→</span></a></li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section-wrap" id="photography-portfolio">
+        <div className="section-heading">
+          <p className="eyebrow">Creative portfolio</p><h2>Photography and on-camera talent</h2>
+          <p>See our original photography and our family’s work in front of the camera. Swipe or use the arrows to explore each gallery.</p>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,370px),1fr))",gap:24}}>
+          <div><h3>Behind our lens</h3><PortfolioSlider photos={photographyPortfolio.slice(0,7)} label="Selected original AikenAdventures photography"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("photography")}>Explore photography services</a></p></div>
+          <div><h3>In front of the camera</h3><PortfolioSlider photos={talentPortfolio} label="Aiken family on-camera talent portfolio"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("talent")}>Explore talent services</a></p></div>
         </div>
       </section>
 
@@ -217,21 +229,6 @@ export default function WorkWithUsPage() {
           </div>
           <p>Real comments from families using our videos to plan trips and make memories. Swipe to explore their feedback.</p>
           <ViewerTestimonials quotes={[...recentViewerQuotes, ...viewerQuotes.filter(entry => !recentViewerQuotes.some(recent => recent.quote === entry.quote))]} />
-        </section>
-      ) : null}
-
-      {portfolio.length ? (
-        <section className="section-wrap portfolio">
-          <div className="section-heading">
-            <p className="eyebrow">Portfolio</p>
-            <h2>Photography and on-camera talent</h2>
-          </div>
-          <div className="portfolio-grid">
-            {portfolio.map((image) => (
-              // eslint-disable-next-line @next/next/no-img-element -- 37 portfolio shots, already sized by WordPress
-              <img key={image.src} src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
-            ))}
-          </div>
         </section>
       ) : null}
 
