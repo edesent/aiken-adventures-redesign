@@ -3450,3 +3450,11 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .case-section .card-grid figure figcaption { margin-top: 8px; }
 @media (max-width: 980px) { .case-hero-inner { grid-template-columns: minmax(0,1fr); } .case-feature-video { width: 100%; } }
 @media (max-width: 640px) { .case-feature-vertical .vcard-feature { max-width: min(290px,100%); } }
+
+/* Compact, full-width campaign headline and photography-first feature. */
+.case-stats { margin-top: 0; padding-top: 20px; }
+.case-stats .stats-inner { grid-template-columns: minmax(0,1fr); max-width: 1240px; }
+.case-stats .stats-inner > div { border-radius: var(--radius); }
+.case-stats dd { font-size: clamp(27px,3.5vw,48px); }
+.case-cover-photo { max-width: 100%; width:100%; transform:none; border-bottom-width:9px; }
+.case-cover-photo img { display:block; width:100%; height:auto; }
