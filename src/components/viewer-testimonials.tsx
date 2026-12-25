@@ -9,6 +9,7 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
+  const [slideHeight, setSlideHeight] = useState<number | undefined>(undefined);
   const current = useRef(0);
   const count = quotes.length;
 
@@ -35,6 +36,17 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
     return () => window.clearInterval(interval);
   }, [paused, interacting, count]);
 
+  useEffect(() => {
+    const el = track.current;
+    const slide = el?.children.item(active) as HTMLElement | null;
+    if (!slide) return;
+    const measure = () => setSlideHeight(Math.ceil(slide.getBoundingClientRect().height));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(slide);
+    return () => observer.disconnect();
+  }, [active, count]);
+
   if (!count) return null;
   return (
     <div role="region" aria-roledescription="carousel" aria-label="Viewer testimonials"
@@ -59,7 +71,7 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
             move(current.current + (event.key === "ArrowRight" ? 1 : -1), !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           }
         }}
-        style={{ display:"flex", overflowX:"auto", scrollSnapType:"x mandatory", scrollbarWidth:"none", overscrollBehaviorX:"contain" }}>
+        style={{ display:"flex", alignItems:"flex-start", height:slideHeight, overflowX:"auto", overflowY:"hidden", scrollSnapType:"x mandatory", scrollbarWidth:"none", overscrollBehaviorX:"contain" }}>
         {quotes.map((entry, index) => (
           <figure key={index} role="group" aria-roledescription="slide" aria-label={`${index+1} of ${count}`}
             style={{ flex:"0 0 100%", minWidth:0, margin:0, boxSizing:"border-box", scrollSnapAlign:"start",
