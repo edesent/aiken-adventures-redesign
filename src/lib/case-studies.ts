@@ -4,6 +4,7 @@ import socialRecords from "../../content/campaign-social-posts.json";
 type SocialCampaignPost = {platform:string;format:string;label:string;url:string;published:string;views?:number;viewsApproximate?:boolean;likes?:number;comments?:number;shares?:number;saves?:number;interactions?:number;asOf:string};
 const campaignSocialPosts = socialRecords as Record<string,SocialCampaignPost[]>;
 import { partnerData, type Partner } from "@/lib/partners";
+import { caseVisuals } from "@/lib/case-portfolio-visuals";
 
 type CaseRecord = {
   slug: string; index: number; type: string; summary: string; headline: string; scope: string;
@@ -98,6 +99,7 @@ export const campaignVideoViews: Record<string,number> = {
   "U168ruPumuU": 329733,
   "dC_RTE2Q15s": 284,
   "uXwN9bhrAR0": 899,
+  "HQdj8rRPu1Y": 381,
   "QGuI5D6Uq_U": 1095,
   "6p9usys1k54": 287,
   "NzCRmfhvgQs": 662,
@@ -132,11 +134,13 @@ export const campaignVideoViews: Record<string,number> = {
 export const caseStudies = (records as CaseRecord[]).map(record => {
   const partner = record.index === -1 ? hosted : partnerData.partners[record.index];
   const measured = partner.videos.filter(video => campaignVideoViews[video.id] !== undefined);
+  const curatedVisuals=caseVisuals[record.slug]??[];
+  const gallery=[...new Map([...curatedVisuals,...(campaignGalleries[record.slug]??[])].map(visual=>[visual.src,visual])).values()];
   return {
     ...record,
     partner,
-    campaignPhoto: campaignPhotos[record.slug] || null,
-    campaignGallery: campaignGalleries[record.slug] || [],
+    campaignPhoto: curatedVisuals[0] || campaignPhotos[record.slug] || gallery[0] || null,
+    campaignGallery: gallery,
     socialPosts: campaignSocialPosts[record.slug] || [],
     featuredViewCount: measured.length,
     featuredViews: measured.reduce((total,video)=>total+campaignVideoViews[video.id],0),
