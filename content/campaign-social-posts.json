@@ -424,5 +424,28 @@
       "published": "December 2024",
       "asOf": "2026-12-25"
     }
+  ],
+  "carnival-cruise-line": [
+    {
+      "platform": "Instagram",
+      "format": "Photo post",
+      "label": "Gifted Carnival merchandise family photo",
+      "url": "https://www.instagram.com/p/DKvPU4yMyjg/",
+      "published": "June 2025",
+      "views": 20800,
+      "viewsApproximate": true,
+      "asOf": "2026-12-25"
+    },
+    {
+      "platform": "Instagram",
+      "format": "Reel",
+      "label": "Does Carnival allow emotional support humans?",
+      "url": "https://www.instagram.com/reel/DKvNZjUMdBn/",
+      "published": "June 2025",
+      "views": 978,
+      "likes": 36,
+      "comments": 8,
+      "asOf": "2026-12-25"
+    }
   ]
 }
