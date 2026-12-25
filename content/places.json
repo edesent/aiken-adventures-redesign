@@ -154,6 +154,15 @@
     ]
   },
   {
+    "name": "Plant City",
+    "lat": 28.02,
+    "lng": -82.13,
+    "region": "central",
+    "posts": [
+      "central-florida-with-toddlers-best-things-to-do"
+    ]
+  },
+  {
     "name": "Kenansville",
     "lat": 28.03,
     "lng": -81.05,
