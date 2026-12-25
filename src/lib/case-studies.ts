@@ -19,7 +19,9 @@ const campaignPhotos: Record<string,{src:string;alt:string;width?:number;height?
   "floridas-historic-coast": {src:"/images/case-study-historic-coast.jpg",alt:"Historic St. Augustine streetscape photographed during the original campaign"},
   "colonial-experience": {src:"/images/case-study-colonial-scenic.jpg",alt:"The historic Colonial Experience grounds in St. Augustine, photographed during the original campaign"},
 };
-const campaignGalleries: Record<string,{src:string;alt:string;caption:string}[]> = {
+const campaignGalleries: Record<string,{src:string;alt:string;caption:string;width?:number;height?:number}[]> = {
+  "dvc-reservations": [{src:"/images/case-study-dvc-report.jpg",alt:"Original 2024 DVCReservations social report cover",caption:"Original February 2024 campaign report cover artwork.",width:596,height:336}],
+  "busch-gardens": [{src:"/images/case-study-busch-report.jpg",alt:"Original Busch Gardens Tampa Bay social report cover",caption:"Original campaign report cover artwork.",width:596,height:336}],
   "colonial-experience": [{src:"/images/case-study-colonial-family.jpg",alt:"The Aiken family together during their St. Augustine campaign",caption:"Family photography from the original St. Augustine campaign."}],
 };
 
