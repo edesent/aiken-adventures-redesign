@@ -32,7 +32,7 @@ function signals(title:string,tags:string="",categories:string="",details:string
   if(/food|restaurant|dining|places to eat|breakfast|lunch|dinner|buffet|foodie|seafood|shanty|caf[eé]|ice cream|bakery|market|fudpucker|eatery/.test(t))interests.push("food");
   if(/\bbeach(?:es)?\b|seashore|shell island|coastline|sandcastle|oceanfront|beach access/.test(t)&&!/beach (?:hotel|resort|food|restaurants)/.test(title.toLowerCase()))interests.push("beach");
   if(/water ?park|aquatica|volcano bay|typhoon lagoon|blizzard beach|adventure island|shipwreck island|rapids water|splash harbour|sun splash/.test(t))interests.push("waterpark");
-  if(/(?:natural|freshwater|florida|state park|silver|rainbow|weeki wachee|blue|rock|juniper|ichetucknee|wakulla|de leon|wekiwa|fanning) springs|\bsprings state park\b|\bspring run\b|\bglass bottom boat\b|\bbathing springs\b/.test(t.replace(/coral springs/g,"")))interests.push("springs");
+  if(/(?:natural|freshwater|florida|state park|silver glen|silver|rainbow|weeki wachee|blue|rock|juniper|ichetucknee|wakulla|de leon|wekiwa|wekiva|fanning|ginnie|alexander|manatee|troy|morrison|palm|madison blue|salt|three sisters|pennyrile) springs?\b|\bsprings? state park\b|\bspring run\b|\bglass bottom boat\b|\bbathing springs\b/.test(t.replace(/coral springs/g,"")))interests.push("springs");
   if(/botanical garden|botanic garden|sunken garden|arboretum|orchid|bromeliad|formal garden|flower garden|gardens\b/.test(t.replace(/busch gardens/g,"")))interests.push("gardens");
   if(/\bzoo\b|zooworld|zoo world|aquarium|gulfarium|marine adventure park|marine park|safari|wildlife sanctuary|animal park|animal attraction|manatee lagoon|dolphin show|animal encounter/.test(t))interests.push("zoos");
   if(!interests.length)interests.push("city");
