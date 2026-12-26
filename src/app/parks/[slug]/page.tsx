@@ -6,11 +6,9 @@ import { notFound } from "next/navigation";
 import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
-import { PlaylistGallery } from "@/components/playlist-gallery";
-import { getParkPlaylistEntries } from "@/lib/youtube";
 import { PriceButton } from "@/components/price-button";
 import { priceForOffer } from "@/lib/ticket-prices";
-import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark } from "@/lib/park-guides";
+import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
 type Props = { params: Promise<{slug:string}> };
@@ -32,9 +30,7 @@ export default async function ParkGuidePage({params}:Props) {
   if(!park) notFound();
   if(park.slug==="universal-orlando") return <UniversalPricingPage/>;
   const waterPark=["aquatica-orlando","volcano-bay","legoland-water-park","typhoon-lagoon","blizzard-beach","adventure-island"].includes(park.slug);
-  const playlistVideos=park.playlist && park.slug!=="disney-world" && park.slug!=="peppa-pig" && !waterPark ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
-  const relatedVideos=related.filter(p=>p.featured).slice(0,3);
   const disneyHub=park.slug==="disney-world";
   const disneyIndividual=isDisneyThemePark(park.slug);
   const disneyWaterGuide=getParkGuide("typhoon-lagoon");
@@ -108,13 +104,7 @@ export default async function ParkGuidePage({params}:Props) {
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
       {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
-      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : park.slug==="peppa-pig" ? <PeppaVideoInvite/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
-        <p className="eyebrow">More adventures with the Aikens</p>
-        <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
-        {park.playlist ? <>
-          <PlaylistGallery videos={playlistVideos} playlistId={park.playlist.id} />
-        </> : <>{relatedVideos.length ? <div className="video-grid">{relatedVideos.map(p=>p.featured ? <VideoCard key={p.slug} id={p.featured.id} title={p.featured.title}/> : null)}</div>:null}<p><a className="text-link" href="https://www.youtube.com/@AikenAdventures" target="_blank" rel="noopener noreferrer">Explore our channel</a></p></>}
-      </section>}
+      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : park.slug==="peppa-pig" ? <PeppaVideoInvite/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <ParkVideoInvite park={park}/>}
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
     {!disneyHub&&!waterPark?<DiscoveryCarousels first="videos"/>:null}
@@ -149,7 +139,7 @@ function DisneyDiscovery() {
 }
 
 function WaterParkDiscovery({parkSlug}:{parkSlug:string}) {
-  const videoHref="/videos/florida-water-parks";
+  const videoHref="/videos/theme-parks#video-park-water-parks";
   const articleHref="/tag/playlist-florida-water-parks";
   const article=getPost("visiting-disney-worlds-typhoon-lagoon-with-a-small-child");
   const heroId=parkSlug==="typhoon-lagoon"?"vF4VdR3eSRc":parkSlug==="legoland-water-park"?"e83dBQK4fGE":parkSlug==="aquatica-orlando"?"eO4aLZF-ZZM":"vF4VdR3eSRc";
@@ -282,6 +272,28 @@ function PeppaVideoInvite(){
     <p className="eyebrow">See the park with us</p>
     <h2>Explore our Peppa Pig videos</h2>
     <p>Watch our family&rsquo;s firsthand Peppa Pig trips, tips and adventures at neighboring LEGOLAND.</p>
+    <Link className="button park-pricing-button" href={href}>Browse theme park videos →</Link>
+  </section>;
+}
+
+/** Each pricing guide offers a short, park-relevant path to the video hub
+ * rather than duplicating an entire playlist already organized there. */
+function ParkVideoInvite({park}:{park:ParkGuide}){
+  const lego=["legoland","peppa-pig"].includes(park.slug);
+  const sea=["seaworld-orlando","busch-gardens-tampa","discovery-cove"].includes(park.slug);
+  const group=lego?"legoland-peppa-pig":sea?"seaworld-busch-gardens":isDisneyThemePark(park.slug)?"disney-world":isUniversalThemePark(park.slug)?"universal-orlando":"other-than-theme-parks";
+  const heroIds:Record<string,string>={"legoland":"mRU3fD9ubjw","seaworld-orlando":"WFNO9eLgYik","busch-gardens-tampa":"CTJDEay-13M"};
+  const defaults:Record<string,string>={"legoland-peppa-pig":"U168ruPumuU","seaworld-busch-gardens":"WFNO9eLgYik","disney-world":"qLzfJ69i-Iw","universal-orlando":"fJvte9U7pd4","other-than-theme-parks":"X-yNT_3ZtX4"};
+  const heroId=heroIds[park.slug]||park.featured?.id||defaults[group];
+  const href=`/videos/theme-parks#video-park-${group}`;
+  const hasDedicated=!!(heroIds[park.slug]||park.featured);
+  return <section className={styles.block} id="playlist">
+    <Link href={href} className="park-pricing-hero" aria-label="Explore our related theme park videos">
+      <Image src={`https://i.ytimg.com/vi/${heroId}/hqdefault.jpg`} alt={hasDedicated?`AikenAdventures ${park.name} video thumbnail`:"AikenAdventures related Florida attraction video thumbnail"} fill sizes="(max-width:800px) 90vw, 760px"/>
+    </Link>
+    <p className="eyebrow">See the adventures with us</p>
+    <h2>{hasDedicated?`Explore our ${park.name} videos`:"Explore related Florida theme park videos"}</h2>
+    <p>Find more family adventures, park experiences and practical tips in our theme park video hub.</p>
     <Link className="button park-pricing-button" href={href}>Browse theme park videos →</Link>
   </section>;
 }
