@@ -1,13 +1,14 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import type {DisneyPlanSelection} from "@/components/disney-park-matcher";
 import type {ParkOffer} from "@/lib/park-guides";
 import type {TicketPrice} from "@/lib/ticket-prices";
 import {PriceButton} from "@/components/price-button";
 export type PlannerPark={slug:string;name:string;group:string;image?:string;offers:ParkOffer[];quotes:TicketPrice[];featured?:{id:string;title:string}|null;article?:{slug:string;title:string};articleHub:string;videoHub:string;};
 const dollars=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
 const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone/i;
-const freeUnder:Record<string,number>={"seaworld-orlando":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3};
+const freeUnder:Record<string,number>={"seaworld-orlando":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3,"disney-world":3,"magic-kingdom":3,"epcot":3,"hollywood-studios":3,"animal-kingdom":3};
 function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[]){
  if(q.unit!=="per person"||excludes.test(q.description))return null;
  const childPrice=q.description.match(/child(?:ren)?\s+ages?\s+3[–-]9\s+\$([\d.]+)/i);
@@ -23,10 +24,11 @@ function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[
  return subtotal;
 }
 const merchant=(o:ParkOffer)=>/groupon/i.test(o.label)||/15736243/.test(o.href)?"Groupon":/undercover tourist/i.test(o.label)||/11556282/.test(o.href)?"Undercover Tourist":o.affiliate?"Ticket seller":"Official site";
-export function ParkDayPlanner({parks}:{parks:PlannerPark[]}){
- const [slug,setSlug]=useState(parks.some(p=>p.slug==="seaworld-orlando")?"seaworld-orlando":parks[0]?.slug??"");
- const [adults,setAdults]=useState(2);
- const [children,setChildren]=useState<number[]>([4,7]);
+export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disneySelection?:DisneyPlanSelection|null}){
+ const [slug,setSlug]=useState(disneySelection?.slug&&parks.some(p=>p.slug===disneySelection.slug)?disneySelection.slug:parks.some(p=>p.slug==="seaworld-orlando")?"seaworld-orlando":parks[0]?.slug??"");
+ const [adults,setAdults]=useState(2+(disneySelection?.childAges.filter(age=>age>=10).length??0));
+ const [children,setChildren]=useState<number[]>(disneySelection?disneySelection.childAges.filter(age=>age<10):[4,7]);
+ useEffect(()=>{if(disneySelection){setSlug(disneySelection.slug);setAdults(2+disneySelection.childAges.filter(age=>age>=10).length);setChildren(disneySelection.childAges.filter(age=>age<10));}},[disneySelection]);
  const [now,setNow]=useState(0);
  useEffect(()=>{const sync=()=>setNow(Date.now());sync();const timer=window.setInterval(sync,15000);window.addEventListener("focus",sync);return()=>{window.clearInterval(timer);window.removeEventListener("focus",sync)}},[]);
  const park=parks.find(p=>p.slug===slug)??parks[0];if(!park)return null;
@@ -39,6 +41,7 @@ export function ParkDayPlanner({parks}:{parks:PlannerPark[]}){
    <div className="park-planner-header"><div><p className="eyebrow">Plan smarter before you book</p><h2 id="park-day-planner-title">Build your perfect Florida park day</h2><p>Pick your park and family size to compare verified ticket options and find the guides that help make the most of your visit.</p></div><span className="planner-stamp" aria-hidden="true">FAMILY<br/>DAY OUT</span></div>
    <div className="park-planner-grid">
     <div className="park-planner-fields">
+     {disneySelection?<p className="planner-note"><strong>From your Disney park quiz:</strong> We’ve carried over your selected park and children’s ages. We assumed two adults; guests age 10 and up use adult ticket pricing. Adjust your party below.</p>:null}
      <label>Where are you headed?<select value={park.slug} onChange={e=>setSlug(e.target.value)}>{groups.map(group=><optgroup label={group} key={group}>{parks.filter(p=>p.group===group).map(p=><option key={p.slug} value={p.slug}>{p.name}</option>)}</optgroup>)}</select></label>
      <div className="planner-party">
       <label>Adults / guests age 10+<select value={adults} onChange={e=>setAdults(Number(e.target.value))}>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
@@ -46,7 +49,7 @@ export function ParkDayPlanner({parks}:{parks:PlannerPark[]}){
      </div>
      {children.length>0?<fieldset className="planner-child-ages"><legend>Children’s ages on your visit</legend><div>{children.map((age,i)=><label key={i}>Child {i+1}<select value={age} onChange={e=>setChildren(prev=>prev.map((a,j)=>j===i?Number(e.target.value):a))}>{Array.from({length:10},(_,j)=>j).map(n=><option key={n} value={n}>{n===0?"Under 1":n}</option>)}</select></label>)}</div></fieldset>:null}
      <p className="planner-note">Children’s rates and free-entry rules vary by park. We only calculate a family starting estimate when a current ticket quote explicitly supports the ages selected.</p>
-     <Link className="button" href={"/parks/"+park.slug}>Open {park.name} pricing guide <span aria-hidden="true">→</span></Link>
+     <Link className="button" href={["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(park.slug)?"/parks/disney-world?park="+park.slug+"#tickets":"/parks/"+park.slug}>Open {park.name} pricing guide <span aria-hidden="true">→</span></Link>
     </div>
     <div className="park-planner-result" aria-live="polite">
      {park.image?<img src={park.image} alt={park.name} loading="lazy" style={{objectFit:"cover",objectPosition:"center 31%",filter:"brightness(1.13) saturate(1.20)"}}/>:park.featured?<img src={"https://i.ytimg.com/vi/"+park.featured.id+"/sddefault.jpg"} alt="" loading="lazy"/>:null}
