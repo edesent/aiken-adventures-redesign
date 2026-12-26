@@ -300,17 +300,19 @@ export function getTagTitle(slug: string) {
  * sharing a tag, so short categories still fill the row.
  */
 export function getRelatedPosts(post: Post, limit = 3) {
+  const places = new Set((post.placeNames ?? []).map(place => place.toLowerCase().trim()));
   const scored = allPosts
     .filter((candidate) => candidate.slug !== post.slug)
     .map((candidate) => {
+      const sharedPlaces = (candidate.placeNames ?? []).filter(place => places.has(place.toLowerCase().trim())).length;
       const sharedCategories = candidate.categories.filter((slug) => post.categories.includes(slug)).length;
       const sharedTags = candidate.tags.filter((slug) => post.tags.includes(slug)).length;
-
-      return { candidate, score: sharedCategories * 3 + sharedTags };
+      return { candidate, score: sharedPlaces * 8 + sharedCategories * 3 + sharedTags };
     })
-    .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || b.candidate.date.localeCompare(a.candidate.date));
 
+  // When a new topic has few related guides, fill the remaining places with
+  // other recent articles rather than leaving an empty recommendation section.
   return scored.slice(0, limit).map((entry) => entry.candidate);
 }
 
