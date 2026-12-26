@@ -44,7 +44,7 @@ export default function FloridaHub() {
       </div>
       <ArticleList posts={guides} />
     </section>
-    <TopicFooter currentSlug="floridaguides" />
+    <TopicFooter currentSlug="florida" />
   </>;
 }
 
