@@ -10,7 +10,7 @@ const groups = [
   {id:"social-posts",title:"Short-form social campaigns",description:"Purposeful vertical videos, compelling hooks and lifestyle storytelling for social platforms.",examples:[
     {slug:"groupon",image:"/images/campaign-groupon-seaworld.jpg",summary:"Seasonal family experiences, creative calls to action and attraction-focused short videos for multiple campaigns."},
     {slug:"shibumi-shade",image:"/images/portfolio/shibumi-beach-shade.webp",summary:"Outdoor shade in action: beach-day preparation, a real beach outing and the Park Vista shade in everyday family life."},
-    {slug:"united-parks-seaworld",image:"/images/portfolio/seaworld-festival-orca.jpg",summary:"A seasonal food festival and annual-pass message adapted for Instagram, YouTube Shorts and TikTok."}
+    {slug:"united-parks-seaworld",image:"/images/portfolio/seaworld-orca-ig.webp",summary:"A seasonal food festival and annual-pass message adapted for Instagram, YouTube Shorts and TikTok."}
   ]},
   {id:"product-stories",title:"Product demonstrations & lifestyle content",description:"Show real products in use, in relatable family settings, with original close-ups, demonstrations and creative photography.",examples:[
     {slug:"western-rise",image:"/images/portfolio/western-rise-apparel.webp",summary:"Apparel photography and a vertical Reel showing the fit and movement of travel trousers."},
