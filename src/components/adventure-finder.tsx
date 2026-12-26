@@ -104,7 +104,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
  }
  return <section className="section-wrap home-adventure-section" id="adventure-finder" aria-labelledby="adventure-finder-title">
   <div className="adventure-finder">
-    <div className="adventure-finder-header"><div><p className="eyebrow">Your next Florida adventure awaits</p><h2 id="adventure-finder-title">Find your next family adventure</h2><p>Tell us what sounds fun. Discover destinations from official travel sources, with our family’s guides and videos when available.</p></div><span className="adventure-count"><strong>{recommendations.length}</strong> sourced places</span></div>
+    <div className="adventure-finder-header"><div><p className="eyebrow">Your next Florida adventure awaits</p><h2 id="adventure-finder-title">Plan your next adventure…</h2><p>Tell us what sounds fun. Discover destinations from official travel sources, with our family’s guides and videos when available.</p></div><span className="adventure-count"><strong>{recommendations.length}</strong> sourced places</span></div>
     <div className="adventure-finder-body">
       <form className="adventure-form" onSubmit={e=>{e.preventDefault();discover();}}>
         <div className="adventure-fields">
