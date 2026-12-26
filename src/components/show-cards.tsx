@@ -8,7 +8,7 @@ export function ShowCards({shows, shorts = [], homepage = false}:{shows: Show[];
   }));
   if (shorts.length) cards.push({slug:"shorts",title:"Shorts",blurb:"Quick adventures, fun family moments and little discoveries.",videos:shorts,kind:"Short videos"});
   if (!cards.length) return null;
-  return <div className={`show-grid${homepage ? " homepage-show-grid" : ""}`}>
+  return <div className="show-grid">
     {cards.map(show => (
       <Link key={show.slug} href={`${homepage ? "/videos" : ""}#${show.slug}`} className="show-card">
         <span className="show-stack" aria-hidden="true">
