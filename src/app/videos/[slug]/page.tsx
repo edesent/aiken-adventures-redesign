@@ -26,9 +26,9 @@ const fromVideo=(v:Video):HubVideo=>({id:v.id,title:v.title,description:v.descri
 const unique=(videos:HubVideo[])=>[...new Map(videos.map(v=>[v.id,v])).values()];
 const resortGroups=[
   {slug:"disney-world",name:"Walt Disney World Resort",parks:["disney-world","magic-kingdom","epcot","animal-kingdom","hollywood-studios","typhoon-lagoon","blizzard-beach"],pattern:/disney|magic kingdom|epcot|animal kingdom|hollywood studios|typhoon lagoon|blizzard beach/i},
-  {slug:"universal-orlando",name:"Universal Orlando Resort",parks:["universal-orlando","universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"],pattern:/universal|islands of adventure|epic universe|volcano bay/i},
-  {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",parks:["legoland","legoland-water-park","peppa-pig"],pattern:/legoland|peppa pig|sea life.*winter haven|cypress gardens/i},
   {slug:"seaworld-busch-gardens",name:"SeaWorld / Busch Gardens",parks:["seaworld-orlando","aquatica-orlando","busch-gardens-tampa","discovery-cove","adventure-island"],pattern:/sea\s?world|aquatica|busch gardens|discovery cove|adventure island/i},
+  {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",parks:["legoland","legoland-water-park","peppa-pig"],pattern:/legoland|peppa pig|sea life.*winter haven|cypress gardens/i},
+  {slug:"universal-orlando",name:"Universal Orlando Resort",parks:["universal-orlando","universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"],pattern:/universal|islands of adventure|epic universe|volcano bay/i},
 ];
 function resortVideos(group:typeof resortGroups[number], videos:HubVideo[]) {
   const verified=parkGuides.filter(park=>group.parks.includes(park.slug)).flatMap(park=>{
@@ -44,14 +44,26 @@ function VideoFeature({video}:{video:HubVideo}) {
     {video.description?<p>{video.description}</p>:null}
   </div>;
 }
+const ticketGroups:Record<string,{slug:string;label:string}[]>={
+  "disney-world":[{slug:"disney-world",label:"Disney World tickets"}],
+  "seaworld-busch-gardens":[{slug:"seaworld-orlando",label:"SeaWorld"},{slug:"busch-gardens-tampa",label:"Busch Gardens"},{slug:"aquatica-orlando",label:"Aquatica"},{slug:"adventure-island",label:"Adventure Island"},{slug:"discovery-cove",label:"Discovery Cove"}],
+  "legoland-peppa-pig":[{slug:"legoland",label:"LEGOLAND"},{slug:"peppa-pig",label:"Peppa Pig"}],
+  "universal-orlando":[{slug:"universal-orlando",label:"Universal Orlando tickets"}],
+};
+function ParkTicketLinks({group}:{group:string}) {
+  const links=(ticketGroups[group]||[]).filter(link=>parkGuides.some(park=>park.slug===link.slug));
+  if(!links.length)return null;
+  return <div className="park-video-ticket-links"><p className="eyebrow">Plan your visit · pricing &amp; tickets</p><nav aria-label="Park pricing guides">{links.map(link=><Link key={link.slug} className="button" href={`/parks/${link.slug}`}>{link.label} →</Link>)}</nav></div>;
+}
 function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVideo[];topic:string;group?:string}){
   const [feature,...more]=videos;
   if(!feature)return null;
-  return <section className="topic-footer video-hub-collection" id={group?`video-park-${group}`:undefined}>
+  return <section className={`topic-footer video-hub-collection${group?" compact-park-video-collection":""}`} id={group?`video-park-${group}`:undefined}>
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
-    <VideoFeature video={feature}/>
+    <VideoFeature video={group?{...feature,description:undefined}:feature}/>
     <RelatedArticleStack topic={topic} parkGroup={group}/>
-    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))}/></>:null}
+    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
+    {group?<ParkTicketLinks group={group}/>:null}
   </section>;
 }
 
