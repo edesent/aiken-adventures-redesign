@@ -41,7 +41,7 @@ export function SiteFooter() {
           <h2>Watch</h2>
           <Link href="/videos">Latest videos</Link>
           {site.channel.shows.slice(0, 5).map((show) => (
-            <Link key={show.slug} href={`/videos#${show.slug}`}>
+            <Link key={show.slug} href={`/videos/${show.slug}`}>
               {show.title}
             </Link>
           ))}
