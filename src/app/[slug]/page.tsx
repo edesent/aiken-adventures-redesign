@@ -189,22 +189,26 @@ function PostArticle({ post }: { post: Post }) {
         </aside>
       </div>
 
-      <TicketStrip variant="article" />
-
-      {related.length ? (
-        <section className="section-wrap related">
-          <div className="section-heading">
-            <p className="eyebrow">Keep reading</p>
-            <h2>You may also enjoy</h2>
-          </div>
-          <div className="card-grid post-recommendations">
-            {related.map((entry) => (
-              <PostCard key={entry.slug} post={entry} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-      <DiscoveryCarousels first="articles" />
+      <div className="article-discovery-footer" aria-label="Plan and discover more adventures">
+        <TicketStrip variant="article" />
+        {related.length ? (
+          <section className="article-recommendations-section" aria-labelledby="related-articles-heading">
+            <div className="section-wrap related">
+              <div className="section-heading">
+                <p className="eyebrow">Picked for your next adventure</p>
+                <h2 id="related-articles-heading">You may also enjoy</h2>
+                <p>Two more ideas inspired by what you just read.</p>
+              </div>
+              <div className="card-grid post-recommendations">
+                {related.map((entry) => (
+                  <PostCard key={entry.slug} post={entry} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+        <DiscoveryCarousels first="articles" context="post" />
+      </div>
     </article>
   );
 }
