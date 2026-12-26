@@ -90,35 +90,31 @@ function Hero({ feature }: { feature?: Video }) {
 
 function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[]; shows: Show[] }) {
   if (!video) return null;
-
+  // The newest long-form upload is already featured in the home hero.
+  const longform=latest.filter(entry=>!entry.isShort);
+  const recentVideos=(longform.length>1?longform.slice(1):longform).slice(0,4);
   return (
     <section className="section-wrap recent-preview home-video-section" aria-labelledby="recent-preview-heading">
       <div className="homepage-video-panel">
-      <div className="recent-preview-card homepage-video-feature">
-        <Link href="/videos#latest" className="recent-preview-thumbnail" aria-label="Browse our latest videos">
-          {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster, already sized */}
-          <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
-          <span className="recent-preview-play" aria-hidden="true"><span className="play-glyph" /></span>
-          <span className="content-kind content-kind-video">▶ BROWSE VIDEOS</span>
-        </Link>
-        <div className="recent-preview-copy">
+        <div className="home-recent-video-heading">
           <p className="eyebrow">Straight from the channel</p>
           <h2 id="recent-preview-heading">What we&rsquo;ve been up to lately</h2>
-          <p>Follow along with our newest family adventures, park visits and travel discoveries.</p>
-          <p className="recent-preview-meta">Recently posted: <strong>{video.title}</strong></p>
+          <p>Four recent family adventures. Pick a video to watch.</p>
         </div>
-      </div>
-      <div className="homepage-video-navigation">
-        <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
-        <div className="shows homepage-showcase">
-          <div className="section-heading">
-            <p className="eyebrow">Find your next adventure</p>
-            <h2>Binge by shows</h2>
-            <p>Swipe to discover another series and watch more of the adventures you love.</p>
+        <div className="home-recent-video-grid" aria-label="Four recent videos">
+          {recentVideos.map(entry=><VideoCard key={entry.id} id={entry.id} title={entry.title} posterSrc={"https://i.ytimg.com/vi/"+entry.id+"/mqdefault.jpg"} meta={entry.published&&Number.isFinite(Date.parse(entry.published))?timeAgo(entry.published):undefined}/>)}
+        </div>
+        <div className="homepage-video-navigation">
+          <Link className="button" href="/videos#latest">Watch more videos <span aria-hidden="true">→</span></Link>
+          <div className="shows homepage-showcase">
+            <div className="section-heading">
+              <p className="eyebrow">Find your next adventure</p>
+              <h2>Binge by shows</h2>
+              <p>Swipe to discover another series and watch more of the adventures you love.</p>
+            </div>
+            <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel railId="home-video-rail" />
           </div>
-          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel railId="home-video-rail" />
         </div>
-      </div>
       </div>
     </section>
   );
