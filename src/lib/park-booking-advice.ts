@@ -359,11 +359,25 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   "ripleys": [
     [
       "Choose the location first",
-      "The Ripley's attractions in Orlando, St. Augustine and Panama City Beach have separate ticket arrangements. Our original guide listed each location, and the details matter: a ticket for one destination may not be valid at another. Pick the exact attraction your family wants before comparing prices."
+      "The Ripley's attractions in Orlando, St. Augustine and Panama City Beach have separate ticket arrangements. Their former Key West location is no longer listed among the official Florida attractions; don't plan to visit or buy a ticket for Key West. Pick the exact location and attraction before comparing prices.",
+      [["Current official Florida locations","https://www.ripleys.com/general/florida-attractions"]]
     ],
     [
       "Compare one museum with a combination",
       "If you plan to visit another Ripley's experience nearby, compare the individual admission with any current combination ticket. Look carefully at location, ages, reservation terms and the actual final cost. A larger package is only worthwhile if you have time and interest in everything included."
+    ],
+    [
+      "Compare Groupon and member discounts",
+      "Groupon currently lists a two-attraction Orlando museum and Mirror Maze combo in separate child (ages 3–11) and adult (12+) options. Compare the final total with the official ticket site, which may offer a better special. Entertainment.com is a paid membership with possible attraction discounts; specific Ripley's Florida offers were not publicly verified. Don't buy a membership based on an unconfirmed offer."
+    ],
+    [
+      "Group rates, school trips and birthdays",
+      "Orlando and Panama City Beach advertise discounts for ten or more paying guests. St. Augustine's group request form lists groups of 20 or more and its Red Train tours can be bundled with museum admission. Ask for an exact quote for your date and group before paying.",
+      [
+        ["Orlando group rates","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando/event-requests/orlando-group-request"],
+        ["St. Augustine groups","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-st-augustine/event-requests/st-augustine-groups"],
+        ["Panama City Beach groups","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-panama-city-beach/event-requests/group-event-inquiries"]
+      ]
     ],
     [
       "Build it into a real family day",
