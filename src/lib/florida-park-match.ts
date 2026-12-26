@@ -165,7 +165,7 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "slug": "epcot",
     "name": "EPCOT",
     "blurb": "Explore the world, try new foods, meet princesses and discover hands-on experiences.",
-    "hero": "https://i.ytimg.com/vi/bT1gyw07k0w/hqdefault.jpg",
+    "hero": "/images/parks/epcot-park-match.jpg",
     "dining": 68,
     "shopping": 33,
     "animals": [
