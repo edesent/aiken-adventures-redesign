@@ -3,6 +3,7 @@ import pagesJson from "../../content/pages.json";
 import postsJson from "../../content/posts.json";
 import videoPostsJson from "../../content/video-posts.json";
 import guideUpdatesJson from "../../content/guide-updates.json";
+import guideUpdates002Json from "../../content/guide-updates-002.json";
 import originalAuthorsJson from "../../content/original-authors.json";
 import coverUpdatesJson from "../../content/cover-updates.json";
 import affiliateLinkUpdates from "../../content/affiliate-link-updates.json";
@@ -149,7 +150,7 @@ function refreshAffiliateLinks(html: string) {
   }
   return html;
 }
-const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
+const guideUpdates = {...guideUpdatesJson,...guideUpdates002Json} as Record<string,Partial<Post>>;
 const originalAuthors = originalAuthorsJson as Record<string,string>;
 type PlaylistMembership = {title:string;slug:string;playlistId:string;videoIds:string[];excludedVideoIds?:string[]};
 const playlistMemberships=playlistMembershipsJson as PlaylistMembership[];
