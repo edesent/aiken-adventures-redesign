@@ -9,6 +9,7 @@ import { ArticleCover } from "@/components/article-cover";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
 import { Stay22HotelMap } from "@/components/stay22-hotel-map";
+import { GoodNeighborHotelDirectory } from "@/components/good-neighbor-hotel-directory";
 import { CityDealWidget } from "@/components/city-deal-widget";
 import { cityDealsForPost } from "@/lib/city-deals";
 import { destinationsForStay, stay22HotelRecommendations } from "@/lib/stay22";
