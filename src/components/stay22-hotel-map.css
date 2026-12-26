@@ -27,3 +27,8 @@
 .stay22-card .stay22-recommendations li a b{color:#28678c;font-size:.82rem;text-align:right;flex-shrink:0}
 .stay22-card .stay22-recommendations p,.stay22-card .stay22-disclosure{font-size:.78rem;line-height:1.5;color:#516472;margin:12px 0 0}
 @media(max-width:470px){.stay22-map-placeholder{gap:12px;padding:12px;grid-template-columns:minmax(67px,25%) minmax(0,1fr)}.stay22-map-illustration{height:100px}.stay22-map-illustration b{left:25%}.stay22-card .stay22-title .eyebrow{font-size:.73rem}.stay22-card .stay22-recommendations li a{gap:8px}.stay22-card .stay22-recommendations li a b{font-size:.75rem}}
+
+.stay22-location input{width:100%;min-width:0;padding:13px 12px;border:1px solid #b6d1db;border-radius:12px;color:#153f55;background:#f3fafb;font:inherit;box-sizing:border-box}
+.stay22-location button{justify-self:start;font-size:.85rem;padding:12px 18px;min-height:44px;white-space:normal}
+.stay22-location button:disabled{opacity:.55;cursor:not-allowed}
+.stay22-location small{font-weight:400;color:#516472;line-height:1.4}
