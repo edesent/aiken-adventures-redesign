@@ -5,8 +5,6 @@ import { PostCard } from "@/components/post-card";
 import { ArticleCover } from "@/components/article-cover";
 import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { ArticleList, BlogTopicLinks, blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
-import { FloridaMap } from "@/components/florida-map";
-import { places } from "@/lib/places";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { categories, formatDate, getPost, getPostsByCategory, posts, site, type Category, type Post } from "@/lib/content";
 
@@ -74,8 +72,7 @@ export default function BlogPage() {
         </div>
       </section>
       {theme?<TopicPreview category={theme}/>:null}
-      <StartHere />
-      <MapSection />
+      <FloridaHubPreview />
       {other.map(category=><TopicPreview key={category.slug} category={category}/>)}
       <BeyondFlorida />
       <section className="section-wrap" aria-labelledby="focused-topics-heading">
@@ -133,64 +130,19 @@ function BlogArticles() {
   </section>;
 }
 
-function MapSection() {
-  return (
-    <section className="map-section" id="map">
-      <div className="section-wrap">
-        <div className="section-heading on-dark">
-          <p className="eyebrow">Florida, pin by pin</p>
-          <h2 className="sticker sticker-md">Explore Florida articles by map</h2>
-          <p>
-            Every dot is somewhere we&rsquo;ve written up, from Pensacola to Key West. Tap one to see what to do there
-            with kids.
-          </p>
-        </div>
-        <FloridaMap places={places} />
+function FloridaHubPreview() {
+  const cover=getPost("best-things-to-do-in-cocoa-beach-florida");
+  return <section className="section-wrap recent-preview" aria-labelledby="florida-hub-heading" id="map">
+    <div className="recent-preview-card" id="planning-guides">
+      {cover?<Link href="/florida" className="recent-preview-thumbnail" aria-label="Explore the Florida travel hub">
+        <Image src={cover.image} alt="" fill sizes="(max-width: 680px) 100vw, 360px" />
+      </Link>:null}
+      <div className="recent-preview-copy">
+        <p className="eyebrow">The Sunshine State, explored with kids</p>
+        <h2 id="florida-hub-heading">Explore Florida</h2>
+        <p>Read our guides before visiting Florida, discover places on the interactive article map and find family adventures across the state.</p>
+        <Link className="button" href="/florida">Visit the Florida travel hub <span aria-hidden="true">→</span></Link>
       </div>
-    </section>
-  );
+    </div>
+  </section>;
 }
-
-function StartHere() {
-  const steps = (site.startHere as string[]).map((slug) => getPost(slug)).filter((post): post is Post => Boolean(post));
-
-  if (!steps.length) {
-    return null;
-  }
-
-  const [first, ...others] = steps;
-
-  return (
-    <section className="section-wrap start-here" id="planning-guides">
-      <div className="section-heading">
-        <p className="eyebrow">First Florida trip?</p>
-        <h2>Read before visiting Florida</h2>
-      </div>
-      <div className="start-grid">
-        <Link href={`/${first.slug}`} className="start-lead">
-          <span className="start-lead-image">
-            <Image src={first.image} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
-            <span className="content-kind content-kind-article">Read article</span>
-          </span>
-          <span className="start-number">1</span>
-          <h3>{first.title}</h3>
-          <p>{first.excerpt}</p>
-        </Link>
-        <ol className="start-list" start={2}>
-          {others.map((post, index) => (
-            <li key={post.slug}>
-              <Link href={`/${post.slug}`}>
-                <span className="start-number">{index + 2}</span>
-                <span>
-                  <strong>{post.title}</strong>
-                  <span>{post.excerpt}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
