@@ -7,7 +7,7 @@ import { ArticleBody } from "@/components/article-body";
 import { ArticleCover } from "@/components/article-cover";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { TicketPrompt } from "@/components/ticket-deals";
+import { TicketPrompt, TicketStrip } from "@/components/ticket-deals";
 import { dealForTitle } from "@/lib/deals";
 import { articleToc, articleVideoIds, readingMinutes } from "@/lib/article";
 import { FLORIDA_PATH, FLORIDA_VIEWBOX } from "@/lib/florida-shape";
@@ -139,9 +139,6 @@ function PostArticle({ post }: { post: Post }) {
             </div>
           ) : null}
 
-          <div className="post-end-deal">
-            <TicketPrompt park={park} />
-          </div>
         </div>
 
         <aside className="post-aside">
@@ -191,6 +188,8 @@ function PostArticle({ post }: { post: Post }) {
 
         </aside>
       </div>
+
+      <TicketStrip variant="article" />
 
       {related.length ? (
         <section className="section-wrap related">
