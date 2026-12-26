@@ -16,6 +16,6 @@ export default async function PlanYourAdventurePage({searchParams}:{searchParams
  const interests=["any","city","theme","water","beach","waterpark","springs","nature","gardens","zoos","history","food"];
  const ages=["any","little","older","senior"],budgets=["any","low","ticketed"];
  const allowed=(value:string,values:string[])=>values.includes(value)?value:"any";
- const initial:AdventureFilters={region:allowed(one(q.region),areas) as Area,interest:allowed(one(q.interest),interests) as "any"|AdventureInterest,age:allowed(one(q.age),ages),budget:allowed(one(q.budget),budgets),run:one(q.run)==="1",surprise:one(q.surprise)==="1"};
+ const initial:AdventureFilters={region:(areas.includes(one(q.region))?one(q.region):"beyond-florida") as Area,interest:allowed(one(q.interest),interests) as "any"|AdventureInterest,age:allowed(one(q.age),ages),budget:allowed(one(q.budget),budgets),run:one(q.run)==="1",surprise:one(q.surprise)==="1"};
  return <AdventurePlan entries={index.entries} regions={index.regions} recommendations={getExternalRecommendations(index.entries)} resources={regionResources} initial={initial} ticketSection={<TicketStrip/>}/>;
 }
