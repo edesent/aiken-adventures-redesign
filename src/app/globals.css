@@ -3853,7 +3853,7 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .footer-brand {grid-column:1/-1;}
 .footer-column h2 a {color:var(--sun);font-size:14px;}
 [id^="group-"],[id^="partnership-"] {scroll-margin-top:calc(var(--header-h) + 18px);}
-@media(max-width:1120px){
+@media(max-width:1240px){
  .main-nav {max-height:calc(100dvh - var(--header-h));}
  .nav-group {border-bottom:1px solid var(--line);}
  .nav-parent {display:flex;justify-content:space-between;align-items:center;}
