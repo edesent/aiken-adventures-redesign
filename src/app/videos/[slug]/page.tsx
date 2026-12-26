@@ -50,7 +50,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
     <VideoFeature video={feature}/>
     <RelatedArticleStack topic={topic} parkGroup={group}/>
-    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><div className="latest-video-list">{more.map(video=><VideoCard key={video.id} id={video.id} title={video.title} meta={video.meta} variant="list" anchorId={`${topic}-${video.id}`}/>)}</div></>:null}
+    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><div className="latest-video-list">{more.slice(0,4).map(video=><VideoCard key={video.id} id={video.id} title={video.title} meta={video.meta} variant="list" anchorId={`${topic}-${video.id}`}/>)}</div>{more.length>4?<details className="video-collection-expand"><summary>See {more.length-4} more {more.length-4===1?"video":"videos"} <span aria-hidden="true">⌄</span></summary><div className="latest-video-list">{more.slice(4).map(video=><VideoCard key={video.id} id={video.id} title={video.title} meta={video.meta} variant="list" anchorId={`${topic}-${video.id}`}/>)}</div></details>:null}</>:null}
   </section>;
 }
 
