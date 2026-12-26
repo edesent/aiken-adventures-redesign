@@ -8,7 +8,7 @@ import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { ShowCards } from "@/components/show-cards";
 import { RelatedArticleStack, PlaylistReadingCard } from "@/components/related-article-stack";
 import { FloridaVideoHub } from "@/components/florida-video-hub";
-import { getLatestVideos, getShows, formatViews, getParkPlaylistEntries, getOwnedPlaylistFeed, type Video } from "@/lib/youtube";
+import { getLatestVideos, getShows, formatViews, getParkPlaylistEntries, getOwnedPlaylistFeed, getWaterParkVideos, type Video } from "@/lib/youtube";
 import { parkGuides } from "@/lib/park-guides";
 import { site } from "@/lib/content";
 import playlistMemberships from "../../../../content/playlist-memberships.json";
@@ -91,7 +91,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
     <VideoFeature video={group?{...feature,description:undefined}:feature}/>
     {!group?<RelatedArticleStack topic={topic}/>:null}
-    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
+    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${group||"collection"}-${video.id}`}))} previewCount={group?3:4}/></>:null}
   </section>;
 }
 
@@ -109,10 +109,11 @@ export default async function VideoHub({params}:Props){
   const isPark=slug==="theme-parks";
   const isPerfect=slug==="perfect-family-days";
   const isPack=slug==="pack-and-prep";
-  const isWater=slug==="florida-water-parks";
-  const isSimple=isPerfect||isPack||isWater;
+  const isSimple=isPerfect||isPack;
   const specs=slug==="cruises"?cruiseSpecs:slug==="toddler-travel-tips"?toddlerSpecs:slug==="beyond-florida"?beyondSpecs:null;
-  const groups=isPark?await Promise.all(resortGroups.map(async group=>({...group,videos:await resortVideos(group,videos)}))):specs?await topicCollections(specs,videos,[...shows.flatMap(s=>s.videos),...latest].map(fromVideo)):null;
+  const waterVideos=isPark?(await getWaterParkVideos()).map(fromVideo):[];
+  const waterIds=new Set(waterVideos.map(video=>video.id));
+  const groups=isPark?[...(await Promise.all(resortGroups.map(async group=>({...group,videos:(await resortVideos(group,videos)).filter(video=>!waterIds.has(video.id))})))),{slug:"water-parks",name:"Florida Water Parks",videos:waterVideos}]:specs?await topicCollections(specs,videos,[...shows.flatMap(s=>s.videos),...latest].map(fromVideo)):null;
   const other=isPark&&groups?unique([...videos.filter(video=>!groups.some(group=>group.videos.some(v=>v.id===video.id))),...parkGuides.filter(park=>["fun-spot","icon-park","kennedy-space-center","wild-florida","ripleys"].includes(park.slug)&&park.featured).map(park=>park.featured!)]):[];
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
@@ -123,7 +124,7 @@ export default async function VideoHub({params}:Props){
       {show?.playlistId?<a className="text-link" href={`https://www.youtube.com/playlist?list=${show.playlistId}`} target="_blank" rel="noopener noreferrer">Full playlist on YouTube →</a>:null}
     </div></header>
     <div className="section-wrap video-hub-groups">
-      {isSimple?<section className="topic-footer video-hub-collection"><div className="section-heading"><p className="eyebrow">Watch the entire series</p><h2>{isPerfect?"Perfect Family Day videos":isWater?"Florida Water Parks videos":"Pack & Prep videos"}</h2></div><ExpandableVideoList videos={videos.map(video=>({...video,anchorId:`${slug}-${video.id}`}))}/></section>:groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
+      {isSimple?<section className="topic-footer video-hub-collection"><div className="section-heading"><p className="eyebrow">Watch the entire series</p><h2>{isPerfect?"Perfect Family Day videos":"Pack & Prep videos"}</h2></div><ExpandableVideoList videos={videos.map(video=>({...video,anchorId:`${slug}-${video.id}`}))}/></section>:groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
       {!videos.length&&!groups?<p className="empty-state">More videos in this collection are on the way.</p>:null}
     </div>
     {isPark||isSimple?<section className="section-wrap park-pricing-invite"><div className="topic-footer">
@@ -141,12 +142,12 @@ export default async function VideoHub({params}:Props){
     {isPark&&groups?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
       <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>Explore our theme park articles</h2><p>Swipe to choose a park and find our family-tested travel guides.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse park article collections" tabIndex={0}>
-        {groups.map(group=><RelatedArticleStack key={group.slug} topic={slug} parkGroup={group.slug} carouselTitle={group.name}/>)}
+        {groups.map(group=>group.slug==="water-parks"?<PlaylistReadingCard key={group.slug} title="Florida Water Park Articles" tagSlugs={["playlist-florida-water-parks"]} href="/tag/playlist-florida-water-parks"/>:<RelatedArticleStack key={group.slug} topic={slug} parkGroup={group.slug} carouselTitle={group.name}/>)}
         <RelatedArticleStack topic={slug} parkGroup="other-than-theme-parks" carouselTitle="Other Than Theme Parks"/>
       </div>
     </div></section>:null}
     {specs||isSimple?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
-      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":isPack?"Explore our packing and travel tips":isWater?"Explore our water park and Florida articles":slug==="beyond-florida"?"Explore our articles beyond Florida":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
+      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":isPack?"Explore our packing and travel tips":slug==="beyond-florida"?"Explore our articles beyond Florida":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse related article collections" tabIndex={0}>
         {slug==="cruises"?<>
           <PlaylistReadingCard title="Carnival Sunrise with Kids" tagSlugs={["playlist-carnival-sunrise-cruise-with-kids"]} href="/tag/playlist-carnival-sunrise-cruise-with-kids"/>
@@ -158,11 +159,6 @@ export default async function VideoHub({params}:Props){
           <PlaylistReadingCard title="Bahamas Adventures" tagSlugs={["playlist-bahamas-vacation"]} href="/tag/playlist-bahamas-vacation"/>
           <RelatedArticleStack topic="beyond-florida" carouselTitle="Beyond Florida Travel Guides"/>
           <PlaylistReadingCard title="Cruise and Caribbean Guides" categorySlug="cruises" href="/category/cruises"/>
-        </>:isWater?<>
-          <PlaylistReadingCard title="Florida Water Park Articles" tagSlugs={["playlist-florida-water-parks"]} href="/tag/playlist-florida-water-parks"/>
-          <PlaylistReadingCard title="Florida Destination Guides" categorySlug="floridaguides" href="/florida"/>
-          <PlaylistReadingCard title="Theme Park Guides" categorySlug="themeparkguides" href="/category/themeparkguides"/>
-          <PlaylistReadingCard title="Baby & Toddler Travel Tips" categorySlug="toddlertravel" href="/category/toddlertravel"/>
         </>:isPack?<>
           <PlaylistReadingCard title="Packing Guides" categorySlug="packing-lists" href="/category/packing-lists"/>
           <PlaylistReadingCard title="Baby & Toddler Travel Tips" categorySlug="toddlertravel" href="/category/toddlertravel"/>
