@@ -66,7 +66,8 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="recent-preview-heading">
-      <div className="recent-preview-card">
+      <div className="homepage-video-panel">
+      <div className="recent-preview-card homepage-video-feature">
         <Link href="/videos#latest" className="recent-preview-thumbnail" aria-label="Browse our latest videos">
           {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster, already sized */}
           <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
@@ -78,21 +79,18 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
           <h2 id="recent-preview-heading">What we&rsquo;ve been up to lately</h2>
           <p>Follow along with our newest family adventures, park visits and travel discoveries.</p>
           <p className="recent-preview-meta">Recently posted: <strong>{video.title}</strong></p>
-          <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
         </div>
       </div>
       <CompactVideoArchive videos={[...past.values()]} />
-      <div className="homepage-blog-topics">
-        <div className="section-heading split">
-          <div><p className="eyebrow">Find a series you love</p><h3>Explore our videos by show</h3></div>
-          <Link className="button" href="/videos">Browse all videos <span aria-hidden="true">→</span></Link>
-        </div>
+      <div className="homepage-video-navigation">
+        <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
+        <p className="eyebrow">Explore our videos by show</p>
         <nav className="show-jump" aria-label="Jump to a video series">
-          <Link href="/videos#latest">Latest uploads</Link>
           <Link href="/videos#binge-by-shows-heading">Binge by shows</Link>
           {shows.filter(show=>show.videos.length).map(show=><Link key={show.slug} href={`/videos#${show.slug}`}>{show.title}</Link>)}
           {latest.some(entry=>entry.isShort)?<Link href="/videos#shorts">Shorts</Link>:null}
         </nav>
+      </div>
       </div>
     </section>
   );
