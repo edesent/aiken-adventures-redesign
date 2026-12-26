@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
+import { CompactArchiveRoll } from "@/components/rolling-articles";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, thumbnail, type Video } from "@/lib/youtube";
 
@@ -84,6 +85,8 @@ function BlogPreview() {
     .sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id)
     .slice(0,3);
   if (!latest) return null;
+  const recentSlugs = new Set([latest, ...others].map(post=>post.slug));
+  const older = posts.filter(post=>!recentSlugs.has(post.slug) && Boolean(post.reviewedDate || post.videoId)).map(({slug,title,image})=>({slug,title,image}));
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="blog-preview-heading">
@@ -119,6 +122,7 @@ function BlogPreview() {
 
         </div>
       </div>
+      <CompactArchiveRoll candidates={older} />
     </section>
   );
 }
