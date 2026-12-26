@@ -8,7 +8,7 @@ import {articleToc,youtubeId} from "@/lib/article";
 import {pricingGuides,parkCoverImages} from "@/lib/park-guides";
 
 export type AdventureInterest="city"|"theme"|"water"|"beach"|"waterpark"|"springs"|"nature"|"gardens"|"zoos"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;detailPrice?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -63,7 +63,7 @@ function sectionsFor(post:Post,place:{name:string;region:RegionKey},ownedIds:Set
     // These verified, original photographs show the exact attraction.
     const override=/pcb wheel|formerly skywheel/i.test(title)?"/images/portfolio/pcb-skywheel-editorial.jpg":undefined;
     const image=override??photo??(embedded?thumbnail(embedded):post.image);
-    items.push({key:place.region+":"+post.slug+"#"+entry.id,kind:"article",title,city:place.name,region:place.region,image,href:"/"+post.slug+"#"+entry.id,parentTitle:post.title,section:true,videoId:embedded,views:0,primaryInterests:specific.interests,...topic});
+    items.push({key:place.region+":"+post.slug+"#"+entry.id,kind:"article",title,city:place.name,region:place.region,image,href:"/"+post.slug+"#"+entry.id,parentTitle:post.title,section:true,detailPrice:/\$\d/.test(plain(body))&&/ticket|admission|entry fee|per person/i.test(plain(body)),videoId:embedded,views:0,primaryInterests:specific.interests,...topic});
   }
   return items;
 }
