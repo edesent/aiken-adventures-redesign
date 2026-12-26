@@ -46,7 +46,6 @@ function Hero({ feature }: { feature?: Video }) {
           <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1 className="sticker">{hero.heading}</h1>
           <p className="hero-body">{hero.body}</p>
-          <Link href="#adventure-finder" className="home-hero-planner-link"><span>Not sure where to start?</span><strong>Try our free adventure planner</strong><span aria-hidden="true">↓</span></Link>
 
         </div>
 
@@ -67,12 +66,11 @@ function Hero({ feature }: { feature?: Video }) {
           </div>
         ) : null}
           <div className="hero-buttons hero-cta">
-            <Link className="button large" href={hero.primaryHref}>
-              {hero.primaryText}
-            </Link>
+            <Link className="button large" href="#adventure-finder">Plan your adventure</Link>
+            <Link className="button large light" href={hero.primaryHref}>Park tickets</Link>
             <Link className="button large light" href={hero.secondaryHref}>
               <span className="play-glyph" aria-hidden="true" />
-              {hero.secondaryText}
+              Watch the latest
             </Link>
           </div>
       </div>
