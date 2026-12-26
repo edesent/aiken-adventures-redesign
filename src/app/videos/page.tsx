@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { ShowCards } from "@/components/show-cards";
 import { site } from "@/lib/content";
-import { formatViews, getLatestVideos, getShows, timeAgo, watchUrl, thumbnail } from "@/lib/youtube";
+import { formatViews, getLatestVideos, getShows, timeAgo } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Videos",
@@ -68,55 +68,9 @@ export default async function VideosPage() {
             <div className="section-heading">
               <p className="eyebrow">Find your next adventure</p>
               <h2 id="binge-by-shows-heading">Binge by shows</h2>
-              <p>Choose a series to browse and watch more of the adventures you love.</p>
+              <p>Choose a series to explore its videos and related family travel guides.</p>
             </div>
             <ShowCards shows={shows} shorts={shorts} />
-          </div>
-        </section>
-      ) : null}
-
-      {shows.map((show) =>
-        show.videos.length ? (
-          <section key={show.slug} id={show.slug} className="show-section">
-            <div className="section-wrap">
-              <div className="section-heading split">
-                <div>
-                  <p className="eyebrow">Show</p>
-                  <h2>{show.title}</h2>
-                  <p>{show.blurb}</p>
-                </div>
-                <a
-                  className="text-link"
-                  href={`https://www.youtube.com/playlist?list=${show.playlistId}`}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Full playlist on YouTube
-                </a>
-              </div>
-              <div className="video-rail">
-                {show.videos.map((video) => (
-                  <VideoCard key={video.id} id={video.id} title={video.title} meta={formatViews(video.views)} variant="rail" anchorId={`${show.slug}-${video.id}`} />
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null,
-      )}
-      {shorts.length ? (
-        <section id="shorts" className="section-wrap shorts">
-          <div className="section-heading">
-            <p className="eyebrow">Under a minute</p>
-            <h2>Shorts</h2>
-          </div>
-          <div className="shorts-row">
-            {shorts.map((video) => (
-              <a key={video.id} href={watchUrl(video)} rel="noopener noreferrer" target="_blank">
-                {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster */}
-                <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
-                <span>{video.title}</span>
-              </a>
-            ))}
           </div>
         </section>
       ) : null}
