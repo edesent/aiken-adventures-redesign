@@ -49,7 +49,7 @@ function Hero({ feature }: { feature?: Video }) {
             <VideoCard
               id={feature.id}
               title={feature.title}
-              meta={`${timeAgo(feature.published)} on YouTube`}
+              meta={feature.published && Number.isFinite(Date.parse(feature.published)) ? `${timeAgo(feature.published)} on YouTube` : "On YouTube"}
               flag="Newest video"
               variant="feature"
               eager
