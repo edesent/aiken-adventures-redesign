@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { FloridaMap } from "@/components/florida-map";
-import { HubVideoCollections } from "@/components/hub-video-collections";
+import { ArticleHubFooter } from "@/components/article-hub-footer";
 import { places, REGIONS } from "@/lib/places";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
+import { ArticleList, newestFirst } from "@/components/blog-article-list";
 import { getPost, getPostsByCategory, site, type Post } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -49,8 +49,7 @@ export default function FloridaHub() {
     <MapSection />
     <ArticleOutline id="florida-articles" eyebrow="Find your next family adventure" title="Florida articles by city" description="Choose a city or destination to reveal its family travel guides. Listed A–Z." groups={[...cities, general]} />
     <ArticleOutline id="florida-regions" eyebrow="Explore a little farther" title="Florida articles by region" description="Discover all the guides in each corner of Florida, from beaches to theme parks and small towns." groups={[...regions, general]} />
-    <section className="section-wrap"><HubVideoCollections topic="florida"/></section>
-    <TopicFooter currentSlug="florida" />
+    <ArticleHubFooter currentSlug="florida" />
   </>;
 }
 
