@@ -937,6 +937,78 @@ export const ticketPrices: TicketPrice[] = [
     "offerLabel": "Groupon Orlando — adult combo",
     "amount": 36.53,
     "description": "Orlando museum + Mirror Maze combo, adult ages 12+; today-only promotional rate"
+  },
+  {
+    "park": "crayola-experience",
+    "offerLabel": "Undercover Tourist – one-day admission",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fcrayola-experience%2F",
+    "amount": 28.93,
+    "unit": "per person",
+    "description": "1-day general admission (ages 3+); retailer final price, valid within three months; ages 2 and under free",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/crayola-experience/",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
+  },
+  {
+    "park": "crayola-experience",
+    "offerLabel": "Official Crayola Experience admission",
+    "href": "https://www.crayolaexperience.com/orlando/buy-tickets",
+    "amount": 30.99,
+    "unit": "per person",
+    "description": "Published general admission (ages 3+); advance-date discount may reduce price; ages 2 and under free",
+    "tax": "Confirm final tax and fees at checkout.",
+    "source": "https://www.crayolaexperience.com/orlando/buy-tickets",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
+  },
+  {
+    "park": "lion-country-safari",
+    "offerLabel": "Official weekday child admission",
+    "href": "https://www.lioncountrysafari.com/ticket-page",
+    "amount": 40,
+    "unit": "per person",
+    "description": "Weekday child age 3–9; Mon–Thu, excluding select dates and events",
+    "tax": "Plus tax.",
+    "source": "https://www.lioncountrysafari.com/ticket-page",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
+  },
+  {
+    "park": "lion-country-safari",
+    "offerLabel": "Official weekday regular admission",
+    "href": "https://www.lioncountrysafari.com/ticket-page",
+    "amount": 50,
+    "unit": "per person",
+    "description": "Weekday regular admission age 10+; Mon–Thu, excluding select dates and events",
+    "tax": "Plus tax.",
+    "source": "https://www.lioncountrysafari.com/ticket-page",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
+  },
+  {
+    "park": "lion-country-safari",
+    "offerLabel": "Official regular child admission",
+    "href": "https://www.lioncountrysafari.com/ticket-page",
+    "amount": 45,
+    "unit": "per person",
+    "description": "Regular child admission age 3–9",
+    "tax": "Plus tax.",
+    "source": "https://www.lioncountrysafari.com/ticket-page",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
+  },
+  {
+    "park": "lion-country-safari",
+    "offerLabel": "Official regular admission",
+    "href": "https://www.lioncountrysafari.com/ticket-page",
+    "amount": 56,
+    "unit": "per person",
+    "description": "Regular admission age 10+",
+    "tax": "Plus tax.",
+    "source": "https://www.lioncountrysafari.com/ticket-page",
+    "checkedAt": "2026-12-26T21:31:00.000Z",
+    "expiresAt": "2026-12-27T21:31:00.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
