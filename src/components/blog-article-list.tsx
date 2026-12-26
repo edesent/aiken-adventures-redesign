@@ -3,7 +3,7 @@ import Link from "next/link";
 import { categories, type Post } from "@/lib/content";
 
 /** Primary article topics shared by home, the blog landing, and every topic page. */
-export const blogTopicSlugs = ["floridaguides","themeparkguides","toddlertravel","cruises","family-adventures","content-creation"] as const;
+export const blogTopicSlugs = ["floridaguides","themeparkguides","cruises","toddlertravel","family-adventures","content-creation"] as const;
 export const topicSectionId = (slug:string) => "topic-"+slug;
 
 export function newestFirst(posts:Post[]) {
