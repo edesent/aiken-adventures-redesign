@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FloridaMap } from "@/components/florida-map";
 import { HubVideoCollections } from "@/components/hub-video-collections";
-import { places } from "@/lib/places";
+import { places, REGIONS } from "@/lib/places";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
 import { getPost, getPostsByCategory, site, type Post } from "@/lib/content";
@@ -20,6 +20,15 @@ export default function FloridaHub() {
   const mapped=places.flatMap(place=>place.guides.map(guide=>getPost(guide.slug))).filter((post):post is Post=>Boolean(post));
   const planning=(site.startHere as string[]).map(getPost).filter((post):post is Post=>Boolean(post));
   const guides=newestFirst([...new Map([...getPostsByCategory("floridaguides"),...getPostsByCategory("themeparkguides"),...mapped,...planning].filter(post=>!beyondFlorida.has(post.slug)).map(post=>[post.slug,post])).values()]);
+  const guideIndex = new Map(guides.map(post => [post.slug, post]));
+  const toPosts = (slugs: string[]) => newestFirst([...new Set(slugs)].map(slug => guideIndex.get(slug)).filter((post): post is Post => Boolean(post)));
+  const cities = places.map(place => ({ label: place.name, posts: toPosts(place.guides.map(guide => guide.slug)) }))
+    .filter(group => group.posts.length > 0).sort((a,b) => a.label.localeCompare(b.label));
+  const mappedSlugs = new Set(cities.flatMap(city => city.posts.map(post => post.slug)));
+  const statewide = guides.filter(post => !mappedSlugs.has(post.slug));
+  const regions = REGIONS.map(region => ({ label: region.label, posts: toPosts(places.filter(place => place.region === region.key).flatMap(place => place.guides.map(guide => guide.slug))) }))
+    .filter(group => group.posts.length > 0).sort((a,b) => a.label.localeCompare(b.label));
+  const general = { label: "Statewide & Florida planning", posts: statewide };
   return <>
     <header className="archive-header">
       <div className="section-wrap archive-header-inner">
@@ -31,23 +40,39 @@ export default function FloridaHub() {
         <nav className="show-jump" aria-label="Explore Florida">
           <a href="#planning-guides">Read before visiting Florida</a>
           <a href="#map">Florida article map</a>
-          <a href="#florida-articles">All Florida articles</a>
+          <a href="#florida-articles">Articles by city</a>
+          <a href="#florida-regions">Articles by region</a>
         </nav>
       </div>
     </header>
     <StartHere />
     <MapSection />
     <section className="section-wrap"><HubVideoCollections topic="florida"/></section>
-    <section className="section-wrap" id="florida-articles">
-      <div className="section-heading">
-        <p className="eyebrow">Find your next family adventure</p>
-        <h2>All Florida articles</h2>
-        <p>From theme parks and beaches to small towns, resorts and attractions.</p>
-      </div>
-      <ArticleList posts={guides} />
-    </section>
+    <ArticleOutline id="florida-articles" eyebrow="Find your next family adventure" title="Florida articles by city" description="Choose a city or destination to reveal its family travel guides. Listed A–Z." groups={[...cities, general]} />
+    <ArticleOutline id="florida-regions" eyebrow="Explore a little farther" title="Florida articles by region" description="Discover all the guides in each corner of Florida, from beaches to theme parks and small towns." groups={[...regions, general]} />
     <TopicFooter currentSlug="florida" />
   </>;
+}
+
+type OutlineGroup = {label: string; posts: Post[]};
+function ArticleOutline({id, eyebrow, title, description, groups}: {id: string; eyebrow: string; title: string; description: string; groups: OutlineGroup[]}) {
+  return <section className="section-wrap florida-guide-outline" id={id}>
+    <div className="section-heading">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+    <div className="florida-guide-outline-groups">
+      {groups.filter(group => group.posts.length > 0).map(group => <details key={group.label}>
+        <summary>
+          <span>{group.label}</span>
+          <small>{group.posts.length} {group.posts.length === 1 ? "article" : "articles"}</small>
+          <span className="florida-outline-chevron" aria-hidden="true"></span>
+        </summary>
+        <div className="florida-outline-contents"><ArticleList posts={group.posts} compact /></div>
+      </details>)}
+    </div>
+  </section>;
 }
 
 function MapSection() {
