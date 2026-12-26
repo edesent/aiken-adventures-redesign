@@ -89,6 +89,7 @@ function PostArticle({ post }: { post: Post }) {
   const place = getPlaceForPost(post.slug);
   const nearby = getNearbyGuides(post.slug);
   const park = dealForTitle(post.title);
+  const stayDestinations = ["content-creation","packing-lists"].includes(post.category) ? [] : destinationsForStay(post.slug,post.placeNames,post.category);
 
   return (
     <article className="post">
