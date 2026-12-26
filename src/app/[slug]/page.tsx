@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { ArticleBody } from "@/components/article-body";
 import { ArticleCover } from "@/components/article-cover";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -239,6 +240,7 @@ function ContentPage({ page }: { page: Page }) {
       <div className="post-body post-body-solo">
         <ArticleBody html={page.contentHtml} storySliders={page.slug === "about-us"} />
       </div>
+      {page.slug === "florida-attractions-pricing-guides" ? <DiscoveryCarousels first="videos"/> : null}
     </article>
   );
 }
