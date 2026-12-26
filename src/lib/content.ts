@@ -229,6 +229,8 @@ export const internalPaths: ReadonlySet<string> = new Set([
   "/beyond-florida",
   "/search",
   "/videos",
+  ...site.channel.shows.map(show=>`/videos/${show.slug}`),
+  "/videos/shorts",
   ...parkGuides.map(park=>`/parks/${park.slug}`),
   ...allPosts.map((post) => `/${post.slug}`),
   ...allPages.map((page) => `/${page.slug}`),
