@@ -81,7 +81,7 @@ export function CompactArchiveRoll({ candidates, showLink=true }: { candidates: 
       <div className="section-heading split">
         <div>
           <p className="eyebrow">Rediscover an adventure</p>
-          <h3 id="compact-archives-heading">From the archives</h3>
+          <h3 id="compact-archives-heading">More adventures worth exploring</h3>
         </div>
         {showLink?<Link className="text-link" href="/blog#rolling-articles-heading">Explore more past articles</Link>:null}
       </div>
