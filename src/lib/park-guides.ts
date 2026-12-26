@@ -503,6 +503,12 @@ export const parkGuides: ParkGuide[] = [
         "affiliate": true
       },
       {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
+        "note": "Select a one-day Epic Universe ticket or a multi-day ticket expressly including Epic Universe.",
+        "affiliate": true
+      },
+      {
         "label": "Universal official ticket pricing",
         "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
         "note": "Check live prices for your dates and confirm exact inclusions.",
@@ -531,6 +537,12 @@ export const parkGuides: ParkGuide[] = [
         "affiliate": true
       },
       {
+        "label": "Compare Groupon tickets",
+        "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
+        "note": "Select a future-dated four-park ticket including Volcano Bay and verify reopening.",
+        "affiliate": true
+      },
+      {
         "label": "Universal official ticket pricing",
         "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
         "note": "Check live prices for your dates and confirm exact inclusions.",
@@ -538,7 +550,7 @@ export const parkGuides: ParkGuide[] = [
       }
     ],
     "tips": [
-      "Confirm Volcano Bay is open and included in your ticket.",
+      "Universal lists Volcano Bay as closed for maintenance, with reopening planned by April 1, 2027; confirm current opening status and ticket inclusion before booking.",
       "Confirm opening dates, weather policies and height rules.",
       "Compare single-day and multi-park options if visiting more than once.",
       "Budget for lockers, parking and meals; check what is included."
@@ -803,7 +815,10 @@ export const parkGuides: ParkGuide[] = [
       "Check exclusions and ride heights."
     ],
     "stroller": true,
-    "featured": { "id": "jzD4jFg-H-c", "title": "Perfect Theme Park Alternative or AMUSEMENT PARK NIGHTMARE!?!?" },
+    "featured": {
+      "id": "jzD4jFg-H-c",
+      "title": "Perfect Theme Park Alternative or AMUSEMENT PARK NIGHTMARE!?!?"
+    },
     "playlist": {
       "id": "PLEQb1SPMFOqyqciQfvgli4XAESh4k5fKb",
       "title": "Fun Spot Orlando and Old Town Kissimmee"
