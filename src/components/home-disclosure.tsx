@@ -11,8 +11,9 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
    const reveal=(hash:string)=>{
      const element=details.current;
      if(!element||!matches(hash))return;
+     const wasOpen=element.open;
      element.open=true;
-     requestAnimationFrame(()=>element.scrollIntoView({block:"start",behavior:"auto"}));
+     if(!wasOpen||hash.replace(/^#/,"")===id)requestAnimationFrame(()=>element.scrollIntoView({block:"start",behavior:"auto"}));
    };
    const followHash=()=>reveal(window.location.hash);
    const click=(event:MouseEvent)=>{
@@ -26,8 +27,8 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
    window.addEventListener("hashchange",followHash);
    document.addEventListener("click",click,true);
    return ()=>{window.removeEventListener("hashchange",followHash);document.removeEventListener("click",click,true);};
- },[anchorKeys]);
- return <details ref={details} id={id} open={open} className={"home-expand home-expand-"+theme} onToggle={(event)=>{const panel=event.currentTarget;setOpen(panel.open);if(panel.open)requestAnimationFrame(()=>{if(panel.open)panel.scrollIntoView({block:"start",behavior:"auto"});});}}>
+ },[anchorKeys,id]);
+ return <details ref={details} id={id} open={open} className={"home-expand home-expand-"+theme} onToggle={(event)=>{if(event.target!==event.currentTarget)return;const panel=event.currentTarget;setOpen(panel.open);if(panel.open)requestAnimationFrame(()=>{if(panel.open)panel.scrollIntoView({block:"start",behavior:"auto"});});}}>
    <summary className="home-expand-summary">
      <span className="home-expand-image" aria-hidden="true">{media}</span>
      <span className="home-expand-copy">
