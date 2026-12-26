@@ -25,6 +25,8 @@ export default async function Home() {
       <FreshVideos video={recent ?? feature} />
       <Shows shows={shows} />
       <StartHere />
+      <BeyondFlorida />
+      <ThemeParkDiscoveries />
       <MapSection />
       <HomeArticles />
       <TripTypes />
@@ -162,6 +164,59 @@ function TripTypes() {
         </div>
         <div className="center-row"><Link className="text-link" href="/blog">Browse all article categories</Link></div>
       </div>
+    </section>
+  );
+}
+
+function BeyondFlorida() {
+  const guides = [
+    "best-things-to-do-in-savannah-georgia",
+    "cruise-reviews-dining-on-carnivals-mardi-gras",
+  ].map(getPost).filter((post): post is Post => Boolean(post));
+
+  return (
+    <section className="section-wrap" aria-labelledby="beyond-florida-heading">
+      <div className="section-heading split">
+        <div>
+          <p className="eyebrow">Adventure doesn't stop at the state line</p>
+          <h2 id="beyond-florida-heading">Beyond Florida</h2>
+          <p>Road trips, Southern cities, Caribbean adventures and cruising with the kids.</p>
+        </div>
+        <Link className="text-link" href="/category/cruises">Explore cruise guides</Link>
+      </div>
+      <div className="card-grid">
+        {guides.map(post => <PostCard key={post.slug} post={post} />)}
+        <VideoCard
+          id="Hi9JTT45huU"
+          title="Our family adventure in Ocho Rios, Jamaica"
+          meta="Caribbean cruise excursions · Jamaica"
+        />
+      </div>
+    </section>
+  );
+}
+
+function ThemeParkDiscoveries() {
+  const guides = [
+    "magic-kingdom-with-a-toddler-best-rides-and-tips",
+    "genius-tips-for-visiting-legoland-florida-with-kids",
+    "peppa-pig-theme-park-with-a-preschooler",
+  ].map(getPost).filter((post): post is Post => Boolean(post));
+
+  return (
+    <section className="section-wrap" aria-labelledby="theme-park-discoveries-heading">
+      <div className="section-heading split">
+        <div>
+          <p className="eyebrow">Family-tested attractions and park tips</p>
+          <h2 id="theme-park-discoveries-heading">Disney &amp; Florida theme parks</h2>
+          <p>Plan magical park days, discover family-friendly attractions, and find the rides and experiences that work for your children.</p>
+        </div>
+        <Link className="text-link" href="/category/themeparkguides">Explore theme park guides</Link>
+      </div>
+      <div className="card-grid">
+        {guides.map(post => <PostCard key={post.slug} post={post} />)}
+      </div>
+      <div className="center-row"><Link className="button" href="/best-deals-attraction-tickets">Compare park tickets &amp; pricing</Link></div>
     </section>
   );
 }
