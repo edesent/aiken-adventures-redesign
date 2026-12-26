@@ -181,5 +181,33 @@
     "description": "Original roller coaster, colorful family rides, carousel, alligator, flamingos and giraffe footage from the March 2023 visit.",
     "label": "Theme park and wildlife cinematography",
     "date": "March 3, 2023"
+  },
+  "kekes-breakfast-cafe": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/ZQ05SOywhfPbraXIT0abmj3koWbChM1K/kekes-breakfast-cafe-original-reel-tDIW7qyDLZKuOYp7bQg1RQv1aXAAj9.mp4",
+    "poster": "/images/portfolio/kekes-breakfast-cafe-refreshed-reel-poster.jpg",
+    "title": "Keke’s Breakfast Cafe—Family breakfast",
+    "duration": "27 seconds",
+    "description": "Original July 2026 Sarasota visit: restaurant arrival, iced drinks, breakfast plates, pancakes and candid family dining moments.",
+    "label": "Restaurant and lifestyle cinematography",
+    "date": "July 20, 2026"
+  },
+  "airport-lanes": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/nhDCaZnGzWWyHfrOczbZSVvw-EyuEkqK/airport-lanes-original-reel-uNq16cWWa5aQ7j4rdrtq2doSHgbpe6.mp4",
+    "poster": "/images/portfolio/airport-lanes-refreshed-reel-poster.jpg",
+    "title": "Airport Lanes—Family bowling",
+    "duration": "31 seconds",
+    "description": "Original February 2024 venue footage: the refreshed Sanford bowling center, colorful neon lanes, venue signage, food counter and candid family bowling.",
+    "label": "Indoor attraction videography",
+    "date": "February 2, 2024",
+    "orientation": "portrait"
+  },
+  "carson-springs": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/iuu1L1_M7d1rQA-XAgAi4BM8jEMfDKAm/carson-springs-original-reel-kbhlkArr0uIbS9v6anqmqEWIS0Ql5k.mp4",
+    "poster": "/images/portfolio/carson-springs-refreshed-reel-poster.jpg",
+    "title": "Carson Springs Wildlife Conservation Foundation",
+    "duration": "34 seconds",
+    "description": "Original August 2022 conservation visit, featuring the sanctuary entrance, guided family observations, rhinoceros, tortoise and tigers in their habitats.",
+    "label": "Wildlife and destination cinematography",
+    "date": "August 11, 2022"
   }
 }
