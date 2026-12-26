@@ -182,7 +182,7 @@ function PostArticle({ post }: { post: Post }) {
                   </ul>
                 </>
               ) : null}
-              <Link className="text-link" href="/blog#map">
+              <Link className="text-link" href="/florida#map">
                 Open the full map
               </Link>
             </div>
