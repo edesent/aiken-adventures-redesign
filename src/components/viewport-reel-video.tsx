@@ -4,15 +4,23 @@ import type { CSSProperties } from "react";
 
 type Props = {
   src:string; poster:string; title:string; width:number; height:number;
-  style:CSSProperties; autoPlayOnView?:boolean;
+  style:CSSProperties; autoPlayOnView?:boolean; autoPlayOnLoad?:boolean;
 };
 
 /** Play only silent, locally hosted portfolio video when it is in view. */
-export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayOnView=false}:Props){
+export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayOnView=false,autoPlayOnLoad=false}:Props){
   const videoRef=useRef<HTMLVideoElement>(null);
   useEffect(()=>{
     const video=videoRef.current;
-    if(!video||!autoPlayOnView||typeof IntersectionObserver==="undefined")return;
+    if(!video)return;
+    if(autoPlayOnLoad){
+      const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+      const saveData=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
+      if(reduce.matches||saveData){video.pause();return;}
+      video.muted=true;video.play().catch(()=>{/* Autoplay may be limited by browser settings. */});
+      return;
+    }
+    if(!autoPlayOnView||typeof IntersectionObserver==="undefined")return;
     const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection;
     let inView=false;
@@ -44,6 +52,6 @@ export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayO
       document.removeEventListener("visibilitychange",sync);
       reduceMotion.removeEventListener("change",sync);
     };
-  },[src,autoPlayOnView]);
-  return <video ref={videoRef} controls muted playsInline preload="none" poster={poster} src={src} aria-label={title} width={width} height={height} style={style}/>;
+  },[src,autoPlayOnView,autoPlayOnLoad]);
+  return <video ref={videoRef} controls muted playsInline autoPlay={autoPlayOnLoad} loop={autoPlayOnLoad} preload={autoPlayOnLoad?"metadata":"none"} poster={poster} src={src} aria-label={title} width={width} height={height} style={style}/>;
 }
