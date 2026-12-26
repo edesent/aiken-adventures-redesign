@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AdventureFinder } from "@/components/adventure-finder";
+import { getAdventureIndex } from "@/lib/adventure-index";
 import { TicketStrip } from "@/components/ticket-deals";
 import { HomeRailControls } from "@/components/home-rail-controls";
 import { VideoCard } from "@/components/video-card";
@@ -15,10 +17,12 @@ export const revalidate = 3600;
 export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(),getShows()]);
   const [feature, recent] = latest.filter(video => !video.isShort);
+  const adventureIndex=getAdventureIndex();
   return (
     <div className="home-editorial">
       <Hero feature={feature} />
       <TicketStrip />
+      <AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions}/>
       <FreshVideos video={recent ?? feature} latest={latest} shows={shows} />
       <BlogPreview />
       <Family />
