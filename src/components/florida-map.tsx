@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { VideoCard } from "@/components/video-card";
 import { useMemo, useState } from "react";
 import { FLORIDA_PATH, FLORIDA_VIEWBOX } from "@/lib/florida-shape";
 import { REGIONS, type Place, type RegionKey } from "@/lib/places";
@@ -108,12 +109,12 @@ export function FloridaMap({ places, initial = "Orlando", kind = "article" }: Fl
           <ul>
             {active.guides.map((guide) => (
               <li key={guide.slug}>
-                <Link href={`/${guide.slug}`}>
-                  <span className="fmap-thumb">
-                    <Image src={guide.image} alt="" fill sizes="120px" />
-                  </span>
-                  <span><small className="map-article-type">{kind === "video" ? "Watch video" : "Read article"}</small>{guide.title}</span>
-                </Link>
+                {kind==="video" && guide.videoId ? <VideoCard id={guide.videoId} title={guide.title} variant="list" /> :
+                  <Link href={`/${guide.slug}`}>
+                    <span className="fmap-thumb"><Image src={guide.image} alt="" fill sizes="120px" /></span>
+                    <span><small className="map-article-type">Read article</small>{guide.title}</span>
+                  </Link>
+                }
               </li>
             ))}
           </ul>
