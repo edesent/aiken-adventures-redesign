@@ -13,6 +13,7 @@ const art:Record<string,{src:string;caption?:boolean}>={
   "ripleys":{src:"/images/parks/ripleys-park-art.jpg"},
   "legoland-water-park":{src:"/images/parks/legoland-water-park-park-art.jpg",caption:true},
   "disney-world":{src:"/images/portfolio/magic-moment-disney-castle.webp",caption:true},
+  "water-parks":{src:"/images/parks/aquatica-waterpark.webp",caption:true},
   "fun-spot":{src:"/images/parks/fun-spot-park.webp",caption:true},
   "fun-spot-orlando":{src:"/images/parks/fun-spot-park.webp",caption:true},
   "animal-kingdom":{src:"/images/parks/animal-kingdom-park-art.jpg",caption:true},
@@ -25,8 +26,8 @@ const art:Record<string,{src:string;caption?:boolean}>={
 export function ParkResultArtwork({slug,name}:{slug:string;name:string}){
   const image=art[slug];
   const titleStyle={position:"absolute" as const,display:"flex",alignItems:image?"flex-end":"center",justifyContent:"center",inset:0,background:image?"linear-gradient(0deg,#082c41d9 0%,#082c4122 42%,transparent 66%)":"radial-gradient(ellipse at 77% 18%,#41b8b86b,transparent 55%)",fontFamily:"var(--condensed)",fontSize:"clamp(24px,5vw,46px)",fontWeight:900,lineHeight:1.03,letterSpacing:".015em",textTransform:"uppercase" as const,textAlign:"center" as const,color:"#fff",textShadow:"0 2px 5px #082c41b0",padding:"16px 18px"};
-  return <figure aria-hidden="true" style={{position:"relative",aspectRatio:"16/9",margin:0,overflow:"hidden",background:"linear-gradient(140deg,#123e56,#1a7e81)"}}>
-    {image?<img src={image.src} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>:null}
+  return <figure aria-hidden="true" style={{position:"relative",width:"100%",aspectRatio:"16/9",margin:0,overflow:"hidden",background:"linear-gradient(140deg,#123e56,#1a7e81)"}}>
+    {image?<img src={image.src} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:image.caption?"50% 43%":"center",filter:image.caption?"brightness(1.07) saturate(1.1)":"none",display:"block"}}/>:null}
     {!image||image.caption?<span style={titleStyle}>{name}</span>:null}
   </figure>;
 }
