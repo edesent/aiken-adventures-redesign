@@ -5,7 +5,7 @@ import { VideoCard } from "@/components/video-card";
 import { floridaRegions, getFloridaRegionArticles } from "@/lib/florida-video-regions";
 import { places } from "@/lib/places";
 import { getPostsByCategory } from "@/lib/content";
-import { thumbnail, formatViews, type Show } from "@/lib/youtube";
+import { thumbnail, type Show } from "@/lib/youtube";
 
 export function FloridaRegionArticleStack({region}:{region?:string}) {
   const articles=region?getFloridaRegionArticles(region):getPostsByCategory("floridaguides");
@@ -38,7 +38,7 @@ function RegionCards(){
 }
 
 export function FloridaVideoHub({show}:{show:Show}) {
-  const feature=show.videos[0];
+  const bestFloridaPlaylist="PLEQb1SPMFOqyFzjnBg3IISe0JVQw6az5e";
   const videoPlaces=places.flatMap(place=>{
     const region=floridaRegions.find(entry=>entry.key===place.region);
     const city=region?.cities.find(entry=>entry.name===place.name);
@@ -51,11 +51,18 @@ export function FloridaVideoHub({show}:{show:Show}) {
       <h1 className="sticker sticker-md">Explore Florida by Region</h1>
       <p className="archive-description">Discover family adventures, city tours, beaches and hidden gems. Choose a region or tap a place on our video map.</p>
     </div></header>
-    {feature?<section className="section-wrap"><div className="section-heading"><p className="eyebrow">Start exploring</p><h2>Featured Florida adventure</h2></div>
-      <div className="videos-lead"><VideoCard id={feature.id} title={feature.title} meta={formatViews(feature.views)} variant="feature" eager/>{feature.description?<p>{feature.description}</p>:null}</div>
-    </section>:null}
+    <section className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">First Florida adventure?</p><h2>Watch before exploring Florida</h2><p>Start with our favorite experiences across the Sunshine State.</p></div>
+      <div className="blog-topic-grid">
+        <div><VideoCard id="tSkwCwYsp5Y" title="Top 7 Best things to do in the ENTIRE state of Florida" variant="feature" eager/></div>
+        <a className="show-card" href={`https://www.youtube.com/playlist?list=${bestFloridaPlaylist}`} target="_blank" rel="noopener noreferrer">
+          <span className="show-stack" aria-hidden="true">{["RqcLnutBbXQ","FGpQjKaYBxw","DOxN1m3N6MU"].map(id=><img key={id} src={thumbnail(id)} alt="" loading="lazy" decoding="async"/>)}</span>
+          <small className="show-content-kind">▶ 4-video playlist</small><h3>Best of Florida</h3><p>Our statewide favorites: beaches, botanical gardens, restaurants and things to do.</p>
+        </a>
+      </div>
+    </section>
     <section className="shows"><div className="section-wrap"><div className="section-heading"><p className="eyebrow">Pick a part of the Sunshine State</p><h2>Watch Florida by region</h2><p>Each region opens its own collection of city and destination videos.</p></div><RegionCards /></div></section>
     {videoPlaces.length?<section className="map-section" id="video-map"><div className="section-wrap"><div className="section-heading on-dark"><p className="eyebrow">Florida, pin by pin</p><h2 className="sticker sticker-md">Explore Florida videos by map</h2><p>Tap any pin to see our family’s videos for that city, or filter by region.</p></div><FloridaMap places={videoPlaces} kind="video" initial={videoPlaces.some(place=>place.name==="Cocoa Beach")?"Cocoa Beach":videoPlaces[0].name}/></div></section>:null}
-    <section className="section-wrap"><FloridaRegionArticleStack/><div className="center-row"><Link className="button" href="/videos">Return to all shows →</Link></div></section>
+    <section className="section-wrap"><FloridaRegionArticleStack/><div className="center-row"><a className="text-link" href={`https://www.youtube.com/playlist?list=${show.playlistId}`} target="_blank" rel="noopener noreferrer">Watch the original Florida City Tours playlist</a></div><div className="center-row"><Link className="button" href="/videos">Return to all shows →</Link></div></section>
   </>;
 }
