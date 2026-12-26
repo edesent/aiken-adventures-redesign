@@ -66,7 +66,7 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
             <h2 id={`park-heading-${group.slug}`}>{group.name}</h2>
           </div>
           <div className="blog-topic-grid">
-            <div><PostCard post={hero}/></div>
+            <div><PostCard post={hero}/><ParkVideoStack groupSlug={group.slug} articles={group.articles}/></div>
             {rest.length?<div><p className="eyebrow topic-feature-label">More guides for this park</p><ArticleList posts={rest} compact/></div>:null}
           </div>
         </section>;
