@@ -7,6 +7,8 @@ import { ArticleBody } from "@/components/article-body";
 import { ArticleCover } from "@/components/article-cover";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
+import { Stay22HotelMap } from "@/components/stay22-hotel-map";
+import { destinationsForStay, stay22HotelRecommendations } from "@/lib/stay22";
 import { TicketPrompt, TicketStrip } from "@/components/ticket-deals";
 import { dealForTitle } from "@/lib/deals";
 import { articleToc, articleVideoIds, readingMinutes } from "@/lib/article";
