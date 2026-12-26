@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/florida"), changeFrequency: "weekly", priority: 0.9 },
+    { url: url("/beyond-florida"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/videos"), changeFrequency: "daily", priority: 0.9 },
     ...parkGuides.map(park => ({ url: url(`/parks/${park.slug}`), changeFrequency: "weekly" as const, priority: 0.9 })),
     ...brandServices.map(service=>({url:url(serviceHref(service.slug)),changeFrequency:"monthly" as const,priority:0.7})),
