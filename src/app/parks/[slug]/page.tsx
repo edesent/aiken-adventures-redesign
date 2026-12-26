@@ -320,7 +320,7 @@ function ParkVideoInvite({park}:{park:ParkGuide}){
 
 function ParkBookingAdvice({slug}:{slug:string}){
  const sections=parkBookingAdvice[slug];if(!sections?.length)return null;
- return <PricingDisclosure className={styles.block} id="booking-advice" eyebrow="Our family’s ticket-buying advice" title="How to get the most value from your visit" hint="Our firsthand advice for comparing tickets, packages and extras.">
+ return <PricingDisclosure className={styles.block} id="booking-advice" eyebrow="Our family’s ticket-buying advice" title="How to get the most value from your visit" hint="Our family’s experiences and practical advice for planning your day.">
    {sections.map(([title,copy,links])=><div key={title} style={{borderTop:"1px solid #d3e1e5",padding:"16px 0 8px"}}><h3>{title}</h3>{copy.split("\n\n").map((paragraph,index)=><p key={index}>{paragraph}</p>)}{links?.length?<div className={styles.related}>{links.map(([label,url])=>{if(url.startsWith("/"))return <Link key={url} href={url}>{label}</Link>;const href=seaWorldAffiliateHref(url);return <a key={url} href={href} target="_blank" rel={href!==url?"sponsored noopener noreferrer":"noopener noreferrer"}>{label}{href!==url?" (affiliate link)":""}</a>})}</div>:null}</div>)}
    <p className={styles.notice}>Offers, fees, park access and discounts can change. Compare current prices and inclusions in the ticket comparison sections; we may earn a commission from qualifying affiliate purchases.</p>
  </PricingDisclosure>;
