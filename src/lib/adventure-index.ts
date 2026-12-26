@@ -1,21 +1,40 @@
 import {getPost, type Post} from "@/lib/content";
+import videoSnapshot from "../../content/videos.json";
+import playlistMemberships from "../../content/playlist-memberships.json";
 import {REGIONS, places, type RegionKey} from "@/lib/places";
 import {floridaRegions} from "@/lib/florida-video-regions";
 import {thumbnail} from "@/lib/youtube";
 
 export type AdventureInterest="city"|"theme"|"water"|"nature"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;interests:AdventureInterest[];little:boolean;older:boolean;lowCost:boolean;ticketed:boolean;};
-function signals(title:string,tags:string="",categories:string=""){
-  const t=(title+" "+tags+" "+categories).toLowerCase();
+export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;interests:AdventureInterest[];little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
+function articleTopics(post:Post){
+  const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
+  return [post.excerpt,...headings].join(" ");
+}
+const metadata=new Map([...videoSnapshot.latest,...Object.values(videoSnapshot.shows).flat()].map(v=>[v.id,v]));
+const memberships=new Map<string,string[]>();
+for(const list of playlistMemberships)for(const id of list.videoIds){
+  if("excludedVideoIds" in list&&Array.isArray(list.excludedVideoIds)&&list.excludedVideoIds.includes(id))continue;
+  memberships.set(id,[...(memberships.get(id)??[]),list.title]);
+}
+function signals(title:string,tags:string="",categories:string="",details:string="",body:string="",reviewed=false){
+  const t=[title,tags,categories,details].join(" ").toLowerCase().replace(/[-_]/g," ");
+  const text=plain(body).toLowerCase();
   const interests:AdventureInterest[]=[];
-  if(/city tour|destination guide|floridaguides|best things to do|explor|things to do|day trip|family day/.test(t)) interests.push("city");
-  if(/theme park|themepark|disney|sea\s?world|busch gardens|legoland|peppa pig|universal|epcot|magic kingdom|fun spot/.test(t)) interests.push("theme");
-  if(/beach|water park|waterpark|aquatica|volcano bay|typhoon lagoon|blizzard beach|adventure island|springs|lagoon/.test(t)) interests.push("water");
-  if(/zoo|aquarium|safari|wildlife|animal|garden|nature|springs|alligator|gator|manatee|bird|dolphin|airboat/.test(t)) interests.push("nature");
-  if(/museum|history|historic|science|space center|lighthouse|fort |estate|railroad|art gallery/.test(t)) interests.push("history");
-  if(/food|restaurant|dining|places to eat|breakfast|lunch|dinner|buffet|foodie/.test(t)) interests.push("food");
-  if(!interests.length) interests.push("city");
-  return {interests,little:/toddler|preschool|baby|little kids|small child|peppa pig|family with kids/.test(t),older:/thrill|roller coaster|science|space center|museum|history|hiking|zipline|water\s?park/.test(t),lowCost:/\bfree\b|no[- /]?cost|low[- /]?cost|budget[- ]friendly|inexpensive/.test(title.toLowerCase()),ticketed:/theme park|themepark|disney world|epcot|magic kingdom|sea\s?world|aquatica|busch gardens|legoland|peppa pig|universal studios|epic universe|volcano bay|kennedy space center|icon park|fun spot|wild florida|ripley|gatorland|water park|waterpark/.test(title.toLowerCase())};
+  if(/city tour|destination guide|floridaguides|best things to do|explor|things to do|day trip|family day|downtown|village|boardwalk|shopping|resort|road trip/.test(t))interests.push("city");
+  if(/theme park|themepark|disney|sea\s?world|busch gardens|legoland|peppa pig|universal|epcot|magic kingdom|fun spot|amusement park|family fun park|mini golf|skywheel|pcb wheel|wonderworks|ripley|adventure zone|roller coaster|arcade|go kart|water ?park/.test(t))interests.push("theme");
+  if(/beach|water park|waterpark|aquatica|volcano bay|typhoon lagoon|blizzard beach|adventure island|springs|lagoon|splash pad|snorkel|paddle|kayak|waterfront|ocean|shell island|boardwalk|swimming|water slide|sailing|boat tour/.test(t))interests.push("water");
+  if(/zoo|aquarium|gulfarium|safari|wildlife|animal|garden|nature|springs|alligator|gator|manatee|bird|dolphin|airboat|marine|conservation|state park|wild day|turtle|hiking|trail|butterfl/.test(t))interests.push("nature");
+  if(/museum|history|historic|science|space center|lighthouse|fort\b|estate|railroad|art gallery|veterans memorial|air force|armament|heritage|wonderworks|ripley|cultural|architecture/.test(t))interests.push("history");
+  if(/food|restaurant|dining|places to eat|breakfast|lunch|dinner|buffet|foodie|seafood|shanty|caf[eé]|ice cream|bakery|market|fudpucker|eatery/.test(t))interests.push("food");
+  if(!interests.length)interests.push("city");
+  const lowCost=/\bfree\b|no[- /]?cost|low[- /]?cost|budget[- ]friendly|inexpensive/.test(title.toLowerCase())||/\bfree (?:admission|entry|access)\b|\badmission (?:is|and parking are generally|and parking are) free\b|\bno admission charge\b|\bfree to visit\b|\bfree of charge\b/.test(reviewed?text:"");
+  const budgetIdea=lowCost||/public beach|beach access|beaches|spend time on the beach|city park|public park|splash pad|conservation park|boardwalk|downtown|playground|state park|walking trail|picnic|nature trail|historic district|harborwalk|baytowne wharf|veterans memorial/.test(t);
+  return {interests,little:/toddler|preschool|baby|babies|little kids|little ones|small child|young child|peppa pig|family with kids|children’s museum|children's museum|kid friendly|family friendly|playground|splash pad/.test(t)||reviewed&&/\b(?:toddler|preschool|young children|small children|little ones)\b/.test(text),older:/thrill|roller coaster|science|space center|museum|history|hiking|zipline|water\s?park|mini golf|arcade|go kart|wildlife|aquarium|zoo|wonderworks|ripley|paddling|snorkel|lighthouse|fort\b/.test(t),lowCost,budgetIdea,ticketed:/theme park|themepark|disney world|epcot|magic kingdom|sea\s?world|aquatica|busch gardens|legoland|peppa pig|universal studios|epic universe|volcano bay|kennedy space center|icon park|fun spot|wild florida|ripley|gatorland|water park|waterpark|gulfarium|zooworld|zoo world|gulf breeze zoo|wonderworks|pcb wheel|skywheel|mini golf|adventure zone/.test(t)||reviewed&&/\badmission ticket\b|\bseparate paid\b|\bpark admission is listed\b|\bseparate admission\b|\bentry fee\b|\badmission fee\b/.test(text)};
+}
+function videoSignals(id:string,title:string){
+  return signals(title,(memberships.get(id)??[]).join(" "),"",metadata.get(id)?.description??"");
 }
 export function getAdventureIndex(){
   const entries:AdventureItem[]=[];
@@ -26,16 +45,16 @@ export function getAdventureIndex(){
     const key=place.region+":"+post.slug;
     if(mapped.has(key))continue;mapped.add(key);
     const videoId=post.videoId&&regionVideoIds.has(post.videoId)?post.videoId:undefined;
-    entries.push({key,kind:"article",title:post.title,city:place.name,region:place.region,image:post.image,href:"/"+post.slug,videoId,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "))});
+    entries.push({key,kind:"article",title:post.title,city:place.name,region:place.region,image:post.image,href:"/"+post.slug,videoId,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "),articleTopics(post),post.contentHtml,!!post.reviewedDate)});
   }
   const used=new Set(entries.flatMap(e=>e.videoId?[e.videoId]:[]));
   for(const region of floridaRegions) for(const city of region.cities) for(const v of city.videos){
     if(used.has(v.id))continue;used.add(v.id);
-    entries.push({key:"video:"+v.id,kind:"video",city:city.name,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...signals(v.title)});
+    entries.push({key:"video:"+v.id,kind:"video",city:city.name,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...videoSignals(v.id,v.title)});
   }
   for(const region of floridaRegions) for(const v of region.videos){
     if(used.has(v.id))continue;used.add(v.id);
-    entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...signals(v.title)});
+    entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...videoSignals(v.id,v.title)});
   }
   const anchorNames:Record<RegionKey,string>={panhandle:"Pensacola",northeast:"Saint Augustine",central:"Orlando",space:"Cocoa Beach",treasure:"Fort Pierce",south:"Miami",keys:"Key West",gulf:"Sarasota"};
   const regions=REGIONS.map(r=>{const anchor=places.find(p=>p.name===anchorNames[r.key])??places.find(p=>p.region===r.key);return{...r,x:anchor?.x,y:anchor?.y,count:entries.filter(e=>e.region===r.key).length}});
