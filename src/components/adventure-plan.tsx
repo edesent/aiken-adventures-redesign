@@ -55,7 +55,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
       <nav className="planner-journey-nav" aria-label="Explore all three planning steps">
         <a href="#adventure-finder"><b>1</b><span><strong>Discover</strong><small>Find things to do</small></span></a>
         <a href="#planner-stays"><b>2</b><span><strong>Stay</strong><small>Compare nearby hotels</small></span></a>
-        <a href="#planner-tickets"><b>3</b><span><strong>Save</strong><small>See attraction prices</small></span></a>
+        <a href="#planner-tickets"><b>3</b><span><strong>Explore</strong><small>Compare attractions &amp; tickets</small></span></a>
       </nav>
    </header>
    <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
@@ -66,7 +66,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
       <a className="planner-next-link" href="#planner-tickets"><span><small>Next, plan the rest of your budget</small><strong>Compare attraction prices</strong></span><b aria-hidden="true">→</b></a>
    </section>
    <section className="section-wrap planner-stage" id="planner-tickets" aria-labelledby="planner-tickets-title">
-     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Save</p><h2 id="planner-tickets-title">Compare attraction prices</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
+     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Explore</p><h2 id="planner-tickets-title">Compare attraction prices</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
      {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected}/>}
      <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#adventure-finder">Back to step 1 ↑</a></div>
    </section>
