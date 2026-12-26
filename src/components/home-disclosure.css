@@ -39,3 +39,24 @@
 @media(max-width:850px){.home-expand-grid{grid-template-columns:minmax(0,1fr)}.home-expand-summary,.home-expand[open] .home-expand-summary{grid-template-columns:minmax(105px,34%) minmax(0,1fr) 30px;gap:12px}.home-expand-image,.home-expand[open] .home-expand-image{aspect-ratio:4/3}}
 @media(max-width:460px){.home-discovery-deck>.section-wrap{padding-inline:16px}.home-discovery-deck{padding-block:30px}.home-discovery-intro{margin-bottom:15px}.home-discovery-intro h2{font-size:32px}.home-expand-summary,.home-expand[open] .home-expand-summary{grid-template-columns:minmax(85px,32%) minmax(0,1fr) 27px;gap:9px;padding:10px}.home-expand{border-radius:16px}.home-expand-title{font-size:21px}.home-expand-kicker{font-size:.64rem}.home-expand-description{font-size:.79rem;line-height:1.35}.home-expand-label{font-size:.75rem}.home-expand-image,.home-expand[open] .home-expand-image{aspect-ratio:1/1;border-radius:10px}.home-expand-icon{width:27px;height:27px;font-size:20px}.home-expand-body{padding:6px}.home-expand-body>.ticket-strip>.section-wrap,.home-expand-body>.section-wrap{padding:5px}.home-expand-body .park-day-planner,.home-expand-body .adventure-finder{padding:13px}}
 @media(prefers-reduced-motion:reduce){.home-expand-icon{transition:none}}
+
+/* Hero photograph first, concise value proposition next, a clear expandable action last. */
+.home-expand-grid{align-items:start}
+.home-expand-summary,.home-expand[open] .home-expand-summary{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:12px;border-top-width:4px;background:linear-gradient(150deg,#fffefa 40%,var(--card-wash))}
+.home-expand-image,.home-expand[open] .home-expand-image{width:100%;aspect-ratio:16/9;max-height:270px;border-radius:14px;box-shadow:none;background:#d6e7e8}
+.home-expand[open] .home-expand-image{max-height:270px}
+.home-expand-image>img{object-fit:cover;object-position:center}
+.home-expand-copy{padding:18px 6px 13px;gap:6px}
+.home-expand-kicker{font-size:.79rem;letter-spacing:.12em}
+.home-expand-title{font-family:var(--condensed);font-size:clamp(27px,3.2vw,37px);font-weight:800;line-height:1.08;letter-spacing:-.025em;text-transform:none}
+.home-expand-description{font-size:clamp(.97rem,1.5vw,1.12rem);line-height:1.42;color:#506370;max-width:48ch}
+.home-expand-action{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-accent);color:white;border-radius:12px;min-height:49px;padding:7px 14px;margin:5px 0 0;transition:filter .18s}
+.home-expand-summary:hover .home-expand-action{filter:brightness(1.09)}
+.home-expand-action .home-expand-label{align-self:center;margin:0;padding:0;border:0;font-size:.98rem;line-height:1.25;color:white;text-transform:none;letter-spacing:.02em}
+.home-expand-action .home-expand-icon{width:31px;height:31px;font-size:23px;background:#ffffff22;border:1px solid #ffffff75;color:white;flex:none}
+.home-expand-summary:hover .home-expand-icon,.home-expand[open] .home-expand-icon{background:#fff;color:var(--card-accent)}
+.home-expand[open] .home-expand-action{background:#e8f2f2;color:#1b5365;border:1px solid #c0d8dc}
+.home-expand[open] .home-expand-label{color:#153f55}
+.home-expand[open] .home-expand-icon{border-color:#9fc7ca}
+@media(min-width:851px){.home-expand:not([open]) .home-expand-copy{min-height:137px}.home-expand[open] .home-expand-image{aspect-ratio:16/5;max-height:260px}}
+@media(max-width:680px){.home-expand-summary,.home-expand[open] .home-expand-summary{padding:10px;gap:0}.home-expand-image,.home-expand[open] .home-expand-image{aspect-ratio:16/9;max-height:none;border-radius:12px}.home-expand-copy{padding:13px 5px 9px;gap:5px}.home-expand-kicker{font-size:.72rem}.home-expand-title{font-size:29px}.home-expand-description{font-size:.94rem;line-height:1.38}.home-expand-action{min-height:48px;padding:8px 12px;margin-top:5px}.home-expand-action .home-expand-label{font-size:.9rem}.home-expand-action .home-expand-icon{width:29px;height:29px;font-size:22px}}
