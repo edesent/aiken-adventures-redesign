@@ -1,5 +1,5 @@
 // Florida park planning inventory: named, operator-documented experiences as of Dec 26, 2026.
-import {disneyInterests,type DisneyChild} from "@/lib/disney-park-match";
+import {disneyInterests,normalizedInterestPoints,type DisneyChild} from "@/lib/disney-park-match";
 export const floridaInterests=[...disneyInterests,["potter","⚡","Harry Potter"],["nintendo","🎮","Super Nintendo"],["lego","🧱","LEGO building"],["preschool","🧸","Preschool favorites"],["water","💦","Water rides & splash play"]] as const;
 export type FloridaInterest=typeof floridaInterests[number][0];
 export type FloridaMatchPark={slug:string;pricingSlug:string;name:string;region:string;kind:"theme"|"water"|"animal";blurb:string;dining:number;shopping:number;animals:string[];thrills:{name:string;height:number|null}[];shows:string[];characters:string[];gentle:string[];play:string[];princess:string[];pixar:string[];starwars:string[];culture:string[];potter:string[];nintendo:string[];lego:string[];preschool:string[];water:string[];sources:string[];videos:{id:string;title:string}[];articles:{slug:string;title:string;image?:string}[];hero:string;relatedMedia:boolean};
@@ -2391,14 +2391,16 @@ export const floridaMatchParks:FloridaMatchPark[]=[
 ];
 export type ParkType="theme"|"water"|"all";
 export function parksForScope(scope:ParkType){return floridaMatchParks.filter(p=>scope==="all"||(scope==="theme"?p.kind==="theme"||p.kind==="animal":p.kind==="water"));}
-export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChild[],scope:ParkType){
+export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChild[],scope:ParkType,priority?:FloridaInterest|""){
  const parks=parksForScope(scope);
  const ageFit=(p:FloridaMatchPark,c:DisneyChild)=>c.age<6?p.gentle.length:c.age<13?p.gentle.length+p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length:p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length;
  const playWeight=(a:number)=>a<6?5:a<10?3:a<13?1:0;
  const maxPlay=Math.max(1,...parks.map(p=>p.play.length));
+ const countFor=(park:FloridaMatchPark,key:FloridaInterest)=>key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const categoryBest=new Map(selected.map(key=>[key,Math.max(1,...parks.map(p=>countFor(p,key)))]));
  const average=(f:(c:DisneyChild)=>number)=>children.length?Math.round(children.reduce((s,c)=>s+f(c),0)/children.length):0;
  return parks.map(park=>{
- const counts=selected.map(key=>({key,points:key==="dining"||key==="shopping"?park[key]:park[key].length}));
+ const counts=selected.map(key=>{const count=countFor(park,key),best=categoryBest.get(key)??1;return {key,count,points:normalizedInterestPoints(count,best,key===priority)};});
  const agePoints=average(c=>6*ageFit(park,c)/Math.max(1,...parks.map(p=>ageFit(p,c))));
  const playPoints=average(c=>playWeight(c.age)*park.play.length/maxPlay);
  return {park,counts,agePoints,playPoints,total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints};
