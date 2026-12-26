@@ -611,8 +611,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Regular admission over 48 inches, weekday (weekend/holiday $32.95); junior $27.95; ages 2 and under free",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.splashharbourwaterpark.com/tickets/",
-    "checkedAt": "2026-12-26T04:45:00.000Z",
-    "expiresAt": "2026-12-27T06:45:00.000Z"
+    "checkedAt": "2026-12-26T04:34:00.000Z",
+    "expiresAt": "2026-12-27T06:34:00.000Z"
   },
   {
     "park": "water-parks",
@@ -623,8 +623,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://bigkahunas.com/destin/tickets-and-deals/",
-    "checkedAt": "2026-12-26T04:45:00.000Z",
-    "expiresAt": "2026-12-27T06:45:00.000Z"
+    "checkedAt": "2026-12-26T04:34:00.000Z",
+    "expiresAt": "2026-12-27T06:34:00.000Z"
   },
   {
     "park": "water-parks",
@@ -635,8 +635,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://shipwreckisland.com/tickets-and-deals/",
-    "checkedAt": "2026-12-26T04:45:00.000Z",
-    "expiresAt": "2026-12-27T06:45:00.000Z"
+    "checkedAt": "2026-12-26T04:34:00.000Z",
+    "expiresAt": "2026-12-27T06:34:00.000Z"
   },
   {
     "park": "water-parks",
@@ -647,7 +647,7 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Advertised 2027 season pass, holiday offer; confirm purchase deadline",
     "tax": "Taxes or fees may apply.",
     "source": "https://sunsplashwaterpark.com/",
-    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "checkedAt": "2026-12-26T04:34:00.000Z",
     "expiresAt": "2026-12-26T05:00:00.000Z"
   },
   {
@@ -659,8 +659,20 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2027 season pass holiday offer, includes $10 arcade gift card; verify checkout terms",
     "tax": "Taxes or fees may apply.",
     "source": "https://daytonalagoon.com/tickets-and-passes/day-tickets/",
-    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "checkedAt": "2026-12-26T04:34:00.000Z",
     "expiresAt": "2026-12-26T05:00:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Rapids Water Park tickets",
+    "href": "https://rapidswaterpark.com/tickets-cabanas/daily-tickets/",
+    "amount": 69.99,
+    "unit": "per person per season",
+    "description": "2027 Silver season pass; unlimited public operating days, no blockouts",
+    "tax": "Excludes tax and processing fee.",
+    "source": "https://rapidswaterpark.com/tickets-cabanas/daily-tickets/",
+    "checkedAt": "2026-12-26T04:34:00.000Z",
+    "expiresAt": "2026-12-27T06:34:00.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
