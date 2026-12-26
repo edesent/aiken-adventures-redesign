@@ -11,7 +11,7 @@ const parkPatterns:Record<string,RegExp>={
   "seaworld-busch-gardens":/seaworld|aquatica|discovery-cove|busch-gardens|adventure-island/,
 };
 const themeBase="/category/themeparkguides";
-export function RelatedArticleStack({topic,parkGroup}:{topic:string;parkGroup?:string}) {
+export function RelatedArticleStack({topic,parkGroup,carouselTitle}:{topic:string;parkGroup?:string;carouselTitle?:string}) {
   const from=(slug:string)=>newestFirst(getPostsByCategory(slug));
   const category=(slug:string,title:string):ReadingBundle=>({title,href:`/category/${slug}`,articles:from(slug)});
   let bundle:ReadingBundle;
@@ -30,6 +30,11 @@ export function RelatedArticleStack({topic,parkGroup}:{topic:string;parkGroup?:s
   else bundle={title:"Explore the travel blog",href:"/blog",articles:newestFirst(posts)};
   const images=[...new Map(bundle.articles.filter(p=>p.image).map(p=>[p.image,p])).values()].slice(0,3);
   if(!images.length)return null;
+  if(carouselTitle)return <Link href={bundle.href} className="show-card">
+    <span className="show-stack" aria-hidden="true">{images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async"/>)}</span>
+    <small className="blog-show-kind">Read articles</small>
+    <h3>{carouselTitle}</h3>
+  </Link>;
   return <div className="video-article-bundle video-article-bundle-compact">
     <Link href={bundle.href} className="show-card">
       <span className="show-stack" aria-hidden="true">{images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async"/>)}</span>
