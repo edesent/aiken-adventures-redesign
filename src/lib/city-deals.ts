@@ -13,7 +13,9 @@ const knownPlaces=placesJson as {name:string;posts:string[]}[];
 const grouponAffiliate=(url:string)=>"https://www.kqzyfj.com/click-100656272-15736243?url="+encodeURIComponent(url);
 const entertainmentLink="https://www.anrdoezrs.net/click-100656272-15482517"; // existing AikenAdventures Entertainment membership link
 const cityParkSlugs:Record<string,string[]>={
- "Orlando":["seaworld-orlando","universal-orlando","icon-park","fun-spot","discovery-cove","aquatica-orlando","ripleys"],
+ "Orlando":["seaworld-orlando","universal-orlando","icon-park","fun-spot","discovery-cove","aquatica-orlando","ripleys","crayola-experience"],
+ "West Palm Beach":["lion-country-safari"],
+ "Loxahatchee":["lion-country-safari"],
  "Walt Disney World":["disney-world","magic-kingdom","epcot","animal-kingdom","hollywood-studios","typhoon-lagoon","blizzard-beach"],
  "Kissimmee":["fun-spot","disney-world","wild-florida"],
  "Winter Haven":["legoland","peppa-pig","legoland-water-park"],
