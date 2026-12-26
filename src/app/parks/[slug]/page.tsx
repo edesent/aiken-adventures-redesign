@@ -255,7 +255,7 @@ function DisneyResortOptions(){
       <article className={styles.offer}>
         <h3>DVC Rental Store</h3>
         <p>Rent Disney Vacation Club points without buying a membership. DVC Rental Store hosted our family at Animal Kingdom Lodge in October 2024. At the time, we compared $760 through DVC Rental Store with $1,620 direct through Disney for the same two-night villa stay. Rates and availability vary; this is a historical comparison, not a current quote. Compare room type, cancellation terms and payment deadlines carefully.</p>
-        <a className="button deal-primary" href={dvcHref} target="_blank" rel="sponsored noopener noreferrer">Explore DVC rentals →</a>
+        <VisualResourceLink href={dvcHref} affiliate title="Explore DVC Rental Store" description="Compare Disney Vacation Club point rentals for your dates." label="Our hosted stay" photo="/images/portfolio/dvc-reservations-animal-kingdom-pool.webp"/>
         <p className={styles.notice}>Please mention AikenAdventures when you inquire. <Link href="/work-with-us/case-studies/dvc-rental-store">See our hosted stay.</Link></p>
       </article>
       <article className={styles.offer}>
