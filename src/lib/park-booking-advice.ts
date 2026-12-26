@@ -72,7 +72,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       [
         [
           "Our LEGOLAND tips",
-          "/genius-tips-for-visiting-legoland-with-kids"
+          "/videos/theme-parks#video-park-legoland-peppa-pig"
         ],
         [
           "Best places to eat near LEGOLAND",
