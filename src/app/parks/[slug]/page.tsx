@@ -242,7 +242,7 @@ function DisneyResortOptions(){
         <h3>Walt Disney World Good Neighbor Hotels</h3>
         <p>Disney recognizes these independently operated hotels as meeting its Good Neighbor standards. They offer transportation to Disney theme parks, although a fee may apply. They can be a practical option for families who want extra room, breakfast or other amenities at a lower total cost. Check the hotel’s own shuttle schedule, parking, resort fees, breakfast and cancellation conditions.</p>
         <p><strong>Important:</strong> Good Neighbor status alone does not guarantee Early Theme Park Entry or the benefits of staying at a Disney Resort hotel. Verify your exact hotel on Disney’s current eligible-hotel list before booking.</p>
-        <Link className="button deal-primary" href="/disney-world-good-neighbor-hotels-guide">See all 42 Good Neighbor hotels &amp; compare rates →</Link>
+        <VisualResourceLink href="/disney-world-good-neighbor-hotels-guide" title="Explore all 42 Good Neighbor hotels" description="Find hotel locations and compare nightly rates on our interactive map." label="AikenAdventures lodging guide" photo="/images/portfolio/magic-moment-disney-castle.webp"/>
         <p><a className="text-link" href="https://disneyworld.disney.go.com/resorts/good-neighbor-hotels/" target="_blank" rel="noopener noreferrer">Disney’s official overview ↗</a></p>
         <p><a className="text-link" href="https://disneyworld.disney.go.com/guest-services/early-entry/" target="_blank" rel="noopener noreferrer">Check Early Entry eligibility</a></p>
       </article>
