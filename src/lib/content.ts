@@ -9,6 +9,7 @@ import affiliateLinkUpdates from "../../content/affiliate-link-updates.json";
 import { parkGuides } from "@/lib/park-guides";
 import site from "../../content/site.json";
 import tagsJson from "../../content/tags.json";
+import playlistMembershipsJson from "../../content/playlist-memberships.json";
 
 export type Category = {
   id: number;
@@ -150,10 +151,16 @@ function refreshAffiliateLinks(html: string) {
 }
 const guideUpdates = guideUpdatesJson as Record<string,Partial<Post>>;
 const originalAuthors = originalAuthorsJson as Record<string,string>;
+type PlaylistMembership = {title:string;slug:string;playlistId:string;videoIds:string[];excludedVideoIds?:string[]};
+const playlistMemberships=playlistMembershipsJson as PlaylistMembership[];
+function playlistTagsForVideo(videoId?:string) {
+  if(!videoId)return [];
+  return playlistMemberships.filter(playlist=>playlist.videoIds.includes(videoId)&&!playlist.excludedVideoIds?.includes(videoId)).map(playlist=>playlist.slug);
+}
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
 const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[])]
-  .map((post) => withTitleFix({ ...post, originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
+  .map((post) => withTitleFix({ ...post, tags: [...new Set([...post.tags,...playlistTagsForVideo(post.videoId)])], originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const allPages: Page[] = (pagesJson as Page[])
@@ -201,7 +208,7 @@ for (const post of allPosts) {
   }
 }
 
-const allTags: Tag[] = (tagsJson as Tag[])
+const allTags: Tag[] = [...(tagsJson as Tag[]), ...playlistMemberships.map((playlist,index)=>({id:100000+index,title:playlist.title,slug:playlist.slug,sourceUrl:`https://www.youtube.com/playlist?list=${playlist.playlistId}`,count:0,description:`Travel articles connected to the ${playlist.title} video playlist.`}))]
   .map((tag) => ({ ...tag, count: tagCountBySlug.get(tag.slug) ?? 0, description: stripShortcodes(tag.description) }))
   .filter((tag) => tag.count > 0)
   .sort((a, b) => a.title.localeCompare(b.title));
