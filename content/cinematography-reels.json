@@ -145,5 +145,14 @@
     "label": "Retail lifestyle cinematography",
     "date": "June 19, 2026",
     "orientation": "portrait"
+  },
+  "weeki-wachee": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/BDIuAff0QB7yNsc4f6-am50_fu2GCc0d/weeki-wachee-original-reel-j1sdvuBpA0ao7afKvl23ci5ws21XOH.mp4",
+    "poster": "/images/portfolio/weeki-wachee-refreshed-reel-poster.jpg",
+    "title": "Weeki Wachee Springs—Florida’s mermaid experience",
+    "duration": "28 seconds",
+    "description": "The entrance fountain, family-friendly playground, lush paths, waterfall and actual underwater mermaid performance from the original March 2024 visit.",
+    "label": "Destination attraction cinematography",
+    "date": "March 25, 2024"
   }
 }
