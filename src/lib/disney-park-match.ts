@@ -527,6 +527,6 @@ export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild
   const agePoints=ageEligible?average(child=>6*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child)))):0;
   const playPoints=ageEligible?average(child=>playWeight(child.age)*park.play.length/maxPlay):0;
   const walkPoints=ageEligible?average(child=>walkingAgePoints(park.slug,child.age)):0;
-  return {park,counts,agePoints,playPoints,walkPoints,price:quotes.get(park.slug),total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints+walkPoints};
+  return {park,counts,agePoints,playPoints,walkPoints,ageDetails:children.map(child=>({age:child.age,count:ageFit(park,child),heightProvided:child.height!==undefined})),price:quotes.get(park.slug),total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints+walkPoints};
  }).sort((a,b)=>b.total-a.total);
 }
