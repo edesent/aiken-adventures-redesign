@@ -913,6 +913,30 @@ export const ticketPrices: TicketPrice[] = [
     "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
     "checkedAt": "2026-12-26T14:08:25.000Z",
     "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "ripleys",
+    "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fripley-s-believe-it-or-not-orlando",
+    "unit": "per person",
+    "tax": "Groupon lists taxes and fees included.",
+    "source": "https://www.groupon.com/deals/ripley-s-believe-it-or-not-orlando",
+    "checkedAt": "2026-12-26T20:46:00.000Z",
+    "expiresAt": "2026-12-27T05:00:00.000Z",
+    "offerLabel": "Groupon Orlando — child combo",
+    "amount": 25.6,
+    "description": "Orlando museum + Mirror Maze combo, child ages 3–11; today-only promotional rate"
+  },
+  {
+    "park": "ripleys",
+    "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fripley-s-believe-it-or-not-orlando",
+    "unit": "per person",
+    "tax": "Groupon lists taxes and fees included.",
+    "source": "https://www.groupon.com/deals/ripley-s-believe-it-or-not-orlando",
+    "checkedAt": "2026-12-26T20:46:00.000Z",
+    "expiresAt": "2026-12-27T05:00:00.000Z",
+    "offerLabel": "Groupon Orlando — adult combo",
+    "amount": 36.53,
+    "description": "Orlando museum + Mirror Maze combo, adult ages 12+; today-only promotional rate"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
