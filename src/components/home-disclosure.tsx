@@ -26,7 +26,7 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
    document.addEventListener("click",click,true);
    return ()=>{window.removeEventListener("hashchange",followHash);document.removeEventListener("click",click,true);};
  },[anchorKeys]);
- return <details ref={details} id={id} className={"home-expand home-expand-"+theme}>
+ return <details ref={details} id={id} className={"home-expand home-expand-"+theme} onToggle={(event)=>{const panel=event.currentTarget;if(panel.open)requestAnimationFrame(()=>{if(panel.open)panel.scrollIntoView({block:"start",behavior:"auto"});});}}>
    <summary className="home-expand-summary">
      <span className="home-expand-image" aria-hidden="true">{media}</span>
      <span className="home-expand-copy">
