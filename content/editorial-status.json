@@ -1485,6 +1485,46 @@
           "https://broward.legistar.com/LegislationDetail.aspx?GUID=8591EDBA-C0DD-477A-9921-A1A66B87D6D4&ID=4891819&Options=&Search="
         ],
         "notes": "Corrected Butterfly World current admission and cash nectar, exact hosted disclosure, park entrance fee, real model train schedule, 2026–27 lights dates, Fern Forest acreage, Winston Park outdoor playground and Kristin Jacobs preserve rather than playground. Four original figures incl three embeds and one photo, RVshare banner preserved."
+      },
+      {
+        "slug": "our-favorite-things-to-do-in-miami",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.zoomiami.org/",
+          "https://www.zoomiami.org/zoo-rentals",
+          "https://www.zoomiami.org/pricing",
+          "https://www.miamibeachfl.gov/city-hall/parks-and-recreation/parks-facilities-directory/lummus-park/",
+          "https://www.bigbustours.com/en/miami/routes",
+          "https://www.bigbustours.com/en/miami/yellow-route-miami",
+          "https://www.miamichildrensmuseum.org/exhibits",
+          "https://www.miamichildrensmuseum.org/exhibits/cruise-ship",
+          "https://vizcaya.org/welcome/",
+          "https://www.miamidade.gov/apps/BOCC/GovAction/download/2026/262009.pdf#page=17",
+          "https://www.miamidade.gov/apps/BOCC/GovAction/legislativeitem/261973",
+          "https://www.nps.gov/ever/planyourvisit/permitsandreservations.htm",
+          "https://www.frostscience.org/plan-your-day/",
+          "https://gocity.com/en/miami/passes/explorer",
+          "https://gocity.com/en/miami/passes/all-inclusive"
+        ],
+        "notes": "Corrected current zoo figures and Safari Cycles, Seaquarium Oct 12 2025 closure, James Deering, bus route, current exhibits and pass inclusions. Retained all 8 original video embeds and 1 photo plus RVshare banner. Authentic family impressions integrated."
+      },
+      {
+        "slug": "best-things-to-do-in-palatka-florida",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park/history",
+          "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park/hours-fees",
+          "https://putnamcountychamberofcommercefl.growthzoneapp.com/eventcalendar/Details/florida-azalea-festival-1915556?sourceTypeId=Website",
+          "https://www.corkybellsseafood.com/index.php/palatka",
+          "https://www.palatka-fl.gov/239/Bronson-Mulholland-House",
+          "https://business.putnamcountychamber.com/members/member/bronson-mulholland-house-5376",
+          "https://www.visitflorida.com/travel-ideas/articles/eat-drink-angels-diner-palatka/",
+          "https://www.visitflorida.com/places-to-go/northeast/palatka/",
+          "https://www.palatka-fl.gov/facilities/facility/details/James-A-Goodwin-Riverfront-Park-12",
+          "https://www.palatka-fl.gov/193/Attractions"
+        ],
+        "notes": "Corrected park acreage/fees/current vehicle closure, Feb 27–28 2027 festival, real 1854 house history, inaccurate courthouse and water trail claims. Added actual family eating and stroller choices. Preserved 2 original video embeds, 3 images and RVshare banner."
       }
     ],
     "pending": "32 of 103 original posts remain to be fact-checked."
@@ -2297,6 +2337,50 @@
         "https://promenadeatcoconutcreek.com/",
         "https://www.visitlauderdale.com/listing/hillsboro-pineland-natural-area/4399/",
         "https://broward.legistar.com/LegislationDetail.aspx?GUID=8591EDBA-C0DD-477A-9921-A1A66B87D6D4&ID=4891819&Options=&Search="
+      ]
+    },
+    {
+      "slug": "our-favorite-things-to-do-in-miami",
+      "videoId": "rCN9tHJB7LU",
+      "status": "merged",
+      "source": "Complete English auto-captions Jun 27 2023 9:53, 15,007 views and owner description.",
+      "sources": [
+        "https://www.youtube.com/watch?v=rCN9tHJB7LU",
+        "https://www.zoomiami.org/",
+        "https://www.zoomiami.org/zoo-rentals",
+        "https://www.zoomiami.org/pricing",
+        "https://www.miamibeachfl.gov/city-hall/parks-and-recreation/parks-facilities-directory/lummus-park/",
+        "https://www.bigbustours.com/en/miami/routes",
+        "https://www.bigbustours.com/en/miami/yellow-route-miami",
+        "https://www.miamichildrensmuseum.org/exhibits",
+        "https://www.miamichildrensmuseum.org/exhibits/cruise-ship",
+        "https://vizcaya.org/welcome/",
+        "https://www.miamidade.gov/apps/BOCC/GovAction/download/2026/262009.pdf#page=17",
+        "https://www.miamidade.gov/apps/BOCC/GovAction/legislativeitem/261973",
+        "https://www.nps.gov/ever/planyourvisit/permitsandreservations.htm",
+        "https://www.frostscience.org/plan-your-day/",
+        "https://gocity.com/en/miami/passes/explorer",
+        "https://gocity.com/en/miami/passes/all-inclusive"
+      ]
+    },
+    {
+      "slug": "best-things-to-do-in-palatka-florida",
+      "videoId": "7FX0C2ojCfQ",
+      "status": "merged",
+      "source": "Complete English auto-captions Jun 16 2023 5:56, 7,544 views and owner description.",
+      "sources": [
+        "https://www.youtube.com/watch?v=7FX0C2ojCfQ",
+        "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park",
+        "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park/history",
+        "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park/hours-fees",
+        "https://putnamcountychamberofcommercefl.growthzoneapp.com/eventcalendar/Details/florida-azalea-festival-1915556?sourceTypeId=Website",
+        "https://www.corkybellsseafood.com/index.php/palatka",
+        "https://www.palatka-fl.gov/239/Bronson-Mulholland-House",
+        "https://business.putnamcountychamber.com/members/member/bronson-mulholland-house-5376",
+        "https://www.visitflorida.com/travel-ideas/articles/eat-drink-angels-diner-palatka/",
+        "https://www.visitflorida.com/places-to-go/northeast/palatka/",
+        "https://www.palatka-fl.gov/facilities/facility/details/James-A-Goodwin-Riverfront-Park-12",
+        "https://www.palatka-fl.gov/193/Attractions"
       ]
     }
   ],
