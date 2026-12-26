@@ -7,12 +7,12 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "When friends ask us how to afford Disney World, we start with their dates, children's ages, and the parks they actually want to visit. A single-park-per-day ticket makes sense if you're planning one park each day; add Park Hopper only if you will really use it. Children under three do not need Disney theme park admission, so calculate the whole family's cost before choosing a package. Check your dates and ticket terms rather than comparing the headline starting prices."
     ],
     [
-      "Compare the complete cost, not just gate price",
-      "Undercover Tourist was recommended to us when we planned our honeymoon, and it's one of our go-to sources for a complete vacation. Its greatest potential value is often when you bundle the tickets and resort stay, and add a rental car if you actually need one. Some packages can include a Disney dining plan. Compare the same room, dates, tickets, meals or optional dining plan, rental car, taxes and cancellation terms against Disney's package and booking separately. Don't pay for a car or dining plan you won't use. Entertainment.com may also help if you're a member, but factor in the membership cost."
+      "Same tickets, just for less",
+      "A travel agent recommended UndercoverTourist.com to us years ago when we were planning our honeymoon, and we have enjoyed the company ever since! Our experience has been that some of the greatest savings can come when you bundle your Orlando theme park tickets with your hotel or resort stay and, if you actually need one, a rental car. You may also find eligible packages with a Disney dining plan.\n\nBefore you book, we would encourage you to compare the same dates, hotel room, tickets and any extras with Disney's own packages and with the cost of buying everything separately. Remember to include the taxes and any cancellation conditions. You don't want to spend extra on a meal plan or a rental car that you won't actually use. If you already have an Entertainment.com membership, it's worth checking that too."
     ],
     [
-      "Don't overlook the resort and extras",
-      "Renting Disney Vacation Club points can make a Deluxe resort more affordable without purchasing a membership. Compare DVC rental terms, occupancy, payment and cancellation rules with ordinary hotel and package prices. Budget separately for parking or transportation, meals, optional Lightning Lane and stroller rentals. Our family has also used eligible discounted Disney gift cards; verify the discount and allowed payment methods before buying."
+      "How to stay on Disney property for less",
+      "One of the ways we've been able to enjoy staying on Disney property is by renting Disney Vacation Club points. The way the service works is that Disney Vacation Club timeshare owners rent out unused points to you through companies like DVCReservations.com. Full disclosure, DVCReservations.com has sponsored our videos, but we've also been satisfied customers. You can shop around among point-rental companies and compare the same room with the hotel's ordinary price; read the payment, availability and cancellation terms carefully.\n\nAnother trick we've used is purchasing eligible Disney gift cards at a discount and putting them toward expenses like food and merchandise. You can also save by budgeting for those extras before you go. Look at transportation, parking, meals, stroller rentals and optional Lightning Lane, rather than thinking the ticket and room are the only expenses of your vacation."
     ],
     [
       "Plan around the children, not the ticket",
@@ -281,8 +281,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "discovery-cove": [
     [
-      "Discovery Cove is a different type of park day",
-      "Our original guide described it as a premium, reservation-based, all-inclusive day resort. Unlike a typical theme park, base Day Resort admission includes meals, snacks, drinks, snorkeling equipment, towels, lockers and self-parking at Discovery Cove itself. Compare that all-inclusive total directly with admission plus dining, parking and storage at other parks. Compare dates and availability early before buying a package. It's important to distinguish resort admission from a more expensive dolphin-swim experience."
+      "Why Discovery Cove is different from a typical theme park",
+      "At first glance, the price for Discovery Cove might look like quite a bit more than what you'd pay for a day at SeaWorld or another theme park. But it is a different experience. Its base Day Resort admission includes meals, snacks, drinks, snorkeling equipment, towels, lockers and self-parking there. When you compare the price with another park, remember to add what you'd spend on those extras there too. Also, if you really want the dolphin swim, be sure you're comparing the package that includes that experience. The prices vary with your date, so look at several available dates before deciding."
     ],
     [
       "Choose experiences based on your family's ages",
@@ -335,8 +335,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "wild-florida": [
     [
-      "The ticket options can get tricky!",
-      "We wrote a detailed breakdown of Wild Florida because a low price might represent the Gator Park alone, the drive-through safari, an airboat ride or a combination. Start by deciding which experiences you actually want. Compare the packages below item by item; do not assume an airboat ticket or safari ticket includes every portion of the property."
+      "What kind of Florida adventure do you want?",
+      "One of the things we love about Wild Florida is that it's a chance to experience the real Florida. On an airboat you can see gators in their natural habitat and explore the wetlands with a knowledgeable guide. You can also watch animal shows in the Gator Park or literally drive your own vehicle through animal habitats on the safari. Consider feeding the giraffes, too!\n\nThe deals for Wild Florida can get a little tricky because there are several different experiences there. When you see a really inexpensive price, check whether it is for the Gator Park, a safari, an airboat tour or a combination before you book."
     ],
     [
       "Compare combination and all-inclusive excursions carefully",
@@ -383,8 +383,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "icon-park": [
     [
-      "Choose the experiences you want before buying",
-      "ICON Park has several individually ticketed attractions. A ticket to the Orlando Eye alone is different from a multi-attraction combination including the aquarium, wax museum or another experience. Make a short list of what each member of your family wants to do and compare the individual total with the eligible combination."
+      "Which ICON Park experiences do you want to enjoy?",
+      "The focal point of ICON Park is the giant Orlando Eye, but there's a lot more to do here than take a ride on the wheel. Madame Tussauds is an excellent place to garner all of those obligatory celebrity selfie photos for social media! And across from it you'll find SEA LIFE, which is one of the most amazing aquariums we've ever visited. The unique domes and tunnels make it a really immersive experience.\n\nIf your family wants to enjoy more than one of these attractions, don't buy each of the tickets until you've compared the combination options. You may discover that a bundle makes a whole lot more sense for what you want to do."
     ],
     [
       "Compare multi-attraction savings",
@@ -483,8 +483,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "blizzard-beach": [
     [
-      "Compare Disney's water park admission options",
-      "Check which Disney water park is operating during your visit. Standalone water park tickets may differ by date and blockout policy. Disney theme park admission is separate unless the exact product explicitly includes eligible water park access."
+      "A day at the water park without a theme park ticket",
+      "Maybe your family wants a break from the theme parks but is still looking for something fun to do at Disney. You don't have to buy regular theme park admission in order to spend a day at a Disney water park. Check which water park will be open for your trip and compare the standalone prices, including any blockout date restrictions. If you're buying a theme park package, make sure you know whether water park access is included before you pay for it separately."
     ],
     [
       "Look at your Disney itinerary as a whole",
@@ -663,12 +663,12 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "islands-of-adventure": [
     [
-      "Choose your Universal ticket deliberately",
-      "If you also want to ride Hogwarts Express, choose admission that permits both Islands of Adventure and Universal Studios Florida on the same day. If Islands of Adventure alone is your priority, compare the single-park option first."
+      "Do you need a Park-to-Park ticket?",
+      "If your family is especially excited about the Wizarding World of Harry Potter, one question to settle before you buy tickets is whether you want to ride the Hogwarts Express. The train travels between Islands of Adventure and Universal Studios Florida, so you'll need admission to both parks on that day. If your children are more interested in spending the whole day at Islands of Adventure, it may make more sense to save the money on the single-park ticket."
     ],
     [
-      "Compare your options before buying",
-      "Consider the heights and interests of the children and what Express, lockers or other extras cost before buying a more expensive package.",
+      "Is it worth paying for Express?",
+      "A visit with younger children can be quite different from a visit with teens who want to ride every coaster. We recommend measuring your children at home so you know which attractions they'll actually be able to ride, and then asking which ones they're excited about. Once you know that, it's a lot easier to decide whether the extra cost of Express makes sense. Don't forget to include locker rentals or any other extras you will actually need in your budget.",
       [
         [
           "Compare all Universal options",
@@ -679,12 +679,12 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "universal-studios-florida": [
     [
-      "Plan a full day or a Park-to-Park visit",
-      "If Universal Studios Florida is the only park you want, compare base admission for your date. If the Hogwarts Express or another park is part of the same-day plan, check the Park-to-Park product and its exact included parks."
+      "Do you want to spend the whole day in one park?",
+      "If there are specific shows, rides and characters that your children want to see at Universal Studios Florida, you may be perfectly happy spending the day in this one park. But if riding the Hogwarts Express is a big part of what they're looking forward to, you'll want a Park-to-Park ticket that includes both this park and Islands of Adventure on the same day. The real question is how much you want to experience, not just how many parks the ticket lets you visit."
     ],
     [
-      "Compare your options before buying",
-      "Compare the final checkout total, parking and any Express upgrades, along with the rides your children can enjoy.",
+      "Find out what the whole day will cost",
+      "When comparing Universal prices, remember that admission isn't the only thing you'll spend money on. If you're driving in you'll need to consider parking, and you may want to buy lunch or an Express upgrade. Before paying for the latter, look at which rides your children are old enough or tall enough to enjoy. If their favorite things are shows, character experiences and a few rides, you may find the extra money is better spent somewhere else.",
       [
         [
           "Compare all Universal options",
@@ -695,12 +695,12 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "epic-universe": [
     [
-      "Choose a ticket that includes Epic Universe",
-      "Don't assume a Universal ticket to another park covers Epic Universe. Compare the dates, number of visits and precise admission included. If you're visiting multiple resort parks, compare the correct multi-park configuration before buying."
+      "Make sure your ticket includes Epic Universe",
+      "If Epic Universe is the park you are especially looking forward to, make sure the ticket you're comparing actually includes admission to that park. A great deal on another Universal park won't help if it doesn't get you into the one you want to visit! If you're planning visits to multiple parks during your vacation, work out which days you want to spend in each one, then compare the tickets that cover that itinerary."
     ],
     [
-      "Compare your options before buying",
-      "A higher-priced package only helps if you'll use the parks and extras; budget separately for transport, meals and optional upgrades.",
+      "Don't pay for a vacation you won't have time to enjoy",
+      "It's tempting to see a big package and think that it must be a better value because it includes more. But think about how many days you'll really be in Orlando and what your family wants to do on each of those days. Remember there will be meals, transportation and perhaps optional upgrades to budget for as well. If you can enjoy the parks you actually want for less, that's where the savings matter.",
       [
         [
           "Compare all Universal options",
