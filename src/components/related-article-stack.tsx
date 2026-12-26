@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPost, getPostsByCategory, posts, type Post } from "@/lib/content";
+import { getPost, getPostsByCategory, getPostsByTag, posts, type Post } from "@/lib/content";
 import { newestFirst } from "@/components/blog-article-list";
 
 type ReadingBundle={title:string;href:string;articles:Post[];extra?:{title:string;href:string}};
@@ -44,4 +44,17 @@ export function RelatedArticleStack({topic,parkGroup,carouselTitle}:{topic:strin
     </Link>
     {bundle.extra&&!parkGroup?<Link className="text-link compact-reading-secondary" href={bundle.extra.href}>{bundle.extra.title}</Link>:null}
   </div>;
+}
+
+/** Compact article carousel card backed by the real playlist-derived blog tags. */
+export function PlaylistReadingCard({title,tagSlugs,href,categorySlug}:{title:string;tagSlugs?:string[];href:string;categorySlug?:string}) {
+  const tagged=(tagSlugs||[]).flatMap(getPostsByTag);
+  const candidates=categorySlug?getPostsByCategory(categorySlug):tagged;
+  const articles=newestFirst([...new Map(candidates.map(post=>[post.slug,post])).values()]);
+  const images=[...new Map(articles.filter(post=>post.image).map(post=>[post.image,post])).values()].slice(0,3);
+  if(!images.length)return null;
+  return <Link href={href} className="show-card">
+    <span className="show-stack" aria-hidden="true">{images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async"/>)}</span>
+    <small className="blog-show-kind">Read articles</small><h3>{title}</h3>
+  </Link>;
 }
