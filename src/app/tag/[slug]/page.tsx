@@ -1,3 +1,4 @@
+import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
@@ -44,7 +45,9 @@ export default async function TagPage({ params }: TagPageProps) {
       trail={[{ label: "Travel blog", href: "/blog" }, { label: tag.title }]}
       posts={getPostsByTag(tag.slug)}
       layout="list"
-    />
+    >
+      {/^playlist-(?:walt-disney-world|disney-world|our-best-disney-world|100-per-day-disney)/.test(tag.slug)?<div className="section-wrap"><DisneyParkMatcher/></div>:null}
+    </Archive>
     <TopicFooter currentSlug="" />
     </>
   );
