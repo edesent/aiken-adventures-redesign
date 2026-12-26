@@ -3790,6 +3790,7 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .video-article-bundle-compact .video-article-copy h3 {font-size:clamp(17px,2.4vw,24px);line-height:1.15;margin:4px 0;}
 .video-article-bundle-compact .video-article-copy p {font-size:clamp(13px,1.5vw,16px);line-height:1.35;margin:4px 0 0;}
 .video-article-bundle-compact .blog-show-kind {margin:0;font-size:11px;}
+.video-article-bundle-compact .compact-reading-secondary {font-size:14px;display:inline-block;margin:8px 0 0;}
 .park-video-ticket-links {padding-top:15px;border-top:1px solid var(--line);margin-top:16px;}
 .park-video-ticket-links nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .park-video-ticket-links .button {font-size:14px;padding:10px 15px;min-height:42px;}
