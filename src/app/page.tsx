@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
+import { HomeRailControls } from "@/components/home-rail-controls";
 import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
@@ -15,14 +16,14 @@ export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(),getShows()]);
   const [feature, recent] = latest.filter(video => !video.isShort);
   return (
-    <>
+    <div className="home-editorial">
       <Hero feature={feature} />
       <TicketStrip />
       <FreshVideos video={recent ?? feature} latest={latest} shows={shows} />
       <BlogPreview />
       <Family />
       <WorkWithUs />
-    </>
+    </div>
   );
 }
 
@@ -38,7 +39,7 @@ function Hero({ feature }: { feature?: Video }) {
 
       <div className="hero-inner">
         <div className="hero-copy">
-          <p className="hero-eyebrow">{hero.eyebrow}</p>
+          <p className="hero-eyebrow"><span className="home-sun" aria-hidden="true">✦</span>{hero.eyebrow}</p>
           <h1 className="sticker">{hero.heading}</h1>
           <p className="hero-body">{hero.body}</p>
 
@@ -78,7 +79,7 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
   if (!video) return null;
 
   return (
-    <section className="section-wrap recent-preview" aria-labelledby="recent-preview-heading">
+    <section className="section-wrap recent-preview home-video-section" aria-labelledby="recent-preview-heading">
       <div className="homepage-video-panel">
       <div className="recent-preview-card homepage-video-feature">
         <Link href="/videos#latest" className="recent-preview-thumbnail" aria-label="Browse our latest videos">
@@ -102,7 +103,8 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
             <h2>Binge by shows</h2>
             <p>Swipe to discover another series and watch more of the adventures you love.</p>
           </div>
-          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel />
+          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel railId="home-video-rail" />
+          <HomeRailControls targetId="home-video-rail" label="video series" />
         </div>
       </div>
       </div>
@@ -117,7 +119,7 @@ function BlogPreview() {
   if (!latest) return null;
 
   return (
-    <section className="section-wrap recent-preview" aria-labelledby="blog-preview-heading">
+    <section className="section-wrap recent-preview home-article-section" aria-labelledby="blog-preview-heading">
       <div className="homepage-article-panel">
       <div className="recent-preview-card homepage-article-feature">
         <Link href={`/${latest.slug}`} className="recent-preview-thumbnail" aria-label={`Read article: ${latest.title}`}>
@@ -127,7 +129,8 @@ function BlogPreview() {
         <div className="recent-preview-copy">
           <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
           <h2 id="blog-preview-heading">Latest article</h2>
-          <p className="recent-preview-meta">Just published: <Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
+          <p className="recent-preview-meta"><Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
+          <p className="home-article-teaser">{latest.excerpt}</p>
 
         </div>
       </div>
@@ -139,7 +142,8 @@ function BlogPreview() {
             <h2>Explore by type of article</h2>
             <p>Swipe to discover more family-tested guides and stories by topic.</p>
           </div>
-          <BlogTopicCards carousel />
+          <BlogTopicCards carousel railId="home-article-rail" />
+          <HomeRailControls targetId="home-article-rail" label="article topics" />
         </div>
       </div>
       </div>
@@ -155,6 +159,7 @@ function Family() {
       <div className="section-wrap family-inner">
         <div className="family-photo">
           <Image src={about.image} alt="Anthony and Alaina Aiken with their two children" width={900} height={900} sizes="(max-width: 900px) 80vw, 420px" />
+          <p className="family-postcard-caption">Making memories together since 2020</p>
         </div>
         <div className="family-copy">
           <p className="eyebrow">Meet the Aikens</p>
@@ -178,10 +183,10 @@ function WorkWithUs() {
   const { workWithUs, channel } = site;
 
   return (
-    <section className="section-wrap">
+    <section className="section-wrap home-partner-section">
       <div className="partner-band">
-        <div>
-          <Image src="/images/palm-beach-family-ocean.webp" alt="The Aiken family looking out over the ocean together in Palm Beach, Florida" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 610px" style={{width:"100%",height:"auto",display:"block",borderRadius:16,marginBottom:"1.5rem"}} />
+        <div className="home-partner-main">
+          <Image src="/images/palm-beach-family-ocean.webp" alt="The Aiken family looking out over the ocean together in Palm Beach, Florida" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 610px" className="home-partner-photo" />
           <p className="eyebrow">For brands and destinations</p>
           <h2>{workWithUs.heading}</h2>
           <p>{workWithUs.body}</p>
