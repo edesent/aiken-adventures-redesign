@@ -249,16 +249,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "adventure-island": [
     [
-      "Choose a ticket based on your Tampa trip",
-      "Adventure Island is the water park associated with Busch Gardens. Our original guide recommended comparing Groupon and the official ticket options; special deals change and may not include all dates. If you also plan to spend a day at Busch Gardens, compare the combination with buying two separate tickets."
+      "Are you planning a Tampa theme park day, too?",
+      "If you're already planning a visit to Busch Gardens and your family loves the water, Adventure Island might be a great way to spend another day in Tampa. Before you purchase the two tickets separately, take a look at what a combination would cost. Sometimes the price of both parks together is a pleasant surprise! We recommend comparing the official park promotions and any available Groupon offer, making sure they are valid for the days you want to go."
     ],
     [
-      "Look beyond the admission price",
-      "Price advance parking per vehicle, all-day lockers, food and drinks per guest, and optional cabanas. Compare admission with and without All-Day Dining based on the meals you actually expect to eat. Some cabanas include a locker, and qualifying passes can include parking. Confirm that Adventure Island is covered by your particular pass rather than buying another ticket."
+      "Remember the cost of actually spending the day there",
+      "The admission price might be only part of your expense at a water park. You're likely to need somewhere to put your belongings, and if you're going to spend all day there, you'll probably be hungry! Compare the cost of a dining bundle with the meals you expect to buy. If you already have a qualifying pass, ask whether it includes parking at Adventure Island rather than paying for that twice. A cabana may also come with a locker, so look over the inclusions before spending more money."
     ],
     [
-      "Plan for seasonal weather and little ones",
-      "Check the calendar and weather policies before committing, as well as slide height requirements. A shorter relaxed water park day can be perfect for young kids; think about the real time your family will spend before paying for upgrades.",
+      "Can the little ones enjoy the water park?",
+      "We would look at the smaller slides and places for little children to play, not just the biggest rides. Measure your children before you go so you know which ones are an option. If the weather is looking uncertain or you're only planning to spend a few hours there, check the operating calendar and weather policy before committing to extra upgrades.",
       [
         [
           "Adventure Island dining and parking upgrades",
@@ -359,16 +359,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "fun-spot": [
     [
-      "Choose the location and type of ride ticket",
-      "Fun Spot has Orlando and Kissimmee locations, and the rides differ. Choose the location first, then compare an all-day ride pass with a smaller selection of individual attractions or rides. A four-ride sampler available through a wider attraction pass is not the same as a full day of rides."
+      "Which Fun Spot makes sense for your trip?",
+      "There are two Fun Spot locations in the Orlando area, one in Orlando and one in Kissimmee, with different rides. Before you buy a ticket, make sure you're looking at the one you plan to visit. If your children want to spend all day riding, an all-day pass may make sense. But if you only want a few rides, compare the smaller ride options or an eligible attraction-pass sampler instead."
     ],
     [
-      "Look at the group's actual plans",
-      "If some members of your family won't ride much, compare what those guests will actually need against an all-inclusive ride ticket. Confirm height restrictions, exclusions and the rules for special or separately priced rides. Groupon and Entertainment.com offers, when available, should be compared with the same ticket type and checkout total."
+      "Do all the adults need to ride?",
+      "Sometimes at an amusement park, one child wants to ride everything, another just wants a few things, and some of the adults would be happy watching. Why spend money on ride passes that not everybody is going to use? Figure out which rides your family members can and want to go on, including height rules and any special ride prices. Once you know that, look at the total for the tickets your family actually needs, including any applicable Groupon or Entertainment.com promotions."
     ],
     [
-      "Make the most of a Central Florida visit",
-      "Compare individual admission with any multi-attraction pass you already plan to buy. Decide if you're visiting one or both locations, factor in meals, and give children time to choose rides they can really enjoy.",
+      "Would a shorter adventure fit your plans better?",
+      "Fun Spot can be a nice way to spend time in Orlando if you don't want every day of your vacation to revolve around one of the big theme parks. Maybe you're already visiting other attractions nearby and want to ride a few things in the afternoon. In that case, see whether a multi-attraction pass you're considering includes it, or whether individual tickets would be less expensive.",
       [
         [
           "Orlando ideas besides theme parks",
@@ -407,8 +407,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "ripleys": [
     [
-      "Choose the location first",
-      "The Ripley's attractions in Orlando, St. Augustine and Panama City Beach have separate ticket arrangements. Their former Key West location is no longer listed among the official Florida attractions; don't plan to visit or buy a ticket for Key West. Pick the exact location and attraction before comparing prices.",
+      "Which Ripley’s are you visiting?",
+      "We've explored Ripley's attractions in different parts of Florida, and each location has its own ticket options. Are you heading to Orlando, St. Augustine, or Panama City Beach? Start there before comparing deals. If you remember a Ripley's Believe It or Not! attraction in Key West, that location is no longer listed in the company's official Florida directory, so don't make a special trip there expecting to visit it.",
       [
         [
           "Current official Florida locations",
@@ -417,16 +417,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       ]
     ],
     [
-      "Compare one museum with a combination",
-      "If you plan to visit another Ripley's experience nearby, compare the individual admission with any current combination ticket. Look carefully at location, ages, reservation terms and the actual final cost. A larger package is only worthwhile if you have time and interest in everything included."
+      "Is a combination ticket worth it?",
+      "If you're already planning to spend some time exploring another nearby Ripley's experience, a combined ticket might help you save money. However, if the museum is the only thing your family wants to do, a lower price for one attraction may be the better deal. Be sure you're comparing the location, age groups and the total price for the experiences you actually have time to enjoy."
     ],
     [
-      "Compare Groupon and member discounts",
-      "Groupon lists a two-attraction Orlando museum and Mirror Maze combo in separate child (ages 3–11) and adult (12+) options, when available. Compare the final total with the official ticket site. Check the current official ticket page for available seasonal offers. Entertainment.com is a paid membership with possible attraction discounts; specific Ripley's Florida offers were not publicly verified. Don't buy a membership based on an unconfirmed offer."
+      "Where should you look for discounted tickets?",
+      "It may be worth checking Groupon and comparing the official Ripley's price before you pay. In Orlando, for example, Groupon has listed a combination for the museum and Mirror Maze, with different child (ages 3–11) and adult (12+) tickets when available. If you're already an Entertainment.com member, look there as well. We couldn't confirm a current Ripley's Florida member offer, so we wouldn't advise purchasing a membership solely in the hope that this one attraction will be discounted."
     ],
     [
-      "Group rates, school trips and birthdays",
-      "Orlando and Panama City Beach advertise discounts for ten or more paying guests. St. Augustine's group request form lists groups of 20 or more and its Red Train tours can be bundled with museum admission. Ask for an exact quote for your date and group before paying.",
+      "Are you bringing a group?",
+      "If you're bringing a larger family group, or organizing a school trip or birthday outing, don't assume that everyone needs to buy an individual ticket! Orlando and Panama City Beach advertise group discounts for ten or more paying guests. St. Augustine's group form lists groups of 20 or more, and there may also be museum and Red Train combinations. Check the group quote for your location and date before making a decision.",
       [
         [
           "Orlando group rates",
@@ -443,8 +443,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       ]
     ],
     [
-      "Build it into a real family day",
-      "Ripley's can be a convenient indoor outing when the weather isn't ideal. Check opening hours for your chosen location, allow enough time to explore the exhibits, and compare any other local attractions you want to visit.",
+      "A rainy-day option",
+      "If your family is spending a few days at the beach or in St. Augustine, a rainy afternoon doesn't have to ruin your vacation. Ripley's is one of the indoor places you can consider instead of rushing from one outdoor stop to the next. Allow enough time to see the exhibits, and if your kids are sensitive to unusual or creepy displays, look at our videos to get an idea of whether it will be a good fit.",
       [
         [
           "Our St. Augustine family adventures",
@@ -507,16 +507,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "volcano-bay": [
     [
-      "Make sure the water park is operating",
-      "Volcano Bay has a separate operating calendar and may close for maintenance. Check Universal's current schedule for your dates before buying. A Universal theme park ticket may not include Volcano Bay."
+      "Check the operating calendar first",
+      "Before you set your heart on a day at Volcano Bay, make sure it will actually be open during your vacation. Universal has a separate operating calendar for the water park and may close it for maintenance. Once you know that your dates work, check whether the Universal tickets you're comparing actually include the water park."
     ],
     [
-      "Compare the ticket configurations",
-      "If you only want a water park day, compare a standalone ticket with the larger resort packages. If you want Universal Studios Florida, Islands of Adventure or Epic Universe too, read the exact ticket terms and verify which parks, days and access are included."
+      "Will you have time for all the Universal parks?",
+      "Some families are looking for a dedicated day at Volcano Bay, while others are planning a whole Universal vacation. If all you really want is a water park day, compare the standalone ticket first. If you also want to see Universal Studios Florida, Islands of Adventure or Epic Universe, a combination might make more sense. Check the exact parks and days allowed before buying."
     ],
     [
-      "Budget for the extras you actually need",
-      "Compare parking or resort transportation, all-day locker rental, meals and drinks for each guest, and optional upgrades. The water park has paid lockers, which are different from complimentary small ride lockers at participating Universal theme-park attractions. Check ride height rules and weather policies before committing. If you're traveling with small children, decide which areas are appropriate and how much time you will actually spend there.",
+      "What else might it cost?",
+      "At a water park, it is good to have a plan for where you'll put your things while you swim. Volcano Bay offers paid locker rentals; those aren't the same as the complimentary small ride lockers at some of Universal's other parks. Budget for meals and drinks, parking or resort transportation, and only the upgrades you actually need. With little children, look at the sections where they'll be able to play, check the slide height restrictions and give them time to enjoy themselves.",
       [
         [
           "Universal resort pricing guide",
@@ -531,16 +531,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "legoland-water-park": [
     [
-      "Confirm which ticket includes the water park",
-      "LEGOLAND Theme Park admission does not automatically include the water park. Compare resort tickets that specifically include it, and check the operating calendar before making plans, especially if booking outside the usual water park season."
+      "Don't accidentally buy the wrong LEGOLAND ticket",
+      "One of the things that can make planning a trip to LEGOLAND a little confusing is that a theme park ticket doesn't automatically get you into the water park. If playing in the water is one of the big things your children are looking forward to, make sure you buy a ticket that specifically includes it. Also check opening dates, especially if you're visiting Florida outside the usual water park season."
     ],
     [
-      "Compare one park day with a resort package",
-      "If you're also visiting Peppa Pig, SEA LIFE and the theme park, check the exact multi-park ticket or hotel package. Dates, number of visits and parking can differ by product. Compare the complete price against individual admission for the parks you intend to visit, including food, parking and paid locker rental inside LEGOLAND Water Park."
+      "Would an extra day be worth it?",
+      "LEGOLAND alone has a lot to do with little ones, and then there's Peppa Pig, the aquarium and the water park. Think about which of those your children would like to explore and whether you're staying overnight. You may find a multi-day or hotel-and-ticket package saves money and gives you more time to enjoy the things you came for. Compare the actual inclusions, including parking, rather than assuming all the resort parks are covered."
     ],
     [
-      "Take it at the family's pace",
-      "Plan time for water play, meals and rest. Check height rules and the weather policy. Consider a multi-day visit rather than trying to squeeze everything into one afternoon.",
+      "Remember you're making memories, not competing in a race",
+      "One of the mistakes we made at LEGOLAND the first time was trying to fit too much into the time we had without knowing which rides our daughter was tall enough to ride. The same advice applies if you are planning a second park or water park day. Give yourselves time for water play, meals and rest. Measure your children, check the slide requirements and current weather rules, and decide whether another day would make the experience more enjoyable.",
       [
         [
           "LEGOLAND resort pricing guide",
@@ -741,8 +741,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "lion-country-safari": [
     [
-      "Good for kids who love animals",
-      "The four-mile drive-through safari gives families an opportunity to view animals from their own vehicle, with less walking than a typical zoo for that portion. The included walkable Gardens offers additional animal habitats and activities. This is an attraction researched from official visitor information; no dedicated family video has been confirmed.",
+      "An animal adventure with less walking",
+      "If your children love animals but you're concerned about all the walking involved in a big zoo, this is worth looking into. The four-mile drive-through safari lets you see animals from your own vehicle. Then you can get out and explore the other animal habitats and activities in the included walkable Gardens at your own pace. These details are based on the attraction’s visitor information; we're not presenting this as a review from one of our own videos.",
       [
         [
           "Visitor planning information",
@@ -755,8 +755,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       ]
     ],
     [
-      "Choose a weekday when possible",
-      "The official rates list different prices for ages 3–9 and ages 10+, with ages two and under free. Monday–Thursday value rates are discounted except select holiday periods and events; compare dates and final price. Admission includes repeat trips through the preserve that day and the Gardens. Allow time for both and budget separately for optional encounters.",
+      "Could you save by visiting during the week?",
+      "If you're flexible about which day to visit, it may be more economical to go Monday through Thursday, when Lion Country Safari advertises its value rates outside certain holidays and special events. Children two and under enter free; ages 3–9 and ages 10 and up have different rates. The regular admission includes repeat trips through the safari preserve on the same day and access to the Gardens. So give yourselves enough time to enjoy both, then decide whether you'd like to spend any extra money on an optional encounter.",
       [
         [
           "Official frequently asked questions",
