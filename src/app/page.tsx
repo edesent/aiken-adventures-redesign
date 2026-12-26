@@ -3,21 +3,22 @@ import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
+import { CompactVideoArchive } from "@/components/compact-video-archive";
 import { BlogTopicLinks } from "@/components/blog-article-list";
 import { posts, site } from "@/lib/content";
-import { getLatestVideos, thumbnail, type Video } from "@/lib/youtube";
+import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
 
 // Refresh current video data and the published article roll on the existing hourly cadence.
 export const revalidate = 3600;
 
 export default async function Home() {
-  const latest = await getLatestVideos();
+  const [latest, shows] = await Promise.all([getLatestVideos(),getShows()]);
   const feature = latest.find(video => !video.isShort);
   return (
     <>
       <Hero />
       <TicketStrip />
-      <FreshVideos video={feature} />
+      <FreshVideos video={feature} latest={latest} shows={shows} />
       <BlogPreview />
       <Family />
       <WorkWithUs />
@@ -57,8 +58,11 @@ function Hero() {
   );
 }
 
-function FreshVideos({ video }: { video?: Video }) {
+function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[]; shows: Show[] }) {
   if (!video) return null;
+  const recentIds=new Set(latest.map(entry=>entry.id));
+  const past = new Map<string,{id:string;title:string;showSlug:string;showTitle:string;thumbnail:string}>();
+  for(const show of shows)for(const entry of show.videos)if(!entry.isShort && !recentIds.has(entry.id) && !past.has(entry.id)) past.set(entry.id,{id:entry.id,title:entry.title,showSlug:show.slug,showTitle:show.title,thumbnail:thumbnail(entry.id)});
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="recent-preview-heading">
@@ -76,6 +80,19 @@ function FreshVideos({ video }: { video?: Video }) {
           <p className="recent-preview-meta">Recently posted: <strong>{video.title}</strong></p>
           <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
         </div>
+      </div>
+      <CompactVideoArchive videos={[...past.values()]} />
+      <div className="homepage-blog-topics">
+        <div className="section-heading split">
+          <div><p className="eyebrow">Find a series you love</p><h3>Explore our videos by show</h3></div>
+          <Link className="button" href="/videos">Browse all videos <span aria-hidden="true">→</span></Link>
+        </div>
+        <nav className="show-jump" aria-label="Jump to a video series">
+          <Link href="/videos#latest">Latest uploads</Link>
+          <Link href="/videos#binge-by-shows-heading">Binge by shows</Link>
+          {shows.filter(show=>show.videos.length).map(show=><Link key={show.slug} href={`/videos#${show.slug}`}>{show.title}</Link>)}
+          {latest.some(entry=>entry.isShort)?<Link href="/videos#shorts">Shorts</Link>:null}
+        </nav>
       </div>
     </section>
   );
