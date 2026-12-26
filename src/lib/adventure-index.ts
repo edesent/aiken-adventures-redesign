@@ -1,4 +1,4 @@
-import {getPost, type Post} from "@/lib/content";
+import {getPost, posts, type Post} from "@/lib/content";
 import videoSnapshot from "../../content/videos.json";
 import playlistMemberships from "../../content/playlist-memberships.json";
 import {REGIONS, places, type RegionKey} from "@/lib/places";
@@ -8,7 +8,7 @@ import {articleToc,youtubeId} from "@/lib/article";
 import {pricingGuides,parkCoverImages} from "@/lib/park-guides";
 
 export type AdventureInterest="city"|"theme"|"water"|"beach"|"waterpark"|"springs"|"nature"|"gardens"|"zoos"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;detailPrice?:boolean;parkScopes?:("disney-world"|"theme-parks")[];interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide"|"beyond-florida";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;detailPrice?:boolean;parkScopes?:("disney-world"|"theme-parks")[];interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -152,5 +152,16 @@ export function getAdventureIndex(){
   }
   const anchorNames:Record<RegionKey,string>={panhandle:"Pensacola",northeast:"Saint Augustine",central:"Orlando",space:"Cocoa Beach",treasure:"Fort Pierce",south:"Miami",keys:"Key West",gulf:"Sarasota"};
   const regions=REGIONS.map(r=>{const anchor=places.find(p=>p.name===anchorNames[r.key])??places.find(p=>p.region===r.key);return{...r,x:anchor?.x,y:anchor?.y,count:entries.filter(e=>e.region===r.key).length}});
+  // Beyond Florida is deliberately owned editorial content only. Use the
+  // channel's actual geographic playlist memberships, not external discovery.
+  const beyondPlaylists=new Set(["playlist-beyond-florida","playlist-bahamas-vacation","playlist-the-carolinas","playlist-so-this-is-savannah"]);
+  const beyondIds=new Set(playlistMemberships.filter(p=>beyondPlaylists.has(p.slug)).flatMap(p=>p.videoIds));
+  for(const v of videoSnapshot.shows["beyond-florida"]??[]) beyondIds.add(v.id);
+  const beyondCityById:Record<string,string>={"wqaYgUP4as4":"Freeport, Bahamas","jJSrd3cbguY":"Savannah, Georgia","FO8NBtyGZSw":"Foley, Alabama","ZMhW5GXkR6k":"Mount Airy, North Carolina","YLjwnTF6gBI":"Labadee, Haiti","Hi9JTT45huU":"Ocho Rios, Jamaica","mDwIxVtDFhk":"Freeport, Bahamas","bQCjKaRd2Vk":"Freeport, Bahamas","sypQOHUZ7qo":"Martinsville, Virginia","2Ex44QZVSA4":"Greenville, South Carolina","KQq_b586r6Q":"Grand Cayman, Cayman Islands","M0VPokUqKcM":"Greenville, South Carolina","1zxtPOvGPZQ":"Savannah, Georgia","9ZhEHmufAzY":"Savannah, Georgia","dknNi2rEHzs":"Virginia","5pXSHyd5Uhg":"Charlotte, North Carolina","obgKq_jPmGI":"Savannah, Georgia","X_S3w67S0UY":"Freeport, Bahamas","3udBJM2OYmY":"Asheville, North Carolina","Un8xgJphioM":"Easley, South Carolina"};
+  const explicit=new Set(["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","best-things-to-do-in-freeport-bahamas-with-kids","cruise-reviews-dining-on-carnivals-mardi-gras"]);
+  const beyondArticles=posts.filter(p=>explicit.has(p.slug)||p.tags.some(t=>beyondPlaylists.has(t)||t==="beyond-florida")||p.categories.includes("beyond-florida")||!!p.videoId&&beyondIds.has(p.videoId));
+  const articlePlaces:Record<string,string>={"best-things-to-do-in-savannah-georgia":"Savannah, Georgia","best-things-to-do-in-foley-alabama":"Foley, Alabama","best-things-to-do-in-freeport-bahamas-with-kids":"Freeport, Bahamas"};
+  for(const p of beyondArticles)entries.push({key:"beyond-article:"+p.slug,kind:"article",title:p.title,city:articlePlaces[p.slug]??(p.videoId?beyondCityById[p.videoId]:undefined)??"Beyond Florida",region:"beyond-florida",image:p.image||"/images/category-florida-guides.png",href:"/"+p.slug,views:0,primaryInterests:signals(p.title).interests,...signals(p.title,p.tags.join(" "),p.category,articleTopics(p),p.contentHtml,!!p.reviewedDate)});
+  for(const id of beyondIds){const v=metadata.get(id);if(!v?.title)continue;entries.push({key:"beyond-video:"+id,kind:"video",title:v.title,city:beyondCityById[id]??"Beyond Florida",region:"beyond-florida",image:thumbnail(id),href:"https://www.youtube.com/watch?v="+id,videoId:id,views:v.views??0,primaryInterests:signals(v.title).interests,...videoSignals(id,v.title)});}
   return {entries,regions};
 }
