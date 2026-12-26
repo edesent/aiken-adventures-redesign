@@ -33,9 +33,8 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
        <span className="home-expand-kicker">{eyebrow}</span>
        <span className="home-expand-title">{title}</span>
        <span className="home-expand-description">{description}</span>
-       <span className="home-expand-label"><span className="home-expand-open-label">{action}</span><span className="home-expand-close-label">Show less</span></span>
      </span>
-     <span className="home-expand-icon" aria-hidden="true"><span className="home-expand-plus">+</span><span className="home-expand-minus">−</span></span>
+     <span className="home-expand-action"><span className="home-expand-label"><span className="home-expand-open-label">{action}</span><span className="home-expand-close-label">Show less</span></span><span className="home-expand-icon" aria-hidden="true"><span className="home-expand-plus">+</span><span className="home-expand-minus">−</span></span></span>
    </summary>
    <div className="home-expand-body">{children}</div>
  </details>
