@@ -6,9 +6,9 @@ import {stay22Link,stay22MapUrl} from "@/lib/stay22";
 
 type Props={destinations:StayDestination[];campaign:string;hotels?:[string,string][]};
 export function Stay22HotelMap({destinations,campaign,hotels=[]}:Props){
- const [choice,setChoice]=useState(0);
+ const [choice,setChoice]=useState("");
  const [loaded,setLoaded]=useState(false);
- const location=destinations[choice]??destinations[0];
+ const location=destinations.find(d=>d.address===choice)??destinations[0];
  if(!location)return null;
  const slug=campaign.slice(0,100);
  return <section className="stay22-card" aria-labelledby="stay22-heading">
@@ -17,7 +17,7 @@ export function Stay22HotelMap({destinations,campaign,hotels=[]}:Props){
      <div><p className="eyebrow">Make a weekend of it</p><h2 id="stay22-heading">{destinations.length>1?"Find your family’s stay":`Find a place to stay near ${location.name}`}</h2></div>
    </div>
    <p>Compare nearby hotels and vacation rentals, choose dates and view current prices on our interactive map.</p>
-   {destinations.length>1?<label className="stay22-location">Choose your destination<select value={choice} onChange={e=>setChoice(Number(e.target.value))}>{destinations.map((d,i)=><option key={d.name} value={i}>{d.name}</option>)}</select></label>:null}
+   {destinations.length>1?<label className="stay22-location">Choose your destination<select value={location.address} onChange={e=>setChoice(e.target.value)}>{destinations.map(d=><option key={d.name} value={d.address}>{d.name}</option>)}</select></label>:null}
    {loaded?<div className="stay22-map-viewport"><iframe key={location.address} title={`Hotels and vacation rentals near ${location.name}, powered by Stay22`} src={stay22MapUrl(location,slug)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>:<div className="stay22-map-placeholder">
      <div className="stay22-map-illustration" aria-hidden="true"><i/><i/><i/><i/><b>⌖</b></div>
      <div><strong>Explore stays near {location.name}</strong><p>Open the live map to see nearby options.</p><button className="button" type="button" onClick={()=>setLoaded(true)}>Show hotel map →</button></div>
