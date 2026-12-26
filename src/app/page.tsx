@@ -121,38 +121,40 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
 }
 
 function BlogPreview() {
-  const [latest] = [...posts]
-    .sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id)
-    .slice(0,1);
-  if (!latest) return null;
+  const ordered=[...posts].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  // Keep the newest guide, then vary cover art so multiple articles from the
+  // same transcript don't create a shelf of identical images.
+  const seen=new Set<string>();
+  const recent=ordered.filter(post=>{const key=post.videoId??post.image;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,4);
+  if (!recent.length) return null;
 
   return (
     <section className="section-wrap recent-preview home-article-section" aria-labelledby="blog-preview-heading">
       <div className="homepage-article-panel">
-      <div className="recent-preview-card homepage-article-feature">
-        <Link href={`/${latest.slug}`} className="recent-preview-thumbnail" aria-label={`Read article: ${latest.title}`}>
-          <ArticleCover post={latest} sizes="(max-width: 680px) 100vw, 360px" />
-          <span className="content-kind content-kind-article">Read article</span>
-        </Link>
-        <div className="recent-preview-copy">
+        <div className="home-recent-video-heading">
           <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
-          <h2 id="blog-preview-heading">Latest article</h2>
-          <p className="recent-preview-meta"><Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
-          <p className="home-article-teaser">{latest.excerpt}</p>
-
+          <h2 id="blog-preview-heading">Our latest travel reads</h2>
+          <p>Practical tips and ideas for your next family adventure.</p>
         </div>
-      </div>
-      <div className="homepage-article-navigation" id="map">
-        <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
-        <div className="shows homepage-showcase">
-          <div className="section-heading">
-            <p className="eyebrow">Find your next adventure</p>
-            <h2>Explore by type of article</h2>
-            <p>Swipe to discover more family-tested guides and stories by topic.</p>
+        <div className="home-recent-video-grid home-recent-article-grid" aria-label="Four recent articles">
+          {recent.map(post=><Link key={post.slug} href={`/${post.slug}`} className="vcard vcard-card home-recent-article-card" aria-label={`Read article: ${post.title}`}>
+            <span className="home-recent-article-image">
+              {post.videoId?<img src={`https://i.ytimg.com/vi/${post.videoId}/mqdefault.jpg`} alt="" loading="lazy" decoding="async"/>:<ArticleCover post={post} sizes="(max-width: 850px) 42vw, 280px"/>}
+            </span>
+            <span className="vcard-body"><strong className="home-recent-article-title">{post.title}</strong><small>Read guide →</small></span>
+          </Link>)}
+        </div>
+        <div className="homepage-article-navigation" id="map">
+          <Link className="button" href="/blog">Read more articles <span aria-hidden="true">→</span></Link>
+          <div className="shows homepage-showcase">
+            <div className="section-heading">
+              <p className="eyebrow">Find your next adventure</p>
+              <h2>Explore by type of article</h2>
+              <p>Swipe to discover more family-tested guides and stories by topic.</p>
+            </div>
+            <BlogTopicCards carousel railId="home-article-rail" />
           </div>
-          <BlogTopicCards carousel railId="home-article-rail" />
         </div>
-      </div>
       </div>
     </section>
   );
