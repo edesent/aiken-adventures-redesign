@@ -58,7 +58,8 @@ export function ParkVideoStack({groupSlug,articles}:{groupSlug:string;articles:P
       <VideoStack href={`/parks/${park.slug}#playlist`} title={park.playlist.title} ids={ids} description="Explore our related video playlist." />
     </div>;
   }
-  const featured=park?.featured || articles.find(post=>post.videoId)?.videoId && {id:articles.find(post=>post.videoId)!.videoId!,title:articles.find(post=>post.videoId)!.title};
+  const articleVideo=articles.find(post=>post.videoId);
+  const featured=park?.featured || (articleVideo?.videoId ? {id:articleVideo.videoId,title:articleVideo.title} : null);
   if(featured)return <div className="hub-park-video">
     <VideoStack href={`https://www.youtube.com/watch?v=${featured.id}`} title={featured.title} ids={[featured.id]} description="Watch our video about this adventure." playlist={false}/>
   </div>;
