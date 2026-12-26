@@ -3751,3 +3751,16 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .essential-florida-feature .vcard-body h3 {margin-top:0;}
 .essential-florida-feature>.vcard {background:transparent;}
 .essential-playlist-link {margin-top:16px;}
+/* Collapsible Florida article outlines: native details, clear indentation, compact rows. */
+.florida-guide-outline {scroll-margin-top:calc(var(--header-h) + 18px);}
+.florida-guide-outline-groups {border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;}
+.florida-guide-outline-groups details + details {border-top:1px solid var(--line);}
+.florida-guide-outline-groups summary {display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:12px;min-height:56px;padding:13px clamp(14px,2.5vw,24px);cursor:pointer;color:var(--blue-dark);font:700 clamp(18px,2vw,23px)/1.2 var(--condensed);list-style:none;}
+.florida-guide-outline-groups summary::-webkit-details-marker {display:none;}
+.florida-guide-outline-groups summary small {font:600 13px/1.2 var(--condensed);color:var(--muted);white-space:nowrap;}
+.florida-guide-outline-groups summary:focus-visible {outline:2px solid var(--blue);outline-offset:-3px;}
+.florida-guide-outline-groups details[open]>summary {background:var(--sand);}
+.florida-outline-chevron {width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);justify-self:center;}
+.florida-guide-outline-groups details[open] .florida-outline-chevron {transform:rotate(225deg);}
+.florida-outline-contents {margin:7px clamp(12px,2.5vw,24px) 13px clamp(26px,5vw,58px);padding-left:12px;border-left:2px solid var(--line);}
+@media(max-width:480px){.florida-outline-contents .editorial-article-list-compact .editorial-article-row {grid-template-columns:72px minmax(0,1fr) auto;gap:8px;}}
