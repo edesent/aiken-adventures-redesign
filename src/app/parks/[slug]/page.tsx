@@ -117,7 +117,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         <ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
-      {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
+      {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>{park.group==="Other Florida attractions"?"Explore more Florida attractions":"Plan another nearby adventure"}</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
       {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
       {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : park.slug==="peppa-pig" ? <PeppaVideoInvite/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <ParkVideoInvite park={park}/>}
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
