@@ -2589,6 +2589,14 @@ p {
   padding-block: clamp(44px, 6vw, 76px);
 }
 
+.article-ticket-strip .section-wrap {
+  padding-block: clamp(24px, 4vw, 48px);
+}
+.article-ticket-strip .section-heading { gap: 14px; }
+.article-ticket-strip .section-heading .button { width: auto; min-height: 44px; font-size: 14px; }
+.article-ticket-strip .homepage-ticket-swipe { scrollbar-width: thin; scrollbar-color: #b3cbd4 transparent; }
+@media (max-width: 680px) { .article-ticket-strip .homepage-ticket-swipe { scrollbar-width: none; } }
+
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
