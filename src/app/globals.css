@@ -3674,3 +3674,15 @@ img[src="/images/case-study-dvc-castle.jpg"] {
   .homepage-show-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px; }
   .homepage-show-grid .show-card h3 {font-size:17px;}
 }
+.blog-show-kind {
+  display:inline-block;
+  background:#fff;
+  color:var(--blue-dark);
+  border-radius:5px;
+  padding:3px 7px;
+  margin-bottom:6px;
+  font-family:var(--condensed);
+  font-size:12px;
+  font-weight:700;
+}
+.blog-show-grid .show-stack img {object-position:center;}
