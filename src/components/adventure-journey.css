@@ -99,3 +99,5 @@
 .planner-stroller-offer .button{white-space:normal;text-align:center;font-size:.85rem;padding:12px 16px;min-height:44px}
 .planner-stroller-offer small{grid-column:1/-1;font-size:.76rem;color:#526a78}
 @media(max-width:680px){.planner-disney-grid,.planner-stroller-offer{grid-template-columns:minmax(0,1fr)}.planner-disney-grid article>img{aspect-ratio:16/7}.planner-stroller-offer .button{width:100%}.hero-home-layout .hero-cta .button{flex:1 1 100%;white-space:normal}}
+
+.adventure-optional{border:1px solid #b9d7dc;border-radius:14px;padding:12px 14px;margin:10px 0;background:#f5fafb}.adventure-optional summary{font-weight:800;cursor:pointer;color:#143f54;min-height:30px;display:list-item}.adventure-optional[open] summary{margin-bottom:10px}.adventure-fit-note{border-left:3px solid #2e9899;padding-left:10px;color:#174859;font-size:.95rem}.adventure-fit-note strong{color:#154653}
