@@ -45,7 +45,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         trail={[{ label: "Travel blog", href: "/blog" }, { label: category.title }]}
         posts={getPostsByCategory(category.slug)}
         categorySlug={category.slug}
-        layout="list"
+        layout="hub"
       />
       <TopicFooter currentSlug={category.slug} />
     </>
