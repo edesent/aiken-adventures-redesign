@@ -1,6 +1,7 @@
 "use client";
 import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
-import {useState} from "react";
+import {useEffect,useRef,useState} from "react";
+import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {VideoCard} from "@/components/video-card";
 import {FLORIDA_PATH} from "@/lib/florida-shape";
@@ -8,14 +9,17 @@ import type {AdventureItem,AdventureInterest} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
 import type {ExternalRecommendation} from "@/lib/external-adventures";
 import {recordAdventureSearch} from "@/lib/adventure-analytics";
-type Area="any"|RegionKey|"disney-world"|"theme-parks";
+export type Area="any"|RegionKey|"disney-world"|"theme-parks";
+export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
-export function AdventureFinder({entries,regions,recommendations,resources}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>}){
- const [region,setRegion]=useState<Area>("any");
- const [interest,setInterest]=useState<"any"|AdventureInterest>("any");
- const [age,setAge]=useState("any");
- const [budget,setBudget]=useState("any");
+export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[])=>void}){
+ const router=useRouter();
+ const [region,setRegion]=useState<Area>(initial?.region??"any");
+ const [interest,setInterest]=useState<"any"|AdventureInterest>(initial?.interest??"any");
+ const [age,setAge]=useState(initial?.age??"any");
+ const [budget,setBudget]=useState(initial?.budget??"any");
+ const started=useRef(false);
  const [results,setResults]=useState<{best:AdventureItem[];related:AdventureItem[];suggestions:ExternalRecommendation[];otherSuggestions:ExternalRecommendation[];externalExactCount:number;surprise:boolean}|null>(null);
  const [limit,setLimit]=useState(3);
  const [suggestionLimit,setSuggestionLimit]=useState(3);
@@ -69,6 +73,9 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
    if(surprise&&suggestionPool.length)chosen=[suggestionPool[Math.floor(Math.random()*suggestionPool.length)]];
    const displayed=surprise?chosen:(suggestions.length?suggestions:alternatives).slice(0,3);
    recordAdventureSearch({region,interest,party:age,budget,surprise,externalMatches:suggestions.length,ownMatches:best.length,uncoveredCount:suggestions.filter(e=>!e.coverage.length).length,missingArticles:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="article")).length,missingVideos:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="video")).length,missingPricing:suggestions.filter(e=>e.budget==="ticketed"&&!e.coverage.some(c=>c.kind==="pricing")).length,displayedUncovered:displayed.filter(e=>!e.coverage.length).map(e=>({id:e.id,title:e.title}))});
+   const lodgingCities=[...new Set((surprise?chosen:displayed.concat(suggestions.slice(0,12))).map(e=>e.city).concat(best.slice(0,8).map(e=>e.city)))].filter(city=>city&&!/^(?:all of florida|florida|statewide|florida theme parks & attractions)$/i.test(city));
+   if(region==="disney-world")onDestinationsChange?.(["Walt Disney World"]);
+   else onDestinationsChange?.(lodgingCities.slice(0,15));
    if(surprise&&chosen.length){
      const links=new Set(chosen[0].coverage.map(c=>c.href));
      setResults({suggestions:suggestions.length?chosen:[],otherSuggestions:suggestions.length?[]:chosen,externalExactCount:suggestions.length,best:best.filter(e=>links.has(e.href)),related:[],surprise:true});
@@ -77,6 +84,19 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
      setResults({suggestions:[],otherSuggestions:[],externalExactCount:0,best:item&&best.length?[item]:[],related:item&&!best.length?[item]:[],surprise:true});
    }else setResults({suggestions,otherSuggestions:alternatives,externalExactCount:suggestions.length,best,related,surprise:false});
  }
+ function submitAdventure(surprise=false){
+   const params=new URLSearchParams({region,interest,age,budget,run:"1"});
+   if(surprise)params.set("surprise","1");
+   const href="/plan-your-adventure?"+params.toString();
+   if(variant==="home"){router.push(href);return;}
+   window.history.replaceState(null,"",href);
+   discover(surprise);
+ }
+ useEffect(()=>{
+   if(variant==="planner"&&initial?.run&&!started.current){started.current=true;discover(Boolean(initial.surprise));}
+   // Auto-run the incoming search exactly once. Later form submissions are explicit.
+   // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[]);
  function renderSuggestion(item:ExternalRecommendation,alternative=false){
    const officialDomain=new URL(item.sourceUrl).hostname.replace(/^www\./,"");
    const visitorHref=seaWorldAffiliateHref(item.sourceUrl);
@@ -109,7 +129,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
   <div className="adventure-finder">
     <div className="adventure-finder-header"><div><p className="eyebrow">Your next Florida adventure awaits</p><h2 id="adventure-finder-title">Plan your next adventure…</h2><p>Tell us what sounds fun. Discover destinations from official travel sources, with our family’s guides and videos when available.</p></div><span className="adventure-count"><strong>{recommendations.length}</strong> sourced places</span></div>
     <div className="adventure-finder-body">
-      <form className="adventure-form" onSubmit={e=>{e.preventDefault();discover();}}>
+      <form className="adventure-form" onSubmit={e=>{e.preventDefault();submitAdventure();}}>
         <div className="adventure-fields">
           <label>Where are you exploring?<select value={region} onChange={e=>{setRegion(e.target.value as Area);setResults(null);}}><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
           <label>Who’s coming along?<select value={age} onChange={e=>{setAge(e.target.value);setResults(null);}}><option value="any">Any ages</option><option value="little">Babies &amp; toddlers</option><option value="older">School-age kids &amp; teens</option><option value="senior">Senior travelers / relaxed pace</option></select></label>
@@ -117,7 +137,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
           <label>What’s your budget?<select value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget</option><option value="low">Free &amp; low-cost ideas</option><option value="ticketed">Ticketed attractions</option></select></label>
         </div>
         <p className="adventure-finder-small">Age and budget selections are preferences, not guarantees. Check current admission, height, age and accessibility details with each attraction before visiting.</p>
-        <div className="adventure-actions"><button className="button" type="submit">Find my adventure <span aria-hidden="true">→</span></button><button className="button reverse" type="button" onClick={()=>discover(true)}>✦ Surprise me</button></div>
+        <div className="adventure-actions"><button className="button" type="submit">Find my adventure <span aria-hidden="true">→</span></button><button className="button reverse" type="button" onClick={()=>submitAdventure(true)}>✦ Surprise me</button></div>
       </form>
       <div className="adventure-map-card">
         <svg viewBox="0 0 692 671" role="group" aria-label="Florida map with selectable regions" className="adventure-mini-map">
