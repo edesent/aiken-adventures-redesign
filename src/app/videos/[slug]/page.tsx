@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { ShowCards } from "@/components/show-cards";
 import { RelatedArticleStack } from "@/components/related-article-stack";
+import { FloridaVideoHub } from "@/components/florida-video-hub";
 import { getLatestVideos, getShows, formatViews, type Video } from "@/lib/youtube";
 import { parkGuides } from "@/lib/park-guides";
 import { parkPlaylistSnapshot } from "@/lib/park-playlists";
