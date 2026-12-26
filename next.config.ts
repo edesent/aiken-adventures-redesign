@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/privacy-policy-2", destination: "/privacy-policy", permanent: true },
+      { source: "/videos/florida-water-parks", destination: "/videos/theme-parks#video-park-water-parks", permanent: true },
     ];
   },
   turbopack: {
