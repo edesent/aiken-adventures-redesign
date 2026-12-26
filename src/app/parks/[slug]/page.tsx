@@ -198,6 +198,7 @@ function UniversalPricingPage() {
         <p>If you&rsquo;re staying in the Orlando area with little ones, <a href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">compare stroller rentals</a>.</p>
         <p className={styles.notice}>Some ticket links are affiliate links. We may earn a commission at no extra cost to you. Confirm all prices, inclusions and restrictions before booking.</p>
       </PricingDisclosure>
+      <ResidentPassOptions group="Universal Orlando"/>
       <section className={styles.block} id="tickets">
         <p className="eyebrow">Choose your park</p>
         <h2>Compare Universal Orlando tickets</h2><p className={styles.notice}>Select a park below. Volcano Bay is temporarily closed for maintenance with reopening planned by April 1, 2027; confirm the calendar. Some ticket links are affiliate links, and we may earn a commission at no extra cost to you.</p>
