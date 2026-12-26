@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { FloridaMap } from "@/components/florida-map";
+import { HubVideoCollections } from "@/components/hub-video-collections";
 import { places } from "@/lib/places";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
