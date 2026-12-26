@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { ShowCards } from "@/components/show-cards";
 import { site } from "@/lib/content";
 import { formatViews, getLatestVideos, getShows, timeAgo, watchUrl, thumbnail } from "@/lib/youtube";
 
@@ -61,7 +62,7 @@ export default async function VideosPage() {
         </section>
       ) : null}
 
-      {shows.some(show => show.videos.length) ? (
+      {shows.some(show => show.videos.length) || shorts.length ? (
         <section className="shows" aria-labelledby="binge-by-shows-heading">
           <div className="section-wrap">
             <div className="section-heading">
@@ -69,20 +70,7 @@ export default async function VideosPage() {
               <h2 id="binge-by-shows-heading">Binge by shows</h2>
               <p>Choose a series to browse and watch more of the adventures you love.</p>
             </div>
-            <div className="show-grid">
-              {shows.filter(show => show.videos.length).map(show => (
-                <a key={show.slug} href={`#${show.slug}`} className="show-card">
-                  <span className="show-stack" aria-hidden="true">
-                    {show.videos.slice(0,3).map(video => (
-                      <img key={video.id} src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
-                    ))}
-                  </span>
-                  <small className="show-content-kind">▶ Video series</small>
-                  <h3>{show.title}</h3>
-                  <p>{show.blurb}</p>
-                </a>
-              ))}
-            </div>
+            <ShowCards shows={shows} shorts={shorts} />>
           </div>
         </section>
       ) : null}
