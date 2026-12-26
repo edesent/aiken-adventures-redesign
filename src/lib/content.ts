@@ -152,7 +152,7 @@ function refreshAffiliateLinks(html: string) {
   }
   return html;
 }
-const guideUpdates = {...guideUpdatesJson,...guideUpdates002Json} as Record<string,Partial<Post>>;
+const guideUpdates = {...guideUpdatesJson,...guideUpdates002Json,...guideUpdates003Json} as Record<string,Partial<Post>>;
 const originalAuthors = originalAuthorsJson as Record<string,string>;
 type PlaylistMembership = {title:string;slug:string;playlistId:string;videoIds:string[];excludedVideoIds?:string[]};
 const playlistMemberships=playlistMembershipsJson as PlaylistMembership[];
