@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
 
 type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
@@ -11,14 +11,20 @@ type NavItem = { label: string; href: string; children?: { label: string; href: 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  /* Tickets is the header button, so it is not repeated in the link row. */
-  const navigation = (site.navigation as NavItem[]).filter((item) => item.label !== "Park Tickets");
-  /* The layout stays mounted across navigations, so the tray is dismissed on
-     click rather than on a pathname effect. */
-  const close = () => setMenuOpen(false);
+  const navigation = site.navigation as NavItem[];
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const close = () => { setMenuOpen(false); setOpenGroup(null); };
+  useEffect(() => {
+    const outside = (event: PointerEvent) => { if (!headerRef.current?.contains(event.target as Node)) { setMenuOpen(false); setOpenGroup(null); } };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); setOpenGroup(null); } };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, []);
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="header-inner">
         <Link href="/" className="logo-link" aria-label={`${site.name} home`} onClick={close}>
           <Image src={site.logo} alt={site.name} width={360} height={180} priority />
@@ -27,13 +33,16 @@ export function SiteHeader() {
         <nav id="main-nav" className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
           {navigation.map((item) =>
             item.children ? (
-              <div key={item.label} className="nav-group">
-                <Link href={item.href} className="nav-parent" onClick={close}>
+              <div key={item.label} className={`nav-group${openGroup === item.label ? " is-expanded" : ""}`}>
+                <button type="button" className="nav-parent" aria-expanded={openGroup === item.label}
+                  aria-controls={`nav-${item.label.toLowerCase().replaceAll(" ", "-")}`}
+                  onClick={() => setOpenGroup(current => current === item.label ? null : item.label)}>
                   {item.label}
-                </Link>
-                <div className="nav-menu">
+                </button>
+                <div className="nav-menu" id={`nav-${item.label.toLowerCase().replaceAll(" ", "-")}`}>
+                  {item.label !== "About" ? <Link href={item.href} onClick={close} className="nav-overview">{item.label === "Work With Us" ? "Partnership overview" : item.label === "Pricing Guides" ? "All pricing guides" : `All ${item.label.toLowerCase()}`}</Link> : null}
                   {item.children.map((child) => (
-                    <Link key={child.label} href={child.href} onClick={close}>
+                    <Link key={child.label} href={child.href} aria-current={pathname === child.href ? "page" : undefined} onClick={close}>
                       {child.label}
                     </Link>
                   ))}
@@ -62,7 +71,7 @@ export function SiteHeader() {
             className="menu-toggle"
             aria-expanded={menuOpen}
             aria-controls="main-nav"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => { setMenuOpen(open => !open); setOpenGroup(null); }}
           >
             <span className="menu-bars" aria-hidden="true" />
             <span className="sr-only">Menu</span>
