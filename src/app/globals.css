@@ -3696,3 +3696,9 @@ img[src="/images/case-study-dvc-castle.jpg"] {
  .homepage-showcase {padding-inline:18px;}
  .homepage-showcase .show-grid {grid-template-columns:minmax(0,1fr);}
 }
+/* Blog latest: the same feature-and-list layout as the video library. */
+.blog-latest-copy h3 {font-size:clamp(26px,3vw,42px);line-height:1.12;margin:8px 0 12px;}
+.blog-latest-copy p:not(.eyebrow) {font-size:clamp(17px,1.7vw,21px);color:var(--muted);line-height:1.5;margin-bottom:16px;}
+.blog-latest-copy .text-link {display:inline-block;}
+.blog-latest-lead {margin-bottom:clamp(20px,3vw,34px);}
+.blog-latest-lead .post-card-image {width:100%;}
