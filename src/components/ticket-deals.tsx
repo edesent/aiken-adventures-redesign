@@ -31,7 +31,7 @@ const homeParkPhotos:Record<string,string>={
   "peppa-pig":"/images/portfolio/peppa-rainbow-entrance.jpg",
   "seaworld-orlando":"/images/portfolio/seaworld-festival-orca.jpg",
   "busch-gardens-tampa":"/images/portfolio/busch-gardens-colorful-tower.webp",
-  "ripleys":"/images/portfolio/pcb-ripleys.webp"
+  "ripleys":"/images/parks/ripleys-park-art.jpg"
 };
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
