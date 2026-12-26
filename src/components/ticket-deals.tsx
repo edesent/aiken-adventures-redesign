@@ -26,7 +26,7 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
-  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando","water-parks", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap(slug => {
+  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando","water-parks", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap<{id:string;name:string;image?:string;video:{id:string;title:string}|null;quotes:ReturnType<typeof guidePriceQuotes>}>(slug => {
     if(slug==="water-parks") return [{id:slug,name:"Florida Water Parks",image:"/images/parks/aquatica-waterpark.webp",video:null,quotes:[]}];
     const guide=parkGuides.find(p=>p.slug===slug);
     if(!guide) return [];
