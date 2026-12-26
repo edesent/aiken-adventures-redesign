@@ -12,7 +12,7 @@ const one=(v:string|string[]|undefined)=>typeof v==="string"?v:"";
 export default async function PlanYourAdventurePage({searchParams}:{searchParams:Promise<Query>}){
  const q=await searchParams;
  const index=getAdventureIndex();
- const areas=["any","disney-world","theme-parks",...index.regions.map(r=>r.key)];
+ const areas=["beyond-florida","any","disney-world","theme-parks",...index.regions.map(r=>r.key)];
  const interests=["any","city","theme","water","beach","waterpark","springs","nature","gardens","zoos","history","food"];
  const ages=["any","little","older","senior"],budgets=["any","low","ticketed"];
  const allowed=(value:string,values:string[])=>values.includes(value)?value:"any";
