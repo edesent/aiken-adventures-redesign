@@ -6,10 +6,11 @@ import type {DisneyPlanSelection} from "@/components/disney-park-matcher";
 import type {ParkOffer} from "@/lib/park-guides";
 import type {TicketPrice} from "@/lib/ticket-prices";
 import {PriceButton} from "@/components/price-button";
+import {ParkPrepLinks} from "@/components/journey-prep";
 export type PlannerPark={slug:string;name:string;group:string;image?:string;offers:ParkOffer[];quotes:TicketPrice[];featured?:{id:string;title:string}|null;article?:{slug:string;title:string};articleHub:string;videoHub:string;};
 const dollars=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
 const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone/i;
-const freeUnder:Record<string,number>={"seaworld-orlando":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3,"disney-world":3,"magic-kingdom":3,"epcot":3,"hollywood-studios":3,"animal-kingdom":3};
+const freeUnder:Record<string,number>={"seaworld-orlando":3,"crayola-experience":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3,"disney-world":3,"magic-kingdom":3,"epcot":3,"hollywood-studios":3,"animal-kingdom":3};
 function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[]){
  // Ripley’s age 12+ break differs from this form’s 10+ bucket; do not fabricate a family total.
  if(slug==="ripleys")return null;
@@ -75,6 +76,7 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
      <div><p className="eyebrow">Watch &amp; read before you go</p><h3>Make the most of your park day</h3></div>
      <div>{park.featured?<a className="text-link" href={"https://www.youtube.com/watch?v="+park.featured.id} target="_blank" rel="noopener noreferrer">Watch our park video</a>:<Link className="text-link" href={park.videoHub}>Explore related videos</Link>}<Link className="text-link" href={park.article?"/"+park.article.slug:park.articleHub}>{park.article?"Read our related guide":"Explore related articles"}</Link></div>
    </div>
+   <ParkPrepLinks park={park.slug} childAges={children}/>
    <p className="planner-note">Ticket prices are refreshed regularly; expired or unverified quotes are hidden automatically. Some links are affiliate links.</p>
   </div>
  </section>;
