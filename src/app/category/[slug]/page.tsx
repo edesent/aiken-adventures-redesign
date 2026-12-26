@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { HubVideoCollections } from "@/components/hub-video-collections";
 import { ThemeParkArticleHub } from "@/components/theme-park-article-hub";
 import { TopicFooter } from "@/components/blog-article-list";
 import { categories, getCategory, getPostsByCategory, site } from "@/lib/content";
