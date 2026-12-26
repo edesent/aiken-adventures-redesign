@@ -86,12 +86,14 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
       <CompactVideoArchive videos={[...past.values()]} />
       <div className="homepage-video-navigation">
         <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
-        <div className="section-heading homepage-show-heading">
-          <p className="eyebrow">Find your next adventure</p>
-          <h3>Binge by shows</h3>
-          <p>Choose a series and discover more of the adventures you love.</p>
+        <div className="shows homepage-showcase">
+          <div className="section-heading">
+            <p className="eyebrow">Find your next adventure</p>
+            <h2>Binge by shows</h2>
+            <p>Choose a series to browse and watch more of the adventures you love.</p>
+          </div>
+          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage />
         </div>
-        <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage />
       </div>
       </div>
     </section>
@@ -125,12 +127,14 @@ function BlogPreview() {
       <CompactArchiveRoll candidates={older} showLink={false} />
       <div className="homepage-article-navigation" id="map">
         <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
-        <div className="section-heading homepage-show-heading">
-          <p className="eyebrow">Find your next adventure</p>
-          <h3>Explore by type of article</h3>
-          <p>Choose a topic and discover more family-tested guides and stories.</p>
+        <div className="shows homepage-showcase">
+          <div className="section-heading">
+            <p className="eyebrow">Find your next adventure</p>
+            <h2>Explore by type of article</h2>
+            <p>Choose a topic and discover more family-tested guides and stories.</p>
+          </div>
+          <BlogTopicCards />
         </div>
-        <BlogTopicCards />
       </div>
       </div>
     </section>
