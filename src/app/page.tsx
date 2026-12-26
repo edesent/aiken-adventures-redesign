@@ -1,23 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
+import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
 import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { posts, site } from "@/lib/content";
-import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
+import { getLatestVideos, getShows, thumbnail, timeAgo, type Video, type Show } from "@/lib/youtube";
 
 // Refresh current video data and the published article roll on the existing hourly cadence.
 export const revalidate = 3600;
 
 export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(),getShows()]);
-  const feature = latest.find(video => !video.isShort);
+  const [feature, recent] = latest.filter(video => !video.isShort);
   return (
     <>
-      <Hero />
+      <Hero feature={feature} />
       <TicketStrip />
-      <FreshVideos video={feature} latest={latest} shows={shows} />
+      <FreshVideos video={recent ?? feature} latest={latest} shows={shows} />
       <BlogPreview />
       <Family />
       <WorkWithUs />
@@ -25,11 +26,11 @@ export default async function Home() {
   );
 }
 
-function Hero() {
+function Hero({ feature }: { feature?: Video }) {
   const { hero } = site;
 
   return (
-    <section className="hero hero-home-intro">
+    <section className="hero">
       <picture className="hero-plate">
         <source media="(max-width: 700px)" srcSet={hero.mobileImage} />
         <img src={hero.image} alt="" fetchPriority="high" />
@@ -51,7 +52,22 @@ function Hero() {
           </div>
         </div>
 
-
+        {feature ? (
+          <div className="hero-feature">
+            <VideoCard
+              id={feature.id}
+              title={feature.title}
+              meta={`${timeAgo(feature.published)} on YouTube`}
+              flag="Newest video"
+              variant="feature"
+              eager
+            />
+            <Link href="/about-us" className="hero-family">
+              <Image src={site.about.image} alt="The Aiken family" width={220} height={220} priority />
+              <span>Hi, we&rsquo;re the Aikens!</span>
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );
