@@ -3794,6 +3794,18 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .park-video-ticket-links nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .park-video-ticket-links .button {font-size:14px;padding:10px 15px;min-height:42px;}
 @media(max-width:680px){.compact-park-video-collection {padding:16px;}.video-article-bundle-compact .show-card{gap:13px;grid-template-columns:minmax(0,38%) minmax(0,1fr);}.video-article-bundle-compact .video-article-copy p{font-size:13px;}.park-video-ticket-links .button{padding:9px 12px;}}
+.show-swipe-section .section-wrap {padding-block:clamp(22px,4vw,42px);}
+.show-swipe-section .section-heading {margin-bottom:14px;}
+.show-swipe-section h2 {font-size:clamp(24px,3vw,32px);}
+.show-swipe-section .section-heading p:not(.eyebrow) {font-size:14px;}
+.show-grid.show-swipe-grid {display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:6px;overscroll-behavior-inline:contain;padding:14px 8px 20px;-webkit-overflow-scrolling:touch;}
+.show-swipe-grid .show-card {min-width:0;scroll-snap-align:start;}
+.show-swipe-grid .show-stack {margin:0 0 8px;}
+.show-swipe-grid .show-stack img {border-width:3px;border-radius:8px;}
+.show-swipe-grid .show-card h3 {font-size:clamp(16px,1.7vw,20px);line-height:1.18;}
+.show-swipe-grid .show-content-kind{font-size:11px;}
+@media(max-width:680px){.show-grid.show-swipe-grid {grid-auto-columns:calc((100% - 14px)/2);gap:14px;}.show-swipe-grid .show-card h3 {font-size:16px;}.show-swipe-section .center-row {margin:8px 0 0;}}
+
 
 
 
