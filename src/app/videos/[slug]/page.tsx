@@ -21,7 +21,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const show=site.channel.shows.find(show=>show.slug===slug);
   return {title:show?.title || (slug==="shorts"?"Shorts":"Videos"),description:show?.blurb || "Quick AikenAdventures videos and related family travel guides.",alternates:{canonical:`/videos/${slug}`}};
 }
-const fromVideo=(v:Video):HubVideo=>({id:v.id,title:v.title,description:v.description,meta:formatViews(v.views)});
+const fromVideo=(v:Video):HubVideo=>({id:v.id,title:v.title,description:v.description,meta:v.views>0||v.published?formatViews(v.views):undefined});
 const unique=(videos:HubVideo[])=>[...new Map(videos.map(v=>[v.id,v])).values()];
 const resortGroups=[
   {slug:"disney-world",name:"Walt Disney World Resort",parks:["disney-world","magic-kingdom","epcot","animal-kingdom","hollywood-studios","typhoon-lagoon","blizzard-beach"],pattern:/disney|magic kingdom|epcot|animal kingdom|hollywood studios|typhoon lagoon|blizzard beach/i},
