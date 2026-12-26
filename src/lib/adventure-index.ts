@@ -5,9 +5,10 @@ import {REGIONS, places, type RegionKey} from "@/lib/places";
 import {floridaRegions} from "@/lib/florida-video-regions";
 import {thumbnail} from "@/lib/youtube";
 import {articleToc,youtubeId} from "@/lib/article";
+import {pricingGuides,parkCoverImages} from "@/lib/park-guides";
 
 export type AdventureInterest="city"|"theme"|"water"|"nature"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -82,6 +83,32 @@ export function getAdventureIndex(){
   for(const region of floridaRegions) for(const v of region.videos){
     if(used.has(v.id))continue;used.add(v.id);
     entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,primaryInterests:signals(v.title).interests,views:metadata.get(v.id)?.views??0,...videoSignals(v.id,v.title)});
+  }
+  // These are the actual site pricing pages, mapped to the park's location.
+  // Ripley's has several Florida locations and one shared guide.
+  const locations:Record<string,{city:string;region:RegionKey}[]> = {
+    "disney-world":[{city:"Walt Disney World",region:"central"}],
+    "universal-orlando":[{city:"Orlando",region:"central"}],
+    "volcano-bay":[{city:"Orlando",region:"central"}],
+    "peppa-pig":[{city:"Winter Haven",region:"central"}],
+    "legoland":[{city:"Winter Haven",region:"central"}],
+    "seaworld-orlando":[{city:"Orlando",region:"central"}],
+    "aquatica-orlando":[{city:"Orlando",region:"central"}],
+    "discovery-cove":[{city:"Orlando",region:"central"}],
+    "busch-gardens-tampa":[{city:"Tampa",region:"gulf"}],
+    "adventure-island":[{city:"Tampa",region:"gulf"}],
+    "typhoon-lagoon":[{city:"Walt Disney World",region:"central"}],
+    "blizzard-beach":[{city:"Walt Disney World",region:"central"}],
+    "kennedy-space-center":[{city:"Kennedy Space Center",region:"space"}],
+    "wild-florida":[{city:"Kenansville",region:"central"}],
+    "fun-spot":[{city:"Orlando & Kissimmee",region:"central"}],
+    "icon-park":[{city:"Orlando",region:"central"}],
+    "ripleys":[{city:"Orlando",region:"central"},{city:"Saint Augustine",region:"northeast"},{city:"Panama City Beach",region:"panhandle"}]
+  };
+  const photos:Record<string,string>={"busch-gardens-tampa":"/images/portfolio/busch-gardens-colorful-tower.webp","peppa-pig":"/images/portfolio/peppa-rainbow-entrance.jpg","seaworld-orlando":"/images/portfolio/seaworld-festival-orca.jpg"};
+  for(const park of pricingGuides)for(const location of locations[park.slug]??[]){
+    const topic=signals(park.name);
+    entries.push({key:"price:"+location.region+":"+park.slug,kind:"pricing",title:park.name+" Pricing Guide",city:location.city,region:location.region,image:photos[park.slug]??parkCoverImages[park.slug]??(park.featured?thumbnail(park.featured.id):"/images/category-pricing-guides.png"),href:"/parks/"+park.slug,primaryInterests:topic.interests,views:0,...topic,interests:[...new Set<AdventureInterest>([...topic.interests,"theme"])],ticketed:true});
   }
   const anchorNames:Record<RegionKey,string>={panhandle:"Pensacola",northeast:"Saint Augustine",central:"Orlando",space:"Cocoa Beach",treasure:"Fort Pierce",south:"Miami",keys:"Key West",gulf:"Sarasota"};
   const regions=REGIONS.map(r=>{const anchor=places.find(p=>p.name===anchorNames[r.key])??places.find(p=>p.region===r.key);return{...r,x:anchor?.x,y:anchor?.y,count:entries.filter(e=>e.region===r.key).length}});
