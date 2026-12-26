@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { getPost } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DiscoveryCarousels } from "@/components/article-hub-footer";
@@ -28,7 +30,7 @@ export default async function ParkGuidePage({params}:Props) {
   const {slug}=await params;
   const park=getParkGuide(slug);
   if(!park) notFound();
-  const playlistVideos=park.playlist ? await getParkPlaylistEntries(park.playlist.id) : [];
+  const playlistVideos=park.playlist && park.slug!=="disney-world" ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const relatedVideos=related.filter(p=>p.featured).slice(0,3);
   const disneyHub=park.slug==="disney-world";
@@ -80,12 +82,6 @@ export default async function ParkGuidePage({params}:Props) {
         </div>
         <div className={styles.related}>{disneyWaterParkSlugs.map(waterSlug=>{const guide=getParkGuide(waterSlug);return guide?<Link key={waterSlug} href={"/parks/"+waterSlug}>{guide.name} pricing guide & videos</Link>:null})}</div>
       </section>:null}
-      {disneyHub ? <section className={styles.block} id="theme-parks">
-        <p className="eyebrow">Choose your adventure</p>
-        <h2>Explore each Disney World theme park</h2>
-        <p>Our individual park guides include real family experiences, toddler travel tips and video playlists. The shared ticket comparison above works across all four parks.</p>
-        <div className={styles.offers}>{disneyThemeParkSlugs.map(disneySlug=>{const guide=getParkGuide(disneySlug);return guide?<article key={disneySlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
-      </section>:null}
       {(universalHub || legolandHub) && resortWaterGuide ? <section className={styles.block} id="water-parks">
         <p className="eyebrow">Water park admission &amp; combinations</p>
         <h2>{resortWaterGuide.name} tickets &amp; pricing</h2>
@@ -109,16 +105,42 @@ export default async function ParkGuidePage({params}:Props) {
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
-      <section className={styles.block} id="playlist">
+      {disneyHub ? <DisneyDiscovery/> : <section className={styles.block} id="playlist">
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
           <PlaylistGallery videos={playlistVideos} playlistId={park.playlist.id} />
         </> : <>{relatedVideos.length ? <div className="video-grid">{relatedVideos.map(p=>p.featured ? <VideoCard key={p.slug} id={p.featured.id} title={p.featured.title}/> : null)}</div>:null}<p><a className="text-link" href="https://www.youtube.com/@AikenAdventures" target="_blank" rel="noopener noreferrer">Explore our channel</a></p></>}
-      </section>
+      </section>}
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
-    <DiscoveryCarousels first="videos"/>
+    {!disneyHub?<DiscoveryCarousels first="videos"/>:null}
     </>
   );
+}
+
+function DisneyDiscovery() {
+  const videoHref="/videos/theme-parks#video-park-disney-world";
+  const articleHref="/category/themeparkguides#park-guides-disney-world";
+  const article=getPost("genius-tips-for-taking-toddlers-to-disney-world");
+  return <>
+    <section className={styles.block} id="playlist">
+      <Link href={videoHref} className="park-pricing-hero" aria-label="Explore our Disney World videos">
+        <Image src="https://i.ytimg.com/vi/zCC5cnTvR4U/hqdefault.jpg" alt="AikenAdventures Disney World park comparison video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
+      </Link>
+      <p className="eyebrow">See the magic with our family</p>
+      <h2>Explore our Disney World videos</h2>
+      <p>Watch park tours, ride recommendations, family experiences and tips for visiting Disney World with kids.</p>
+      <Link className="button park-pricing-button" href={videoHref}>Browse Disney videos →</Link>
+    </section>
+    <section className={styles.block} id="disney-articles">
+      <Link href={articleHref} className="park-pricing-hero" aria-label="Explore our Disney World articles">
+        <Image src={article?.image||"https://i.ytimg.com/vi/eZtr1CoOxOI/hqdefault.jpg"} alt="The Aiken family's Disney World toddler travel guide" fill sizes="(max-width:800px) 90vw, 760px"/>
+      </Link>
+      <p className="eyebrow">Prefer to read?</p>
+      <h2>Discover our Disney World articles</h2>
+      <p>Read our firsthand park guides, travel tips, accessibility advice and practical ideas for making memories with your family.</p>
+      <Link className="button park-pricing-button" href={articleHref}>Browse Disney articles →</Link>
+    </section>
+  </>;
 }
