@@ -289,5 +289,25 @@
     "label": "Product cinematography",
     "date": "April 2024",
     "orientation": "landscape"
+  },
+  "b-duck": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/LmagN2U64GbkG0ZKC5G8I96HKxLgsow4/bduck-2024-campaign-reel-LqCPVkV1ueQUy5e6wBMJ3gtrnVlHWq.mp4",
+    "poster": "/images/portfolio/b-duck-reel-poster.jpg",
+    "title": "b.Duck · product and family lifestyle reel",
+    "duration": "29 seconds",
+    "description": "Original November 2024 campaign footage featuring the branded children's shoes and backpacks in everyday use.",
+    "label": "Product and lifestyle cinematography",
+    "date": "November 2024",
+    "orientation": "portrait"
+  },
+  "kiwifotos": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/G5D54Fy00geLFpMRlglScRnFfTtrrcyn/Kiwifotos_Grip_Case_Reel-73HTLhhnbbmYYZnsvlVIVrJyzshhk4.mp4",
+    "poster": "/images/portfolio/kiwifotos-reel-poster.jpg",
+    "title": "KiwiFotos · phone grip and case demonstration",
+    "duration": "27 seconds",
+    "description": "Original January 2025 campaign footage showing the phone grip, remote, case and hands-on use.",
+    "label": "Product cinematography",
+    "date": "January 17, 2025",
+    "orientation": "landscape"
   }
 }
