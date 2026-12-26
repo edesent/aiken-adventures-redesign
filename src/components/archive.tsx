@@ -1,6 +1,8 @@
 import { PostCard } from "@/components/post-card";
+import { ArticleCover } from "@/components/article-cover";
+import Link from "next/link";
 import { ArticleList, newestFirst } from "@/components/blog-article-list";
-import type { Post } from "@/lib/content";
+import { formatDate, type Post } from "@/lib/content";
 import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 
 type ArchiveProps = {
@@ -10,7 +12,7 @@ type ArchiveProps = {
   trail: Crumb[];
   posts: Post[];
   categorySlug?: string;
-  layout?: "grid" | "list";
+  layout?: "grid" | "list" | "hub";
   emptyMessage?: string;
   /** Rendered between the header and the grid, e.g. the Florida map. */
   children?: React.ReactNode;
@@ -44,7 +46,7 @@ export function Archive({
       {children}
 
       <section className="section-wrap">
-        {posts.length ? (layout === "list" ? <ArticleList posts={newestFirst(posts)} /> : (
+        {posts.length ? (layout === "hub" ? <HubArticles posts={posts} /> : layout === "list" ? <ArticleList posts={newestFirst(posts)} /> : (
           <div className="card-grid">
             {posts.map((post, index) => (
               <PostCard key={post.slug} post={post} categorySlug={categorySlug} priority={index < 3} />
@@ -56,4 +58,25 @@ export function Archive({
       </section>
     </>
   );
+}
+
+function HubArticles({posts}:{posts:Post[]}) {
+  const [feature,...more]=newestFirst(posts);
+  if(!feature)return null;
+  return <>
+    <div className="section-heading"><p className="eyebrow">Just published</p><h2>Latest article</h2></div>
+    <div className="videos-lead blog-latest-lead">
+      <Link href={`/${feature.slug}`} className="post-card-image" aria-label={`Read article: ${feature.title}`}>
+        <ArticleCover post={feature} sizes="(max-width: 900px) 100vw, 60vw" priority />
+        <span className="content-kind content-kind-article">Read article</span>
+      </Link>
+      <div className="blog-latest-copy">
+        <p className="eyebrow">{formatDate(feature.date)}</p>
+        <h3><Link href={`/${feature.slug}`}>{feature.title}</Link></h3>
+        <p>{feature.excerpt}</p>
+        <Link className="text-link" href={`/${feature.slug}`}>Read the article →</Link>
+      </div>
+    </div>
+    {more.length?<><div className="section-heading"><h2>More articles in this topic</h2><p>Browse every article in this collection, newest first.</p></div><ArticleList posts={more}/></>:null}
+  </>;
 }
