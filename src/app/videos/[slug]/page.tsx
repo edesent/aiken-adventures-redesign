@@ -60,7 +60,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
   return <section className={`topic-footer video-hub-collection${group?" compact-park-video-collection":""}`} id={group?`video-park-${group}`:undefined}>
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
     <VideoFeature video={group?{...feature,description:undefined}:feature}/>
-    <RelatedArticleStack topic={topic} parkGroup={group}/>
+    {!group?<RelatedArticleStack topic={topic}/>:null}
     {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
     {group?<ParkTicketLinks group={group}/>:null}
   </section>;
@@ -91,6 +91,13 @@ export default async function VideoHub({params}:Props){
       {groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
       {!videos.length&&!groups?<p className="empty-state">More videos in this collection are on the way.</p>:null}
     </div>
+    {groups?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>Explore our theme park articles</h2><p>Swipe to choose a park and find our family-tested travel guides.</p></div>
+      <div className="show-grid show-swipe-grid" aria-label="Browse park article collections" tabIndex={0}>
+        {groups.map(group=><RelatedArticleStack key={group.slug} topic={slug} parkGroup={group.slug} carouselTitle={group.name}/>)}
+        <RelatedArticleStack topic={slug} parkGroup="other-than-theme-parks" carouselTitle="Other Than Theme Parks"/>
+      </div>
+    </div></section>:null}
     <section className="shows show-swipe-section"><div className="section-wrap">
       <div className="section-heading"><p className="eyebrow">Keep exploring</p><h2>More shows</h2><p>Swipe to discover another series.</p></div>
       <ShowCards shows={otherShows} shorts={isShorts?[]:latest.filter(video=>video.isShort)} homepage carousel/>
