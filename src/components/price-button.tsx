@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { ParkOffer } from "@/lib/park-guides";
 import type { TicketPrice } from "@/lib/ticket-prices";
 
-export function PriceButton({offer, quote, primary=false}: {offer:ParkOffer; quote?:TicketPrice; primary?:boolean}) {
+export function PriceButton({offer, quote, primary=false, merchantLabel}: {offer:ParkOffer; quote?:TicketPrice; primary?:boolean; merchantLabel?:string}) {
   const [fresh,setFresh]=useState(false);
   useEffect(()=>{
     const refresh=()=>setFresh(Boolean(quote && Number.isFinite(quote.amount) && quote.amount > 0 && quote.href===offer.href && quote.offerLabel===offer.label && Date.parse(quote.checkedAt)<=Date.now() && Date.now()<Date.parse(quote.expiresAt)));
@@ -16,7 +16,7 @@ export function PriceButton({offer, quote, primary=false}: {offer:ParkOffer; quo
   },[quote,offer.href,offer.label]);
   const price=quote&&fresh?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(quote.amount):null;
   const checked=quote&&fresh?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(quote.checkedAt)):null;
-  const label=price ? `Buy now (from ${price})` : "Check current pricing";
+  const label=merchantLabel ? (price ? `${merchantLabel} · from ${price}` : merchantLabel) : price ? `Buy now (from ${price})` : "Check current pricing";
   return <div style={{width:"100%"}}>
     {price && quote ? <div style={{marginBottom:12,fontSize:14,color:"var(--muted)"}}>
       <strong>{quote.description}</strong><br/>{quote.unit}. {quote.tax}<br/>
