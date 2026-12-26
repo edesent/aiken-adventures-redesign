@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AdventureFinder } from "@/components/adventure-finder";
 import { getAdventureIndex } from "@/lib/adventure-index";
+import { getExternalRecommendations,regionResources } from "@/lib/external-adventures";
 import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
@@ -21,7 +22,7 @@ export default async function Home() {
     <div className="home-editorial">
       <Hero feature={feature} />
       <TicketStrip />
-      <AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions}/>
+      <AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions} recommendations={getExternalRecommendations(adventureIndex.entries)} resources={regionResources}/>
       <FreshVideos video={recent ?? feature} latest={latest} shows={shows} />
       <BlogPreview />
       <Family />
