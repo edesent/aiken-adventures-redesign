@@ -225,6 +225,7 @@ export const LEGACY_SLUGS: Record<string, string> = {
 export const internalPaths: ReadonlySet<string> = new Set([
   "/",
   "/blog",
+  "/florida",
   "/search",
   "/videos",
   ...parkGuides.map(park=>`/parks/${park.slug}`),
