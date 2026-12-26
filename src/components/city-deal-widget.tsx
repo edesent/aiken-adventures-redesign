@@ -16,10 +16,11 @@ function OfferButton({offer,now}:{offer:CityOffer;now:number}){
    {quote?<small>Checked {new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric"}).format(new Date(quote.checkedAt))} · confirm at checkout</small>:null}
  </div>;
 }
-export function CityDealWidget({groups}:{groups:CityDealGroup[]}){
- const [selected,setSelected]=useState(0),[expanded,setExpanded]=useState(false),[now,setNow]=useState(0);
+export function CityDealWidget({groups,selectedCity,onCityChange}:{groups:CityDealGroup[];selectedCity?:string;onCityChange?:(city:string)=>void}){
+ const [selection,setSelection]=useState(""),[expandedFor,setExpandedFor]=useState(""),[now,setNow]=useState(0);
  useEffect(()=>{const tick=()=>setNow(Date.now());tick();const id=window.setInterval(tick,15000);window.addEventListener("focus",tick);return()=>{window.clearInterval(id);window.removeEventListener("focus",tick);};},[]);
- const group=groups[selected]??groups[0];if(!group)return null;
+ const group=groups.find(g=>g.city===(selectedCity??selection))??groups[0];if(!group)return null;
+ const expanded=expandedFor===group.city;
  // Expired local promotions disappear from the widget. Existing permanent park
  // ticket sources remain as ordinary unpriced links until a new quote is verified.
  const attractions=group.attractions.map(a=>({...a,offers:a.offers.filter(o=>!o.local||!now||fresh(o,now))})).filter(a=>a.offers.length);
@@ -30,14 +31,14 @@ export function CityDealWidget({groups}:{groups:CityDealGroup[]}){
      <div><p className="eyebrow">Make memories for less</p><h2>Find attraction deals near {group.city}</h2></div>
    </div>
    <p>Compare current ticket sources, family outings and local experiences before you go. Prices are starting options, not guaranteed savings.</p>
-   {groups.length>1?<label className="city-deal-select">Choose an area<select value={selected} onChange={e=>{setSelected(Number(e.target.value));setExpanded(false);}}>{groups.map((g,i)=><option value={i} key={g.city}>{g.city}</option>)}</select></label>:null}
+   {groups.length>1?<label className="city-deal-select">Choose an area<select value={group.city} onChange={e=>{setSelection(e.target.value);setExpandedFor("");onCityChange?.(e.target.value);}}>{groups.map(g=><option value={g.city} key={g.city}>{g.city}</option>)}</select></label>:null}
    {shown.length?<div className="city-deal-list">{shown.map(attraction=><article className="city-deal-card" key={group.city+"-"+attraction.key}>
       <div className="city-deal-name">{attraction.image?<img src={attraction.image} alt="" loading="lazy"/>:null}<div><p>{attraction.location}</p><h3>{attraction.name}</h3>{attraction.guide?<Link className="city-deal-guide" href={attraction.guide}>Our pricing guide →</Link>:null}</div></div>
       <div className="city-deal-options">{attraction.offers.slice(0,2).map((offer,i)=><OfferButton key={offer.href+"-"+i} offer={offer} now={now}/>)}
         {attraction.offers.length>2?<details><summary>See {attraction.offers.length-2} more ticket options</summary>{attraction.offers.slice(2).map((offer,i)=><OfferButton key={offer.href+"-"+i} offer={offer} now={now}/>)}</details>:null}
       </div>
    </article>)}</div>:<p className="city-deal-empty">No individual ticket price has been verified here yet. Search nearby deals below to see what is currently available.</p>}
-   {attractions.length>3?<button type="button" className="city-deal-more" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Show fewer offers":"Show "+(attractions.length-3)+" more attractions"} <span aria-hidden="true">{expanded?"−":"+"}</span></button>:null}
+   {attractions.length>3?<button type="button" className="city-deal-more" aria-expanded={expanded} onClick={()=>setExpandedFor(expanded?"":group.city)}>{expanded?"Show fewer offers":"Show "+(attractions.length-3)+" more attractions"} <span aria-hidden="true">{expanded?"−":"+"}</span></button>:null}
    <div className="city-deal-browse"><h3>Find more local discounts</h3>
      {group.groupon?<a href={group.groupon} rel="sponsored noopener noreferrer" target="_blank"><span><strong>Groupon</strong><small>Browse activities around {group.city}; check the location and current offer.</small></span><b>Browse ↗</b></a>:null}
      {group.entertainment?<a href={group.entertainment} rel="sponsored noopener noreferrer" target="_blank"><span><strong>Entertainment.com</strong><small>Paid membership with local coupons; check participating attractions and membership terms.</small></span><b>Explore ↗</b></a>:null}
