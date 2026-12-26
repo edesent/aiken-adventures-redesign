@@ -4,15 +4,15 @@ import type { CSSProperties } from "react";
 
 type Props = {
   src:string; poster:string; title:string; width:number; height:number;
-  style:CSSProperties; autoPlayOnView?:boolean; autoPlayOnLoad?:boolean;
+  style:CSSProperties; autoPlayOnView?:boolean; autoPlayOnLoad?:boolean; soundAvailable?:boolean;
 };
 
 /** Play only silent, locally hosted portfolio video when it is in view. */
-export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayOnView=false,autoPlayOnLoad=false}:Props){
+export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayOnView=false,autoPlayOnLoad=false,soundAvailable=false}:Props){
   const videoRef=useRef<HTMLVideoElement>(null);
   useEffect(()=>{
     const video=videoRef.current;
-    if(!video)return;
+    if(!video||soundAvailable)return;
     if(autoPlayOnLoad){
       const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
       const saveData=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
@@ -52,6 +52,6 @@ export function ViewportReelVideo({src,poster,title,width,height,style,autoPlayO
       document.removeEventListener("visibilitychange",sync);
       reduceMotion.removeEventListener("change",sync);
     };
-  },[src,autoPlayOnView,autoPlayOnLoad]);
-  return <video ref={videoRef} controls muted playsInline autoPlay={autoPlayOnLoad} loop={autoPlayOnLoad} preload={autoPlayOnLoad?"metadata":"none"} poster={poster} src={src} aria-label={title} width={width} height={height} style={style}/>;
+  },[src,autoPlayOnView,autoPlayOnLoad,soundAvailable]);
+  return <video ref={videoRef} controls muted={!soundAvailable} playsInline autoPlay={autoPlayOnLoad&&!soundAvailable} loop={autoPlayOnLoad&&!soundAvailable} preload={autoPlayOnLoad?"metadata":"none"} poster={poster} src={src} aria-label={title} width={width} height={height} style={style}/>;
 }
