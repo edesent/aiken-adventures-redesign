@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { VideoCard } from "@/components/video-card";
+import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { useMemo, useState } from "react";
 import { FLORIDA_PATH, FLORIDA_VIEWBOX } from "@/lib/florida-shape";
 import { REGIONS, type Place, type RegionKey } from "@/lib/places";
@@ -106,18 +106,9 @@ export function FloridaMap({ places, initial = "Orlando", kind = "article" }: Fl
         <aside className="fmap-panel" aria-live="polite">
           <p className="fmap-panel-region">{REGIONS.find((entry) => entry.key === active.region)?.label}</p>
           <h3>{active.name}</h3>
-          <ul>
-            {active.guides.map((guide) => (
-              <li key={guide.slug}>
-                {kind==="video" && guide.videoId ? <VideoCard id={guide.videoId} title={guide.title} variant="list" /> :
-                  <Link href={`/${guide.slug}`}>
-                    <span className="fmap-thumb"><Image src={guide.image} alt="" fill sizes="120px" /></span>
-                    <span><small className="map-article-type">Read article</small>{guide.title}</span>
-                  </Link>
-                }
-              </li>
-            ))}
-          </ul>
+          {kind==="video"?<ExpandableVideoList key={active.name} videos={active.guides.filter(guide=>guide.videoId).map(guide=>({id:guide.videoId!,title:guide.title}))}/>:<ul>
+            {active.guides.map(guide=><li key={guide.slug}><Link href={`/${guide.slug}`}><span className="fmap-thumb"><Image src={guide.image} alt="" fill sizes="120px" /></span><span><small className="map-article-type">Read article</small>{guide.title}</span></Link></li>)}
+          </ul>}
           {kind==="video"?active.playlistIds?.map((pid,index)=><p key={pid}><a className="text-link" href={`https://www.youtube.com/playlist?list=${pid}`} target="_blank" rel="noopener noreferrer">Full original playlist{active.playlistIds!.length>1?` ${index+1}`:""} →</a></p>):null}
         </aside>
       </div>
