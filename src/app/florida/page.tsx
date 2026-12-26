@@ -47,9 +47,9 @@ export default function FloridaHub() {
     </header>
     <StartHere />
     <MapSection />
-    <section className="section-wrap"><HubVideoCollections topic="florida"/></section>
     <ArticleOutline id="florida-articles" eyebrow="Find your next family adventure" title="Florida articles by city" description="Choose a city or destination to reveal its family travel guides. Listed A–Z." groups={[...cities, general]} />
     <ArticleOutline id="florida-regions" eyebrow="Explore a little farther" title="Florida articles by region" description="Discover all the guides in each corner of Florida, from beaches to theme parks and small towns." groups={[...regions, general]} />
+    <section className="section-wrap"><HubVideoCollections topic="florida"/></section>
     <TopicFooter currentSlug="florida" />
   </>;
 }
