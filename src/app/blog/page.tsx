@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PostCard } from "@/components/post-card";
+import { ArticleCover } from "@/components/article-cover";
+import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { ArticleList, BlogTopicLinks, blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
 import { FloridaMap } from "@/components/florida-map";
 import { places } from "@/lib/places";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { categories, getPost, getPostsByCategory, posts, site, type Category, type Post } from "@/lib/content";
+import { categories, formatDate, getPost, getPostsByCategory, posts, site, type Category, type Post } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Travel Blog & Family Guides",
@@ -58,13 +60,19 @@ export default function BlogPage() {
           <h1 className="sticker sticker-md">Explore our articles</h1>
           <p className="archive-description">Discover our newest guides, travel tips and firsthand family adventures in Florida and beyond.</p>
           <p className="archive-count">{posts.length} articles</p>
-          <nav className="show-jump" aria-label="Latest article shortcuts">
-            <a href="#latest-articles-heading">Latest articles</a><a href="#planning-guides">Read before visiting Florida</a>
-          </nav>
-          <BlogTopicLinks />
         </div>
       </header>
       <BlogArticles />
+      <section className="shows" aria-labelledby="browse-article-topics-heading">
+        <div className="section-wrap">
+          <div className="section-heading">
+            <p className="eyebrow">Find your next adventure</p>
+            <h2 id="browse-article-topics-heading">Explore by type of article</h2>
+            <p>Choose a topic and discover more family-tested guides and stories.</p>
+          </div>
+          <BlogTopicCards />
+        </div>
+      </section>
       {theme?<TopicPreview category={theme}/>:null}
       <StartHere />
       <MapSection />
@@ -108,10 +116,20 @@ function BlogArticles() {
       <div><p className="eyebrow">Just published</p><h2 id="latest-articles-heading">Latest articles</h2><p>Our newest written guides, real family experiences and travel discoveries.</p></div>
       <Link className="text-link" href="/search">Search articles</Link>
     </div>
-    <div className="blog-topic-grid">
-      <div><PostCard post={feature}/></div>
-      <div><p className="eyebrow topic-feature-label">More recent articles</p><ArticleList posts={more} compact/></div>
+    <div className="videos-lead blog-latest-lead">
+      <Link href={`/${feature.slug}`} className="post-card-image" aria-label={`Read article: ${feature.title}`}>
+        <ArticleCover post={feature} sizes="(max-width: 900px) 100vw, 60vw" priority />
+        <span className="content-kind content-kind-article">Read article</span>
+      </Link>
+      <div className="blog-latest-copy">
+        <p className="eyebrow">Newest · {formatDate(feature.date)}</p>
+        <h3><Link href={`/${feature.slug}`}>{feature.title}</Link></h3>
+        <p>{feature.excerpt}</p>
+        <Link className="text-link" href={`/${feature.slug}`}>Read the article →</Link>
+      </div>
     </div>
+    <p className="eyebrow topic-feature-label">More recent articles</p>
+    <ArticleList posts={more} compact />
   </section>;
 }
 
