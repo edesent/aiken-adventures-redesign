@@ -85,6 +85,11 @@ export default async function VideoHub({params}:Props){
       <p>Explore our pricing guides, ticket options and practical advice for choosing the right parks for your family.</p>
       <Link className="button large" href="/best-deals-attraction-tickets">Explore all park pricing guides <span aria-hidden="true">→</span></Link>
     </div></section>:null}
+    <section className="shows show-swipe-section video-show-swipe-section"><div className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">Keep exploring</p><h2>More shows</h2><p>Swipe to discover another series.</p></div>
+      <ShowCards shows={otherShows} shorts={isShorts?[]:latest.filter(video=>video.isShort)} homepage carousel/>
+      <div className="center-row"><Link className="button" href="/videos">Return to the video library →</Link></div>
+    </div></section>
     {groups?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
       <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>Explore our theme park articles</h2><p>Swipe to choose a park and find our family-tested travel guides.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse park article collections" tabIndex={0}>
@@ -92,10 +97,5 @@ export default async function VideoHub({params}:Props){
         <RelatedArticleStack topic={slug} parkGroup="other-than-theme-parks" carouselTitle="Other Than Theme Parks"/>
       </div>
     </div></section>:null}
-    <section className="shows show-swipe-section"><div className="section-wrap">
-      <div className="section-heading"><p className="eyebrow">Keep exploring</p><h2>More shows</h2><p>Swipe to discover another series.</p></div>
-      <ShowCards shows={otherShows} shorts={isShorts?[]:latest.filter(video=>video.isShort)} homepage carousel/>
-      <div className="center-row"><Link className="button" href="/videos">Return to the video library →</Link></div>
-    </div></section>
   </>;
 }
