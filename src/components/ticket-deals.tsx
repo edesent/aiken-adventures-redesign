@@ -26,7 +26,8 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
-  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap(slug => {
+  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando","water-parks", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap(slug => {
+    if(slug==="water-parks") return [{id:slug,name:"Florida Water Parks",image:"/images/parks/aquatica-waterpark.webp",video:null,quotes:[]}];
     const guide=parkGuides.find(p=>p.slug===slug);
     if(!guide) return [];
     return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured,quotes:guidePriceQuotes(guide)}];
@@ -46,7 +47,7 @@ export function TicketStrip() {
             <p>Choose an attraction and compare current tickets, passes and packages.</p>
           </div>
           <Link className="button large" href={DEALS_PATH}>
-            All {pricingGuides.length} pricing guides
+            All {pricingGuides.length+1} pricing guides
           </Link>
         </div>
         <div className="ticket-grid">
@@ -59,7 +60,7 @@ export function TicketStrip() {
                 <h3>
                   <Link href={parkPath(park.id)}>{park.name} Pricing Guide</Link>
                 </h3>
-                <GuidePriceLink href={parkPath(park.id)} quotes={park.quotes} />
+                {park.id==="water-parks" ? <Link className="button reverse" href="/parks/water-parks">Compare water park prices →</Link> : <GuidePriceLink href={parkPath(park.id)} quotes={park.quotes} />}
               </div>
             </article>
           ))}
