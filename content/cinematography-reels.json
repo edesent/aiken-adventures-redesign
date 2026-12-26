@@ -229,5 +229,65 @@
     "label": "Wildlife and attraction cinematography",
     "date": "January 17, 2025",
     "orientation": "landscape"
+  },
+  "wekiva-island": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/H-q9auexITeo0yu88tByyKcnQfHJvHEi/wekiva-island-reel-oi6QKZ0vIjsgInIF4fkDDUtVsPKgpa.mp4",
+    "poster": "/images/portfolio/wekiva-island-reel-poster.jpg",
+    "title": "Wekiva Island · Christmas event",
+    "duration": "33 seconds",
+    "description": "Original December 2023 footage of Wekiva Island’s Christmas event, highlighting the venue and family experience.",
+    "label": "Attraction cinematography",
+    "date": "December 15, 2023",
+    "orientation": "portrait"
+  },
+  "shibumi-shade": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/-xSYMv0iCzRI47x40ewzwSeaSCwJ0twZ/shibumi-shade-reel-web-D3KoBUpGxKCv5rltBPPCYz9bLLglmf.mp4",
+    "poster": "/images/portfolio/shibumi-shade-reel-poster.jpg",
+    "title": "Shibumi Shade · real lifestyle product use",
+    "duration": "33 seconds",
+    "description": "Original beach coverage from April 2025 and Park Vista soft-ground park coverage from May 2026, presented as distinct campaigns.",
+    "label": "Product and lifestyle cinematography",
+    "date": "April 2025 and May 2026",
+    "orientation": "portrait"
+  },
+  "margaritaville-ocho-rios": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/YgXw1rjvrDwHeMV-yAAxeY9-oBcAISee/Margaritaville_Ocho_Rios_2025_Silent_Reel-EqQmZZwFxVBwGWp4nuPLkghq5kRtxm.mp4",
+    "poster": "/images/portfolio/margaritaville-ocho-rios-reel-poster.jpg",
+    "title": "Margaritaville Ocho Rios · hosted destination reel",
+    "duration": "33 seconds",
+    "description": "Original April 2025 Ocho Rios cruise-port visit, capturing Margaritaville’s atmosphere and family experience.",
+    "label": "Destination cinematography",
+    "date": "April 30, 2025",
+    "orientation": "portrait"
+  },
+  "labebe": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/hpbAUTweJkJLJfs13bC6JdjfsgoiXxgS/Labebe_Rocking_Alpaca_Case_Reel-ts68viStw6E3Of4P9XHKta6hK4xIjT.mp4",
+    "poster": "/images/portfolio/labebe-reel-poster.jpg",
+    "title": "Labebe · rocking alpaca product reel",
+    "duration": "29 seconds",
+    "description": "Seven authentic November 2024 campaign shots of the original rocking alpaca product and family use.",
+    "label": "Product cinematography",
+    "date": "November 4, 2024",
+    "orientation": "portrait"
+  },
+  "carnival-cruise-line": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/vL44IIM_-_5iLr3WbDQOYK2viLXT_7nD/carnival-gifted-merchandise-case-montage-P2a6P45J54lrRaVEUvkZWWVot6812P.mp4",
+    "poster": "/images/portfolio/carnival-cruise-line-reel-poster.jpg",
+    "title": "Carnival Cruise Line · gifted merchandise",
+    "duration": "23 seconds",
+    "description": "Original June 2025 family unboxing and detail shots of Carnival’s gifted merchandise; shipping labels excluded.",
+    "label": "Product and lifestyle cinematography",
+    "date": "June 10, 2025",
+    "orientation": "portrait"
+  },
+  "insta360": {
+    "src": "https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/QMRDppeLv-TtS5g6Eb5GoHfEShltjMN9/AikenAdventures-Insta360-GO3-campaign-reel-MKVMMZq7dJO8XT3PXhdLe44WqWGWul.mp4",
+    "poster": "/images/portfolio/insta360-reel-poster.jpg",
+    "title": "Insta360 GO 3 · product demonstration",
+    "duration": "24 seconds",
+    "description": "Original April 2024 product footage showing the GO 3 action camera, Action Pod, setup and editing workflow.",
+    "label": "Product cinematography",
+    "date": "April 2024",
+    "orientation": "landscape"
   }
 }
