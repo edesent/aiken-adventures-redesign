@@ -36,6 +36,6 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
      </span>
      <span className="home-expand-action"><span className="home-expand-label"><span className="home-expand-open-label">{action}</span><span className="home-expand-close-label">Show less</span></span><span className="home-expand-icon" aria-hidden="true"><span className="home-expand-plus">+</span><span className="home-expand-minus">−</span></span></span>
    </summary>
-   <div className="home-expand-body">{children}</div>
+   <div className="home-expand-body">{children}<div className="home-expand-end"><button type="button" className="home-expand-bottom-close" onClick={()=>{const panel=details.current;if(!panel)return;panel.open=false;panel.querySelector("summary")?.focus({preventScroll:true});panel.scrollIntoView({block:"start",behavior:"auto"});}}>Show less <span aria-hidden="true">−</span></button></div></div>
  </details>
 }
