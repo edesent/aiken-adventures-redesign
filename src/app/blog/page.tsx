@@ -87,7 +87,7 @@ function FloridaHubPreview() {
       </Link>:null}
       <div className="recent-preview-copy">
         <p className="eyebrow">The Sunshine State, explored with kids</p>
-        <h2 id="florida-hub-heading">Explore Florida</h2>
+        <h2 id="florida-hub-heading">Discover Florida’s Best Adventures</h2>
         <p>Read our guides before visiting Florida, discover places on the interactive article map and find family adventures across the state.</p>
         <Link className="button" href="/florida">Visit the Florida travel hub <span aria-hidden="true">→</span></Link>
       </div>
