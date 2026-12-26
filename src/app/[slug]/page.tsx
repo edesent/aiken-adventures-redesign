@@ -1,3 +1,4 @@
+import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -130,6 +131,7 @@ function PostArticle({ post }: { post: Post }) {
         {/* The imported excerpt is the article's own opening paragraph, so it is
             deliberately not repeated here as a lead. */}
         <div className="post-body">
+          {post.slug==="which-is-the-best-disney-world-park"?<DisneyParkMatcher/>:null}
           <ArticleBody html={post.contentHtml} />
           {cityDealGroups.length ? <CityDealWidget groups={cityDealGroups}/> : null}
           {stayDestinations.length ? <Stay22HotelMap key={post.slug} destinations={stayDestinations} campaign={post.slug} hotels={stay22HotelRecommendations[post.slug]}/> : null}
