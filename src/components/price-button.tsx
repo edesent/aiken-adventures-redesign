@@ -19,9 +19,9 @@ export function PriceButton({offer, quote, primary=false, merchantLabel}: {offer
   const label=merchantLabel ? (price ? `${merchantLabel} · from ${price}` : merchantLabel) : price ? `Buy now (from ${price})` : "Check current pricing";
   return <div style={{width:"100%"}}>
     {price && quote ? <div style={{marginBottom:12,fontSize:14,color:"var(--muted)"}}>
-      <strong>{quote.description}</strong><br/>{quote.unit}. {quote.tax}<br/>
-      <span>Checked {checked}. Price may change; confirm at checkout.</span>
+      <strong>{quote.description}</strong><br/>{quote.unit}. {quote.tax}
     </div>:null}
     <a className={`button ${primary?"deal-primary":"reverse"}`} href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"} aria-label={`${label}: ${offer.label}${price&&quote?", "+quote.description+" "+quote.unit:""}`} style={{width:"100%"}}>{label}</a>
+    {price&&quote?<div style={{fontSize:12,lineHeight:1.4,color:"var(--muted)",marginTop:7}}>Checked {checked}. Price may change; confirm at checkout.</div>:null}
   </div>;
 }
