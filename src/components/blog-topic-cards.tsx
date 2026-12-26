@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { getCategory, getPost, getPostsByCategory, type Post } from "@/lib/content";
+import { blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
+
+/** Real article hero images, fanned like the video playlist posters. */
+export function BlogTopicCards() {
+  const seen = new Set<string>();
+  const pick = (posts: Post[], count=3) => {
+    const distinct = [...new Map(posts.filter(post=>post.image).map(post=>[post.image,post])).values()];
+    const ordered = [...distinct.filter(post=>!seen.has(post.image)),...distinct.filter(post=>seen.has(post.image))];
+    const selected = ordered.slice(0,count);
+    selected.forEach(post=>seen.add(post.image));
+    return selected;
+  };
+  const cards = blogTopicSlugs.flatMap(slug=>{
+    const category=getCategory(slug);
+    if(!category) return [];
+    const newest=newestFirst(getPostsByCategory(slug));
+    const primary=newest.filter(post=>post.category===slug);
+    const remaining=newest.filter(post=>post.category!==slug);
+    const images=pick([...primary,...remaining]);
+    return images.length?[{title:category.title,href:`/blog#${topicSectionId(slug)}`,images,label:`${category.count} ${category.count===1?"article":"articles"}`}]:[];
+  });
+  const beyond = ["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","cruise-reviews-dining-on-carnivals-mardi-gras"].map(getPost).filter((post):post is Post=>Boolean(post));
+  if(beyond.length) cards.push({title:"Beyond Florida",href:"/blog#beyond-florida-heading",images:pick(beyond),label:"Explore articles"});
+  const mapPosts = newestFirst(getPostsByCategory("floridaguides")).filter(post=>post.placeNames?.length || /best-things-to-do-in-/.test(post.slug));
+  if(mapPosts.length) cards.push({title:"Florida map",href:"/blog#map",images:pick(mapPosts),label:"Explore destinations"});
+  return <div className="show-grid homepage-show-grid blog-show-grid">
+    {cards.map(card=><Link key={card.href} href={card.href} className="show-card">
+      <span className="show-stack" aria-hidden="true">
+        {card.images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async" />)}
+      </span>
+      <small className="blog-show-kind">{card.label}</small>
+      <h3>{card.title}</h3>
+    </Link>)}
+  </div>;
+}
