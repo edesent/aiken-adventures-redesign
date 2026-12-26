@@ -34,7 +34,6 @@ function TopicPreview({category}:{category:Category}) {
         <h2 id={theme?"theme-park-discoveries-heading":topicSectionId(category.slug)+"-heading"}>{theme?"Disney & Florida theme parks":category.title}</h2>
         <p>{topicDescriptions[category.slug] || category.description}</p>
       </div>
-      <Link className="button" href={`/category/${category.slug}`}>Browse all {category.title} <span aria-hidden="true">→</span></Link>
     </div>
     {feature?<div className="blog-topic-grid">
       <div><p className="eyebrow topic-feature-label">Latest in this topic</p><PostCard post={feature} categorySlug={category.slug}/></div>
@@ -43,6 +42,7 @@ function TopicPreview({category}:{category:Category}) {
         {theme?<div className="center-row"><Link className="text-link" href="/best-deals-attraction-tickets">Compare park tickets &amp; pricing</Link></div>:null}
       </div>
     </div>:<p className="empty-state">New articles are on the way.</p>}
+    <div className="center-row"><Link className="button" href={`/category/${category.slug}`}>Browse all {category.title} <span aria-hidden="true">→</span></Link></div>
   </section>;
 }
 
