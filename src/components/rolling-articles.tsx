@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 type ArchiveCard = { slug: string; card: ReactNode };
 
 const LIMIT = 3;
 
-function shuffledIndices(length: number) {
+function shuffledIndices(length: number, limit = LIMIT) {
   const indices = Array.from({ length }, (_, index) => index);
   // Fisher–Yates: choose without replacement, never repeat a card in one row.
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [indices[i], indices[j]] = [indices[j], indices[i]];
   }
-  return indices.slice(0, LIMIT);
+  return indices.slice(0, limit);
 }
 
 export function RollingArticles({ candidates }: { candidates: ArchiveCard[] }) {
@@ -57,5 +59,40 @@ export function RollingArticles({ candidates }: { candidates: ArchiveCard[] }) {
         })}
       </div>
     </section>
+  );
+}
+
+type ArchiveLink = { slug: string; title: string; image: string };
+
+export function CompactArchiveRoll({ candidates }: { candidates: ArchiveLink[] }) {
+  const count = Math.min(5, candidates.length);
+  const [indices, setIndices] = useState(() => Array.from({length:count},(_,index)=>index));
+  useEffect(() => {
+    const refresh = () => setIndices(shuffledIndices(candidates.length,count));
+    const initial = window.setTimeout(refresh,0);
+    const onPageShow = (event: PageTransitionEvent) => {if(event.persisted)refresh();};
+    window.addEventListener("pageshow",onPageShow);
+    return () => {window.clearTimeout(initial);window.removeEventListener("pageshow",onPageShow);};
+  },[candidates.length,count]);
+
+  if(!count)return null;
+  return (
+    <div className="compact-archive-roll" aria-labelledby="compact-archives-heading">
+      <div className="section-heading split">
+        <div>
+          <p className="eyebrow">Rediscover an adventure</p>
+          <h3 id="compact-archives-heading">From the archives</h3>
+        </div>
+        <Link className="text-link" href="/blog#rolling-articles-heading">Explore more past articles</Link>
+      </div>
+      <ul className="compact-archive-list">
+        {indices.map(index=>{const entry=candidates[index];return entry?<li key={entry.slug}>
+          <Link href={`/${entry.slug}`}>
+            <span className="compact-archive-thumbnail"><Image src={entry.image} alt="" fill sizes="110px" /></span>
+            <span>{entry.title}</span><span aria-hidden="true" className="compact-archive-arrow">→</span>
+          </Link>
+        </li>:null})}
+      </ul>
+    </div>
   );
 }
