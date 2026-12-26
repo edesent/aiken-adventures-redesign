@@ -3461,3 +3461,22 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 
 .case-cover-photo.case-cover-portrait { max-width: min(340px, 100%); }
 .case-cover-photo.case-cover-portrait img { max-height: 460px; object-fit: contain; background: #fff; }
+
+/* Homepage is a compact gateway to tickets, videos, written guides and the family. */
+.hero-home-intro .hero-inner {
+  grid-template-columns: minmax(0, 760px);
+  min-height: 0;
+  padding-block: clamp(38px, 6vw, 84px);
+}
+.homepage-latest-links {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.15rem;
+  margin: 0.5rem 0 1.2rem;
+}
+.homepage-latest-links a, .recent-preview-meta a:not(.text-link) {
+  text-underline-offset: 0.18em;
+}
+@media (max-width: 680px) {
+  .hero-home-intro .hero-inner { padding-block: 34px 40px; }
+}
