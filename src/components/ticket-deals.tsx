@@ -94,7 +94,7 @@ export function TicketPrompt({ park }: { park?: ParkDeal }) {
           ? "Compare current admission options before you book."
           : "Disney, Universal, LEGOLAND, SeaWorld and more. Compare current ticket options."}
       </p>
-      {park ? <Link className="button deal-primary" href={parkPath(park.id)}>View {park.name} ticket guide</Link> : null}
+      {park ? <Link className="button deal-primary ticket-prompt-cta" href={parkPath(park.id)} aria-label={`Compare ${park.name} tickets`}>Compare tickets</Link> : null}
       <Link className={park ? "text-link" : "button deal-primary"} href={DEALS_PATH}>
         {park ? "All ticket deals" : "See ticket deals"}
       </Link>
