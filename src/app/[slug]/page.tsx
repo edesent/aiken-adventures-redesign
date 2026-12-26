@@ -247,6 +247,7 @@ function ContentPage({ page }: { page: Page }) {
       ) : null}
       <div className="post-body post-body-solo">
         <ArticleBody html={page.contentHtml} storySliders={page.slug === "about-us"} />
+        {page.slug==="privacy-policy"?<section><h2>Optional hotel maps and booking links</h2><p>Our destination guides offer optional hotel and vacation rental maps powered by Stay22. The embedded map connects to Stay22 only when you choose to show it. Stay22 and booking providers may process technical information, destination and search details, and referral or cookie information according to their own policies. We may receive a commission on eligible bookings. You may use our guides without opening the map or following booking links. Read <a href="https://www.stay22.com/privacy" target="_blank" rel="noopener noreferrer">Stay22’s privacy policy</a> for more information.</p></section>:null}
       </div>
       {page.slug === "florida-attractions-pricing-guides" ? <DiscoveryCarousels first="videos"/> : null}
     </article>
