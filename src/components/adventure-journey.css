@@ -1,0 +1,71 @@
+/* A single visual language for the homepage invitation and the entire planning journey. */
+.home-hero-planner-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:clamp(14px,1.4vw,17px);line-height:1.3;flex-basis:100%;width:max-content;max-width:100%;padding:4px 0 0}
+.home-hero-planner-link strong{color:#ffdd88;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.home-hero-planner-link span[aria-hidden]{font-size:20px;color:#ffdd88}
+#adventure-finder,#planner-stays,#planner-tickets{scroll-margin-top:clamp(90px,10vw,145px)}
+.homepage-adventure-finder .adventure-finder{background:linear-gradient(145deg,#fffdf5,#f0fafb);border:1px solid #c8dee3}
+.adventure-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-3px 0 20px}
+.adventure-benefits span{display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.18;padding:11px 8px;font-weight:750;font-size:clamp(.8rem,1.4vw,1rem);background:#e5f2f3;border:1px solid #d0e7e8;color:#16455d;border-radius:12px}
+.adventure-benefits b{font:800 .7rem/1 var(--condensed);display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#163f55;color:#fff;flex:0 0 auto}
+.adventure-next-hint{font-size:.82rem;color:#526c7c;font-weight:600;line-height:1.45;margin:13px 0 0;text-align:left}
+.adventure-map-switch{border:0;background:none;padding:7px 3px;color:#ffdc8b;font:750 14px/1.3 var(--condensed);text-decoration:underline;text-decoration-color:#e5b66b;text-underline-offset:4px;cursor:pointer}
+.adventure-map-switch:focus-visible,.home-hero-planner-link:focus-visible,.adventure-edit:focus-visible,.adventure-city-pick:focus-visible,.planner-next-link:focus-visible,.planner-journey-nav a:focus-visible{outline:3px solid #ef9663;outline-offset:4px}
+.adventure-plan-page{background:linear-gradient(180deg,#fdf7e9 0,#f2f7f8 520px,#f3f7f7 100%);padding-bottom:45px}
+.planner-masthead-wrap{padding-block:clamp(18px,3.5vw,40px) 0}
+.planner-masthead{position:relative;isolation:isolate;overflow:hidden;background:#123f55;border:1px solid #174958;border-radius:25px;color:white;box-shadow:0 12px 35px #143d541c;padding:clamp(20px,3.8vw,42px);min-height:208px}
+.planner-masthead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#103b50 15%,#14465bef 47%,#174b6490 69%,#174b642a 100%),url('/images/palm-beach-family-ocean.webp') right 53%/auto 150% no-repeat}
+.planner-masthead .eyebrow{color:#ffdb8e;margin:0 0 6px;letter-spacing:.13em}
+.planner-masthead h1{color:white;font-size:clamp(32px,5vw,58px);letter-spacing:-.025em;line-height:1.04;margin:0 0 12px;max-width:15ch}
+.planner-masthead p:not(.eyebrow){font-size:clamp(14px,1.6vw,18px);color:#edf5f6;max-width:49ch;margin:0;line-height:1.5}
+.planner-masthead .planner-current-area{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#ffdb8e;background:#ffffff13;border:1px solid #ffffff40;border-radius:30px;padding:7px 12px;font-size:.8rem;font-weight:750}
+.planner-current-area::before{content:"";height:8px;width:8px;border-radius:50%;background:#f48a66;box-shadow:0 0 0 3px #ffffff28}
+.planner-journey-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#fffdf8;border:1px solid #d7e5e7;border-radius:19px;padding:10px 12px;margin:13px 0 0}
+.planner-journey-nav a{min-width:0;display:flex;align-items:center;gap:11px;padding:10px 12px;color:#123e55;text-decoration:none;border-radius:12px;background:#f3f8f8;transition:background .15s}
+.planner-journey-nav a:hover{background:#e2eff2}
+.planner-journey-nav a b{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#153f55;color:#fff;font:800 15px/1 var(--condensed);box-shadow:0 3px #092e40}
+.planner-journey-nav a:nth-child(2) b{background:#2a7486;box-shadow:0 3px #1b5262}
+.planner-journey-nav a:nth-child(3) b{background:#b6492c;box-shadow:0 3px #87351f}
+.planner-journey-nav a strong{display:block;font:800 clamp(15px,2vw,20px)/1.12 var(--condensed)}
+.planner-journey-nav a small{display:block;font-size:.76rem;color:#566d79;line-height:1.3;margin-top:4px}
+.adventure-plan-page>.home-adventure-section{padding-block:clamp(14px,2.6vw,25px) 0!important}
+.adventure-plan-page .adventure-finder{background:#fffdf9;border-color:#d6e2e4;box-shadow:0 10px 32px #123e550c}
+.adventure-plan-page .adventure-finder-header{margin-bottom:16px}
+.adventure-plan-page .adventure-finder-header h2,.planner-step-heading h2{font-size:clamp(26px,3.6vw,39px);line-height:1.08;letter-spacing:-.025em;margin:0;color:#153f55}
+.adventure-search-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #cbdee1;background:#eef6f7;border-radius:15px;padding:13px 16px;margin-bottom:12px}
+.adventure-search-summary p{margin:0 0 6px!important;color:#456778;font:750 .85rem/1.3 var(--condensed);text-transform:uppercase;letter-spacing:.075em}
+.adventure-choice-chips{display:flex;gap:5px;flex-wrap:wrap}
+.adventure-choice-chips span{display:block;font-size:.78rem;font-weight:750;background:white;border:1px solid #d1e1e6;padding:5px 8px;border-radius:7px;color:#153f55;line-height:1.25}
+.adventure-choice-chips span:first-child{background:#16475f;color:#fff;border-color:#16475f}
+.adventure-edit{border:1px solid #9dc0cc;background:white;color:#16475f;cursor:pointer;border-radius:10px;font:800 .9rem/1.1 var(--condensed);padding:12px 14px;min-height:44px;white-space:nowrap}
+.adventure-edit span{margin-left:5px}
+.adventure-plan-page .adventure-results{border:0;padding-top:12px;margin-top:12px}
+.adventure-plan-page .adventure-results>.eyebrow{color:#a84529}
+.adventure-plan-page .external-adventure-row{background:#fff;border-color:#d4e5e8}
+.adventure-place-actions{display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.adventure-city-pick{font:800 .9rem/1.2 var(--condensed);color:white!important;background:#23677f;border-radius:10px;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;gap:9px;box-shadow:0 3px #16475f}
+.adventure-city-pick:hover{background:#153f55}
+.adventure-plan-page .adventure-results .external-region-link{margin-bottom:12px}
+.planner-next-link{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;background:#164a61;border-radius:13px;color:#fff!important;text-decoration:none!important;box-shadow:0 4px #0c394f}
+.planner-next-link small{display:block;color:#d3e6e9;font-size:.72rem;font-weight:550;line-height:1.3}
+.planner-next-link strong{font:800 1.18rem/1.2 var(--condensed);display:block;margin-top:3px}
+.planner-next-link>b{font-size:1.5rem;color:#ffdd8b}
+.planner-stage{padding-block:clamp(24px,4vw,42px) 0!important;position:relative}
+.planner-step-heading{display:flex;align-items:center;gap:14px;margin:0 0 13px}
+.planner-step-heading .planner-step-number{flex:0 0 auto;display:grid;place-items:center;font:800 21px/1 var(--condensed);width:52px;height:52px;border-radius:17px;background:#2a7486;color:white;box-shadow:0 4px #195064}
+.planner-step-heading.tickets .planner-step-number{background:#ba502e;box-shadow:0 4px #87351f}
+.planner-step-heading .eyebrow{font-size:.72rem;margin:0 0 4px;letter-spacing:.1em}
+.planner-step-heading p:not(.eyebrow){font-size:.9rem;margin:6px 0 0;color:#5f7380;line-height:1.45}
+.planner-stage .stay22-card,.planner-stage .city-deals{margin:0;border-radius:21px;box-shadow:0 8px 23px #123e550b}
+.planner-stage .stay22-card{background:#fff;border-color:#c7dce0}
+.planner-stage .city-deals{background:#fffcf6;border-color:#eacbb0}
+.planner-stage .park-day-planner-section{padding:0;max-width:none;width:auto}
+.planner-stage .park-day-planner{border-color:#ecd4bd;background:#fffdf7;box-shadow:0 8px 23px #123e550b}
+.planner-city-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 13px;padding:11px 13px;border-radius:11px;border:1px solid #d0e5e7;background:#e8f4f4;color:#16475f;font-size:.86rem;line-height:1.35}
+.planner-city-status strong{font:800 1rem/1.15 var(--condensed)}
+.planner-stage .planner-next-link{margin-top:13px}
+.planner-stage:last-child{padding-bottom:clamp(24px,4vw,44px)!important}
+.planner-finish{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #d3e4e7;margin-top:22px;padding-top:15px;color:#526c7b;font-size:.84rem}
+.planner-finish a{color:#23677f;text-decoration:underline;text-underline-offset:3px;font-weight:750;white-space:nowrap}
+@media(max-width:750px){.planner-masthead{min-height:0;border-radius:21px}.planner-masthead::before{background:linear-gradient(90deg,#103b50 10%,#14465bf2 66%,#174b64b0 100%),url('/images/palm-beach-family-ocean.webp') center/cover no-repeat}.planner-journey-nav{padding:8px;gap:6px;margin-top:11px}.planner-journey-nav a{gap:7px;padding:9px 6px;align-items:flex-start}.planner-journey-nav a b{width:26px;height:26px;font-size:12px}.planner-journey-nav a strong{font-size:15px}.planner-journey-nav a small{display:none}.adventure-benefits span{font-size:.78rem;gap:5px;padding:9px 4px}.adventure-benefits b{width:23px;height:23px;font-size:.65rem}.planner-step-heading{align-items:flex-start;gap:12px}.planner-step-heading .planner-step-number{width:43px;height:43px;border-radius:13px}.planner-step-heading h2{font-size:29px}.planner-finish{align-items:flex-start}.home-hero-planner-link{justify-content:center;padding-top:7px;line-height:1.35;text-align:center}}
+@media(max-width:460px){.planner-journey-nav a{display:grid;justify-items:center;text-align:center;gap:5px;padding:9px 4px}.planner-journey-nav a strong{font-size:.86rem;line-height:1.08}.planner-search-summary{align-items:flex-start}.adventure-search-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px}.adventure-edit{padding:10px 8px;font-size:.82rem;align-self:start}.adventure-edit span{display:none}.adventure-choice-chips{gap:4px}.adventure-choice-chips span{font-size:.73rem;padding:5px 6px}.adventure-benefits span{flex-direction:column;min-height:58px;text-align:center;font-size:.77rem}.adventure-map-switch{justify-self:start;font-size:.78rem}.adventure-plane-page .adventure-map-card{min-height:0}.planner-step-heading h2{font-size:26px}.planner-stage .city-deals,.planner-stage .stay22-card{border-radius:17px}.planner-journey-nav a b{width:24px;height:24px}.planner-finish{display:grid;grid-template-columns:1fr}.home-hero-planner-link{font-size:14px;flex-wrap:wrap;gap:3px 7px}}
+@media(prefers-reduced-motion:reduce){.planner-journey-nav a{transition:none}}
