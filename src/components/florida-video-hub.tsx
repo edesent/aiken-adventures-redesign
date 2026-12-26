@@ -13,13 +13,12 @@ export function FloridaRegionArticleStack({region}:{region?:string}) {
   const articles=region?getFloridaRegionArticles(region):getPostsByCategory("floridaguides");
   const posts=[...new Map(articles.filter(post=>post.image).map(post=>[post.image,post])).values()].slice(0,3);
   if(!posts.length)return null;
-  return <div className="video-article-bundle">
-    <p className="eyebrow">Prefer to read?</p>
+  return <div className="video-article-bundle video-article-bundle-compact">
     <Link href={region?`/florida/${region}`:"/florida"} className="show-card">
       <span className="show-stack" aria-hidden="true">{posts.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async"/>)}</span>
-      <small className="blog-show-kind">Read articles</small>
+      <span className="video-article-copy"><small className="blog-show-kind">Read articles</small>
       <h3>{region?"Explore the region’s destination guides":"Florida Destination Guides"}</h3>
-      <p>Family-tested places to visit, planning advice and practical tips.</p>
+      <p>Family-tested places and planning tips.</p></span>
     </Link>
   </div>;
 }
