@@ -61,7 +61,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
    <section className="section-wrap planner-stage" id="planner-stays" aria-labelledby="planner-stays-title">
       <div className="planner-step-heading"><span className="planner-step-number" aria-hidden="true">2</span><div><p className="eyebrow">Step 2 · Stay</p><h2 id="planner-stays-title">Find a place to stay</h2><p>Choose a destination from your adventure, then open the hotel map to compare prices and locations.</p></div></div>
-      <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>Change the destination here, and the attraction deals below will update too.</span></div>
+      <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected}/>
       <a className="planner-next-link" href="#planner-tickets"><span><small>Next, plan the rest of your budget</small><strong>Compare attraction prices</strong></span><b aria-hidden="true">→</b></a>
    </section>
