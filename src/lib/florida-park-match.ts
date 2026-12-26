@@ -1,3 +1,4 @@
+import {walkingEase,walkingLabel,walkingAgePoints,comparableAdmission,estimateLabel,affordabilityPoints} from "@/lib/park-match-preferences";
 // Florida park planning inventory: named, operator-documented experiences as of Dec 26, 2026.
 import {disneyInterests,normalizedInterestPoints,type DisneyChild} from "@/lib/disney-park-match";
 export const floridaInterests=[...disneyInterests,["potter","⚡","Harry Potter"],["nintendo","🎮","Super Nintendo"],["lego","🧱","LEGO building"],["preschool","🧸","Preschool favorites"],["water","💦","Water rides & splash play"]] as const;
@@ -1461,7 +1462,7 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "pricingSlug": "peppa-pig",
     "region": "Winter Haven",
     "kind": "theme",
-    "blurb": "Designed just for preschoolers: little rides, imaginative playgrounds and Muddy Puddles.",
+    "blurb": "Designed just for preschoolers: a compact, easier-to-tour park with imaginative free play, gentle rides and Muddy Puddles.",
     "dining": 1,
     "shopping": 1,
     "animals": [],
@@ -1524,7 +1525,8 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "sources": [
       "https://www.peppapigthemepark.com/florida/things-to-do/theme-park/rides-attractions/",
       "https://www.peppapigthemepark.com/florida/things-to-do/theme-park/dining-experiences/",
-      "https://www.peppapigthemepark.com/florida/things-to-do/theme-park/mr-fox-s-shop/"
+      "https://www.peppapigthemepark.com/florida/things-to-do/theme-park/mr-fox-s-shop/",
+      "https://www.peppapigthemepark.com/florida/our-company/blog/4-hour-itinerary-five-year-old/"
     ],
     "videos": [
       {
@@ -2393,17 +2395,20 @@ export type ParkType="theme"|"water"|"all";
 export function parksForScope(scope:ParkType){return floridaMatchParks.filter(p=>scope==="all"||(scope==="theme"?p.kind==="theme"||p.kind==="animal":p.kind==="water"));}
 export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChild[],scope:ParkType,priority?:FloridaInterest|""){
  const parks=parksForScope(scope);
- const ageFit=(p:FloridaMatchPark,c:DisneyChild)=>c.age<6?p.gentle.length:c.age<13?p.gentle.length+p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length:p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length;
+ const ageFit=(p:FloridaMatchPark,c:DisneyChild)=>c.age<6?Math.max(p.gentle.length,p.preschool.length):c.age<13?p.gentle.length+p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length:p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length;
  const playWeight=(a:number)=>a<6?5:a<10?3:a<13?1:0;
  const maxPlay=Math.max(1,...parks.map(p=>p.play.length));
- const countFor=(park:FloridaMatchPark,key:FloridaInterest)=>key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const countFor=(park:FloridaMatchPark,key:FloridaInterest)=>key==="walking"?walkingEase(park.slug):key==="budget"?0:key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const now=Date.now(),quotes=new Map(parks.map(p=>[p.slug,comparableAdmission(p.pricingSlug,now)]));
+ const lowest=Math.min(...[...quotes.values()].flatMap(q=>q?[q.amount]:[]));
  const categoryBest=new Map(selected.map(key=>[key,Math.max(1,...parks.map(p=>countFor(p,key)))]));
  const average=(f:(c:DisneyChild)=>number)=>children.length?Math.round(children.reduce((s,c)=>s+f(c),0)/children.length):0;
  return parks.map(park=>{
- const counts=selected.map(key=>{const count=countFor(park,key),best=categoryBest.get(key)??1;return {key,count,points:normalizedInterestPoints(count,best,key===priority)};});
+ const counts=selected.map(key=>{const count=countFor(park,key),best=key==="walking"?4:categoryBest.get(key)??1,price=quotes.get(park.slug)?.amount;return {key,count,points:key==="budget"?affordabilityPoints(price,lowest,key===priority):normalizedInterestPoints(count,best,key===priority),detail:key==="budget"?price?estimateLabel(price):"No current comparable price":key==="walking"?walkingLabel(park.slug):count+" listed"};});
  const agePoints=average(c=>6*ageFit(park,c)/Math.max(1,...parks.map(p=>ageFit(p,c))));
  const playPoints=average(c=>playWeight(c.age)*park.play.length/maxPlay);
- return {park,counts,agePoints,playPoints,total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints};
+ const walkPoints=average(child=>walkingAgePoints(park.slug,child.age));
+ return {park,counts,agePoints,playPoints,walkPoints,price:quotes.get(park.slug),total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints+walkPoints};
  }).sort((a,b)=>b.total-a.total);
 }
 export function floridaPricingHref(p:FloridaMatchPark){if(["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(p.pricingSlug))return "/parks/disney-world?park="+p.pricingSlug+"#tickets";if(["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"].includes(p.pricingSlug))return "/parks/universal-orlando#"+(p.pricingSlug==="volcano-bay"?"water-parks":p.pricingSlug);if(p.pricingSlug==="legoland-water-park")return "/parks/legoland#water-parks";return "/parks/"+p.pricingSlug+"#tickets";}
