@@ -3774,4 +3774,10 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .video-collection-expand[open] > summary .video-expand-open {display:inline;}
 .florida-guide-outline-groups .video-collection-expand > summary {display:flex;background:#fff;}
 .florida-guide-outline-groups .video-collection-expand[open] > summary {background:var(--sand);}
+.video-collection-controls {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;}
+.video-collection-more,.video-collection-less {cursor:pointer;font:800 17px/1.2 var(--condensed);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--blue-dark);background:#fff;}
+.video-collection-more:hover,.video-collection-less:hover {border-color:var(--blue);}
+.video-collection-more {display:flex;justify-content:space-between;align-items:center;gap:15px;flex:1;max-width:340px;}
+.video-collection-less {border-color:transparent;background:transparent;font-size:15px;}
+
 
