@@ -16,7 +16,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Plan around the children, not the ticket",
-      "With little ones, a slower day in the right park can be a better value than trying to fit everything into a single day. Decide which rides and experiences matter, build in rest, and compare optional extras only after you have a plan.",
+      "Before we had children, our idea of getting our money's worth at Disney World was to ride as many rides as we possibly could. When we started traveling with little ones, we had to learn that an enjoyable day looks a little different! To us a playground might seem like something we could do for free back home, but to our children it's often one of the highlights of their day.\n\nSomeone once told us, “A hurried child is a worried child.” That has stuck with us. We often give our children a half hour to play and let them know when they have fifteen, ten and five minutes left, and tell them what we'll be doing next. Leave enough room in your day for those moments. Then decide which parks and optional extras are actually worth paying for.",
       [
         [
           "How we afford Disney World",
@@ -50,8 +50,13 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
           "Universal resort special offers",
           "https://www.universalorlando.com/web/en/us/places-to-stay/hotels/special-offers"
         ],
-        ["Universal parking information","https://www.universalorlando.com/web/en/US/plan-your-visit/hours-information/directions-and-parking"],
-        ["Universal ride and all-day locker services","https://www.universalorlando.com/web/en/us/plan-your-visit/hours-information/theme-park-services"
+        [
+          "Universal parking information",
+          "https://www.universalorlando.com/web/en/US/plan-your-visit/hours-information/directions-and-parking"
+        ],
+        [
+          "Universal ride and all-day locker services",
+          "https://www.universalorlando.com/web/en/us/plan-your-visit/hours-information/theme-park-services"
         ],
         [
           "Orlando family ideas beyond theme parks",
@@ -62,8 +67,14 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "legoland": [
     [
-      "Compare the actual parks included",
-      "A bargain LEGOLAND ticket is not automatically a bargain for a family planning several parks. The resort has LEGOLAND Theme Park, SEA LIFE, Peppa Pig Theme Park and LEGOLAND Water Park. Current one-day and two-day ticket configurations can include SEA LIFE, but Peppa Pig, the water park and parking are not automatically included. Everyone age two and older needs eligible admission; check the exact package and the operating calendar."
+      "Why LEGOLAND works so well for younger children",
+      "LEGOLAND is specifically targeted toward young children. There are lots of rides for them, and one thing we love is that as you travel through the different sections of the park, there are places for little children to play. When Vivian was two, we spent considerable time in DUPLO Valley and underestimated just how much there was to do elsewhere. We also loved pushing her stroller through historic Cypress Gardens around nap time.\n\nWe wish we'd studied the map and measured our daughter before going to the park instead of finding out she couldn't ride something after walking all the way there. If you're visiting more than just LEGOLAND Theme Park, make sure your ticket includes those other parks. SEA LIFE is included in some ticket configurations, but Peppa Pig, the water park and parking are not automatically included. Children age two and older need eligible resort park admission; check the package and operating calendar.",
+      [
+        [
+          "Eight things we wish we'd known before visiting LEGOLAND",
+          "/genius-tips-for-visiting-legoland-florida-with-kids"
+        ]
+      ]
     ],
     [
       "Look at combinations before buying hotel rooms",
@@ -86,16 +97,22 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "peppa-pig": [
     [
-      "Decide whether Peppa Pig is the whole day or part of a resort trip",
-      "Peppa Pig is especially appealing to preschoolers; consider your children's height and interests before committing to another park. If Peppa is your only destination, compare its own admission first. If your family also wants LEGOLAND, SEA LIFE or the water park, look at a package that specifically includes each park rather than assuming the names are interchangeable."
+      "Why Peppa Pig is such a good fit for preschoolers",
+      "When our children were very small, they loved Peppa Pig Theme Park. When we first walked through the entrance, we felt that the park had been made for Vivian. Rather than spend the day watching older family members ride big rides, little ones can explore the gardens, maze, playgrounds and splash pad, with rides designed for their age. And the smaller layout means much less walking between experiences.\n\nIt isn't the park we would recommend for a family of thrill-seekers, but for preschoolers, those free-play spaces and gentler rides may be more valuable than a huge park with dozens of attractions they cannot enjoy. Compare Peppa Pig's own tickets first if it's your main destination; only add LEGOLAND, SEA LIFE or the water park if you actually want to visit them.",
+      [
+        [
+          "What our first Peppa Pig visit taught us",
+          "/peppa-pig-theme-park-with-a-preschooler"
+        ]
+      ]
     ],
     [
       "Compare the family total",
       "Our earlier guide encouraged comparing the LEGOLAND resort bundles with individual tickets. A lower advertised ticket may cover only LEGOLAND or only Peppa Pig. Look at the number of eligible guests, the allowed visits and dates, the parking cost, and whether a resort stay includes the tickets you need. If staying overnight, compare the hotel package with room-only rates."
     ],
     [
-      "Make the most of a visit with small children",
-      "An inexpensive ticket is only valuable if it works for your family. Plan around naps, meals, height requirements and enough time to enjoy the play areas. A second park may make more sense on another day rather than trying to squeeze it all into one short visit.",
+      "How much time should we spend there?",
+      "Vivian hadn't enjoyed roller coasters we'd tried before, so we were curious whether she would ride Daddy Pig's Roller Coaster. To our surprise she not only enjoyed it, but wanted to go again. She was so proud of herself for not crying! We loved that this was a place she could gain that confidence without being rushed.\n\nWe felt one afternoon was enough on that particular visit, but your children may want to keep playing all day, or need time to rest and eat. Give them time to enjoy it rather than feeling you must squeeze LEGOLAND in as well. If you're visiting multiple parks, a second day may be better.",
       [
         [
           "Compare LEGOLAND resort prices",
@@ -110,16 +127,28 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "seaworld-orlando": [
     [
-      "Compare single-day tickets and promotions first",
-      "SeaWorld runs promotions throughout the year, and our original pricing guide recommended subscribing to the park's email newsletter to hear about them. Compare the official single-day price with Groupon and other available offers. Look closely at dining packages and dates. A higher ticket price with a meal benefit might be the better deal if you plan to spend the entire day at the park."
+      "How we would compare SeaWorld tickets",
+      "One of the great things about SeaWorld is that we've often found it to be significantly less expensive than other major Orlando theme parks. And they frequently run sales! Sometimes they even offer special admission for groups such as eligible teachers and veterans. Keep an eye on the park's official promotions and sign up for its email newsletter. We also recommend looking at Groupon when it has an applicable offer.\n\nIf you're visiting with young children, SeaWorld has enough to keep them occupied for the day even if they can't ride many of the bigger attractions. There are animal exhibits and shows, and Sesame Street Land offers some rides and free play. Most of the larger rides cater to thrill-seekers. With that in mind, compare the ticket for the day you want to go and see whether a dining bundle makes sense for your family.",
+      [
+        [
+          "What we wish we'd known before visiting SeaWorld",
+          "/read-this-before-going-to-seaworld"
+        ]
+      ]
     ],
     [
-      "Think about all the parks and repeat visits",
-      "If you're planning another day at Aquatica or Busch Gardens, compare the multi-park options below with separate admission. Two or three visits are different from 14-day unlimited access. If you live nearby or plan repeat visits, compare Fun Cards and annual passes. A basic pass with paid parking and blockout days might cost more than a tier that includes the right parking and guest benefits. Do the math for your actual trip."
+      "Our trick for making annual passes more economical",
+      "When we first bought passes to the SeaWorld parks, we loaded up on Fun Cards for the whole family because the price looked so good. Except that we received no discounts and had to pay for parking every time we went! Multiply that parking fee by the number of visits you intend to make, and you may discover that an annual pass pays for itself very quickly.\n\nOur advice is to consider mixing and matching pass levels. One family member might purchase an annual pass that includes parking and applicable discounts while the rest of the family uses Fun Cards. Or a pass tier that includes guest tickets might make more sense depending on how often they'll go. Check that the current benefits, dates and parks work for your family. If you're coming from out of town and plan another day at Aquatica or Busch Gardens, compare the multi-park tickets too.",
+      [
+        [
+          "Our original SeaWorld pass advice",
+          "/read-this-before-going-to-seaworld"
+        ]
+      ]
     ],
     [
-      "Our approach to all-day dining and parking",
-      "We have found All-Day Dining useful on a full park day when we eat several meals, and we like setting a timer to track redemption intervals. Compare a ticket-and-dining bundle with buying the same admission and dining separately. Price general parking per vehicle (check any pass benefit), meals and drinks per family member, and locker rental before you book. SeaWorld offers daily and selected single-use ride lockers for a fee. Check the 90-minute dining interval, participating locations, child options and sharing rules; a meal voucher is not the same as All-Day Dining.",
+      "Why we like all-day dining",
+      "Once you've visited SeaWorld, you might start to realize that although the tickets can be quite affordable, the food in the park can be a little steep. We have found All-Day Dining to be useful if we're going to be there most of the day. We like setting a timer to remind ourselves when we're eligible to eat again! The current plan generally allows a meal every 90 minutes at participating locations, but check the rules, particularly when comparing children's plans and whether sharing is allowed.\n\nIf you're just popping in for a few hours, a ticket with dining may not be worth the extra money. Compare what you would spend eating the meals your family would actually buy. Remember to account for parking if it isn't covered by your pass, and for storage if you need a locker.",
       [
         [
           "Compare SeaWorld parking and rentals",
@@ -129,7 +158,10 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
           "See dining and other upgrades",
           "https://seaworld.com/orlando/upgrades/"
         ],
-        ["Check locker rental and park information","https://seaworld.com/orlando/faq/"],
+        [
+          "Check locker rental and park information",
+          "https://seaworld.com/orlando/faq/"
+        ],
         [
           "Our full SeaWorld, Aquatica and Discovery Cove pricing advice",
           "/ultimate-guide-to-seaworld-pricing-aquatica"
@@ -157,8 +189,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "Our original guide recommended comparing Groupon with Busch Gardens' official ticket options because the deals available change throughout the year. Decide if you'll be eating in the park several times. Compare the ticket-only price with a package offering meal benefits, paying careful attention to whether the offer is individual vouchers or an all-day dining plan."
     ],
     [
-      "If you want to visit more than once, compare passes",
-      "The best value may not be a one-day ticket if you're planning repeated family trips or visiting Adventure Island, SeaWorld and Aquatica too. Compare Fun Cards, annual pass tiers and multi-park tickets. Check which parks and dates are eligible, what parking is included, and whether any guest tickets or discounts really fit your family."
+      "Could an annual pass be a better deal?",
+      "We learned a lesson when we bought Fun Cards for the entire family at SeaWorld: the price looked great, but we had to pay for parking every single time we went. The same comparison is worth making at Busch Gardens. If you visit several times a year, consider whether one family member with a qualifying annual pass could cover the parking and give you access to useful discounts, while the rest have less expensive admission. Or perhaps a pass with guest tickets or access to Adventure Island, SeaWorld or Aquatica will work out better for your trip. Look at the full cost of the passes, any blockout dates and the exact benefits rather than just the price printed in big letters."
     ],
     [
       "Think beyond admission",
@@ -168,7 +200,10 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
           "Busch Gardens dining and parking upgrades",
           "https://buschgardens.com/tampa/upgrades/"
         ],
-        ["Busch Gardens locker rental information","https://buschgardens.com/tampa/FAQ/"],
+        [
+          "Busch Gardens locker rental information",
+          "https://buschgardens.com/tampa/FAQ/"
+        ],
         [
           "Tampa area attraction pass guide",
           "/best-deals-for-florida-family-travel"
@@ -182,8 +217,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "aquatica-orlando": [
     [
-      "Compare single-day admission with multi-park tickets",
-      "Aquatica is part of the SeaWorld family of parks. Our original guide recommended checking Groupon alongside the official site because offers vary. If you'll spend another day at SeaWorld or visit Busch Gardens or Adventure Island, compare the individual tickets with the multi-park packages below. Don't buy a pass just because it includes a park you don't plan to visit."
+      "Are you visiting more than one of the SeaWorld parks?",
+      "If you are coming to Central Florida and want a day at SeaWorld and a day at Aquatica, you might be surprised by how much cheaper it can be to buy a multi-park ticket instead of two separate tickets. The same applies if you're heading over to Busch Gardens or Adventure Island. Our original guide recommended looking at the official offers as well as Groupon because these deals change throughout the year. First decide which parks are actually on your itinerary, then compare the total cost of those visits. You don't need to pay for parks you won't have time to visit."
     ],
     [
       "Consider parking, storage and food",
@@ -194,9 +229,13 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "Review the operating hours, seasonal dates, weather policy and ride requirements, particularly if you're bringing little children. Allow plenty of time to play, eat and rest instead of rushing between parks. Our full SeaWorld and Aquatica pricing article explains how to compare the total cost of multiple visits.",
       [
         [
-          "Aquatica dining and parking upgrades", "https://aquatica.com/orlando/upgrades/"
+          "Aquatica dining and parking upgrades",
+          "https://aquatica.com/orlando/upgrades/"
         ],
-        ["Aquatica locker rentals and policies","https://aquatica.com/orlando/faq/"],
+        [
+          "Aquatica locker rentals and policies",
+          "https://aquatica.com/orlando/faq/"
+        ],
         [
           "Our detailed SeaWorld and Aquatica pricing advice",
           "/ultimate-guide-to-seaworld-pricing-aquatica"
@@ -222,9 +261,13 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "Check the calendar and weather policies before committing, as well as slide height requirements. A shorter relaxed water park day can be perfect for young kids; think about the real time your family will spend before paying for upgrades.",
       [
         [
-          "Adventure Island dining and parking upgrades","https://adventureisland.com/upgrades-b/"
+          "Adventure Island dining and parking upgrades",
+          "https://adventureisland.com/upgrades-b/"
         ],
-        ["Adventure Island locker information","https://adventureisland.com/park-info/faq/"],
+        [
+          "Adventure Island locker information",
+          "https://adventureisland.com/park-info/faq/"
+        ],
         [
           "Compare Busch Gardens tickets",
           "/parks/busch-gardens-tampa"
@@ -262,8 +305,14 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "kennedy-space-center": [
     [
-      "Decide if you need one or two days",
-      "Kennedy Space Center Visitor Complex has a lot to explore. Before you buy, decide whether your family wants just one full visit or enough time to return for additional exhibits. Compare one-day and multi-day admission with annual options if you expect another visit. Look closely at child and adult rates."
+      "Is Kennedy Space Center right for little children?",
+      "Our absolute favorite attraction at Kennedy Space Center is the Space Shuttle Atlantis exhibit. You walk into a giant room surrounded by projection screens, and at the conclusion the screen opens to dramatically reveal the shuttle. It's an awe-inspiring experience! But when a friend asked us about taking four children under seven, we recommended it more for upper elementary children and older. Much of the complex is devoted to movies, exhibits and learning about technology and space missions, and some of the theaters have loud sounds.\n\nThere are things for smaller children, including an indoor space-themed play area, so it really depends on your children and what they enjoy. Before paying for a second day, decide how much time your own family would actually want to spend there. If they are curious about space, you may want more than one day to explore.",
+      [
+        [
+          "Our Kennedy Space Center family guide",
+          "/kennedy-space-center"
+        ]
+      ]
     ],
     [
       "Check discount sources and the whole trip cost",
@@ -360,7 +409,12 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     [
       "Choose the location first",
       "The Ripley's attractions in Orlando, St. Augustine and Panama City Beach have separate ticket arrangements. Their former Key West location is no longer listed among the official Florida attractions; don't plan to visit or buy a ticket for Key West. Pick the exact location and attraction before comparing prices.",
-      [["Current official Florida locations","https://www.ripleys.com/general/florida-attractions"]]
+      [
+        [
+          "Current official Florida locations",
+          "https://www.ripleys.com/general/florida-attractions"
+        ]
+      ]
     ],
     [
       "Compare one museum with a combination",
@@ -374,9 +428,18 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "Group rates, school trips and birthdays",
       "Orlando and Panama City Beach advertise discounts for ten or more paying guests. St. Augustine's group request form lists groups of 20 or more and its Red Train tours can be bundled with museum admission. Ask for an exact quote for your date and group before paying.",
       [
-        ["Orlando group rates","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando/event-requests/orlando-group-request"],
-        ["St. Augustine groups","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-st-augustine/event-requests/st-augustine-groups"],
-        ["Panama City Beach groups","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-panama-city-beach/event-requests/group-event-inquiries"]
+        [
+          "Orlando group rates",
+          "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando/event-requests/orlando-group-request"
+        ],
+        [
+          "St. Augustine groups",
+          "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-st-augustine/event-requests/st-augustine-groups"
+        ],
+        [
+          "Panama City Beach groups",
+          "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-panama-city-beach/event-requests/group-event-inquiries"
+        ]
       ]
     ],
     [
@@ -404,8 +467,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
       "If your itinerary also includes the four theme parks, compare the actual cost of the relevant water park ticket add-on against a separate water park day. Account for the children's ages, food and locker rentals and the time you will spend there. Disney's current water park guidance lists complimentary standard parking, unlike many other Florida water parks; check current inclusions before adding parking to the budget."
     ],
     [
-      "A relaxed day for small children",
-      "Check slide requirements, weather policies and current hours before going. Plan a mix of water play and regular breaks. A water park day can be a lovely change of pace; don't pay for a larger package simply because it includes an extra park.",
+      "Our favorite part of Typhoon Lagoon with little ones",
+      "Are you tired of those hot Florida days, but worried the rides at a water park will be too big for your younger children? We really enjoyed taking Vivian to Typhoon Lagoon. Ketchakiddee Creek was one of the best parts for us, with its small slides, splash and play areas. We recommend getting there early because the shaded spots fill up quickly. Bring sun protection, towels and something for the children to eat or do when they need a break from the water.\n\nOne thing to know: we found the main wave pool particularly strong, even in the shallows. Keep close supervision and follow lifeguard instructions. The water park can make for a wonderful change of pace from theme parks, and we wouldn't rush to squeeze another park into the same day.",
       [
         [
           "Our Typhoon Lagoon toddler guide",
@@ -492,12 +555,18 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   ],
   "magic-kingdom": [
     [
-      "Magic Kingdom with young children",
-      "Pick the rides and shows that matter to your family and give yourselves time for naps and meals. Compare a one-park ticket with Park Hopper only if you truly intend to visit another park that day. Allow for transportation from the parking area and extra time for evening fireworks."
+      "Why we love Magic Kingdom with little ones",
+      "Before we had children, we went to Disney World several times ourselves. When we started taking Vivian, we realized that some of her favorite parts of the park were the very places we used to walk past. To us, the playgrounds might have seemed like something we could have done at home, but to her they were adventures in their own right. Most of her favorite rides were in Fantasyland: the tea cups, Peter Pan, Winnie the Pooh, the carousel, Under the Sea and “it's a small world.” Then there were the parades and character greetings!\n\nSomeone once told us that a hurried child is a worried child, and that's stuck with us. Magic Kingdom has so much to do that you could easily devote an entire day here without needing a Park Hopper. Remember to allow for transportation between the parking lot and the park, and don't feel you have to stay until fireworks if your children are exhausted.",
+      [
+        [
+          "Our Magic Kingdom toddler ride and play guide",
+          "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+        ]
+      ]
     ],
     [
-      "Compare your options before buying",
-      "Don't automatically pay for Lightning Lane; consider your children's height and interests against the specific rides and prices.",
+      "Do we need Lightning Lane?",
+      "Just because your child is tall enough to ride doesn't mean he or she is going to enjoy it. Vivian was excited about the Barnstormer but was frightened when we actually rode it. For our little ones, character greetings, shows and play breaks are every bit as important as rides, so we don't necessarily think Lightning Lane is worth the extra money on a toddler-focused day. Peter Pan's Flight may be an exception if it's one of your must-do rides and you're short on time. Compare the current cost for everyone who needs a pass and the attractions your family really wants to enjoy.",
       [
         [
           "Our Magic Kingdom toddler guide",
@@ -506,54 +575,88 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
         [
           "Compare Disney tickets",
           "/parks/disney-world"
+        ],
+        [
+          "Our honest take on Lightning Lane with toddlers",
+          "/is-lightning-lane-worth-it-with-toddlers-at-disney-world"
         ]
       ]
     ]
   ],
   "epcot": [
     [
-      "A day for exploring EPCOT",
-      "A one-park ticket may be sufficient if your family wants time for World Showcase, hands-on attractions and food. If a festival is a priority, budget for those food purchases separately. Compare park-to-park options only if you realistically plan to use them."
+      "Is there enough for children at EPCOT?",
+      "We tend to think of EPCOT as a park for a more mature audience, but when we went with Vivian and baby Pierce, we were surprised at how much there was to keep our preschooler occupied all day. She loved the playgrounds and interactive areas. The Seas with Nemo & Friends isn't just a ride; give yourselves time to explore the aquarium afterward. Turtle Talk with Crush is so clever and interactive that we enjoyed it as adults too. Living with the Land is another gentle ride we enjoyed together.\n\nOf course, one of the appeals of EPCOT is being able to experience different cultures and try foods from around the world. If that sounds like your family's kind of day, you could spend the entire day there without hopping to another park. If you're visiting during a festival, set aside a little money to enjoy the different foods.",
+      [
+        [
+          "Our EPCOT toddler guide",
+          "/epcot-with-a-toddler-best-rides-and-things-to-do"
+        ]
+      ]
     ],
     [
-      "Compare your options before buying",
-      "Look at the height and interests of your children and decide whether paid queue options fit your day.",
+      "Should we spend extra for rides?",
+      "There are some bigger attractions at EPCOT that older children and adults may look forward to, but some of the rides we enjoyed most with our little ones don't have a minimum height. We enjoyed Remy's Ratatouille Adventure and Frozen Ever After, although the latter has a little drop that might surprise a toddler. Depending on your children's interests, you may find there are plenty of things to enjoy without purchasing Lightning Lane. If something like Guardians of the Galaxy is a must-do for an older member of your family, compare that optional purchase with your budget and time.",
       [
         [
           "Compare Disney tickets",
           "/parks/disney-world"
+        ],
+        [
+          "Our Lightning Lane advice",
+          "/is-lightning-lane-worth-it-with-toddlers-at-disney-world"
         ]
       ]
     ]
   ],
   "animal-kingdom": [
     [
-      "Allow time for animals and breaks",
-      "Compare a one-park ticket if you want to enjoy the animal experiences, trails and shows at a relaxed pace. Don't assume an expensive ticket or multiple parks in one day are better for little children."
+      "What makes Animal Kingdom different?",
+      "If we had to pick just one Animal Kingdom attraction to take our little ones to, it would be Kilimanjaro Safaris. On our visit we felt as though we'd left Florida and gone straight to Africa! One of the things we love about this park is that you can encounter animals without having to wait in line for rides. Take your time on the animal trails and watch your children discover things that you might have walked right past.\n\nVivian also loved encountering characters, especially Kevin from Up. And Festival of the Lion King is our family's favorite show at Animal Kingdom. With so much to see, we wouldn't feel the need to buy Park Hopper simply to fill the day.",
+      [
+        [
+          "Our family’s Animal Kingdom toddler guide",
+          "/animal-kingdom-with-a-toddler-best-things-to-do"
+        ]
+      ]
     ],
     [
-      "Compare your options before buying",
-      "Check show schedules, ride height limits and optional experiences before choosing paid upgrades.",
+      "Plan your day around the shows and your children",
+      "One of the things we recommend doing first when you enter Animal Kingdom is looking at the show schedule. Some presentations are over well before the park closes, so you don't want to get across the park just as the last show is finishing. We recommend prioritizing Festival of the Lion King and Finding Nemo. If there is a bigger ride such as Flight of Passage that someone in your family really wants to experience, that's when it might be worth looking at a paid ride option. Don't buy an upgrade just because it is offered.",
       [
         [
           "Compare Disney tickets",
           "/parks/disney-world"
+        ],
+        [
+          "Our Lightning Lane advice",
+          "/is-lightning-lane-worth-it-with-toddlers-at-disney-world"
         ]
       ]
     ]
   ],
   "hollywood-studios": [
     [
-      "Plan around the rides and shows that matter",
-      "Check height limits, the daily show schedule and which attractions your children are interested in. Compare a single-park ticket with a Park Hopper ticket only if there is a real plan to visit another eligible park on the same day."
+      "Is Hollywood Studios a good fit for your family?",
+      "Hollywood Studios is ideal for the slightly older small child all the way up to adult. With a little more thrill and excitement, children ages four and up, depending on their height and interests, often find the attractions here to their liking. There are attractions like Toy Story Mania and Beauty and the Beast Live on Stage that you can enjoy together, but some of the bigger rides have higher height requirements. Slinky Dog Dash is a great example of a coaster with gentler excitement for children who are ready for a little thrill.\n\nIf you have very little children, you may discover that there is more for them to do at Magic Kingdom. We would look over the rides and show schedule before making that decision. Don't assume that because there are fewer attractions for toddlers the lines will be shorter; that hasn't been our experience. If you're spending the day here, there is no need to spend extra money on a Park Hopper unless you also want to visit a different park that same day.",
+      [
+        [
+          "Which Disney World park is best for your family?",
+          "/which-is-the-best-disney-world-park"
+        ]
+      ]
     ],
     [
-      "Compare your options before buying",
-      "Add the actual price of any Lightning Lane purchases separately and compare it with the time and experiences you expect to gain.",
+      "Would we pay for shorter lines?",
+      "We used to go to Disney World before we had children, and our idea of getting our money's worth was to ride as many rides as possible. Traveling with little ones changed that! Now we enjoy the experiences our children want to do, and we aren't inclined to spend extra on Lightning Lane for every toddler-focused park day. But if Hollywood Studios is the one park you've been looking forward to and there are specific rides you don't want to miss, it may be worth paying for the extra time. Look at which attractions are included and what the passes would cost everyone in your family before deciding.",
       [
         [
           "Compare Disney tickets",
           "/parks/disney-world"
+        ],
+        [
+          "Our honest take on Lightning Lane with toddlers",
+          "/is-lightning-lane-worth-it-with-toddlers-at-disney-world"
         ]
       ]
     ]
@@ -605,7 +708,65 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
         ]
       ]
     ]
+  ],
+  "crayola-experience": [
+    [
+      "An overlooked adventure for young children",
+      "When a friend with four children under seven asked us for ideas in Central Florida, this was one of the things we recommended that he hadn't mentioned. It's not super expensive compared with the major theme parks, it's indoors, and the children can make art, play and move through activities at their own pace. Sometimes a few hours of hands-on play is just what a little child needs instead of another full day standing in lines. If you are visiting during a rainy spell or on a hot Florida afternoon, it's especially worth considering.",
+      [
+        [
+          "Our Central Florida toddler guide",
+          "/central-florida-with-toddlers-best-things-to-do"
+        ],
+        [
+          "Our Crayola Experience complete tour",
+          "https://www.youtube.com/watch?v=JpZHaYtE4XE"
+        ]
+      ]
+    ],
+    [
+      "Compare the full family's cost",
+      "Admission is required for guests ages 3 and older; ages two and under enter free. Compare the final Undercover Tourist price, official advance-date admission, and the official family meal package. A Groupon offer was available previously but no current offer was verified on December 26, 2026. Check whether tokens or optional classes are included before buying.",
+      [
+        [
+          "Official special offers",
+          "https://www.crayolaexperience.com/orlando/plan-your-visit/special-offers"
+        ],
+        [
+          "Visitor FAQ",
+          "https://www.crayolaexperience.com/orlando/plan-your-visit/faqs"
+        ]
+      ]
+    ]
+  ],
+  "lion-country-safari": [
+    [
+      "Good for kids who love animals",
+      "The four-mile drive-through safari gives families an opportunity to view animals from their own vehicle, with less walking than a typical zoo for that portion. The included walkable Gardens offers additional animal habitats and activities. This is an attraction researched from official visitor information; no dedicated family video has been confirmed.",
+      [
+        [
+          "Visitor planning information",
+          "https://www.lioncountrysafari.com/plan-your-visit"
+        ],
+        [
+          "Explore West Palm Beach with our family",
+          "/best-things-to-do-in-west-palm-beach-florida"
+        ]
+      ]
+    ],
+    [
+      "Choose a weekday when possible",
+      "The official rates list different prices for ages 3–9 and ages 10+, with ages two and under free. Monday–Thursday value rates are discounted except select holiday periods and events; compare dates and final price. Admission includes repeat trips through the preserve that day and the Gardens. Allow time for both and budget separately for optional encounters.",
+      [
+        [
+          "Official frequently asked questions",
+          "https://www.lioncountrysafari.com/faqs"
+        ],
+        [
+          "Official encounters",
+          "https://www.lioncountrysafari.com/encounters"
+        ]
+      ]
+    ]
   ]
-  ,"crayola-experience": [["Why we recommend it for young children","This is one of our family-tested alternatives to the big theme parks. Children can make art, play and move through activities at their own pace indoors. It is especially useful when the weather is hot or rainy and when little ones need hands-on play rather than long ride queues.",[["Our Central Florida toddler guide","/central-florida-with-toddlers-best-things-to-do"],["Our Crayola Experience complete tour","https://www.youtube.com/watch?v=JpZHaYtE4XE"]]],["Compare the full family's cost","Admission is required for guests ages 3 and older; ages two and under enter free. Compare the final Undercover Tourist price, official advance-date admission, and the official family meal package. A Groupon offer was available previously but no current offer was verified on December 26, 2026. Check whether tokens or optional classes are included before buying.",[["Official special offers","https://www.crayolaexperience.com/orlando/plan-your-visit/special-offers"],["Visitor FAQ","https://www.crayolaexperience.com/orlando/plan-your-visit/faqs"]]]],
-  "lion-country-safari": [["Good for kids who love animals","The four-mile drive-through safari gives families an opportunity to view animals from their own vehicle, with less walking than a typical zoo for that portion. The included walkable Gardens offers additional animal habitats and activities. This is an attraction researched from official visitor information; no dedicated family video has been confirmed.",[["Visitor planning information","https://www.lioncountrysafari.com/plan-your-visit"],["Explore West Palm Beach with our family","/best-things-to-do-in-west-palm-beach-florida"]]],["Choose a weekday when possible","The official rates list different prices for ages 3–9 and ages 10+, with ages two and under free. Monday–Thursday value rates are discounted except select holiday periods and events; compare dates and final price. Admission includes repeat trips through the preserve that day and the Gardens. Allow time for both and budget separately for optional encounters.",[["Official frequently asked questions","https://www.lioncountrysafari.com/faqs"],["Official encounters","https://www.lioncountrysafari.com/encounters"]]]]
 };
