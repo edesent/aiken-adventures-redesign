@@ -30,7 +30,11 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
  const featured=destinationsForStay("plan-your-adventure",cities,"floridaguides");
  const locations=worldwide?[...featured,...searchedDestinations.filter(name=>!featured.some(d=>d.name===name)).map(name=>({name,address:name}))]:featured;
  const city=locations.find(d=>d.name===selected)?.name??locations[0]?.name??"";
- const localGroups=locations.flatMap(d=>{const group=cityDeals.find(g=>g.city===d.name);return group?[group]:worldwide?[{city:d.name,attractions:[],activities:"https://www.stay22.com/allez/getyourguide?"+new URLSearchParams({aid:"aikenadventures",address:d.address,campaign:"plan-your-adventure"})}]:[]});
+ const localGroups:CityDealGroup[]=locations.flatMap(d=>{
+   const group=cityDeals.find(g=>g.city===d.name);
+   if(worldwide)return [{city:d.name,attractions:[],activities:"https://www.stay22.com/allez/getyourguide?"+new URLSearchParams({aid:"aikenadventures",address:d.address,campaign:"plan-your-adventure"}),groupon:group?.groupon??"https://www.kqzyfj.com/click-100656272-15736243?url="+encodeURIComponent("https://www.groupon.com/"),entertainment:"https://www.anrdoezrs.net/click-100656272-15482517"}];
+   return group?[group]:[];
+ });
  const searchDestination=(destination:string)=>{
    const name=destination.trim();if(!name)return;
    const existing=locations.find(d=>d.name.toLowerCase()===name.toLowerCase());
@@ -72,11 +76,11 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
       <div className="planner-step-heading"><span className="planner-step-number" aria-hidden="true">2</span><div><p className="eyebrow">Step 2 · Stay</p><h2 id="planner-stays-title">Find a place to stay</h2><p>{worldwide?"Search any city worldwide, or choose a destination from our travels, to explore hotels and vacation rentals.":"Choose a destination from your adventure, then open the hotel map to compare prices and locations."}</p></div></div>
       <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected} onDestinationSearch={worldwide?searchDestination:undefined}/>
-      <a className="planner-next-link" href="#planner-tickets"><span><small>Next, plan the rest of your budget</small><strong>Compare attraction prices</strong></span><b aria-hidden="true">→</b></a>
+      <a className="planner-next-link" href="#planner-tickets"><span><small>Next, plan the rest of your budget</small><strong>{worldwide?"Find activities & experiences":"Compare attraction prices"}</strong></span><b aria-hidden="true">→</b></a>
    </section>
    <section className="section-wrap planner-stage" id="planner-tickets" aria-labelledby="planner-tickets-title">
-     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Explore</p><h2 id="planner-tickets-title">Compare attraction prices</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":worldwide?"Browse tours, attractions and experiences in your selected destination. Where we don’t have verified ticket prices, check current options directly with the booking partner.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
-     {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected}/>}
+     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Explore</p><h2 id="planner-tickets-title">{worldwide?"Find activities & experiences":"Compare attraction prices"}</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":worldwide?"Browse tours, attractions and experiences around the world using our booking partners.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
+     {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected} browseOnly={worldwide}/>}
      <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#adventure-finder">Back to step 1 ↑</a></div>
    </section>
  </div>;
