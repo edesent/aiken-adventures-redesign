@@ -3,7 +3,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FloridaMap } from "@/components/florida-map";
 import { VideoCard } from "@/components/video-card";
 import { floridaRegions, getFloridaRegionArticles, type RegionVideo } from "@/lib/florida-video-regions";
-import { places } from "@/lib/places";
+import { places, type Place } from "@/lib/places";
+import { project } from "@/lib/florida-shape";
 import { getPostsByCategory } from "@/lib/content";
 import { thumbnail, type Show } from "@/lib/youtube";
 
@@ -24,14 +25,15 @@ export function FloridaRegionArticleStack({region}:{region?:string}) {
 
 export function FloridaVideoHub({show}:{show:Show}) {
   const bestFloridaPlaylist="PLEQb1SPMFOqyFzjnBg3IISe0JVQw6az5e";
-  const videoPlaces=places.flatMap(place=>{
-    const region=floridaRegions.find(entry=>entry.key===place.region);
-    const city=region?.cities.find(entry=>entry.name===place.name);
-    return city?.videos.length?[{...place,guides:city.videos.map(video=>({slug:video.id,videoId:video.id,title:video.title,image:thumbnail(video.id)}))}]:[];
-  });
-  const byCity=floridaRegions.flatMap(region=>region.cities.map(city=>({label:city.name,videos:city.videos})))
+  const videoPlaces:Place[]=floridaRegions.flatMap(region=>region.cities.flatMap(city=>{
+    const place=places.find(entry=>entry.name===city.name);
+    const point=place || (city.lat!==undefined&&city.lng!==undefined?project(city.lat,city.lng):null);
+    if(!point || !city.videos.length)return [];
+    return [{name:city.name,region:region.key,x:point.x,y:point.y,playlistIds:city.playlistIds,guides:city.videos.map(video=>({slug:video.id,videoId:video.id,title:video.title,image:thumbnail(video.id)}))}];
+  }));
+  const byCity=floridaRegions.flatMap(region=>region.cities.map(city=>({label:city.name,videos:city.videos,playlistIds:city.playlistIds})))
     .filter(group=>group.videos.length).sort((a,b)=>a.label.localeCompare(b.label));
-  const byRegion=floridaRegions.map(region=>({label:region.label,videos:region.videos}))
+  const byRegion=floridaRegions.map(region=>({label:region.label,videos:region.videos,playlistIds:region.playlistIds}))
     .filter(group=>group.videos.length).sort((a,b)=>a.label.localeCompare(b.label));
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
@@ -77,13 +79,13 @@ export function FloridaVideoHub({show}:{show:Show}) {
   </>;
 }
 
-function VideoOutline({id,eyebrow,title,description,groups}:{id:string;eyebrow:string;title:string;description:string;groups:{label:string;videos:RegionVideo[]}[]}) {
+function VideoOutline({id,eyebrow,title,description,groups}:{id:string;eyebrow:string;title:string;description:string;groups:{label:string;videos:RegionVideo[];playlistIds?:string[]}[]}) {
   return <section className="section-wrap florida-guide-outline" id={id}>
     <div className="section-heading"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{description}</p></div>
     <div className="florida-guide-outline-groups">
       {groups.map(group=><details key={group.label}>
         <summary><span>{group.label}</span><small>{group.videos.length} {group.videos.length===1?"video":"videos"}</small><span className="florida-outline-chevron" aria-hidden="true"/></summary>
-        <div className="florida-outline-contents florida-video-outline-contents">{group.videos.map(video=><VideoCard key={video.id} id={video.id} title={video.title} variant="list"/>)}</div>
+        <div className="florida-outline-contents florida-video-outline-contents">{group.videos.map(video=><VideoCard key={video.id} id={video.id} title={video.title} variant="list"/>)}{group.playlistIds?.map((pid,index)=><p key={pid}><a className="text-link" href={`https://www.youtube.com/playlist?list=${pid}`} target="_blank" rel="noopener noreferrer">Watch original playlist{group.playlistIds!.length>1?` ${index+1}`:""} on YouTube →</a></p>)}</div>
       </details>)}
     </div>
   </section>;
