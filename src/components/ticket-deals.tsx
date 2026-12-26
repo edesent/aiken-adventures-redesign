@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ParkResultArtwork } from "@/components/park-result-artwork";
 import Link from "next/link";
 import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
@@ -66,7 +66,7 @@ export function TicketStrip({ variant = "home" }: { variant?: "home" | "article"
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
-                {park.image ? <Image src={park.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" /> : park.video ? <img src={`https://i.ytimg.com/vi/${park.video.id}/${park.id==="peppa-pig"?"maxresdefault":"hqdefault"}.jpg`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}} /> : null}
+                <ParkResultArtwork slug={park.id} name={park.name}/>
               </Link>
               <div className="ticket-card-body">
                 <p className="eyebrow homepage-pricing-kind">Pricing guide</p>
