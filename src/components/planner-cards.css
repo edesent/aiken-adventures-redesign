@@ -2,7 +2,7 @@
    continue to share the same destination even while a card is folded. */
 .adventure-plan-page .planner-card-deck{padding-block:14px clamp(24px,4vw,48px)}
 .planner-card-prompt{margin:0 0 14px;color:#486574;font-size:.94rem;line-height:1.45}
-.planner-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.planner-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
 .planner-card-grid .home-expand{min-width:0}
 .planner-card-grid .home-expand[open]{grid-column:1/-1}
 .planner-card-grid .home-expand-image::after{font-size:11px}
@@ -45,3 +45,5 @@
  .planner-card-grid .home-expand-body .planner-stage-body,.planner-card-grid .home-expand-body>.planner-discover{padding:5px!important}
  .planner-card-grid .home-expand-body .stay22-card,.planner-card-grid .home-expand-body .city-deals{margin:0}
 }
+
+.planner-card-grid #planner-prep > .home-expand-summary .home-expand-image::after{content:"Pack & prepare"}
