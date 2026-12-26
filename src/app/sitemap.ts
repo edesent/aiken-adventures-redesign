@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/florida"), changeFrequency: "weekly", priority: 0.9 },
+    ...floridaRegions.map(region=>({url:url(`/florida/${region.key}`), changeFrequency:"weekly" as const, priority:0.7})),
+    ...floridaRegions.filter(region=>region.videos.length).map(region=>({url:url(`/videos/florida-city-tours/${region.key}`),changeFrequency:"weekly" as const,priority:0.8})),
     { url: url("/beyond-florida"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/videos"), changeFrequency: "daily", priority: 0.9 },
     ...site.channel.shows.map(show=>({url:url(`/videos/${show.slug}`),changeFrequency:"weekly" as const,priority:0.8})),
