@@ -7,6 +7,7 @@ import {DEALS_PATH} from "@/lib/deals";
 import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs} from "@/lib/park-guides";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { FloridaPricingTools } from "@/components/florida-pricing-tools";
+import { ResidentPassOptions } from "@/components/resident-pass-options";
 import { ParkResultArtwork } from "@/components/park-result-artwork";
 import {plannerParks} from "@/lib/park-planner";
 import { GuidePriceLink } from "@/components/guide-price-link";
