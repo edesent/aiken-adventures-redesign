@@ -6,11 +6,30 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
 
+type RecentPage = { href: string; label: string };
+const recentKey = "aiken-recent-pages-v1";
+
 type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [recentPages,setRecentPages] = useState<RecentPage[]>([]);
+  useEffect(() => {
+    const timer=window.setTimeout(() => {
+      try {
+        const stored:unknown=JSON.parse(sessionStorage.getItem(recentKey)||"[]");
+        const previous:RecentPage[]=Array.isArray(stored)?stored.filter((p):p is RecentPage=>typeof p?.href==="string"&&/^\/[a-z0-9][a-z0-9/-]*$/.test(p.href)&&typeof p?.label==="string").slice(0,7):[];
+        if (pathname!=="/" && pathname!=="/search" && /^\/[a-z0-9][a-z0-9/-]*$/.test(pathname)) {
+          const label=(document.querySelector("main h1")?.textContent||document.title.split("|")[0]||pathname).trim().slice(0,100);
+          const updated=[{href:pathname,label},...previous.filter(p=>p.href!==pathname)].slice(0,7);
+          sessionStorage.setItem(recentKey,JSON.stringify(updated));
+          setRecentPages(updated.filter(p=>p.href!==pathname).slice(0,6));
+        } else setRecentPages(previous.filter(p=>p.href!==pathname).slice(0,6));
+      } catch { setRecentPages([]); }
+    },150);
+    return ()=>window.clearTimeout(timer);
+  },[pathname]);
   const navigation = site.navigation as NavItem[];
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -54,6 +73,12 @@ export function SiteHeader() {
               </Link>
             ),
           )}
+          {recentPages.length>0?<div className={`nav-group nav-recent${openGroup==="Recently viewed"?" is-expanded":""}`}>
+            <button type="button" className="nav-parent recent-parent" aria-label="Recently viewed" aria-expanded={openGroup==="Recently viewed"} aria-controls="nav-recent" onClick={()=>setOpenGroup(current=>current==="Recently viewed"?null:"Recently viewed")}>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" strokeLinecap="round"/></svg><span>Recently viewed</span>
+            </button>
+            <div id="nav-recent" className="nav-menu"><span className="recent-heading">Recently viewed on this visit</span>{recentPages.map(p=><Link key={p.href} href={p.href} onClick={close}>{p.label}</Link>)}</div>
+          </div>:null}
         </nav>
 
         <div className="header-actions">
