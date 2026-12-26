@@ -3,6 +3,7 @@ import {useState} from "react";
 import "./stay22-hotel-map.css";
 import type {StayDestination} from "@/lib/stay22";
 import {stay22Link,stay22MapUrl} from "@/lib/stay22";
+import {VisualResourceLink} from "@/components/visual-resource-link";
 
 type Props={destinations:StayDestination[];campaign:string;hotels?:[string,string][];selectedCity?:string;onCityChange?:(city:string)=>void;onDestinationSearch?:(destination:string)=>void};
 export function Stay22HotelMap({destinations,campaign,hotels=[],selectedCity,onCityChange,onDestinationSearch}:Props){
