@@ -19,19 +19,20 @@ export function BlogTopicCards() {
     const primary=newest.filter(post=>post.category===slug);
     const remaining=newest.filter(post=>post.category!==slug);
     const images=pick([...primary,...remaining]);
-    return images.length?[{title:category.title,href:`/blog#${topicSectionId(slug)}`,images,label:`${category.count} ${category.count===1?"article":"articles"}`}]:[];
+    return images.length?[{title:category.title,href:`/blog#${topicSectionId(slug)}`,images,label:`${category.count} ${category.count===1?"article":"articles"}`,blurb:category.description}]:[];
   });
   const beyond = ["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","cruise-reviews-dining-on-carnivals-mardi-gras"].map(getPost).filter((post):post is Post=>Boolean(post));
-  if(beyond.length) cards.push({title:"Beyond Florida",href:"/blog#beyond-florida-heading",images:pick(beyond),label:"Explore articles"});
+  if(beyond.length) cards.push({title:"Beyond Florida",href:"/blog#beyond-florida-heading",images:pick(beyond),label:"Explore articles",blurb:"Southern cities, Caribbean adventures and family road trips beyond Florida."});
   const mapPosts = newestFirst(getPostsByCategory("floridaguides")).filter(post=>post.placeNames?.length || /best-things-to-do-in-/.test(post.slug));
-  if(mapPosts.length) cards.push({title:"Florida map",href:"/blog#map",images:pick(mapPosts),label:"Explore destinations"});
-  return <div className="show-grid homepage-show-grid blog-show-grid">
+  if(mapPosts.length) cards.push({title:"Florida map",href:"/blog#map",images:pick(mapPosts),label:"Explore destinations",blurb:"Find family adventures city by city, from Pensacola to Key West."});
+  return <div className="show-grid blog-show-grid">
     {cards.map(card=><Link key={card.href} href={card.href} className="show-card">
       <span className="show-stack" aria-hidden="true">
         {card.images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async" />)}
       </span>
       <small className="blog-show-kind">{card.label}</small>
       <h3>{card.title}</h3>
+      <p>{card.blurb}</p>
     </Link>)}
   </div>;
 }
