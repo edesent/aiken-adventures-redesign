@@ -870,7 +870,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Ripley’s Orlando",
         "href": "https://www.dpbolvw.net/click-100656272-11887516",
-        "note": "Choose the Orlando attraction and compare bundles.",
+        "note": "Compare Orlando's single attractions and two- or three-attraction bundles. Check current official promotions before buying.",
         "affiliate": true
       },
       {
@@ -883,6 +883,24 @@ export const parkGuides: ParkGuide[] = [
         "label": "Ripley’s Panama City Beach",
         "href": "https://www.anrdoezrs.net/click-100656272-11887505",
         "note": "Check location and inclusions.",
+        "affiliate": true
+      },
+      {
+        "label": "Groupon Orlando — child combo",
+        "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fripley-s-believe-it-or-not-orlando",
+        "note": "Ages 3–11; Ripley’s Believe It or Not! and Mirror Maze. Valid at Orlando only; check offer terms.",
+        "affiliate": true
+      },
+      {
+        "label": "Groupon Orlando — adult combo",
+        "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fripley-s-believe-it-or-not-orlando",
+        "note": "Ages 12+; admission to the same two Orlando attractions. Compare with any official seasonal promotion.",
+        "affiliate": true
+      },
+      {
+        "label": "Check Entertainment.com member offers",
+        "href": "https://www.anrdoezrs.net/click-100656272-15482517",
+        "note": "Paid membership may include museum and attraction deals. No current Ripley’s Florida-specific discount was publicly verified; search the location before purchasing a membership.",
         "affiliate": true
       }
     ],
