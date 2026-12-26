@@ -15,7 +15,7 @@ export const REGIONS: { key: RegionKey; label: string }[] = [
   { key: "gulf", label: "Gulf Coast" },
 ];
 
-export type PlaceGuide = { slug: string; title: string; image: string };
+export type PlaceGuide = { slug: string; title: string; image: string; videoId?: string };
 
 export type Place = {
   name: string;
