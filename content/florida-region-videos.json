@@ -1,0 +1,216 @@
+[
+  {
+    "region": "panhandle",
+    "cities": [
+      {
+        "name": "Pensacola",
+        "videos": [
+          {
+            "id": "vBKJvN1ChxE",
+            "title": "Pensacola, Florida | Best Things to do"
+          }
+        ]
+      },
+      {
+        "name": "Fort Walton Beach",
+        "videos": [
+          {
+            "id": "YsIPDuS-g_0",
+            "title": "Fort Walton Beach and Okaloosa Island Best Things To Do"
+          }
+        ]
+      },
+      {
+        "name": "Destin",
+        "videos": [
+          {
+            "id": "85s66ADlw-A",
+            "title": "Destin, Florida | Best Things to do"
+          }
+        ]
+      },
+      {
+        "name": "Panama City Beach",
+        "videos": [
+          {
+            "id": "vko3lpBGU4A",
+            "title": "Best Things to do in Panama City Beach, Florida"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "northeast",
+    "cities": [
+      {
+        "name": "Jacksonville",
+        "videos": [
+          {
+            "id": "juLJoZbNIag",
+            "title": "Jacksonville’s Number One Attraction"
+          }
+        ]
+      },
+      {
+        "name": "Saint Augustine",
+        "videos": [
+          {
+            "id": "2S-rdu0yHQo",
+            "title": "60 Hours in America's Oldest City"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "central",
+    "cities": [
+      {
+        "name": "Kissimmee",
+        "videos": [
+          {
+            "id": "qcbvpcr3ay0",
+            "title": "Kissimmee, Florida Top 10 BEST Things To Do!"
+          }
+        ]
+      },
+      {
+        "name": "Sebring",
+        "videos": [
+          {
+            "id": "P0cSz3oPoPM",
+            "title": "Sebring Florida | Best Things To Do"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "space",
+    "cities": [
+      {
+        "name": "Daytona Beach",
+        "videos": [
+          {
+            "id": "dmxKJ0xgxZw",
+            "title": "Daytona Beach, Florida | Top 5 Best Things to Do"
+          }
+        ]
+      },
+      {
+        "name": "Cocoa Beach",
+        "videos": [
+          {
+            "id": "LvY5TqO4YYE",
+            "title": "Cocoa Beach Florida Top 5 BEST Things To Do"
+          },
+          {
+            "id": "zDpaIHoejTA",
+            "title": "Best Things to do in Cocoa Beach, Florida & Port Canaveral"
+          }
+        ]
+      },
+      {
+        "name": "Melbourne",
+        "videos": [
+          {
+            "id": "GWhahFyd6o0",
+            "title": "Melbourne, Florida | Best Things to do"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "treasure",
+    "cities": [
+      {
+        "name": "Vero Beach",
+        "videos": [
+          {
+            "id": "rKTIDK8q7bo",
+            "title": "Vero Beach Florida | Things to do in Vero Beach, FL"
+          }
+        ]
+      },
+      {
+        "name": "Fort Pierce",
+        "videos": [
+          {
+            "id": "Ktg892ud3OI",
+            "title": "Fort Pierce, Florida | Best Things To Do"
+          }
+        ]
+      },
+      {
+        "name": "Port Saint Lucie",
+        "videos": [
+          {
+            "id": "uI6c92uJjPs",
+            "title": "Port Saint Lucie, Florida | Best Things to do in Port St. Lucie"
+          }
+        ]
+      },
+      {
+        "name": "Stuart",
+        "videos": [
+          {
+            "id": "0mQ3QjWTBaU",
+            "title": "Stuart Florida | Top Five Best Things to Do In Stuart"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "south",
+    "cities": [
+      {
+        "name": "West Palm Beach",
+        "videos": [
+          {
+            "id": "IHVAR9WCqiI",
+            "title": "West Palm Beach | Best Things To Do"
+          }
+        ]
+      },
+      {
+        "name": "Boca Raton",
+        "videos": [
+          {
+            "id": "bre_lprdxno",
+            "title": "Boca Raton, Florida | Top 5 Best Things to Do"
+          }
+        ]
+      },
+      {
+        "name": "Fort Lauderdale",
+        "videos": [
+          {
+            "id": "anraYUX_qHQ",
+            "title": "Fort Lauderdale, Florida | Best Things To Do"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "region": "keys",
+    "cities": []
+  },
+  {
+    "region": "gulf",
+    "cities": [
+      {
+        "name": "Sarasota",
+        "videos": [
+          {
+            "id": "Gu3tZsgyTvs",
+            "title": "The Ringling | Sarasota, FL"
+          }
+        ]
+      }
+    ]
+  }
+]
