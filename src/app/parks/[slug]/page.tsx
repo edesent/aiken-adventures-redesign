@@ -177,6 +177,7 @@ function WaterParkDiscovery({parkSlug}:{parkSlug:string}) {
 /** A ticket-first resort page: select a park, then compare the actual sellers. */
 function UniversalPricingPage() {
   const groups=["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"];
+  const hotelOffer=getParkGuide("universal-orlando")?.offers.find(offer=>offer.href.includes("undercovertourist"));
   const merchant=(href:string)=>href.includes("groupon.com")||href.includes("groupon.com%")?"Groupon":href.includes("undercovertourist")?"Undercover Tourist":"Universal official tickets";
   return <>
     <div className={styles.shell}>
@@ -190,7 +191,7 @@ function UniversalPricingPage() {
         <p className="eyebrow">Consider before buying</p>
         <h2>Plan your Universal visit</h2>
         <p>Prices vary by date, age and inclusions. Single-park and Park-to-Park tickets are different; the Hogwarts Express requires same-day admission to both Universal Studios Florida and Islands of Adventure.</p>
-        <p>Epic Universe and Volcano Bay require tickets that explicitly include those parks. Confirm Volcano Bay opening dates and weather policies, ride height restrictions, parking, lockers and any optional Express upgrades.</p>
+        <p>Epic Universe and Volcano Bay require tickets that specifically include them. As of December 25, 2026, <a href="https://www.universalorlando.com/web/en/us/theme-parks/volcano-bay" target="_blank" rel="noopener noreferrer">Universal lists Volcano Bay as temporarily closed for maintenance</a>, with reopening planned by April 1, 2027. Check current park hours before buying. Budget for ride restrictions, parking, lockers and optional Express upgrades.</p>
         <p>Compare final prices including taxes and fees. A verified one-day base price for Universal Studios Florida or Islands of Adventure does not represent the price of Epic Universe or Volcano Bay admission.</p>
         <p>If you&rsquo;re staying in the Orlando area with little ones, <a href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">compare stroller rentals</a>.</p>
         <p className={styles.notice}>Some ticket links are affiliate links. We may earn a commission at no extra cost to you. Confirm all prices, inclusions and restrictions before booking.</p>
@@ -209,6 +210,22 @@ function UniversalPricingPage() {
               </div>
             </article>;
           })}
+          <article className={styles.universalTicketRow}>
+            <h3>Entertainment.com member offers</h3>
+            <p>Entertainment lists an exclusive Universal Orlando Resort offer, with estimated savings of $40. Membership is required; exact ticket prices, eligible parks and dates are shown through the member offer, not publicly confirmed.</p>
+            <div className={styles.universalTicketSources}>
+              <a className="button deal-primary" href="https://www.anrdoezrs.net/click-100656272-15482517" target="_blank" rel="sponsored noopener noreferrer">Entertainment membership</a>
+              <a className="button reverse" href="https://member.entertainment.com/offers/50362539" target="_blank" rel="noopener noreferrer">Existing member offer</a>
+            </div>
+          </article>
+          <article className={styles.universalTicketRow} id="hotels">
+            <h3>Universal hotels &amp; vacation packages</h3>
+            <p>Compare on-site hotel and ticket bundles for your dates. Undercover Tourist currently advertises an extra $10 per qualifying ticket with a two-night resort stay; selected five-night packages also have advertised savings. Universal offers seasonal hotel and package deals. Restrictions and availability vary.</p>
+            <div className={styles.universalTicketSources}>
+              {hotelOffer?<a className="button deal-primary" href={hotelOffer.href} target="_blank" rel="sponsored noopener noreferrer">Undercover Tourist packages</a>:null}
+              <a className="button reverse" href="https://www.universalorlando.com/web/en/us/places-to-stay/hotels/special-offers" target="_blank" rel="noopener noreferrer">Universal hotel offers</a>
+            </div>
+          </article>
         </div>
       </section>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park pricing guides</Link></div>
