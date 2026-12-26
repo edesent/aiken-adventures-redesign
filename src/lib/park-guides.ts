@@ -915,6 +915,89 @@ export const parkGuides: ParkGuide[] = [
       "title": "Is Ripley’s Good for Small Children?"
     },
     "playlist": null
+  },
+  {
+    "slug": "crayola-experience",
+    "name": "Crayola Experience Orlando",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Undercover Tourist – one-day admission",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fcrayola-experience%2F",
+        "note": "General admission ages 3+; non-refundable, expires three months after purchase. Compare selected date and checkout total.",
+        "affiliate": true
+      },
+      {
+        "label": "Official Crayola Experience admission",
+        "href": "https://www.crayolaexperience.com/orlando/buy-tickets",
+        "note": "Ages 2 and under free; advance-date discount and package options may be offered.",
+        "affiliate": false
+      },
+      {
+        "label": "Official special offers & family packages",
+        "href": "https://www.crayolaexperience.com/orlando/plan-your-visit/special-offers",
+        "note": "Check family meal packages, late-day discounts and eligible special offers; terms vary.",
+        "affiliate": false
+      }
+    ],
+    "tips": [
+      "An indoor, hands-on alternative to a major theme park, especially for young children and rainy or hot days.",
+      "Ages 2 and under free; ages 3+ need admission. Compare final prices for every paying guest.",
+      "Check token inclusions, optional classes and meal packages before purchasing."
+    ],
+    "stroller": false,
+    "featured": {
+      "id": "qg23oUVv9D4",
+      "title": "We Tried Every Activity at Crayola Experience Orlando and This is What Happened!"
+    },
+    "playlist": null
+  },
+  {
+    "slug": "lion-country-safari",
+    "name": "Lion Country Safari",
+    "priority": 2,
+    "group": "Other Florida attractions",
+    "offers": [
+      {
+        "label": "Official weekday child admission",
+        "href": "https://www.lioncountrysafari.com/ticket-page",
+        "note": "Ages 3–9, Monday–Thursday excluding select dates and special events.",
+        "affiliate": false
+      },
+      {
+        "label": "Official weekday regular admission",
+        "href": "https://www.lioncountrysafari.com/ticket-page",
+        "note": "Ages 10+, Monday–Thursday excluding select dates and special events.",
+        "affiliate": false
+      },
+      {
+        "label": "Official regular child admission",
+        "href": "https://www.lioncountrysafari.com/ticket-page",
+        "note": "Ages 3–9, regular rate; ages 2 and under free.",
+        "affiliate": false
+      },
+      {
+        "label": "Official regular admission",
+        "href": "https://www.lioncountrysafari.com/ticket-page",
+        "note": "Ages 10+, regular rate; check current hours and availability.",
+        "affiliate": false
+      },
+      {
+        "label": "Undercover Tourist – check ticket availability",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Fmiami%2Flion-country-safari%2F",
+        "note": "Retailer lists this attraction, but no current purchasable price was verified; check availability before booking.",
+        "affiliate": true
+      }
+    ],
+    "tips": [
+      "In Loxahatchee in western Palm Beach County, near West Palm Beach.",
+      "Admission includes the four-mile drive-through preserve and the walkable Gardens; animal encounters and some extras may cost more.",
+      "Children age 2 and under are free; weekday value rates have date exclusions. The official site recommends 4–6 hours."
+    ],
+    "stroller": false,
+    "featured": null,
+    "playlist": null
   }
 ];
 /** Disney's four theme parks use the shared Walt Disney World ticket comparison. */
