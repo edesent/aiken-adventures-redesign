@@ -29,7 +29,7 @@ const groups = [
     {slug:"daytona-beach",image:"/images/portfolio/daytona-canva-collage.webp",summary:"Family weekend storytelling featuring The Daytona hotel and memorable local experiences."}
   ]},
   {id:"destination-features",title:"Attraction, destination & dining features",description:"First-hand family experiences that help travelers discover places, imagine their visit and plan with confidence.",examples:[
-    {slug:"peppa-pig-legoland",image:"/images/portfolio/peppa-rainbow-entrance.jpg",summary:"A detailed theme park walkthrough for families with preschoolers."},
+    {slug:"peppa-pig-legoland",image:"https://i.ytimg.com/vi/U168ruPumuU/maxresdefault.jpg",summary:"A detailed theme park walkthrough for families with preschoolers."},
     {slug:"panama-city-beach",image:"/images/portfolio/pcb-skywheel-editorial.jpg",summary:"A family destination itinerary featuring attractions and memorable experiences."},
     {slug:"busch-gardens",image:"/images/portfolio/busch-gardens-colorful-tower.webp",summary:"Theme park and coaster experiences with family-oriented travel advice."},
     {slug:"clearwater-marine-aquarium",summary:"A first-hand marine-life experience for families."},
