@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FloridaMap } from "@/components/florida-map";
 import { VideoCard } from "@/components/video-card";
-import { floridaRegions, getFloridaRegionArticles } from "@/lib/florida-video-regions";
+import { floridaRegions, getFloridaRegionArticles, type RegionVideo } from "@/lib/florida-video-regions";
 import { places } from "@/lib/places";
 import { getPostsByCategory } from "@/lib/content";
 import { thumbnail, type Show } from "@/lib/youtube";
@@ -29,12 +29,17 @@ export function FloridaVideoHub({show}:{show:Show}) {
     const city=region?.cities.find(entry=>entry.name===place.name);
     return city?.videos.length?[{...place,guides:city.videos.map(video=>({slug:video.id,videoId:video.id,title:video.title,image:thumbnail(video.id)}))}]:[];
   });
+  const byCity=floridaRegions.flatMap(region=>region.cities.map(city=>({label:city.name,videos:city.videos})))
+    .filter(group=>group.videos.length).sort((a,b)=>a.label.localeCompare(b.label));
+  const byRegion=floridaRegions.map(region=>({label:region.label,videos:region.videos}))
+    .filter(group=>group.videos.length).sort((a,b)=>a.label.localeCompare(b.label));
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
       <Breadcrumbs trail={[{label:"Videos",href:"/videos"},{label:"Explore Florida by Region"}]}/>
       <p className="eyebrow">Watch our Florida adventures</p>
       <h1 className="sticker sticker-md">Explore Florida by Region</h1>
       <p className="archive-description">Discover family adventures, city tours, beaches and hidden gems. Tap a place on our video map or filter by region to watch our adventures right here.</p>
+      <nav className="show-jump" aria-label="Explore Florida videos"><a href="#essential-florida-videos">Watch before exploring</a><a href="#video-map">Video map</a><a href="#florida-videos-city">Videos by city</a><a href="#florida-videos-region">Videos by region</a></nav>
     </div></header>
     <section className="section-wrap start-here" id="essential-florida-videos">
       <div className="section-heading">
@@ -65,6 +70,21 @@ export function FloridaVideoHub({show}:{show:Show}) {
       </div>
     </section>
     {videoPlaces.length?<section className="map-section" id="video-map"><div className="section-wrap"><div className="section-heading on-dark"><p className="eyebrow">Florida, pin by pin</p><h2 className="sticker sticker-md">Explore Florida videos by map</h2><p>Tap any pin or choose a city below to see and play our videos without leaving this page.</p></div><FloridaMap places={videoPlaces} kind="video" initial={videoPlaces.some(place=>place.name==="Cocoa Beach")?"Cocoa Beach":videoPlaces[0].name}/></div></section>:null}
-    <section className="section-wrap"><FloridaRegionArticleStack/>{floridaRegions.some(region=>region.key==="keys"&&!region.videos.length)?<p className="center-row"><Link className="text-link" href="/florida/keys">Explore Florida Keys articles →</Link></p>:null}<div className="center-row"><a className="text-link" href={`https://www.youtube.com/playlist?list=${show.playlistId}`} target="_blank" rel="noopener noreferrer">Watch the original Florida City Tours playlist</a></div><div className="center-row"><Link className="button" href="/videos">Return to all shows →</Link></div></section>
+    <section className="section-wrap"><FloridaRegionArticleStack/>{floridaRegions.some(region=>region.key==="keys"&&!region.videos.length)?<p className="center-row"><Link className="text-link" href="/florida/keys">Explore Florida Keys articles →</Link></p>:null}<div className="center-row"><a className="text-link" href={`https://www.youtube.com/playlist?list=${show.playlistId}`} target="_blank" rel="noopener noreferrer">Watch the original Florida City Tours playlist</a></div></section>
+    <VideoOutline id="florida-videos-city" eyebrow="Find your next family adventure" title="Florida videos by city" description="Choose a city or destination to reveal its videos. Listed A–Z." groups={byCity}/>
+    <VideoOutline id="florida-videos-region" eyebrow="Explore a little farther" title="Florida videos by region" description="Open a region to browse all of our videos from that corner of Florida." groups={byRegion}/>
+    <section className="section-wrap"><div className="center-row"><Link className="button" href="/videos">Return to all shows →</Link></div></section>
   </>;
+}
+
+function VideoOutline({id,eyebrow,title,description,groups}:{id:string;eyebrow:string;title:string;description:string;groups:{label:string;videos:RegionVideo[]}[]}) {
+  return <section className="section-wrap florida-guide-outline" id={id}>
+    <div className="section-heading"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{description}</p></div>
+    <div className="florida-guide-outline-groups">
+      {groups.map(group=><details key={group.label}>
+        <summary><span>{group.label}</span><small>{group.videos.length} {group.videos.length===1?"video":"videos"}</small><span className="florida-outline-chevron" aria-hidden="true"/></summary>
+        <div className="florida-outline-contents florida-video-outline-contents">{group.videos.map(video=><VideoCard key={video.id} id={video.id} title={video.title} variant="list"/>)}</div>
+      </details>)}
+    </div>
+  </section>;
 }
