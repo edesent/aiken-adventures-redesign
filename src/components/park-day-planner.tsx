@@ -4,7 +4,7 @@ import Link from "next/link";
 import type {ParkOffer} from "@/lib/park-guides";
 import type {TicketPrice} from "@/lib/ticket-prices";
 import {PriceButton} from "@/components/price-button";
-export type PlannerPark={slug:string;name:string;group:string;offers:ParkOffer[];quotes:TicketPrice[];featured?:{id:string;title:string}|null;article?:{slug:string;title:string};articleHub:string;videoHub:string;};
+export type PlannerPark={slug:string;name:string;group:string;image?:string;offers:ParkOffer[];quotes:TicketPrice[];featured?:{id:string;title:string}|null;article?:{slug:string;title:string};articleHub:string;videoHub:string;};
 const dollars=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
 const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone/i;
 const freeUnder:Record<string,number>={"seaworld-orlando":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3};
