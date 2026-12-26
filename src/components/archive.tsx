@@ -1,4 +1,5 @@
 import { PostCard } from "@/components/post-card";
+import { ArticleList, newestFirst } from "@/components/blog-article-list";
 import type { Post } from "@/lib/content";
 import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 
@@ -9,6 +10,7 @@ type ArchiveProps = {
   trail: Crumb[];
   posts: Post[];
   categorySlug?: string;
+  layout?: "grid" | "list";
   emptyMessage?: string;
   /** Rendered between the header and the grid, e.g. the Florida map. */
   children?: React.ReactNode;
@@ -21,6 +23,7 @@ export function Archive({
   trail,
   posts,
   categorySlug,
+  layout = "grid",
   emptyMessage = "New guides are on the way.",
   children,
 }: ArchiveProps) {
@@ -41,13 +44,13 @@ export function Archive({
       {children}
 
       <section className="section-wrap">
-        {posts.length ? (
+        {posts.length ? (layout === "list" ? <ArticleList posts={newestFirst(posts)} /> : (
           <div className="card-grid">
             {posts.map((post, index) => (
               <PostCard key={post.slug} post={post} categorySlug={categorySlug} priority={index < 3} />
             ))}
           </div>
-        ) : (
+        )) : (
           <p className="empty-state">{emptyMessage}</p>
         )}
       </section>
