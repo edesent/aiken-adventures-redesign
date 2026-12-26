@@ -3,9 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import {DiscoveryCarousels} from "@/components/article-hub-footer";
 import {Breadcrumbs} from "@/components/breadcrumbs";
-import {DEALS_PATH,deals} from "@/lib/deals";
-import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs,parkPath,parkCoverImages} from "@/lib/park-guides";
+import {DEALS_PATH} from "@/lib/deals";
+import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs} from "@/lib/park-guides";
 import { FloridaPricingTools } from "@/components/florida-pricing-tools";
+import { ParkResultArtwork } from "@/components/park-result-artwork";
 import {plannerParks} from "@/lib/park-planner";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
@@ -31,11 +32,8 @@ export default function DealsPage() {
         <div className="ticket-grid">
           {pricingGuides.filter(p=>p.group===group).sort((a,b)=>group==="United Parks" ? ["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(a.slug)-["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(b.slug) : 0).map(park=>{
             const legacy=Object.entries(legacyParkSlugs).find(([,slug])=>slug===park.slug)?.[0]??park.slug;
-            const image=parkCoverImages[park.slug] ?? deals.parks.find(p=>parkPath(p.id)==="/parks/"+park.slug)?.image;
             return <article id={legacy} className="ticket-card" key={park.slug}>
-              {image || park.featured ? <Link href={"/parks/"+park.slug} className="ticket-card-image" tabIndex={-1} aria-hidden="true">
-                {image && park.slug!=="peppa-pig" ? <Image src={image} alt="" fill sizes="(max-width:700px) 100vw, 350px"/> : park.featured ? <img src={`https://i.ytimg.com/vi/${park.featured.id}/${park.slug==="peppa-pig"?"maxresdefault":"hqdefault"}.jpg`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}} /> : null}
-              </Link>:null}
+              <Link href={"/parks/"+park.slug} className="ticket-card-image" tabIndex={-1} aria-hidden="true"><ParkResultArtwork slug={park.slug} name={park.name}/></Link>
               <div className="ticket-card-body">
                 <h3><Link href={"/parks/"+park.slug}>{park.name} Pricing Guide</Link></h3>
                 <p>{park.slug==="disney-world" ? "One ticket guide for Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom and both Disney water parks." : park.slug==="universal-orlando" ? "One shared ticket guide for Universal Studios Florida, Islands of Adventure and Epic Universe, plus Volcano Bay water park options." : park.slug==="legoland" ? "LEGOLAND Florida theme park, water park and resort ticket combinations." : park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
