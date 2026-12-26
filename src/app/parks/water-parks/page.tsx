@@ -19,6 +19,7 @@ const regional=[
 {name:"Island H2O Water Park",region:"Kissimmee",href:"https://islandh2owaterpark.com/daily-tickets/",note:"2027 day-ticket details pending."},
 {name:"Daytona Lagoon",region:"Daytona Beach",href:"https://daytonalagoon.com/tickets-and-passes/day-tickets/",note:"Water park day tickets and adventure park combinations."},
 {name:"Rapids Water Park",region:"Riviera Beach",href:"https://rapidswaterpark.com/tickets-cabanas/daily-tickets/",note:"Compare date validity, day tickets and 2027 season passes."},
+{name:"Sun Splash Family Waterpark",region:"Cape Coral",href:"https://sunsplashwaterpark.com/",note:"Compare 2027 season passes and day tickets when available."},
 {name:"Splash Harbour Water Park",region:"Indian Rocks Beach",href:"https://www.splashharbourwaterpark.com/tickets/",note:"Compare weekday, weekend and eligible Florida-resident rates."},
 {name:"Big Kahuna’s Water & Adventure Park",region:"Destin",href:"https://bigkahunas.com/destin/tickets-and-deals/",note:"Seasonal reopening; compare date-specific and flexible tickets."},
 {name:"Shipwreck Island Waterpark",region:"Panama City Beach",href:"https://shipwreckisland.com/tickets-and-deals/",note:"Seasonal reopening; compare day tickets and season passes."},
