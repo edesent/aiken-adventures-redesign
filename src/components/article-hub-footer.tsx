@@ -5,15 +5,16 @@ import { ShowCards } from "@/components/show-cards";
 import { getLatestVideos, getShows } from "@/lib/youtube";
 
 /** Both discovery carousels share the same category order as the site menu. */
-export async function DiscoveryCarousels({first="articles",excludeArticleHref}:{first?:"articles"|"videos";excludeArticleHref?:string}) {
+export async function DiscoveryCarousels({first="articles",excludeArticleHref,context}:{first?:"articles"|"videos";excludeArticleHref?:string;context?:"post"}) {
+  const onPost = context === "post";
   const [shows,latest]=await Promise.all([getShows(),getLatestVideos()]);
   const articles=<section className={`shows show-swipe-section ${first==="articles"?"video-show-swipe-section":"park-article-swipe-section"} article-topic-swipe-section`} aria-labelledby="more-article-topics-heading"><div className="section-wrap">
-    <div className="section-heading"><p className="eyebrow">{first==="articles"?"Keep exploring":"Prefer to read?"}</p><h2 id="more-article-topics-heading">{first==="articles"?"More article topics":"Explore our travel articles"}</h2><p>Swipe to discover a collection of family-tested guides and stories.</p></div>
+    <div className="section-heading"><p className="eyebrow">{onPost?"A new destination awaits":first==="articles"?"Keep exploring":"Prefer to read?"}</p><h2 id="more-article-topics-heading">{onPost?"Discover more travel guides":first==="articles"?"More article topics":"Explore our travel articles"}</h2><p>{onPost?"Pick a collection to explore family-tested tips and destinations. Swipe to see more.":"Swipe to discover a collection of family-tested guides and stories."}</p></div>
     <BlogTopicCards carousel excludeHref={excludeArticleHref}/>
-    <div className="center-row"><Link className="button" href="/blog">{first==="articles"?"Return to the travel blog":"Explore the travel blog"} →</Link></div>
+    <div className="center-row"><Link className="button" href="/blog">{onPost?"Explore all articles":first==="articles"?"Return to the travel blog":"Explore the travel blog"} →</Link></div>
   </div></section>;
   const videos=<section className={`shows show-swipe-section ${first==="videos"?"video-show-swipe-section":"park-article-swipe-section"} article-video-swipe-section`} aria-labelledby="article-hub-video-heading"><div className="section-wrap">
-    <div className="section-heading"><p className="eyebrow">{first==="videos"?"Keep exploring":"Prefer to watch?"}</p><h2 id="article-hub-video-heading">Explore our video series</h2><p>Swipe to find more adventures, tips and family memories on camera.</p></div>
+    <div className="section-heading"><p className="eyebrow">{first==="videos"?"Keep exploring":"Prefer to watch?"}</p><h2 id="article-hub-video-heading">{onPost?"Come along on our adventures":"Explore our video series"}</h2><p>{onPost?"Choose a show, grab a seat and explore Florida and beyond with us. Swipe to see more.":"Swipe to find more adventures, tips and family memories on camera."}</p></div>
     <ShowCards shows={shows} shorts={latest.filter(video=>video.isShort)} homepage carousel/>
     <div className="center-row"><Link className="button" href="/videos">Explore the video library →</Link></div>
   </div></section>;
