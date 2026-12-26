@@ -27,7 +27,9 @@ export function AdventureFinder({entries,regions}:{entries:AdventureItem[];regio
    const ageScore=age!=="any"&&ageMatch(e)?(age==="senior"?16:5):0;
    const pricePriority=e.kind==="pricing"&&budget==="ticketed"&&interestMatch(e)?65:0;
    const sectionFocus=e.section&&interest!=="any"&&e.primaryInterests.includes(interest)?12:0;
-   return subject+cost+ageScore+pricePriority+sectionFocus+Math.min(25,Math.log10(1+e.views)*6);
+   const detailPriority=e.detailPrice&&budget==="ticketed"&&interestMatch(e)?5:0;
+   const statewidePriority=e.region==="statewide"&&region==="any"&&interest!=="any"?14:0;
+   return subject+cost+ageScore+pricePriority+sectionFocus+detailPriority+statewidePriority+Math.min(25,Math.log10(1+e.views)*6);
  }
  function ranked(items:AdventureItem[]){
    const ordered=[...items].sort((a,b)=>score(b)-score(a));
