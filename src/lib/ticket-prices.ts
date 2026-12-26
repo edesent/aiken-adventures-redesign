@@ -176,11 +176,11 @@ export const ticketPrices: TicketPrice[] = [
     "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
     "amount": 146.99,
     "unit": "per person",
-    "description": "One-day Universal ticket option; confirm exact park and date",
+    "description": "Universal Orlando listing starts at this amount; choose exact park, dates and package.",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-universal-orlando-59",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
   },
   {
     "park": "aquatica-orlando",
@@ -395,8 +395,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
   },
   {
     "park": "islands-of-adventure",
@@ -407,8 +407,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
   },
   {
     "park": "universal-studios-florida",
@@ -419,8 +419,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
   },
   {
     "park": "discovery-cove",
@@ -433,6 +433,30 @@ export const ticketPrices: TicketPrice[] = [
     "source": "https://discoverycove.com/orlando/pricing/upgrades/",
     "checkedAt": "2026-12-26T02:13:46.000Z",
     "expiresAt": "2026-12-27T04:13:46.000Z"
+  },
+  {
+    "park": "epic-universe",
+    "offerLabel": "Compare Universal tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+    "amount": 269.15,
+    "unit": "per person",
+    "description": "2-day package: 1 day at Epic Universe + 1 day at Universal Studios Florida or Islands of Adventure, adult 10+; child ages 3–9 $258.61",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
+  },
+  {
+    "park": "volcano-bay",
+    "offerLabel": "Compare Universal tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
+    "amount": 475.57,
+    "unit": "per person",
+    "description": "3-day park-to-park package with Volcano Bay and all three theme parks, adult 10+; child ages 3–9 $464.44; check maintenance reopening",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
+    "checkedAt": "2026-12-26T04:17:32.858Z",
+    "expiresAt": "2026-12-27T06:17:32.858Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
