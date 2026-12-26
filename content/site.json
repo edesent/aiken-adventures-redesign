@@ -17,6 +17,10 @@
   },
   "navigation": [
     {
+      "label": "Plan Your Adventure",
+      "href": "/plan-your-adventure"
+    },
+    {
       "label": "Pricing Guides",
       "href": "/best-deals-attraction-tickets",
       "children": [
