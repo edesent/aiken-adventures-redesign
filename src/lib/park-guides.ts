@@ -165,9 +165,9 @@ export const parkGuides: ParkGuide[] = [
       },
       {
         "label": "SeaWorld annual passes",
-        "href": "https://seaworld.com/orlando/annual-pass/",
+        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
         "note": "Compare parking, guest tickets, park access and renewal terms.",
-        "affiliate": false
+        "affiliate": true
       },
       {
         "label": "SeaWorld dining & encounters",
