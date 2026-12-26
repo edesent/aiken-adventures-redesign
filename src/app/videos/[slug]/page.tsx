@@ -90,7 +90,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
   if(!feature)return null;
   return <section className={`topic-footer video-hub-collection${group?" compact-park-video-collection":""}`} id={group?groupAnchor(topic,group):undefined}>
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
-    {topic==="theme-parks"&&group==="disney-world"?<DisneyParkMatcher/>:null}
+    {(topic==="theme-parks"&&group==="disney-world")||group==="disney-with-toddlers"?<DisneyParkMatcher/>:null}
     <VideoFeature video={group?{...feature,description:undefined}:feature}/>
     {!group?<RelatedArticleStack topic={topic}/>:null}
     {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
