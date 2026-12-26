@@ -7,9 +7,8 @@ import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { ShowCards } from "@/components/show-cards";
 import { RelatedArticleStack } from "@/components/related-article-stack";
 import { FloridaVideoHub } from "@/components/florida-video-hub";
-import { getLatestVideos, getShows, formatViews, type Video } from "@/lib/youtube";
+import { getLatestVideos, getShows, formatViews, getParkPlaylistEntries, type Video } from "@/lib/youtube";
 import { parkGuides } from "@/lib/park-guides";
-import { parkPlaylistSnapshot } from "@/lib/park-playlists";
 import { site } from "@/lib/content";
 
 export const revalidate=3600;
@@ -30,13 +29,13 @@ const resortGroups=[
   {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",parks:["legoland","legoland-water-park","peppa-pig"],pattern:/legoland|peppa pig|sea life.*winter haven|cypress gardens/i},
   {slug:"universal-orlando",name:"Universal Orlando Resort",parks:["universal-orlando","universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"],pattern:/universal|islands of adventure|epic universe|volcano bay/i},
 ];
-function resortVideos(group:typeof resortGroups[number], videos:HubVideo[]) {
-  const verified=parkGuides.filter(park=>group.parks.includes(park.slug)).flatMap(park=>{
-    const playlist=park.playlist?parkPlaylistSnapshot[park.playlist.id]||[]:[];
-    const entries=playlist.filter(v=>v.creator.toLowerCase().includes("aikenadventures")&&group.pattern.test(v.title)).map(v=>({id:v.id,title:v.title}));
-    return [...(park.featured?[park.featured]:[]),...entries] as HubVideo[];
-  });
-  return unique([...verified,...videos.filter(v=>group.pattern.test(v.title))]);
+async function resortVideos(group:typeof resortGroups[number], videos:HubVideo[]) {
+  const relevant=parkGuides.filter(park=>group.parks.includes(park.slug));
+  const playlistIds=[...new Set(relevant.map(park=>park.playlist?.id).filter((id):id is string=>Boolean(id)))];
+  const lists=await Promise.all(playlistIds.map(async id=>({id,entries:await getParkPlaylistEntries(id)})));
+  const specific=lists.flatMap(list=>list.entries.filter(v=>v.creator.toLowerCase().replace(/\s+/g,"")==="aikenadventures"&&(list.id!=="PLEQb1SPMFOqwDiNqd2VgWL2owZUYxT9Jl"||group.pattern.test(v.title))).map(v=>({id:v.id,title:v.title})));
+  const knownHub=videos.filter(v=>group.pattern.test(v.title));
+  return unique([...relevant.flatMap(park=>park.featured?[park.featured]:[]),...specific,...knownHub]);
 }
 function VideoFeature({video}:{video:HubVideo}) {
   return <div className="videos-lead">
@@ -78,7 +77,7 @@ export default async function VideoHub({params}:Props){
   const title=show?.title || "Shorts";
   const blurb=show?.blurb || "Quick adventures, fun family moments and little discoveries.";
   const otherShows=shows.filter(entry=>entry.slug!==slug);
-  const groups=slug==="theme-parks"?resortGroups.map(group=>({...group,videos:resortVideos(group,videos)})):null;
+  const groups=slug==="theme-parks"?await Promise.all(resortGroups.map(async group=>({...group,videos:await resortVideos(group,videos)}))):null;
   const other=groups?unique([...videos.filter(video=>!groups.some(group=>group.videos.some(v=>v.id===video.id))),...parkGuides.filter(park=>["fun-spot","icon-park","kennedy-space-center","wild-florida","ripleys"].includes(park.slug)&&park.featured).map(park=>park.featured!)]):[];
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
