@@ -73,6 +73,7 @@ function Hero({ feature }: { feature?: Video }) {
               <span className="play-glyph" aria-hidden="true" />
               {hero.secondaryText}
             </Link>
+            <Link href="#adventure-finder" className="home-hero-planner-link"><span>Not sure where to start?</span><strong>Try our free adventure planner</strong><span aria-hidden="true">↓</span></Link>
           </div>
       </div>
     </section>
