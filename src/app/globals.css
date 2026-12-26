@@ -3480,3 +3480,35 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 @media (max-width: 680px) {
   .hero-home-intro .hero-inner { padding-block: 34px 40px; }
 }
+
+/* Compact, visit-by-visit article discovery without turning home into a feed. */
+.compact-archive-roll {
+  margin-top: clamp(22px, 3vw, 36px);
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.compact-archive-roll .section-heading { margin-bottom: 12px; }
+.compact-archive-roll h3 { font-size: clamp(23px, 2.4vw, 30px); }
+.compact-archive-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.compact-archive-list li + li { border-top: 1px solid var(--line); }
+.compact-archive-list li a {
+  display: grid;
+  grid-template-columns: 110px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  color: var(--blue-dark);
+  font-family: var(--condensed);
+  font-size: clamp(17px,1.7vw,21px);
+  font-weight: 700;
+  line-height: 1.24;
+}
+.compact-archive-list li a:hover { color: var(--coral-ink); text-decoration: underline; }
+.compact-archive-thumbnail { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: 7px; background: var(--sky-soft); }
+.compact-archive-thumbnail img { object-fit: cover; }
+.compact-archive-arrow { color: var(--blue); }
+@media (max-width: 680px) {
+  .compact-archive-list li a { grid-template-columns: 86px minmax(0,1fr) auto; gap: 10px; }
+}
