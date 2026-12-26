@@ -4,11 +4,16 @@ import Image from "next/image";
 import {DiscoveryCarousels} from "@/components/article-hub-footer";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {DEALS_PATH,deals} from "@/lib/deals";
-import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs,parkPath,parkCoverImages} from "@/lib/park-guides";
+import {parkGuides,pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs,parkPath,parkCoverImages} from "@/lib/park-guides";
+import { ParkDayPlanner,type PlannerPark } from "@/components/park-day-planner";
+import { posts } from "@/lib/content";
 import { GuidePriceLink } from "@/components/guide-price-link";
-import { guidePriceQuotes } from "@/lib/ticket-prices";
+import { guidePriceQuotes,priceForOffer } from "@/lib/ticket-prices";
 
 export const metadata:Metadata={title:"Florida Theme Park & Attraction Ticket Guides",description:"Compare Florida theme park admission, passes, and packages with AikenAdventures family videos and current ticket links.",alternates:{canonical:DEALS_PATH}};
+
+const plannerTerms:Record<string,string>={"disney-world":"disney world","magic-kingdom":"magic kingdom","epcot":"epcot","animal-kingdom":"animal kingdom","hollywood-studios":"hollywood studios","universal-orlando":"universal","universal-studios-florida":"universal studios","islands-of-adventure":"islands of adventure","epic-universe":"epic universe","volcano-bay":"volcano bay","seaworld-orlando":"seaworld","busch-gardens-tampa":"busch gardens","aquatica-orlando":"aquatica","adventure-island":"adventure island","discovery-cove":"discovery cove","legoland":"legoland","legoland-water-park":"legoland","peppa-pig":"peppa pig","blizzard-beach":"blizzard beach","typhoon-lagoon":"typhoon lagoon","kennedy-space-center":"kennedy space center","wild-florida":"wild florida","fun-spot":"fun spot","icon-park":"icon park","ripleys":"ripley"};
+function plannerParks():PlannerPark[]{return [...parkGuides].sort((a,b)=>{const rank=(g:string)=>["Walt Disney World","Universal Orlando","Winter Haven","United Parks","Other Florida attractions"].indexOf(g);return rank(a.group)-rank(b.group);}).map(park=>{const term=plannerTerms[park.slug];const related=posts.find(p=>park.featured?.id&&p.videoId===park.featured.id)??posts.find(p=>term&&p.title.toLowerCase().includes(term));return{slug:park.slug,name:park.name,group:park.group,offers:park.offers,quotes:park.offers.flatMap(offer=>{const q=priceForOffer(park.slug,offer);return q?[q]:[]}),featured:park.featured,article:related?{slug:related.slug,title:related.title}:undefined,articleHub:park.group==="Other Florida attractions"?"/florida":"/category/themeparkguides",videoHub:"/videos/theme-parks"};});}
 
 export default function DealsPage() {
   const groups=["Walt Disney World","Universal Orlando","Winter Haven","United Parks","Other Florida attractions"];
@@ -18,9 +23,10 @@ export default function DealsPage() {
       <p className="eyebrow">Theme parks and attractions</p>
       <h1 className="sticker sticker-md">Theme park pricing guides</h1>
       <p className="archive-description">Choose a park for a family travel video guide, admission options, passes and current pricing links. Compare the complete cost for the dates you plan to visit.</p>
-      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}<Link href="/parks/water-parks">Water park comparison</Link></nav>
+      <nav className="show-jump" aria-label="Jump to a park group"><a href="#park-day-planner">Plan your park day</a>{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}<Link href="/parks/water-parks">Water park comparison</Link></nav>
       <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
     </div></header>
+    <ParkDayPlanner parks={plannerParks()}/>
     <div className="section-wrap">
       {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
         <div className="section-heading"><h2>{group}</h2></div>
