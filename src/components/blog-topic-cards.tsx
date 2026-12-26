@@ -3,7 +3,7 @@ import { getCategory, getPost, getPostsByCategory, type Post } from "@/lib/conte
 import { blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
 
 /** Real article hero images, fanned like the video playlist posters. */
-export function BlogTopicCards() {
+export function BlogTopicCards({anchorIds=false}:{anchorIds?:boolean}) {
   const seen = new Set<string>();
   const pick = (posts: Post[], count=3) => {
     const distinct = [...new Map(posts.filter(post=>post.image).map(post=>[post.image,post])).values()];
@@ -19,14 +19,14 @@ export function BlogTopicCards() {
     const primary=newest.filter(post=>post.category===slug);
     const remaining=newest.filter(post=>post.category!==slug);
     const images=pick([...primary,...remaining]);
-    return images.length?[{title:category.title,href:`/blog#${topicSectionId(slug)}`,images,label:`${category.count} ${category.count===1?"article":"articles"}`,blurb:category.description}]:[];
+    return images.length?[{title:category.title,href:`/category/${slug}`,anchor:topicSectionId(slug),images,label:`${category.count} ${category.count===1?"article":"articles"}`,blurb:category.description}]:[];
   });
   const beyond = ["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","cruise-reviews-dining-on-carnivals-mardi-gras"].map(getPost).filter((post):post is Post=>Boolean(post));
-  if(beyond.length) cards.push({title:"Beyond Florida",href:"/blog#beyond-florida-heading",images:pick(beyond),label:"Explore articles",blurb:"Southern cities, Caribbean adventures and family road trips beyond Florida."});
+  if(beyond.length) cards.push({title:"Beyond Florida",href:"/beyond-florida",anchor:"beyond-florida-heading",images:pick(beyond),label:"Explore articles",blurb:"Southern cities, Caribbean adventures and family road trips beyond Florida."});
   const mapPosts = newestFirst(getPostsByCategory("floridaguides")).filter(post=>post.placeNames?.length || /best-things-to-do-in-/.test(post.slug));
-  if(mapPosts.length) cards.push({title:"Florida travel hub",href:"/florida",images:pick(mapPosts),label:"Explore Florida",blurb:"Planning guides, an interactive article map and Florida family adventures."});
+  if(mapPosts.length) cards.push({title:"Florida travel hub",href:"/florida",anchor:"florida-hub-card",images:pick(mapPosts),label:"Explore Florida",blurb:"Planning guides, an interactive article map and Florida family adventures."});
   return <div className="show-grid blog-show-grid">
-    {cards.map(card=><Link key={card.href} href={card.href} className="show-card">
+    {cards.map(card=><Link key={card.href} href={card.href} id={anchorIds?card.anchor:undefined} className="show-card">
       <span className="show-stack" aria-hidden="true">
         {card.images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async" />)}
       </span>
