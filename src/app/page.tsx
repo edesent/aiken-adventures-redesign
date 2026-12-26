@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AdventureFinder } from "@/components/adventure-finder";
 import { getAdventureIndex } from "@/lib/adventure-index";
 import { TicketStrip } from "@/components/ticket-deals";
-import { HomeRailControls } from "@/components/home-rail-controls";
 import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
@@ -108,7 +107,6 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
             <p>Swipe to discover another series and watch more of the adventures you love.</p>
           </div>
           <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel railId="home-video-rail" />
-          <HomeRailControls targetId="home-video-rail" label="video series" />
         </div>
       </div>
       </div>
@@ -147,7 +145,6 @@ function BlogPreview() {
             <p>Swipe to discover more family-tested guides and stories by topic.</p>
           </div>
           <BlogTopicCards carousel railId="home-article-rail" />
-          <HomeRailControls targetId="home-article-rail" label="article topics" />
         </div>
       </div>
       </div>
