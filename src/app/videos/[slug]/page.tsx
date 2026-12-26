@@ -101,6 +101,8 @@ export default async function VideoHub({params}:Props){
   const otherShows=shows.filter(entry=>entry.slug!==slug);
   const isPark=slug==="theme-parks";
   const isPerfect=slug==="perfect-family-days";
+  const isPack=slug==="pack-and-prep";
+  const isSimple=isPerfect||isPack;
   const specs=slug==="cruises"?cruiseSpecs:slug==="toddler-travel-tips"?toddlerSpecs:null;
   const groups=isPark?await Promise.all(resortGroups.map(async group=>({...group,videos:await resortVideos(group,videos)}))):specs?await topicCollections(specs,videos,[...shows.flatMap(s=>s.videos),...latest].map(fromVideo)):null;
   const other=isPark&&groups?unique([...videos.filter(video=>!groups.some(group=>group.videos.some(v=>v.id===video.id))),...parkGuides.filter(park=>["fun-spot","icon-park","kennedy-space-center","wild-florida","ripleys"].includes(park.slug)&&park.featured).map(park=>park.featured!)]):[];
@@ -113,10 +115,10 @@ export default async function VideoHub({params}:Props){
       {show?.playlistId?<a className="text-link" href={`https://www.youtube.com/playlist?list=${show.playlistId}`} target="_blank" rel="noopener noreferrer">Full playlist on YouTube →</a>:null}
     </div></header>
     <div className="section-wrap video-hub-groups">
-      {isPerfect?<section className="topic-footer video-hub-collection"><div className="section-heading"><p className="eyebrow">Watch the entire series</p><h2>Perfect Family Day videos</h2></div><ExpandableVideoList videos={videos.map(video=>({...video,anchorId:`${slug}-${video.id}`}))}/></section>:groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
+      {isSimple?<section className="topic-footer video-hub-collection"><div className="section-heading"><p className="eyebrow">Watch the entire series</p><h2>{isPerfect?"Perfect Family Day videos":"Pack & Prep videos"}</h2></div><ExpandableVideoList videos={videos.map(video=>({...video,anchorId:`${slug}-${video.id}`}))}/></section>:groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
       {!videos.length&&!groups?<p className="empty-state">More videos in this collection are on the way.</p>:null}
     </div>
-    {isPark||isPerfect?<section className="section-wrap park-pricing-invite"><div className="topic-footer">
+    {isPark||isSimple?<section className="section-wrap park-pricing-invite"><div className="topic-footer">
       <Link className="park-pricing-hero" href="/best-deals-attraction-tickets" aria-label="Compare Florida theme park ticket prices"><Image src="/images/hero-plate.webp" alt="The castle at Walt Disney World" fill sizes="(max-width: 800px) 90vw, 760px"/></Link>
       <p className="eyebrow">Ready to plan your park day?</p>
       <h2>Compare Florida theme park ticket prices</h2>
@@ -135,8 +137,8 @@ export default async function VideoHub({params}:Props){
         <RelatedArticleStack topic={slug} parkGroup="other-than-theme-parks" carouselTitle="Other Than Theme Parks"/>
       </div>
     </div></section>:null}
-    {specs||isPerfect?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
-      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
+    {specs||isSimple?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":isPack?"Explore our packing and travel tips":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse related article collections" tabIndex={0}>
         {slug==="cruises"?<>
           <PlaylistReadingCard title="Carnival Sunrise with Kids" tagSlugs={["playlist-carnival-sunrise-cruise-with-kids"]} href="/tag/playlist-carnival-sunrise-cruise-with-kids"/>
@@ -144,6 +146,12 @@ export default async function VideoHub({params}:Props){
           <PlaylistReadingCard title="Margaritaville at Sea & Bahamas" tagSlugs={["playlist-bahamas-vacation"]} href="/tag/playlist-bahamas-vacation"/>
           <PlaylistReadingCard title="Cruise guides & tips" categorySlug="cruises" href="/category/cruises"/>
           <PlaylistReadingCard title="Packing guides" categorySlug="packing-lists" href="/category/packing-lists"/>
+        </>:isPack?<>
+          <PlaylistReadingCard title="Packing Guides" categorySlug="packing-lists" href="/category/packing-lists"/>
+          <PlaylistReadingCard title="Baby & Toddler Travel Tips" categorySlug="toddlertravel" href="/category/toddlertravel"/>
+          <PlaylistReadingCard title="Cruising with Kids" categorySlug="cruises" href="/category/cruises"/>
+          <PlaylistReadingCard title="Theme Park Guides" categorySlug="themeparkguides" href="/category/themeparkguides"/>
+          <PlaylistReadingCard title="Florida Destination Guides" categorySlug="floridaguides" href="/florida"/>
         </>:isPerfect?<>
           <PlaylistReadingCard title="Theme Park Guides" categorySlug="themeparkguides" href="/category/themeparkguides"/>
           <PlaylistReadingCard title="Florida Destination Guides" categorySlug="floridaguides" href="/florida"/>
