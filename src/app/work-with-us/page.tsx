@@ -17,12 +17,12 @@ import { ViewerTestimonials } from "@/components/viewer-testimonials";
 // These are specific to the Work With Us portfolio, preserving each case study's gallery.
 const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:string}> = {
   "floridas-historic-coast": {src:"/images/portfolio/historic-coast-vivian-castillo.jpg",alt:"Vivian at the Castillo de San Marcos ramparts overlooking the water during the May 17, 2023 Historic Coast campaign"},
-  "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-editorial.jpg",alt:"The SkyWheel Panama City Beach entrance beneath a dramatic Florida sky from the March 10, 2025 hosted campaign",position:"50% 25%"},
+  "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-ig.webp",alt:"The SkyWheel Panama City Beach entrance beneath a dramatic Florida sky from the March 10, 2025 hosted campaign",position:"50% 25%"},
   "peppa-pig-legoland": {src:"/images/portfolio/peppa-rainbow-entrance.jpg",alt:"Anthony walking beneath the colorful Peppa Pig Theme Park rainbow entrance with a stroller during the March 11, 2022 hosted visit"},
   "weeki-wachee": {src:"/images/portfolio/weeki-entrance-fountain-wide.jpg",alt:"Sunlit mermaid fountain and palms at the Weeki Wachee Springs entrance, from the March 25, 2024 visit"},
   "united-parks-seaworld": {src:"/images/portfolio/seaworld-festival-orca.jpg",alt:"An orca leaping during the March 2026 SeaWorld Orlando hosted Seven Seas Food Festival visit"},
   "rapids-waterpark": {src:"/images/portfolio/rapids-mega-mayhem-slide.jpg",alt:"Mega Mayhem dueling water coaster and yellow rafts during the April 4, 2024 Rapids Waterpark launch campaign"},
-  "kanapaha-botanical-gardens": {src:"/images/portfolio/kanapaha-gazebo.webp",alt:"The white gazebo surrounded by flowers and tropical foliage at Kanapaha Botanical Gardens during the original August 2022 hosted visit",position:"50% 48%"},
+  "kanapaha-botanical-gardens": {src:"/images/portfolio/kanapaha-gazebo-ig.webp",alt:"The white gazebo surrounded by flowers and tropical foliage at Kanapaha Botanical Gardens during the original August 2022 hosted visit",position:"50% 48%"},
   "imag-history-science-center": {src:"/images/portfolio/imag-exterior.webp",alt:"Original sharp photograph of the IMAG History & Science Center entrance and blue water towers beneath a bright Florida sky on August 4, 2022",position:"50% 44%"},
   "kekes-breakfast-cafe": {src:"/images/portfolio/kekes-breakfast-plate.webp",alt:"Colorful breakfast entrée and branded Keke’s drink from the July 20, 2026 hosted Sarasota visit",position:"50% 58%"},
   "dvc-reservations": {src:"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",alt:"Disney's BoardWalk Inn entrance with vivid red flowers from the October 5, 2023 DVCReservations resort collaboration",position:"50% 56%"},
