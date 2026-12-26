@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
@@ -80,10 +81,11 @@ export default async function VideoHub({params}:Props){
       {!videos.length&&!groups?<p className="empty-state">More videos in this collection are on the way.</p>:null}
     </div>
     {groups?<section className="section-wrap park-pricing-invite"><div className="topic-footer">
+      <Link className="park-pricing-hero" href="/best-deals-attraction-tickets" aria-label="Compare Florida theme park ticket prices"><Image src="/images/hero-plate.webp" alt="The castle at Walt Disney World" fill sizes="(max-width: 800px) 90vw, 760px"/></Link>
       <p className="eyebrow">Ready to plan your park day?</p>
       <h2>Compare Florida theme park ticket prices</h2>
       <p>Explore our pricing guides, ticket options and practical advice for choosing the right parks for your family.</p>
-      <Link className="button large" href="/best-deals-attraction-tickets">Explore all park pricing guides <span aria-hidden="true">→</span></Link>
+      <Link className="button park-pricing-button" href="/best-deals-attraction-tickets">Compare park tickets <span aria-hidden="true">→</span></Link>
     </div></section>:null}
     <section className="shows show-swipe-section video-show-swipe-section"><div className="section-wrap">
       <div className="section-heading"><p className="eyebrow">Keep exploring</p><h2>More shows</h2><p>Swipe to discover another series.</p></div>
