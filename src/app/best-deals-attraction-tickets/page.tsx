@@ -24,7 +24,7 @@ export default function DealsPage() {
       {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
         <div className="section-heading"><h2>{group}</h2></div>
         <div className="ticket-grid">
-          {pricingGuides.filter(p=>p.group===group).map(park=>{
+          {pricingGuides.filter(p=>p.group===group).sort((a,b)=>group==="United Parks" ? ["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(a.slug)-["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(b.slug) : 0).map(park=>{
             const legacy=Object.entries(legacyParkSlugs).find(([,slug])=>slug===park.slug)?.[0]??park.slug;
             const image=deals.parks.find(p=>parkPath(p.id)==="/parks/"+park.slug)?.image;
             return <article id={legacy} className="ticket-card" key={park.slug}>
