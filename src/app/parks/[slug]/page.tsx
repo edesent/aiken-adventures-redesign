@@ -238,24 +238,38 @@ function UniversalPricingPage() {
 /** Real partner link from both hosted DVC Rental Store videos, alongside our
  * established website-specific Undercover Tourist CJ tracking destination. */
 function DisneyResortOptions(){
-  const ut=getParkGuide("disney-world")?.offers.find(offer=>offer.href.includes("undercovertourist"));
+  const hotelHref="https://www.anrdoezrs.net/click-100656272-11556282?url="+encodeURIComponent("https://www.undercovertourist.com/orlando/hotels/");
   const dvcHref="https://dvcrentalstore.com/?utm_source=partner&utm_campaign=aikenadventures";
-  return <PricingDisclosure className={styles.block} id="resort-hotels" eyebrow="Don't forget your accommodations" title="Save on your Disney resort stay" hint="Compare DVC rentals and resort hotel packages.">
-    <p>Compare the total cost of your resort and tickets for the same dates. Lodging and park admission are usually separate unless a package explicitly includes both.</p>
+  return <PricingDisclosure className={styles.block} id="resort-hotels" eyebrow="Where to stay · lodging" title="Find the best deal on your Disney World stay" hint="Compare Disney resorts, Good Neighbor hotels, DVC rentals and vacation bundles.">
+    <p>Start with your travel dates, room needs, number of guests and the parks you want to visit. The cheapest nightly rate is not always the cheapest vacation. Compare the complete cost of lodging, taxes, resort fees, parking, transportation, breakfast and admission for the same dates.</p>
     <div className={styles.offers}>
       <article className={styles.offer}>
+        <h3>Walt Disney World Good Neighbor Hotels</h3>
+        <p>Disney recognizes these independently operated hotels as meeting its Good Neighbor standards. They offer transportation to Disney theme parks, although a fee may apply. They can be a practical option for families who want extra room, breakfast or other amenities at a lower total cost. Check the hotel’s own shuttle schedule, parking, resort fees, breakfast and cancellation conditions.</p>
+        <p><strong>Important:</strong> Good Neighbor status alone does not guarantee Early Theme Park Entry or the benefits of staying at a Disney Resort hotel. Verify your exact hotel on Disney’s current eligible-hotel list before booking.</p>
+        <a className="button reverse" href="https://disneyworld.disney.go.com/resorts/good-neighbor-hotels/" target="_blank" rel="noopener noreferrer">Explore Good Neighbor hotels →</a>
+        <p><a className="text-link" href="https://disneyworld.disney.go.com/guest-services/early-entry/" target="_blank" rel="noopener noreferrer">Check Early Entry eligibility</a></p>
+      </article>
+      <article className={styles.offer}>
+        <h3>Stay at a Disney Resort hotel</h3>
+        <p>Compare Value, Moderate and Deluxe resorts, especially when an official room or package promotion aligns with your trip. Disney Resort hotel guests receive standard theme park parking and onsite transportation; eligible guests with admission receive 30-minute Early Theme Park Entry through 2027. Some Deluxe hotel and Villa stays qualify for extended evening hours on select nights. Consider the time saved and the convenience of returning to the room for a midday break.</p>
+        <a className="button reverse" href="https://disneyworld.disney.go.com/special-offers/" target="_blank" rel="noopener noreferrer">Shop official Disney hotel deals →</a>
+        <p><a className="text-link" href="https://disneyworld.disney.go.com/resort-hotels-benefits/" target="_blank" rel="noopener noreferrer">Compare Disney hotel benefits</a></p>
+      </article>
+      <article className={styles.offer}>
         <h3>DVC Rental Store</h3>
-        <p>Rent Disney Vacation Club points without buying a membership. DVC Rental Store hosted our family at Animal Kingdom Lodge in October 2024. At the time, we compared $760 through DVC Rental Store with $1,620 direct through Disney for the same two-night villa stay. Rates and availability vary; this is a historical comparison, not a current quote.</p>
+        <p>Rent Disney Vacation Club points without buying a membership. DVC Rental Store hosted our family at Animal Kingdom Lodge in October 2024. At the time, we compared $760 through DVC Rental Store with $1,620 direct through Disney for the same two-night villa stay. Rates and availability vary; this is a historical comparison, not a current quote. Compare room type, cancellation terms and payment deadlines carefully.</p>
         <a className="button deal-primary" href={dvcHref} target="_blank" rel="sponsored noopener noreferrer">Explore DVC rentals →</a>
         <p className={styles.notice}>Please mention AikenAdventures when you inquire. <Link href="/work-with-us/case-studies/dvc-rental-store">See our hosted stay.</Link></p>
       </article>
-      {ut?<article className={styles.offer}>
-        <h3>Undercover Tourist</h3>
-        <p>Compare Disney resort hotel stays and hotel-plus-ticket packages. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on room availability, dates and package conditions; compare the exact final cost.</p>
-        <a className="button reverse" href={ut.href} target="_blank" rel="sponsored noopener noreferrer">Compare Disney resort deals →</a>
-        <p className={styles.notice}>This is our CJ tracking link; we may earn a commission on qualifying purchases at no extra cost to you.</p>
-      </article>:null}
+      <article className={styles.offer}>
+        <h3>Undercover Tourist hotel &amp; ticket bundles</h3>
+        <p>Compare room-only and hotel-plus-ticket packages using the same dates and ticket inclusions. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Compare the final price with separate hotel and ticket bookings, and with Disney’s own special offers.</p>
+        <a className="button reverse" href={hotelHref} target="_blank" rel="sponsored noopener noreferrer">Compare Disney hotel deals →</a>
+        <p className={styles.notice}>We may earn a commission on qualifying purchases at no extra cost to you.</p>
+      </article>
     </div>
+    <div className={styles.offer} style={{marginTop:12}}><h3>Compare other nearby hotels and vacation rentals</h3><p>Use our interactive hotel map to compare locations and rates near Walt Disney World. For bigger families, a suite or vacation rental with a kitchen may reduce both lodging and meal costs. Account for travel time, parking, cleaning fees and cancellation policies.</p><Link className="button" href="/plan-your-adventure?region=disney-world#planner-stays">Find nearby places to stay →</Link></div>
   </PricingDisclosure>;
 }
 
