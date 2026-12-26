@@ -135,7 +135,7 @@ function PostArticle({ post }: { post: Post }) {
           {post.slug==="which-is-the-best-disney-world-park"?<DisneyParkMatcher/>:null}
           <ArticleBody html={post.contentHtml} compact={{slug:post.slug,excerpt:post.excerpt}} />
           {cityDealGroups.length ? <CityDealWidget groups={cityDealGroups}/> : null}
-          {stayDestinations.length ? <Stay22HotelMap key={post.slug} destinations={stayDestinations} campaign={post.slug} hotels={stay22HotelRecommendations[post.slug]}/> : null}
+          {post.slug==="disney-world-good-neighbor-hotels-guide"?<GoodNeighborHotelDirectory/>:stayDestinations.length ? <Stay22HotelMap key={post.slug} destinations={stayDestinations} campaign={post.slug} hotels={stay22HotelRecommendations[post.slug]}/> : null}
 
           {post.tags.length ? (
             <div className="tag-row">
