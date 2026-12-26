@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { ShowCards } from "@/components/show-cards";
 import { RelatedArticleStack } from "@/components/related-article-stack";
 import { FloridaVideoHub } from "@/components/florida-video-hub";
@@ -50,7 +51,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
     <VideoFeature video={feature}/>
     <RelatedArticleStack topic={topic} parkGroup={group}/>
-    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><div className="latest-video-list">{more.slice(0,4).map(video=><VideoCard key={video.id} id={video.id} title={video.title} meta={video.meta} variant="list" anchorId={`${topic}-${video.id}`}/>)}</div>{more.length>4?<details className="video-collection-expand"><summary>See {more.length-4} more {more.length-4===1?"video":"videos"} <span aria-hidden="true">⌄</span></summary><div className="latest-video-list">{more.slice(4).map(video=><VideoCard key={video.id} id={video.id} title={video.title} meta={video.meta} variant="list" anchorId={`${topic}-${video.id}`}/>)}</div></details>:null}</>:null}
+    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))}/></>:null}
   </section>;
 }
 
