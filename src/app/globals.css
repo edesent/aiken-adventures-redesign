@@ -3702,3 +3702,9 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .blog-latest-copy .text-link {display:inline-block;}
 .blog-latest-lead {margin-bottom:clamp(20px,3vw,34px);}
 .blog-latest-lead .post-card-image {width:100%;}
+/* Standalone park article collections, with one hero and a concise article list. */
+.theme-park-article-hub {display:grid;gap:clamp(24px,4vw,44px);}
+.theme-park-article-group {scroll-margin-top:calc(var(--header-h) + 18px);}
+.theme-park-article-group .blog-topic-grid:has(> div:only-child) {grid-template-columns:minmax(0,1fr);max-width:760px;}
+.theme-park-article-group .post-card-body p {margin:6px 0 0;}
+.show-card[id] {scroll-margin-top:calc(var(--header-h) + 18px);}
