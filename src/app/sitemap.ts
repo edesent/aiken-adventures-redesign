@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
+    { url: url("/plan-your-adventure"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/florida"), changeFrequency: "weekly", priority: 0.9 },
     ...floridaRegions.map(region=>({url:url(`/florida/${region.key}`), changeFrequency:"weekly" as const, priority:0.7})),
