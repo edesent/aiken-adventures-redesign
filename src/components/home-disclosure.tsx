@@ -1,0 +1,42 @@
+"use client";
+import {useEffect,useRef,type ReactNode} from "react";
+import "./home-disclosure.css";
+type Props={id:string;eyebrow:string;title:string;description:string;action:string;media:ReactNode;children:ReactNode;theme:"pricing"|"planner"|"videos"|"articles";aliases?:string[]};
+export function HomeDisclosure({id,eyebrow,title,description,action,media,children,theme,aliases=[]}:Props){
+ const details=useRef<HTMLDetailsElement>(null);
+ const anchorKeys=[id,...aliases].join("|");
+ useEffect(()=>{
+   const matches=(hash:string)=>anchorKeys.split("|").includes(hash.replace(/^#/,""));
+   const reveal=(hash:string)=>{
+     const element=details.current;
+     if(!element||!matches(hash))return;
+     element.open=true;
+     requestAnimationFrame(()=>element.scrollIntoView({block:"start",behavior:"auto"}));
+   };
+   const followHash=()=>reveal(window.location.hash);
+   const click=(event:MouseEvent)=>{
+     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+     const target=event.target instanceof Element?event.target.closest("a[href]"):null;
+     if(!target)return;
+     const href=target.getAttribute("href")??"";
+     if(href.startsWith("#")&&matches(href))reveal(href);
+   };
+   followHash();
+   window.addEventListener("hashchange",followHash);
+   document.addEventListener("click",click);
+   return ()=>{window.removeEventListener("hashchange",followHash);document.removeEventListener("click",click);};
+ },[anchorKeys]);
+ return <details ref={details} id={id} className={"home-expand home-expand-"+theme}>
+   <summary className="home-expand-summary">
+     <span className="home-expand-image" aria-hidden="true">{media}</span>
+     <span className="home-expand-copy">
+       <span className="home-expand-kicker">{eyebrow}</span>
+       <span className="home-expand-title">{title}</span>
+       <span className="home-expand-description">{description}</span>
+       <span className="home-expand-label"><span className="home-expand-open-label">{action}</span><span className="home-expand-close-label">Show less</span></span>
+     </span>
+     <span className="home-expand-icon" aria-hidden="true"><span className="home-expand-plus">+</span><span className="home-expand-minus">−</span></span>
+   </summary>
+   <div className="home-expand-body">{children}</div>
+ </details>
+}
