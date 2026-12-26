@@ -85,7 +85,7 @@ function ParkOfferGroup({group,showTitle=true}:{group:(typeof groups)[number];sh
    </div>
  </div>;
 }
-export function FloridaMultiParkSection({showWaterLink=true}:{showWaterLink?:boolean}){
+export function FloridaMultiParkSection({showWaterLink=true,parkAnnualOffers=[]}:{showWaterLink?:boolean;parkAnnualOffers?:{parkSlug:string;offer:ParkOffer}[]}){
  return <>
   <section id="multi-park-tickets" aria-labelledby="multi-park-tickets-title" className="recent-preview-card" style={{padding:"clamp(16px,3vw,32px)",margin:"32px 0 20px",display:"block"}}>
     <p className="eyebrow">More than one park?</p><h2 id="multi-park-tickets-title">Compare multi-park tickets</h2>
@@ -97,6 +97,8 @@ export function FloridaMultiParkSection({showWaterLink=true}:{showWaterLink?:boo
   <section id="annual-passes" aria-labelledby="annual-passes-title" className="recent-preview-card" style={{padding:"clamp(16px,3vw,32px)",margin:"20px 0 32px",display:"block",background:"#eaf6f7"}}>
     <p className="eyebrow">Planning repeat visits?</p><h2 id="annual-passes-title">Compare annual passes</h2>
     <p>If you plan to visit more than once, compare the cost and benefits of an annual pass with buying individual multi-park tickets.</p>
+    {parkAnnualOffers.length?<div style={{display:"grid",gap:12,gridTemplateColumns:"repeat(auto-fit,minmax(min(220px,100%),1fr))",margin:"18px 0"}}>{parkAnnualOffers.map(({parkSlug,offer})=><article key={parkSlug+offer.label} style={{border:"1px solid #d1e0e8",borderRadius:12,padding:12,background:"#fff"}}><h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(parkSlug,offer)}/></article>)}</div>:null}
+    <h3>Compare two-park and multi-park passes</h3>
     <ParkOfferGroup group={groups[3]} showTitle={false}/>
     <p>Check the specific parks included, blockout dates, parking benefits, total annual cost and renewal terms before buying. Some links are affiliate links.</p>
   </section>
