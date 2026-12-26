@@ -33,7 +33,9 @@ const homeParkPhotos:Record<string,string>={
 };
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
-export function TicketStrip() {
+export function TicketStrip({ variant = "home" }: { variant?: "home" | "article" } = {}) {
+  const onArticle = variant === "article";
+  const headingId = onArticle ? "article-ticket-strip-heading" : "ticket-strip-heading";
   const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando","water-parks", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap<{id:string;name:string;image?:string|null;video:{id:string;title:string}|null;quotes:ReturnType<typeof guidePriceQuotes>}>(slug => {
     if(slug==="water-parks") return [{id:slug,name:"Florida Water Parks",image:"/images/parks/aquatica-waterpark.webp",video:null,quotes:[]}];
     const guide=parkGuides.find(p=>p.slug===slug);
@@ -46,19 +48,19 @@ export function TicketStrip() {
   }
 
   return (
-    <section className="ticket-strip" aria-labelledby="ticket-strip-heading">
+    <section className={`ticket-strip${onArticle ? " article-ticket-strip" : ""}`} aria-labelledby={headingId}>
       <div className="section-wrap">
         <div className="section-heading split">
           <div>
             <p className="eyebrow">Before you pay gate price</p>
-            <h2 id="ticket-strip-heading">Theme park &amp; attraction pricing guides</h2>
+            <h2 id={headingId}>{onArticle ? "Save on Florida theme park tickets" : "Theme park & attraction pricing guides"}</h2>
             <p>Swipe to compare attraction tickets, passes and packages.</p>
           </div>
-          <Link className="button large" href={DEALS_PATH}>
+          <Link className={onArticle ? "button" : "button large"} href={DEALS_PATH}>
             All {pricingGuides.length+1} pricing guides
           </Link>
         </div>
-        <div id="home-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
+        <div id={onArticle ? "article-pricing-rail" : "home-pricing-rail"} className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
