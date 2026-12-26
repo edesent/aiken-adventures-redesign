@@ -20,9 +20,9 @@ const covers = {
   },
   groupon: {
     title: "Groupon",
-    subtitle: "Paid seasonal campaigns · Family experiences",
-    main: { src: "/images/campaign-groupon-family.jpg", alt: "Original Groupon holiday campaign showing Anthony and Pierce at a family attraction", position: "50% 49%" },
-    detail: { src: "/images/campaign-groupon-seaworld.jpg", alt: "Original branded Groupon SeaWorld campaign footage", position: "50% 54%" },
+    subtitle: "Seasonal campaigns · Family experiences",
+    main: { src: "/images/portfolio/groupon-seaworld-experience.webp", alt: "Original Groupon branded SeaWorld attraction footage showing a sea lion and coaster", position: "50% 42%" },
+    detail: { src: "/images/portfolio/groupon-alaina-phone.webp", alt: "Alaina presenting a phone in the original Groupon Orlando Explorer Pass campaign", position: "50% 30%" },
   },
   "margaritaville-ocho-rios": {
     title: "Margaritaville",
