@@ -39,7 +39,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-legal">
-        <p>{site.affiliateDisclosure}</p>
+        <p>{site.affiliateDisclosure} As an Amazon Associate I earn from qualifying purchases.</p>
         <p>
           <span>
             © {new Date().getFullYear()} {site.name}
