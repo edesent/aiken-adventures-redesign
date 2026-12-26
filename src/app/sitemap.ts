@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { categories, pages, posts, site, tags } from "@/lib/content";
 import { parkGuides } from "@/lib/park-guides";
+import { floridaRegions } from "@/lib/florida-video-regions";
 import { caseStudies } from "@/lib/case-studies";
 import { brandServices, serviceHref } from "@/lib/brand-services";
 
