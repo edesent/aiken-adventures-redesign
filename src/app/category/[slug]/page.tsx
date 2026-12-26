@@ -50,6 +50,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         posts={getPostsByCategory(category.slug)}
         categorySlug={category.slug}
         layout="hub"
+        videoCollection={<HubVideoCollections topic={category.slug} />}
       />
       <TopicFooter currentSlug={category.slug} />
     </>
