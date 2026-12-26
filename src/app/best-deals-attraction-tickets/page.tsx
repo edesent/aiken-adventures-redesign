@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import Image from "next/image";
+import {DiscoveryCarousels} from "@/components/article-hub-footer";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {DEALS_PATH,deals} from "@/lib/deals";
 import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlugs,parkPath,parkCoverImages} from "@/lib/park-guides";
@@ -44,5 +45,6 @@ export default function DealsPage() {
         </div>
       </section>)}
     </div>
+    <DiscoveryCarousels first="videos"/>
   </>;
 }
