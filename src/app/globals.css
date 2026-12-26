@@ -3622,3 +3622,36 @@ img[src="/images/case-study-dvc-castle.jpg"] {
   display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:4px;
 }
 .video-rail article[id] { scroll-margin-top:calc(var(--header-h) + 16px); scroll-margin-inline:20px; }
+
+/* Two cohesive homepage panels: latest, archive, browse, topics. */
+.homepage-video-panel,.homepage-article-panel {
+  padding:clamp(18px,3vw,34px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--wash);
+  box-shadow:var(--shadow-sm);
+}
+.homepage-video-feature,.homepage-article-feature {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.homepage-video-panel .compact-archive-roll,
+.homepage-article-panel .compact-archive-roll {
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  padding:clamp(16px,2vw,24px) 0 0;
+  margin-top:clamp(16px,2vw,24px);
+}
+.homepage-video-navigation,.homepage-article-navigation {
+  margin-top:clamp(16px,3vw,26px);
+  border-top:1px solid var(--line);
+  padding-top:clamp(15px,2vw,22px);
+}
+.homepage-video-navigation>.button,.homepage-article-navigation>.button {width:100%;justify-content:center;margin-bottom:18px;}
+.homepage-video-navigation .show-jump,.homepage-article-navigation .show-jump {margin-top:9px;}
+.homepage-article-feature .editorial-article-list {margin-top:10px;}
