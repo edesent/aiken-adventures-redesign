@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PostCard } from "@/components/post-card";
-import { CompactArchiveRoll } from "@/components/rolling-articles";
 import { ArticleList, BlogTopicLinks, blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
 import { FloridaMap } from "@/components/florida-map";
 import { places } from "@/lib/places";
@@ -31,7 +30,7 @@ function TopicPreview({category}:{category:Category}) {
     <div className="section-heading split">
       <div>
         <p className="eyebrow">{category.count} {category.count===1?"article":"articles"}</p>
-        <h2 id={theme?"theme-park-discoveries-heading":topicSectionId(category.slug)+"-heading"}>{theme?"Disney & Florida theme parks":category.title}</h2>
+        <h2 id={theme?"theme-park-discoveries-heading":topicSectionId(category.slug)+"-heading"}>{theme?"Disney & theme parks":category.title}</h2>
         <p>{topicDescriptions[category.slug] || category.description}</p>
       </div>
     </div>
@@ -60,21 +59,17 @@ export default function BlogPage() {
           <p className="archive-description">Discover our newest guides, travel tips and firsthand family adventures in Florida and beyond.</p>
           <p className="archive-count">{posts.length} articles</p>
           <nav className="show-jump" aria-label="Latest article shortcuts">
-            <a href="#latest-articles-heading">Latest articles</a><a href="#rolling-articles-heading">From the archives</a><a href="#planning-guides">Plan your trip</a>
+            <a href="#latest-articles-heading">Latest articles</a><a href="#planning-guides">Read before visiting Florida</a>
           </nav>
           <BlogTopicLinks />
         </div>
       </header>
       <BlogArticles />
-      <div id="article-topics-heading" className="section-wrap blog-topic-intro">
-        <div className="section-heading"><p className="eyebrow">Find the stories that interest you</p><h2>Browse by topic</h2></div>
-        <BlogTopicLinks />
-      </div>
-      <StartHere />
-      <BeyondFlorida />
       {theme?<TopicPreview category={theme}/>:null}
+      <StartHere />
       <MapSection />
       {other.map(category=><TopicPreview key={category.slug} category={category}/>)}
+      <BeyondFlorida />
       <section className="section-wrap" aria-labelledby="focused-topics-heading">
         <div className="topic-footer">
           <h2 id="focused-topics-heading">Explore even more articles</h2>
@@ -107,8 +102,6 @@ function BeyondFlorida() {
 function BlogArticles() {
   const newest=newestFirst(posts).slice(0,5);
   const [feature,...more]=newest;
-  const newestSlugs=new Set(newest.map(post=>post.slug));
-  const older=posts.filter(post=>!newestSlugs.has(post.slug)&&Boolean(post.reviewedDate||post.videoId)).map(({slug,title,image})=>({slug,title,image}));
   if(!feature)return null;
   return <section className="section-wrap blog-topic-preview" aria-labelledby="latest-articles-heading">
     <div className="section-heading split">
@@ -119,7 +112,6 @@ function BlogArticles() {
       <div><PostCard post={feature}/></div>
       <div><p className="eyebrow topic-feature-label">More recent articles</p><ArticleList posts={more} compact/></div>
     </div>
-    <div id="rolling-articles-heading"><CompactArchiveRoll candidates={older}/></div>
   </section>;
 }
 
@@ -129,7 +121,7 @@ function MapSection() {
       <div className="section-wrap">
         <div className="section-heading on-dark">
           <p className="eyebrow">Florida, pin by pin</p>
-          <h2 className="sticker sticker-md">Pick a spot on the map</h2>
+          <h2 className="sticker sticker-md">Explore Florida articles by map</h2>
           <p>
             Every dot is somewhere we&rsquo;ve written up, from Pensacola to Key West. Tap one to see what to do there
             with kids.
@@ -154,7 +146,7 @@ function StartHere() {
     <section className="section-wrap start-here" id="planning-guides">
       <div className="section-heading">
         <p className="eyebrow">First Florida trip?</p>
-        <h2>Read these before you book anything</h2>
+        <h2>Read before visiting Florida</h2>
       </div>
       <div className="start-grid">
         <Link href={`/${first.slug}`} className="start-lead">
