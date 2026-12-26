@@ -12,29 +12,55 @@ export function AdventureFinder({entries,regions}:{entries:AdventureItem[];regio
  const [interest,setInterest]=useState<"any"|AdventureInterest>("any");
  const [age,setAge]=useState("any");
  const [budget,setBudget]=useState("any");
- const [results,setResults]=useState<AdventureItem[]|null>(null);
- const [message,setMessage]=useState("");
- const [matchCount,setMatchCount]=useState(0);
- const match=entries.filter(e=>(region==="any"||e.region===region)&&(interest==="any"||e.interests.includes(interest))&&(budget==="any"||(budget==="low"?e.lowCost:e.ticketed)));
+ const [results,setResults]=useState<{best:AdventureItem[];related:AdventureItem[];surprise:boolean}|null>(null);
+ const [limit,setLimit]=useState(3);
+ const [relatedLimit,setRelatedLimit]=useState(3);
+ const [relatedOpen,setRelatedOpen]=useState(false);
+ const regional=entries.filter(e=>region==="any"||e.region===region);
+ const interestMatch=(e:AdventureItem)=>interest==="any"||e.interests.includes(interest);
+ const budgetMatch=(e:AdventureItem)=>budget==="any"||(budget==="low"?e.lowCost:e.ticketed);
  const ageMatch=(e:AdventureItem)=>age==="little"?e.little:age==="older"?e.older:true;
- const matching=match.filter(e=>ageMatch(e));
  const regionName=regions.find(r=>r.key===region)?.label??"All of Florida";
+ function score(e:AdventureItem){
+   const subject=interest==="any"?0:e.primaryInterests.includes(interest)?100:interestMatch(e)?55:0;
+   const cost=budget==="any"?0:budgetMatch(e)?35:budget==="low"&&e.budgetIdea?13:0;
+   const ageScore=age!=="any"&&ageMatch(e)?5:0;
+   return subject+cost+ageScore+Math.min(25,Math.log10(1+e.views)*6);
+ }
+ function ranked(items:AdventureItem[]){
+   const ordered=[...items].sort((a,b)=>score(b)-score(a));
+   // Keep the strongest direct match first; diversify near-equal matches across
+   // destinations and article/video formats without burying stronger matches.
+   const output:AdventureItem[]=[];
+   while(ordered.length){
+     const top=score(ordered[0]);
+     const prev=output[output.length-1];
+     const i=prev?ordered.findIndex(e=>score(e)>=top-5&&e.city!==prev.city&&e.kind!==prev.kind):-1;
+     output.push(ordered.splice(i>=0?i:0,1)[0]);
+   }
+   return output;
+ }
  function discover(surprise=false){
-  const exact=matching.length?matching:match;
-  setMatchCount(matching.length);
-  if(!exact.length){setResults([]);setMessage("No exact matches in this combination. Try a different region, interest or budget.");return;}
-  let ordered=[...exact];
-  if(surprise){for(let i=ordered.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordered[i],ordered[j]]=[ordered[j],ordered[i]];}}
-  const first=ordered[0];
-  const selected=[first];
-  if(!surprise){
-    const second=ordered.find(e=>e.key!==first.key&&e.kind!==first.kind&&e.city!==first.city)??ordered.find(e=>e.key!==first.key&&e.kind!==first.kind)??ordered.find(e=>e.key!==first.key&&e.city!==first.city)??ordered.find(e=>e.key!==first.key);
-    if(second)selected.push(second);
-    const third=ordered.find(e=>!selected.some(p=>p.key===e.key||p.city===e.city))??ordered.find(e=>!selected.some(p=>p.key===e.key));
-    if(third)selected.push(third);
-  }
-  setResults(selected);
-  setMessage(!matching.length&&age!=="any"?"No age-specific match yet; these are broader adventures matching your region, interest and budget.":surprise?"Your surprise adventure!":"Here are a few matches from our family’s adventures.");
+   const best=ranked(regional.filter(e=>interestMatch(e)&&budgetMatch(e)));
+   const bestKeys=new Set(best.map(e=>e.key));
+   const related=ranked(regional.filter(e=>!bestKeys.has(e.key)));
+   setLimit(3);setRelatedLimit(3);setRelatedOpen(best.length<3);
+   if(surprise){
+     const pool=best.length?best:related;
+     const item=pool[Math.floor(Math.random()*pool.length)];
+     setResults({best:item&&best.length?[item]:[],related:item&&!best.length?[item]:[],surprise:true});
+   }else setResults({best,related,surprise:false});
+ }
+ function noteFor(item:AdventureItem,related:boolean){
+   if(!related)return age!=="any"&&ageMatch(item)?"Includes age-relevant ideas":undefined;
+   const notes=[];
+   if(!interestMatch(item))notes.push("Another activity in this area");
+   if(!budgetMatch(item))notes.push(budget==="low"&&item.budgetIdea?"Potential low-cost ideas; check fees":budget==="low"?"Free or low-cost admission not confirmed":"Ticket options not confirmed");
+   return notes.join(" · ");
+ }
+ function renderResult(item:AdventureItem,related=false){
+   const note=noteFor(item,related);
+   return item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/>{note?<p className="adventure-result-note">{note}</p>:null}</div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">Read article</span></Link><h4><Link href={item.href}>{item.title}</Link></h4>{note?<p className="adventure-result-note">{note}</p>:null}<Link className="text-link" href={item.href}>Explore this guide</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>;
  }
  return <section className="section-wrap home-adventure-section" id="adventure-finder" aria-labelledby="adventure-finder-title">
   <div className="adventure-finder">
@@ -60,7 +86,19 @@ export function AdventureFinder({entries,regions}:{entries:AdventureItem[];regio
         <Link href="/florida#map" className="adventure-map-link">Open the full interactive map →</Link>
       </div>
     </div>
-    {results!==null?<div className="adventure-results" aria-live="polite"><p className="eyebrow">{matching.length>0?matchCount+" matching guides & videos":"Explore more"}</p><h3>{message}</h3>{results.length?<div className="adventure-result-grid">{results.map(item=>item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/></div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">Read article</span></Link><h4><Link href={item.href}>{item.title}</Link></h4><Link className="text-link" href={item.href}>Explore this guide</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>)}</div>:null}<Link className="text-link" href={region==="any"?"/florida":"/florida/"+region}>Explore {regionName} destination guides</Link></div>:null}
+    {results!==null?<div className="adventure-results" aria-live="polite">
+      <p className="eyebrow">{results.surprise?"A little adventure inspiration":results.best.length+" matches · "+regional.length+" guides & videos in "+regionName}</p>
+      <h3>{results.surprise?"Your surprise adventure!":results.best.length?"Your best matches":"No exact match yet? There’s more to explore."}</h3>
+      {!results.surprise&&age!=="any"&&results.best.length?<p className="adventure-result-intro">We prioritize content for your selected ages, without excluding other family guides that cover your interests.</p>:null}
+      {results.best.length?<div className="adventure-result-grid">{results.best.slice(0,limit).map(item=>renderResult(item))}</div>:null}
+      {!results.surprise&&results.best.length>limit?<button type="button" className="button reverse adventure-more-button" onClick={()=>setLimit(n=>n+6)}>Show {Math.min(6,results.best.length-limit)} more matches ({results.best.length-limit} remaining) →</button>:null}
+      {results.related.length?<div className="adventure-related-results">
+        {!results.surprise?<button type="button" aria-expanded={relatedOpen} className="adventure-related-toggle" onClick={()=>setRelatedOpen(open=>!open)}><span>{relatedOpen?"More ideas in ":"Explore more ideas in "}{regionName} ({results.related.length})</span><span aria-hidden="true">{relatedOpen?"−":"+"}</span></button>:null}
+        {relatedOpen||results.surprise?<><p className="adventure-result-intro">These are other adventures in your selected region that may not match every preference. Check activities and costs before visiting.</p><div className="adventure-result-grid">{results.related.slice(0,relatedLimit).map(item=>renderResult(item,true))}</div>{!results.surprise&&results.related.length>relatedLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setRelatedLimit(n=>n+6)}>Show {Math.min(6,results.related.length-relatedLimit)} more regional guides ({results.related.length-relatedLimit} remaining) →</button>:null}</>:null}
+      </div>:null}
+      {!results.best.length&&!results.related.length?<p>No articles or videos are indexed in that region yet. Try the full Florida library.</p>:null}
+      <Link className="text-link" href={region==="any"?"/florida":"/florida/"+region}>Explore {regionName} destination guides</Link>
+    </div>:null}
   </div>
  </section>;
 }
