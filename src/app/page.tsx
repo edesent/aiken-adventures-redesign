@@ -142,6 +142,7 @@ function WorkWithUs() {
     <section className="section-wrap">
       <div className="partner-band">
         <div>
+          <Image src="/images/palm-beach-family-ocean.webp" alt="The Aiken family looking out over the ocean together in Palm Beach, Florida" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 610px" style={{width:"100%",height:"auto",display:"block",borderRadius:16,marginBottom:"1.5rem"}} />
           <p className="eyebrow">For brands and destinations</p>
           <h2>{workWithUs.heading}</h2>
           <p>{workWithUs.body}</p>
