@@ -1,4 +1,5 @@
 "use client";
+import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import type {DisneyPlanSelection} from "@/components/disney-park-matcher";
@@ -52,7 +53,7 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
      <Link className="button" href={["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(park.slug)?"/parks/disney-world?park="+park.slug+"#tickets":["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"].includes(park.slug)?"/parks/universal-orlando#"+(park.slug==="volcano-bay"?"water-parks":park.slug):park.slug==="legoland-water-park"?"/parks/legoland#water-parks":"/parks/"+park.slug}>Open {park.name} pricing guide <span aria-hidden="true">→</span></Link>
     </div>
     <div className="park-planner-result" aria-live="polite">
-     {park.image?<img src={park.image} alt={park.name} loading="lazy" style={{objectFit:"cover",objectPosition:"center 31%",filter:"brightness(1.13) saturate(1.20)"}}/>:park.featured?<img src={"https://i.ytimg.com/vi/"+park.featured.id+"/sddefault.jpg"} alt="" loading="lazy"/>:null}
+     <ParkResultArtwork slug={park.slug} name={park.name}/>
      <div className="park-planner-summary"><p className="eyebrow">Your park-day plan</p><h3>{park.name}</h3><p>{adults+children.length} guests · {adults} age 10+{children.length?" · "+children.length+" children":""}</p>
       {known?<><p className="planner-total-label">Verified starting ticket estimate</p><strong className="planner-total">{dollars(known.total!)}</strong><p className="planner-detail">{known.q.description}. {known.q.tax} This is the selected ticket offer only, not your complete trip cost. Dates, availability and fees can change.</p><p className="planner-checked">Checked {new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(known.q.checkedAt))}</p></>:quotes.length?<><p className="planner-total-label">Verified ticket option from</p><strong className="planner-total">{dollars(quotes[0].amount)}</strong><p className="planner-detail">{quotes[0].description}. {quotes[0].tax} A full family estimate requires confirmed rates for every selected age; use the seller links below. Plan other expenses separately.</p></>:<p className="planner-detail">{now?"No current price is verified for this exact attraction. Check the seller for your selected dates, ages and ticket type.":"Checking current ticket options…"}</p>}
      </div>
