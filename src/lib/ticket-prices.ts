@@ -11,8 +11,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Peppa Pig one-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.peppapigthemepark.com/florida/tickets-passes/tickets/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "peppa-pig",
@@ -23,8 +23,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "One-day Peppa Pig admission, ages 2+",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "legoland",
@@ -35,20 +35,20 @@ export const ticketPrices: TicketPrice[] = [
     "description": "LEGOLAND + SEA LIFE one-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-legoland-florida-resort-14",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "legoland",
     "offerLabel": "Compare LEGOLAND resort tickets",
     "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
-    "amount": 84.53,
+    "amount": 79.18,
     "unit": "per person",
-    "description": "One-day LEGOLAND + SEA LIFE, ages 2+",
+    "description": "One-day LEGOLAND + SEA LIFE, ages 2+, with a second visit free; first visit through Jan. 10, 2027, second Jan. 11–Feb. 28, 2027",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "legoland",
@@ -59,8 +59,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "LEGOLAND + SEA LIFE admission; promotional date restrictions apply",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.legoland.com/florida/tickets-passes/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "legoland-water-park",
@@ -71,8 +71,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Seven-attraction Merlin pass including LEGOLAND Water Park; valid through Dec. 31, 2026",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "seaworld-orlando",
@@ -83,8 +83,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "SeaWorld single-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-seaworld-orlando-54",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "seaworld-orlando",
@@ -95,8 +95,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "SeaWorld single-day admission, ages 3+",
     "tax": "Taxes or fees may apply.",
     "source": "https://seaworld.com/orlando/tickets/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "seaworld-orlando",
@@ -107,8 +107,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze annual pass, annual payment; blockout and renewal terms apply",
     "tax": "Taxes or fees may apply.",
     "source": "https://seaworld.com/orlando/annual-pass/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "seaworld-orlando",
@@ -119,8 +119,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Adult All-Day Dining; park admission not included",
     "tax": "Taxes or fees may apply.",
     "source": "https://seaworld.com/orlando/upgrades/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "busch-gardens-tampa",
@@ -131,8 +131,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Busch Gardens single-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-busch-gardens-tampa-14",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "busch-gardens-tampa",
@@ -143,8 +143,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Busch Gardens single-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://buschgardens.com/tampa/tickets/theme-park-tickets/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "busch-gardens-tampa",
@@ -155,8 +155,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze annual pass, annual payment; blockout dates and renewal terms apply",
     "tax": "Taxes or fees may apply.",
     "source": "https://buschgardens.com/tampa/annual-pass/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "busch-gardens-tampa",
@@ -167,8 +167,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Adult All-Day Dining; park admission not included",
     "tax": "Taxes or fees may apply.",
     "source": "https://buschgardens.com/tampa/upgrades/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "universal-orlando",
@@ -176,11 +176,11 @@ export const ticketPrices: TicketPrice[] = [
     "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-universal-orlando-59",
     "amount": 146.99,
     "unit": "per person",
-    "description": "Universal Orlando listing starts at this amount; choose exact park, dates and package.",
+    "description": "One-day Universal Orlando ticket options from this price; choose exact park and date.",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-universal-orlando-59",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "aquatica-orlando",
@@ -191,8 +191,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Aquatica single-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-aquatica-orlando-11",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "aquatica-orlando",
@@ -203,8 +203,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Aquatica single-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://aquatica.com/orlando/tickets/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "aquatica-orlando",
@@ -215,8 +215,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze annual pass, annual payment; blockout and renewal terms apply",
     "tax": "Taxes or fees may apply.",
     "source": "https://aquatica.com/orlando/annual-pass/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "discovery-cove",
@@ -227,8 +227,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Day Resort package, ages 3+; dolphin swim not included",
     "tax": "Taxes or fees may apply.",
     "source": "https://discoverycove.com/orlando/pricing/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "adventure-island",
@@ -239,8 +239,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Adventure Island single-day admission, ages 3+",
     "tax": "Taxes or fees may apply.",
     "source": "https://adventureisland.com/tickets/water-park-tickets/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "typhoon-lagoon",
@@ -251,8 +251,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Disney water parks seasonal pass through May 15, 2027; blockout dates apply",
     "tax": "Plus tax.",
     "source": "https://disneyworld.disney.go.com/tickets/water-parks/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "blizzard-beach",
@@ -263,8 +263,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Disney water parks seasonal pass through May 15, 2027; whichever park is open; blockout dates apply",
     "tax": "Plus tax.",
     "source": "https://disneyworld.disney.go.com/tickets/water-parks/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "typhoon-lagoon",
@@ -275,8 +275,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day water park adult admission (age 10+); child age 3–9 $59.64; May 29–Sep 25, 2027 blockouts",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "typhoon-lagoon",
@@ -287,8 +287,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day water park adult admission (age 10+); child age 3–9 $70.20; no blockout dates",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "blizzard-beach",
@@ -299,8 +299,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day water park adult admission (age 10+); child age 3–9 $59.64; May 29–Sep 25, 2027 blockouts",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "blizzard-beach",
@@ -311,8 +311,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day water park adult admission (age 10+); child age 3–9 $70.20; no blockout dates",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "kennedy-space-center",
@@ -323,32 +323,32 @@ export const ticketPrices: TicketPrice[] = [
     "description": "One-day visitor complex admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-kennedy-space-center-visitors-complex",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "wild-florida",
     "offerLabel": "Compare safari offers",
     "href": "https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fwild-florida-4-8",
-    "amount": 45,
+    "amount": 50,
     "unit": "per person",
-    "description": "Limited-time drive-through safari, one lunch and one digital photo; no coupon required",
+    "description": "Drive-through safari admission, one BBQ lunch and one digital photo; public price before any coupon",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/wild-florida-4-8",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-26T04:59:00Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "wild-florida",
     "offerLabel": "Compare gator park & airboat options",
     "href": "https://www.anrdoezrs.net/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fwild-florida-5",
-    "amount": 11.4,
+    "amount": 12,
     "unit": "per person",
     "description": "Alligator park admission and feed; does not include airboat ride",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/wild-florida-5",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "fun-spot",
@@ -359,8 +359,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Full single-day admission (not the four-ride sampler)",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/fun-spot-america-orlando-kissimee-11",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "icon-park",
@@ -371,8 +371,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Orlando Eye plus choice of one additional attraction; promotional availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-orlando-eye",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "icon-park",
@@ -383,8 +383,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Two-choice Go City Orlando Explorer Pass; check included attractions",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/go-city-orlando-explorer-pass-3",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "universal-orlando",
@@ -395,8 +395,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "islands-of-adventure",
@@ -407,8 +407,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "universal-studios-florida",
@@ -419,8 +419,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "1-day base admission, adult ages 10+; child ages 3–9 $130.98; choose ONE of Universal Studios Florida or Islands of Adventure; date-based, compare gate price",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "discovery-cove",
@@ -431,8 +431,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Animal Trek add-on (ages 6+); park admission not included; select dates",
     "tax": "Taxes or fees may apply.",
     "source": "https://discoverycove.com/orlando/pricing/upgrades/",
-    "checkedAt": "2026-12-26T02:13:46.000Z",
-    "expiresAt": "2026-12-27T04:13:46.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "epic-universe",
@@ -443,8 +443,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2-day package: 1 day at Epic Universe + 1 day at Universal Studios Florida or Islands of Adventure, adult 10+; child ages 3–9 $258.61",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "volcano-bay",
@@ -455,8 +455,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "3-day park-to-park package with Volcano Bay and all three theme parks, adult 10+; child ages 3–9 $464.44; check maintenance reopening",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/universal-orlando-resort/",
-    "checkedAt": "2026-12-26T04:17:32.858Z",
-    "expiresAt": "2026-12-27T06:17:32.858Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -467,8 +467,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2 visits / 2 days, any combination of the four Florida parks",
     "tax": "Before taxes, service fees and parking.",
     "source": "https://seaworld.com/orlando/tickets/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -479,8 +479,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2 visits / 2 days, meal voucher on each visit",
     "tax": "Listed final price; confirm meal terms.",
     "source": "https://www.groupon.com/deals/gl-seaworld-orlando-54",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -491,8 +491,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2 visits / 2 days, two meal vouchers",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -503,8 +503,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "3 visits / 3 days, any combination of the four Florida parks",
     "tax": "Before taxes, service fees and parking.",
     "source": "https://seaworld.com/orlando/tickets/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -515,8 +515,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "3 visits / 3 days, meal voucher on each visit",
     "tax": "Listed final price; confirm meal terms.",
     "source": "https://www.groupon.com/deals/gl-seaworld-orlando-54",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -527,8 +527,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "3 visits / 3 days, three meal vouchers",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -539,8 +539,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Unlimited four-park access for 14 consecutive days; general parking included",
     "tax": "Before taxes and service fees.",
     "source": "https://seaworld.com/orlando/tickets/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -551,8 +551,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Unlimited four-park access for 14 consecutive days; general parking included",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-27T06:27:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -563,8 +563,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze two-park annual pass; 12-month total ($18.50/month)",
     "tax": "Taxes may apply; blockouts and paid parking.",
     "source": "https://seaworld.com/orlando/annual-pass/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -575,8 +575,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze two-park annual pass; 12-month total ($15.75/month)",
     "tax": "Taxes may apply; blockouts and paid parking.",
     "source": "https://buschgardens.com/tampa/annual-pass/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -587,8 +587,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Bronze four-park annual pass; 12-month total ($23/month)",
     "tax": "Taxes may apply; blockouts and paid parking.",
     "source": "https://seaworld.com/orlando/annual-pass/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -599,8 +599,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Platinum annual pass covering 11 parks; Discovery Cove excluded",
     "tax": "Taxes may apply; review benefits and terms.",
     "source": "https://seaworld.com/orlando/annual-pass/",
-    "checkedAt": "2026-12-26T04:27:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "water-parks",
@@ -611,8 +611,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Regular admission over 48 inches, weekday (weekend/holiday $32.95); junior $27.95; ages 2 and under free",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.splashharbourwaterpark.com/tickets/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-27T06:34:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "water-parks",
@@ -623,8 +623,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://bigkahunas.com/destin/tickets-and-deals/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-27T06:34:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "water-parks",
@@ -635,8 +635,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://shipwreckisland.com/tickets-and-deals/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-27T06:34:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   },
   {
     "park": "water-parks",
@@ -644,11 +644,11 @@ export const ticketPrices: TicketPrice[] = [
     "href": "https://sunsplashwaterpark.com/",
     "amount": 49.99,
     "unit": "per person per season",
-    "description": "Advertised 2027 season pass, holiday offer; confirm purchase deadline",
+    "description": "Advertised Silver season pass including 2027; verify checkout availability",
     "tax": "Taxes or fees may apply.",
     "source": "https://sunsplashwaterpark.com/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "water-parks",
@@ -659,8 +659,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2027 season pass holiday offer, includes $10 arcade gift card; verify checkout terms",
     "tax": "Taxes or fees may apply.",
     "source": "https://daytonalagoon.com/tickets-and-passes/day-tickets/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-26T05:00:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T02:15:00.000Z"
   },
   {
     "park": "water-parks",
@@ -671,8 +671,68 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2027 Silver season pass; unlimited public operating days, no blockouts",
     "tax": "Excludes tax and processing fee.",
     "source": "https://rapidswaterpark.com/tickets-cabanas/daily-tickets/",
-    "checkedAt": "2026-12-26T04:34:00.000Z",
-    "expiresAt": "2026-12-27T06:34:00.000Z"
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "disney-world",
+    "offerLabel": "Compare Undercover Tourist tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+    "amount": 132.63,
+    "unit": "per person",
+    "description": "1-day Animal Kingdom base admission, adult ages 10+; child ages 3–9 $127.06; date-based, compare gate price",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "magic-kingdom",
+    "offerLabel": "Compare Undercover Tourist tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+    "amount": 154.92,
+    "unit": "per person",
+    "description": "1-day Magic Kingdom base admission, adult ages 10+; child ages 3–9 $149.35; date-based, compare gate price",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "epcot",
+    "offerLabel": "Compare Undercover Tourist tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+    "amount": 143.78,
+    "unit": "per person",
+    "description": "1-day EPCOT base admission, adult ages 10+; child ages 3–9 $138.20; date-based, compare gate price",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "animal-kingdom",
+    "offerLabel": "Compare Undercover Tourist tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+    "amount": 132.63,
+    "unit": "per person",
+    "description": "1-day Animal Kingdom base admission, adult ages 10+; child ages 3–9 $127.06; date-based, compare gate price",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
+  },
+  {
+    "park": "hollywood-studios",
+    "offerLabel": "Compare Undercover Tourist tickets",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
+    "amount": 154.92,
+    "unit": "per person",
+    "description": "1-day Hollywood Studios base admission, adult ages 10+; child ages 3–9 $149.35; date-based, compare gate price",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/walt-disney-world-resort/",
+    "checkedAt": "2026-12-26T14:08:25.000Z",
+    "expiresAt": "2026-12-27T16:08:25.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
