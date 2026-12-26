@@ -58,11 +58,11 @@ export function TicketStrip({ variant = "home" }: { variant?: "home" | "article"
             <h2 id={headingId}>{onArticle ? "Save on Florida theme park tickets" : "Theme park & attraction pricing guides"}</h2>
             <p>{onArticle?"Swipe to compare attraction tickets, passes and packages.":"Choose your park and tell us who’s coming along to compare current ticket options."}</p>
           </div>
-          <Link className={onArticle ? "button" : "button large"} href={DEALS_PATH}>
+          {onArticle?<Link className="button" href={DEALS_PATH}>
             All {pricingGuides.length+1} pricing guides
-          </Link>
+          </Link>:null}
         </div>
-        {!onArticle?<div className="home-pricing-planner" style={{marginTop:"1.2rem"}}><ParkDayPlanner parks={plannerParks()}/></div>:<div id="article-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
+        {!onArticle?<div className="home-pricing-planner" style={{marginTop:"1.2rem"}}><ParkDayPlanner parks={plannerParks()}/><div style={{marginTop:"1.2rem",display:"flex",justifyContent:"center"}}><Link className="button large" href={DEALS_PATH}>All {pricingGuides.length+1} pricing guides</Link></div></div>:<div id="article-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
