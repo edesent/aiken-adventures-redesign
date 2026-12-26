@@ -9,7 +9,7 @@ type VideoCardProps = {
   meta?: string;
   /** Sticker in the corner of the poster, e.g. "New". */
   flag?: string;
-  variant?: "card" | "feature" | "rail";
+  variant?: "card" | "feature" | "rail" | "list";
   eager?: boolean;
   /** Optional bounded clip of the original published video. */
   start?: number;
@@ -27,7 +27,7 @@ export function VideoCard({ id, title, meta, flag, variant = "card", eager = fal
   const [poster, setPoster] = useState(posterSrc ?? `https://i.ytimg.com/vi/${id}/${large ? "maxresdefault" : "sddefault"}.jpg`);
 
   return (
-    <article className={`vcard vcard-${variant}`}>
+    <article className={`vcard vcard-${variant}${playing ? " vcard-playing" : ""}`}>
       <div className="vcard-frame">
         {playing ? (
           <iframe
