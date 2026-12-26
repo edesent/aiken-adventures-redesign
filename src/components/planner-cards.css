@@ -10,7 +10,7 @@
 .planner-card-grid #planner-stays > .home-expand-summary .home-expand-image::after{content:"Compare places to stay"}
 .planner-card-grid #planner-tickets > .home-expand-summary .home-expand-image::after{content:"Explore & book"}
 .planner-card-grid #planner-discover > .home-expand-summary .home-expand-image>img{object-position:center 42%}
-.planner-card-grid #planner-stays > .home-expand-summary .home-expand-image>img{object-position:center 50%}
+.planner-card-grid #planner-stays > .home-expand-summary .home-expand-image>img{object-position:center 40%}
 .planner-card-grid #planner-tickets > .home-expand-summary .home-expand-image>img{object-position:center 38%}
 .planner-card-grid > .home-expand:not([open]) > .home-expand-summary .home-expand-title{font-size:clamp(25px,2.3vw,31px)}
 .planner-card-grid > .home-expand:not([open]) > .home-expand-summary .home-expand-copy{min-height:148px}
