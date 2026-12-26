@@ -158,10 +158,27 @@ function playlistTagsForVideo(videoId?:string) {
   if(!videoId)return [];
   return playlistMemberships.filter(playlist=>playlist.videoIds.includes(videoId)&&!playlist.excludedVideoIds?.includes(videoId)).map(playlist=>playlist.slug);
 }
+// Keep the approved stroller affiliate referral consistent on existing and future
+// Orlando-area park articles, including Winter Haven trips based in Orlando.
+// Do not duplicate an existing editorial referral or add this on unrelated trips.
+const STROLLER_REFERRAL = "https://www.kingdomstrollers.com/?ref=mwuynmf";
+const ORLANDO_PARK_TITLE = /\b(?:Disney World|Magic Kingdom|EPCOT|Animal Kingdom|Hollywood Studios|Typhoon Lagoon|Blizzard Beach|SeaWorld|Aquatica|Discovery Cove|Universal (?:Orlando|Studios)|Islands of Adventure|Epic Universe|Volcano Bay|LEGOLAND(?: Florida)?|Peppa Pig Theme Park|Cypress Gardens|Fun Spot(?: America)?|Gatorland|ICON Park)\b/i;
+const ORLANDO_PARK_PLAYLIST = /^playlist-(?:walt-disney-world|disney-world|our-best-disney-world|seaworld|legoland|peppa-pig-theme-park|fun-spot-orlando|100-per-day-disney)/;
+function withStrollerReferral(post: Post, html: string) {
+  const places = post.placeNames ?? [];
+  const parkCategory = [post.category, ...post.categories].some(category => ["themeparkguides", "disneywithtoddlers"].includes(category));
+  const local = places.some(place => /^(?:Orlando|Walt Disney World|Winter Haven|Kissimmee)$/i.test(place));
+  const playlistMatch = [...post.tags, ...playlistTagsForVideo(post.videoId)].some(tag => ORLANDO_PARK_PLAYLIST.test(tag));
+  const otherDestination = /\b(?:Disneyland|SeaWorld San (?:Diego|Antonio)|Universal (?:Studios )?Hollywood|LEGOLAND (?:California|New York|Windsor)|Disney Cruise)\b/i.test(post.title);
+  const relevant = !otherDestination && (ORLANDO_PARK_TITLE.test(post.title) || playlistMatch || (parkCategory && local) || ["surviving-disney-essentials-kit", "central-florida-with-toddlers-best-things-to-do"].includes(post.slug));
+  if (!relevant || html.includes(STROLLER_REFERRAL)) return html;
+  return html + '<h2>Need a stroller for your Orlando vacation?</h2><p>If you\u2019re staying in the Orlando area with little ones, renting a stroller can make park days easier without having to pack your own. <a href="' + STROLLER_REFERRAL + '" target="_blank" rel="sponsored noopener noreferrer">Explore stroller rentals from Kingdom Strollers</a>, including delivery options for eligible accommodations. Check availability and the park\u2019s current stroller rules before booking.</p><p><small>Affiliate disclosure: We may earn a commission if you book through this link, at no additional cost to you.</small></p>';
+}
+
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
 const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[])]
-  .map((post) => withTitleFix({ ...post, tags: [...new Set([...post.tags,...playlistTagsForVideo(post.videoId)])], originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: refreshAffiliateLinks(post.contentHtml) }))
+  .map((post) => withTitleFix({ ...post, tags: [...new Set([...post.tags,...playlistTagsForVideo(post.videoId)])], originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: withStrollerReferral(post, refreshAffiliateLinks(post.contentHtml)) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const allPages: Page[] = (pagesJson as Page[])
