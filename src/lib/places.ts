@@ -23,6 +23,7 @@ export type Place = {
   x: number;
   y: number;
   guides: PlaceGuide[];
+  playlistIds?: string[];
 };
 
 type RawPlace = { name: string; lat: number; lng: number; region: RegionKey; posts: string[] };
