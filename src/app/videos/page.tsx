@@ -70,7 +70,7 @@ export default async function VideosPage() {
               <h2 id="binge-by-shows-heading">Binge by shows</h2>
               <p>Choose a series to browse and watch more of the adventures you love.</p>
             </div>
-            <ShowCards shows={shows} shorts={shorts} />>
+            <ShowCards shows={shows} shorts={shorts} />
           </div>
         </section>
       ) : null}
