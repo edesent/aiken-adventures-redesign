@@ -1,3 +1,4 @@
+import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
 import { ArticleHubFooter } from "@/components/article-hub-footer";
@@ -42,6 +43,7 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
             <p className="eyebrow">{group.articles.length} {group.articles.length===1?"article":"articles"}</p>
             <h2 id={`park-heading-${group.slug}`}>{group.name}</h2>
           </div>
+          {group.slug==="disney-world"?<DisneyParkMatcher/>:null}
           <div className="blog-topic-grid">
             <div><PostCard post={hero}/></div>
             {rest.length?<div><p className="eyebrow topic-feature-label">{group.slug==="other-than-theme-parks"?"More attraction and planning guides":"More guides for this resort"}</p><ArticleList posts={rest} compact/></div>:null}
