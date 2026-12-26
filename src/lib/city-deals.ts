@@ -7,7 +7,7 @@ import {ticketPrices,type TicketPrice} from "@/lib/ticket-prices";
 type LocalQuote={id:string;cities:string[];name:string;location:string;source:string;amount:number;unit:string;description:string;checkedAt:string;expiresAt:string;merchant:string};
 export type CityOffer={merchant:string;href:string;affiliate:boolean;note:string;quote?:TicketPrice;local?:boolean};
 export type CityAttraction={key:string;name:string;location:string;image?:string;guide?:string;offers:CityOffer[]};
-export type CityDealGroup={city:string;attractions:CityAttraction[];groupon?:string;entertainment?:string};
+export type CityDealGroup={city:string;attractions:CityAttraction[];groupon?:string;entertainment?:string;activities:string};
 const knownPlaces=placesJson as {name:string;posts:string[]}[];
 // Existing CJ publisher/property and active Groupon deep-link creative from the ticket registry.
 const grouponAffiliate=(url:string)=>"https://www.kqzyfj.com/click-100656272-15736243?url="+encodeURIComponent(url);
@@ -69,6 +69,8 @@ export function cityDealsForPost(post:Post):CityDealGroup[]{
  const cities=[...new Set([...(cityAliases[post.slug]??[]),...knownPlaces.filter(p=>p.posts.includes(post.slug)).map(p=>p.name),...(post.placeNames??[]).map(normalizedName).filter(name=>allCities.has(name))])];
  return cities.map(city=>{
   const key=cityBrowseSlug(city);
-  return {city,attractions:[...parkRows(city),...localRows(city)],groupon:key?grouponAffiliate("https://www.groupon.com/local/"+key+"/things-to-do"):undefined,entertainment:key?entertainmentLink:undefined};
- }).filter(group=>group.groupon||group.attractions.length);
+  const address=city.includes(",")?city:city+", Florida";
+  const activities="https://www.stay22.com/allez/getyourguide?"+new URLSearchParams({aid:"aikenadventures",address,campaign:post.slug});
+  return {city,activities,attractions:[...parkRows(city),...localRows(city)],groupon:key?grouponAffiliate("https://www.groupon.com/local/"+key+"/things-to-do"):undefined,entertainment:key?entertainmentLink:undefined};
+ });
 }
