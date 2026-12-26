@@ -11,6 +11,7 @@ type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 type Props={entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;initial:AdventureFilters;ticketSection:ReactNode};
 const defaults=["Orlando","Tampa","Miami","Saint Augustine","Destin","Sarasota","Key West"];
 function startingCities(initial:AdventureFilters,recs:ExternalRecommendation[]){
+ if(initial.region==="beyond-florida")return ["Savannah, Georgia","Foley, Alabama","Freeport, Bahamas","Mount Airy, North Carolina","Greenville, South Carolina","Martinsville, Virginia","Asheville, North Carolina","Charlotte, North Carolina"];
  if(initial.region==="disney-world")return ["Walt Disney World"];
  if(initial.region==="any")return defaults;
  const subset=recs.filter(r=>initial.region==="theme-parks"?r.interests.includes("theme")||r.interests.includes("waterpark"):r.region===initial.region);
