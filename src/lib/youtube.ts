@@ -56,6 +56,18 @@ export function parseFeed(xml: string): Video[] {
     .filter((video) => video.id && video.title);
 }
 
+/** Refresh recent public playlist entries, using only this channel's own videos. */
+export async function getOwnedPlaylistFeed(playlistId:string):Promise<Video[]> {
+  try {
+    const response=await fetch(`${FEED}?playlist_id=${encodeURIComponent(playlistId)}`,{next:{revalidate:HOUR},signal:AbortSignal.timeout(6500)});
+    if(!response.ok)return [];
+    const xml=await response.text();
+    const entries=[...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
+    const owned=entries.filter(([,entry])=>tag(entry,"yt:channelId")===site.channel.id||tag(tag(entry,"author"),"name").toLowerCase().replace(/\s+/g,"")==="aikenadventures");
+    return parseFeed(owned.map(([entry])=>entry).join(""));
+  }catch{return [];}
+}
+
 async function readFeed(query: string): Promise<Video[] | null> {
   try {
     const response = await fetch(`${FEED}?${query}`, { next: { revalidate: HOUR } });
