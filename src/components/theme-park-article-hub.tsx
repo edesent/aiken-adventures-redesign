@@ -1,15 +1,14 @@
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { HubVideoCollections, ParkVideoStack } from "@/components/hub-video-collections";
-import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
+import { ArticleHubFooter } from "@/components/article-hub-footer";
+import { ArticleList, newestFirst } from "@/components/blog-article-list";
 import type { Category, Post } from "@/lib/content";
 
 const parkGroups = [
   {slug:"disney-world",name:"Walt Disney World Resort",matches:(slug:string)=>/disney|magic-kingdom|epcot|animal-kingdom|hollywood-studios|typhoon-lagoon|blizzard-beach/.test(slug)},
-  {slug:"universal-orlando",name:"Universal Orlando Resort",matches:(slug:string)=>/universal|islands-of-adventure|epic-universe|volcano-bay/.test(slug)},
-  {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",matches:(slug:string)=>/legoland|peppa-pig|cypress-gardens/.test(slug)},
   {slug:"seaworld-busch-gardens",name:"SeaWorld / Busch Gardens",matches:(slug:string)=>/seaworld|aquatica|discovery-cove|busch-gardens|adventure-island/.test(slug)},
+  {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",matches:(slug:string)=>/legoland|peppa-pig|cypress-gardens/.test(slug)},
+  {slug:"universal-orlando",name:"Universal Orlando Resort",matches:(slug:string)=>/universal|islands-of-adventure|epic-universe|volcano-bay/.test(slug)},
 ];
 
 export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Post[]}) {
@@ -44,23 +43,12 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
             <h2 id={`park-heading-${group.slug}`}>{group.name}</h2>
           </div>
           <div className="blog-topic-grid">
-            <div><PostCard post={hero}/>
-              <div className="park-video-collections">
-                {group.slug==="legoland-peppa-pig"?<>
-                  <ParkVideoStack groupSlug="legoland" articles={group.articles}/>
-                  <ParkVideoStack groupSlug="peppa-pig" articles={group.articles}/>
-                </>:group.slug==="seaworld-busch-gardens"?<>
-                  <ParkVideoStack groupSlug="seaworld" articles={group.articles}/>
-                  <ParkVideoStack groupSlug="busch-gardens" articles={group.articles}/>
-                </>:group.slug==="other-than-theme-parks"?<HubVideoCollections topic="floridaguides"/>:<ParkVideoStack groupSlug={group.slug} articles={group.articles}/>}
-              </div>
-            </div>
+            <div><PostCard post={hero}/></div>
             {rest.length?<div><p className="eyebrow topic-feature-label">{group.slug==="other-than-theme-parks"?"More attraction and planning guides":"More guides for this resort"}</p><ArticleList posts={rest} compact/></div>:null}
           </div>
         </section>;
       })}
-      <div className="center-row"><Link className="button" href="/best-deals-attraction-tickets">Explore park pricing guides →</Link></div>
     </section>
-    <TopicFooter currentSlug={category.slug}/>
+    <ArticleHubFooter currentSlug={category.slug}/>
   </>;
 }
