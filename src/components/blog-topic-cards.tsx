@@ -24,7 +24,7 @@ export function BlogTopicCards({anchorIds=false}:{anchorIds?:boolean}) {
   const beyond = ["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","cruise-reviews-dining-on-carnivals-mardi-gras"].map(getPost).filter((post):post is Post=>Boolean(post));
   if(beyond.length) cards.push({title:"Beyond Florida",href:"/beyond-florida",anchor:"beyond-florida-heading",images:pick(beyond),label:"Explore articles",blurb:"Southern cities, Caribbean adventures and family road trips beyond Florida."});
   const mapPosts = newestFirst(getPostsByCategory("floridaguides")).filter(post=>post.placeNames?.length || /best-things-to-do-in-/.test(post.slug));
-  if(mapPosts.length) cards.push({title:"Florida travel hub",href:"/florida",anchor:"florida-hub-card",images:pick(mapPosts),label:"Explore Florida",blurb:"Planning guides, an interactive article map and Florida family adventures."});
+  if(mapPosts.length) cards.push({title:"Discover Florida’s Best Adventures",href:"/florida",anchor:"florida-hub-card",images:pick(mapPosts),label:"Plan your Florida adventure",blurb:"Find hidden gems, beach towns, theme parks and family day trips. Explore our interactive map and planning guides."});
   return <div className="show-grid blog-show-grid">
     {cards.map(card=><Link key={card.href} href={card.href} id={anchorIds?card.anchor:undefined} className="show-card">
       <span className="show-stack" aria-hidden="true">
