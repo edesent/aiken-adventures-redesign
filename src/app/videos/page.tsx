@@ -108,7 +108,7 @@ export default async function VideosPage() {
               </div>
               <div className="video-rail">
                 {show.videos.map((video) => (
-                  <VideoCard key={video.id} id={video.id} title={video.title} meta={formatViews(video.views)} variant="rail" />
+                  <VideoCard key={video.id} id={video.id} title={video.title} meta={formatViews(video.views)} variant="rail" anchorId={`${show.slug}-${video.id}`} />
                 ))}
               </div>
             </div>
@@ -116,7 +116,7 @@ export default async function VideosPage() {
         ) : null,
       )}
       {shorts.length ? (
-        <section className="section-wrap shorts">
+        <section id="shorts" className="section-wrap shorts">
           <div className="section-heading">
             <p className="eyebrow">Under a minute</p>
             <h2>Shorts</h2>
