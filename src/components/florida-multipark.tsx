@@ -5,9 +5,9 @@ import Link from "next/link";
 const offers:ParkOffer[]=[
   {
     "label": "Official two-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   },
   {
     "label": "Groupon two-park ticket with meals",
@@ -23,9 +23,9 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Official three-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   },
   {
     "label": "Groupon three-park ticket with meals",
@@ -41,9 +41,9 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Official unlimited four-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   },
   {
     "label": "Undercover Tourist unlimited four-park ticket",
@@ -53,9 +53,9 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "SeaWorld + Aquatica Bronze pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   },
   {
     "label": "Busch Gardens + Adventure Island Bronze pass",
@@ -65,15 +65,15 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Four Florida parks Bronze pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   },
   {
     "label": "Platinum pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
-    "affiliate": false
+    "affiliate": true
   }
 ];
 const groups=[{title:"Two park visits",description:"Two separate single-park days within 14 days. Compare ticket-only and meal-voucher bundles.",indices:[0,1,2]},{title:"Three park visits",description:"Three separate single-park days within 14 days. Meal bundles include one voucher per visit.",indices:[3,4,5]},{title:"Four parks, unlimited visits",description:"Visit SeaWorld Orlando, Aquatica, Busch Gardens Tampa and Adventure Island for 14 consecutive days; general parking included.",indices:[6,7]},{title:"Annual passes for repeat visits",description:"Annual pass tiers and benefits differ. Bronze has blockout dates and generally does not include free parking. Prices are annual totals, not monthly installments.",indices:[8,9,10,11]}];
