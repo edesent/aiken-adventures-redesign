@@ -4244,3 +4244,10 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .adventure-plan-page>.home-adventure-section{padding-top:clamp(22px,4vw,52px);}
 .adventure-plan-page>.section-wrap:last-child{padding-bottom:clamp(30px,5vw,70px);}
 
+
+/* Keep the ticket sidebar button centered and the visit history compact. */
+.ticket-prompt .ticket-prompt-cta{display:flex;width:100%;justify-content:center;text-align:center;align-items:center;line-height:1.25;min-height:46px;padding:12px 10px;margin-bottom:10px;white-space:normal;}
+.nav-recent .recent-parent{display:flex;align-items:center;gap:7px;justify-content:center;}
+.nav-recent .recent-heading{padding:9px 12px;font-size:.78rem;font-weight:700;color:var(--blue-dark);}
+@media(min-width:1101px){.nav-recent .recent-parent{padding:9px 7px;}.nav-recent .recent-parent span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.nav-recent .recent-parent::after{display:none;}}
+@media(max-width:1100px){.nav-recent .recent-parent{justify-content:flex-start;}.nav-recent .recent-heading{display:none;}}
