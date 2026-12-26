@@ -60,6 +60,7 @@ export default async function VideoHub({params}:Props){
   const show=shows.find(show=>show.slug===slug);
   const isShorts=slug==="shorts";
   if(!show&&!isShorts)notFound();
+  if(slug==="florida-city-tours"&&show)return <FloridaVideoHub show={show}/>;
   const videos=(show?.videos || latest.filter(video=>video.isShort)).map(fromVideo);
   const title=show?.title || "Shorts";
   const blurb=show?.blurb || "Quick adventures, fun family moments and little discoveries.";
