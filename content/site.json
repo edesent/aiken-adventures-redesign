@@ -37,16 +37,20 @@
           "href": "/florida"
         },
         {
+          "label": "Beyond Florida",
+          "href": "/beyond-florida"
+        },
+        {
           "label": "Theme Park Guides",
           "href": "/category/themeparkguides"
         },
         {
-          "label": "Baby & Toddler Travel Tips",
-          "href": "/category/toddlertravel"
-        },
-        {
           "label": "Cruises",
           "href": "/category/cruises"
+        },
+        {
+          "label": "Baby & Toddler Travel Tips",
+          "href": "/category/toddlertravel"
         },
         {
           "label": "Lifestyle & Family Adventures",
