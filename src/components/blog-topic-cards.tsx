@@ -3,7 +3,7 @@ import { getCategory, getPost, getPostsByCategory, site, type Post } from "@/lib
 import { blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
 
 /** Real article hero images, fanned like the video playlist posters. */
-export function BlogTopicCards({anchorIds=false,carousel=false,excludeHref}:{anchorIds?:boolean;carousel?:boolean;excludeHref?:string}) {
+export function BlogTopicCards({anchorIds=false,carousel=false,excludeHref,railId}:{anchorIds?:boolean;carousel?:boolean;excludeHref?:string;railId?:string}) {
   const seen = new Set<string>();
   const pick = (posts: Post[], count=3) => {
     const distinct = [...new Map(posts.filter(post=>post.image).map(post=>[post.image,post])).values()];
@@ -28,7 +28,7 @@ export function BlogTopicCards({anchorIds=false,carousel=false,excludeHref}:{anc
   if(floridaImages.length) cards.unshift({title:"Florida Destination Guides",href:"/florida",anchor:"topic-floridaguides",images:floridaImages,label:"Plan your Florida adventure",blurb:"Find hidden gems, beach towns, theme parks and family day trips. Explore our interactive map and planning guides."});
   const menu=site.navigation.find(group=>group.label==="Articles")?.children??[];
   const ordered=menu.flatMap(item=>cards.filter(card=>card.href===item.href).map(card=>({...card,title:item.label})));
-  return <div className={`show-grid blog-show-grid${carousel?" show-swipe-grid":""}`} aria-label={carousel?"Swipe horizontally to explore article topics":undefined} tabIndex={carousel?0:undefined}>
+  return <div id={railId} className={`show-grid blog-show-grid${carousel?" show-swipe-grid":""}`} aria-label={carousel?"Swipe horizontally to explore article topics":undefined} tabIndex={carousel?0:undefined}>
     {ordered.filter(card=>card.href!==excludeHref).map(card=><Link key={card.href} href={card.href} id={anchorIds?card.anchor:undefined} className="show-card">
       <span className="show-stack" aria-hidden="true">
         {card.images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async" />)}
