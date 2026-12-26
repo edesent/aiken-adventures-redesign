@@ -16,7 +16,7 @@ export default async function PlanYourAdventurePage({searchParams}:{searchParams
  const index=getAdventureIndex();
  const areas=["beyond-florida","any","disney-world","theme-parks",...index.regions.map(r=>r.key)];
  const interests=["any","city","theme","water","beach","waterpark","springs","nature","gardens","zoos","history","food"];
- const ages=["any","little","older","senior"],budgets=["any","low","value","ticketed"];
+ const ages=["any","little","older","senior"],budgets=["any","low","value","ticketed","under25","from25to50","from50to100","over100"];
  const allowed=(value:string,values:string[])=>values.includes(value)?value:"any";
  const initial:AdventureFilters={region:(areas.includes(one(q.region))?one(q.region):"any") as Area,interest:allowed(one(q.interest),interests) as "any"|AdventureInterest,age:allowed(one(q.age),ages),budget:allowed(one(q.budget),budgets),setting:allowed(one(q.setting),["any","indoor","outdoor"]) as "any"|"indoor"|"outdoor",payingGuests:Math.min(12,Math.max(0,Math.floor(Number(one(q.guests))||0))),transport:allowed(one(q.transport),["any","car","plane","ship","local"]) as Transport,run:one(q.run)==="1",surprise:one(q.surprise)==="1"};
  const recommendations=getExternalRecommendations(index.entries);
