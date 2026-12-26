@@ -4,6 +4,7 @@ import { AdventureFinder } from "@/components/adventure-finder";
 import { getAdventureIndex } from "@/lib/adventure-index";
 import { getExternalRecommendations,regionResources } from "@/lib/external-adventures";
 import { TicketStrip } from "@/components/ticket-deals";
+import { HomeDisclosure } from "@/components/home-disclosure";
 import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
@@ -18,13 +19,22 @@ export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(),getShows()]);
   const [feature, recent] = latest.filter(video => !video.isShort);
   const adventureIndex=getAdventureIndex();
+  const latestArticle=[...posts].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)[0];
+  const video=recent??feature;
   return (
     <div className="home-editorial">
       <Hero feature={feature} />
-      <TicketStrip />
-      <AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions} recommendations={getExternalRecommendations(adventureIndex.entries)} resources={regionResources}/>
-      <FreshVideos video={recent ?? feature} latest={latest} shows={shows} />
-      <BlogPreview />
+      <section className="home-discovery-deck" aria-labelledby="home-discovery-heading">
+        <div className="section-wrap">
+          <div className="home-discovery-intro"><p className="eyebrow">The world is waiting</p><h2 id="home-discovery-heading">Make your next adventure happen</h2><p>Four ways to make family memories. Tap a card to explore.</p></div>
+          <div className="home-expand-grid">
+            <HomeDisclosure id="home-pricing" theme="pricing" eyebrow="Spend less, experience more" title="Park tickets & pricing" description="Compare ticket options for your family’s ages and favorite attractions." action="Compare ticket prices" aliases={["park-day-planner","ticket-strip-heading","home-pricing-rail"]} media={<img src="/images/portfolio/seaworld-festival-orca.jpg" alt="" loading="lazy"/>}><TicketStrip/></HomeDisclosure>
+            <HomeDisclosure id="home-adventure" theme="planner" eyebrow="Your free adventure planner" title="Plan your adventure" description="Find things to do, hotels nearby and activities worth booking." action="Start planning" aliases={["adventure-finder"]} media={<img src="/images/palm-beach-family-ocean.webp" alt="" loading="lazy"/>}><AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions} recommendations={getExternalRecommendations(adventureIndex.entries)} resources={regionResources}/></HomeDisclosure>
+            {video?<HomeDisclosure id="home-videos" theme="videos" eyebrow="New adventures every week" title="Watch our adventures" description="See our newest videos or binge a favorite show." action="Explore videos" aliases={["recent-preview-heading","home-video-rail"]} media={<img src={thumbnail(video.id)} alt="" loading="lazy"/>}><FreshVideos video={video} latest={latest} shows={shows}/></HomeDisclosure>:null}
+            {latestArticle?<HomeDisclosure id="home-articles" theme="articles" eyebrow={posts.length+" family-tested guides"} title="Read our travel guides" description="Get practical travel ideas, honest tips and stories from our family." action="Explore articles" aliases={["blog-preview-heading","map","home-article-rail"]} media={<img src={latestArticle.image} alt="" loading="lazy"/>}><BlogPreview/></HomeDisclosure>:null}
+          </div>
+        </div>
+      </section>
       <Family />
       <WorkWithUs />
     </div>
@@ -66,7 +76,7 @@ function Hero({ feature }: { feature?: Video }) {
           </div>
         ) : null}
           <div className="hero-buttons hero-cta">
-            <Link className="button large" href="#adventure-finder">Plan your adventure</Link>
+            <Link className="button large" href="#home-adventure">Plan your adventure</Link>
             <Link className="button large light" href={hero.primaryHref}>Park tickets</Link>
             <Link className="button large light" href={hero.secondaryHref}>
               <span className="play-glyph" aria-hidden="true" />
