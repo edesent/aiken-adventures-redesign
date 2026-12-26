@@ -3885,20 +3885,20 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 
 /* AikenAdventures home — a sunny, photo-led coastal travel editorial. The rest of the website keeps its existing layout. */
 .home-editorial{--home-ivory:#fffaf1;--home-sea:#e8f5f7;--home-shell:#fff0df;--home-navy:#123e56;--home-soft-shadow:0 16px 50px #0d2f4510;position:relative;background:linear-gradient(180deg,#fff9ee 0%,#f2f9fa 25%,#f8fbfc 56%,#fff9f0 85%,#f6fafc 100%);}
-.home-editorial .hero{border-bottom:6px solid #f4bc65;}
-.home-editorial .hero::before{background:linear-gradient(90deg,#082d42f5 0%,#103d55db 38%,#133e5570 68%,#133e5525 100%),linear-gradient(0deg,#092e4582,transparent 60%);}
-.home-editorial .hero-inner{padding-top:clamp(54px,7vw,94px);padding-bottom:clamp(70px,8vw,112px);}
-.home-editorial .hero-eyebrow{display:flex;align-items:center;gap:10px;line-height:1.45;letter-spacing:.12em;}
-.home-sun{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid #ffd76b99;border-radius:50%;font:600 19px/1 var(--body);color:#ffd76b;}
-.home-editorial .hero .sticker{font-size:clamp(42px,5.6vw,84px);letter-spacing:.012em;line-height:1.06;text-wrap:balance;}
-.home-editorial .hero-body{color:#f7fbff;max-width:50ch;line-height:1.65;}
-.home-editorial .hero-feature{transform:rotate(1.1deg);filter:drop-shadow(0 18px 34px #071d3080);}
-.home-editorial .hero-feature .vcard-feature{padding:10px 10px 5px;border-radius:22px;background:#fffefa;border:1px solid #ffffffc9;}
-.home-editorial .hero-feature .vcard-body h3{color:var(--home-navy);line-height:1.14;}
-.home-editorial .hero-family img{border:5px solid #fffaf1;}
-.home-editorial .hero-family span{background:#ffe0a1;color:var(--home-navy);border:1px solid #fff9eb;}
-.home-editorial .hero-cta .button{transition:transform .2s ease,box-shadow .2s ease;}
-.home-editorial .hero-cta .button:hover{transform:translateY(-2px);}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .home-editorial .ticket-strip{background:radial-gradient(ellipse at 88% 0%,#ffe7c5 0%,transparent 43%),linear-gradient(160deg,#fff8e9,#fffaf4);position:relative;}
 .home-editorial .ticket-strip .section-wrap{padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(36px,5vw,64px);}
 .home-editorial .section-heading .eyebrow,.home-editorial .recent-preview-copy .eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:.12em;}
@@ -3965,10 +3965,86 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .home-editorial .partner-stats div{padding:15px 9px;background:#edf6f7;border:1px solid #dde9e9;border-radius:12px;}
 .home-editorial .partner-stats dd{font-size:clamp(28px,3.4vw,42px);color:var(--home-navy);}
 .home-editorial .partner-stats dt{font-size:11px;letter-spacing:.05em;line-height:1.25;}
-.home-editorial .partner-list{border-left:0;border-radius:18px;background:#fff3e0;padding:clamp(16px,2.2vw,26px);}
-.home-editorial .partner-list p{line-height:1.35;margin-bottom:10px!important;}
-.home-editorial .partner-list li{font-size:clamp(17px,1.7vw,21px);line-height:1.22;padding:8px 0;}
-.home-editorial .partner-list li+li{border-top:1px solid #e5d6bd;}
-.home-editorial .partner-list .partner-all{margin-top:18px;}
-@media(max-width:980px){.home-editorial .hero::before{background:linear-gradient(180deg,#082d42ed 0%,#133e55bc 45%,#123e55bd 100%);}.home-editorial .hero-inner{padding-bottom:clamp(42px,6vw,76px);}.home-editorial .hero .sticker{font-size:clamp(40px,8vw,69px);}.home-editorial .hero-feature{max-width:620px;width:100%;justify-self:center;}.home-editorial .hero-family{left:0;}.home-editorial .hero-cta{justify-content:center;}}
-@media(max-width:680px){.home-editorial .hero-inner{padding-inline:20px;padding-top:36px;}.home-editorial .hero .sticker{font-size:clamp(36px,9vw,53px);text-wrap:initial;}.home-editorial .hero-eyebrow{font-size:12px;margin-bottom:15px;}.home-editorial .hero-body{font-size:16px;margin-top:22px;}.home-editorial .hero-feature{margin-top:8px;transform:rotate(.5deg);}.home-editorial .hero-cta{margin-top:50px;}.home-editorial .hero-cta .button{width:100%;}.home-editorial .homepage-video-feature,.home-editorial .homepage-article-feature{grid-template-columns:minmax(0,1fr);gap:20px;}.home-editorial .homepage-video-panel,.home-editorial .homepage-article-panel{border-radius:22px;}.home-editorial .homepage-showcase{border-radius:0 0 22px 22px;padding-inline:16px;}.home-editorial .home-rail-controls{gap:8px;padding-inline:4px;}.home-rail-progress{gap:7px;font-size:11px;}.home-rail-track{width:min(75px,18vw);}.home-rail-arrows{gap:5px;}.home-rail-arrows button{width:42px;height:42px;}.home-editorial .homepage-showcase .show-card{padding:8px 9px 13px;}.home-editorial .homepage-showcase .show-card h3{font-size:23px;}.home-editorial .ticket-strip .section-heading .button{width:auto;min-height:46px;padding-inline:20px;font-size:15px;}.home-editorial .ticket-strip .section-heading{gap:16px;}.home-editorial .family-photo{max-width:290px;width:92%;}.home-editorial .family .hero-buttons{gap:18px;}.home-editorial .partner-band{gap:26px;}.home-editorial .partner-band .button.large{width:100%;font-size:15px;padding-inline:17px;}.home-editorial .partner-stats div{padding:12px 8px;}.home-editorial .partner-stats dt{font-size:10px;}.home-editorial .partner-stats dd{font-size:29px;}}
+
+
+
+
+
+@media(max-width:980px){}
+@media(max-width:680px){.home-editorial .homepage-video-feature,.home-editorial .homepage-article-feature{grid-template-columns:minmax(0,1fr);gap:20px;}.home-editorial .homepage-video-panel,.home-editorial .homepage-article-panel{border-radius:22px;}.home-editorial .homepage-showcase{border-radius:0 0 22px 22px;padding-inline:16px;}.home-editorial .home-rail-controls{gap:8px;padding-inline:4px;}.home-rail-progress{gap:7px;font-size:11px;}.home-rail-track{width:min(75px,18vw);}.home-rail-arrows{gap:5px;}.home-rail-arrows button{width:42px;height:42px;}.home-editorial .homepage-showcase .show-card{padding:8px 9px 13px;}.home-editorial .homepage-showcase .show-card h3{font-size:23px;}.home-editorial .ticket-strip .section-heading .button{width:auto;min-height:46px;padding-inline:20px;font-size:15px;}.home-editorial .ticket-strip .section-heading{gap:16px;}.home-editorial .family-photo{max-width:290px;width:92%;}.home-editorial .family .hero-buttons{gap:18px;}.home-editorial .partner-band{gap:26px;}.home-editorial .partner-band .button.large{width:100%;font-size:15px;padding-inline:17px;}.home-editorial .partner-stats div{padding:12px 8px;}.home-editorial .partner-stats dt{font-size:10px;}.home-editorial .partner-stats dd{font-size:29px;}}
+
+/* Refined photography treatment, preserving the original images. */
+.home-editorial .ticket-card-image img,.home-editorial .family-photo img,.home-editorial .home-partner-photo{filter:brightness(1.07) saturate(1.16) contrast(1.025);}
+.home-editorial .ticket-card-image.home-waterpark-crop img{object-position:70% 76%;transform:scale(1.28);transform-origin:100% 70%;}
+.home-editorial .ticket-card:hover .ticket-card-image.home-waterpark-crop img{transform:scale(1.31);}
+.home-editorial .homepage-ticket-swipe,.home-editorial .homepage-showcase .show-grid.show-swipe-grid{scrollbar-width:thin;scrollbar-color:#b3cbd4 transparent;}
+.home-editorial .homepage-ticket-swipe::-webkit-scrollbar,.home-editorial .homepage-showcase .show-grid.show-swipe-grid::-webkit-scrollbar{display:block;height:5px;}
+@media(max-width:680px){.home-editorial .homepage-ticket-swipe,.home-editorial .homepage-showcase .show-grid.show-swipe-grid{scrollbar-width:none;}.home-editorial .homepage-ticket-swipe::-webkit-scrollbar,.home-editorial .homepage-showcase .show-grid.show-swipe-grid::-webkit-scrollbar{display:none;}}
+/* Interactive travel planning widgets: one calm, accessible design system. */
+.home-adventure-section{padding-block:clamp(28px,4vw,54px) clamp(12px,2vw,20px);}
+.adventure-finder,.park-day-planner{position:relative;overflow:hidden;min-width:0;border:1px solid #d4e4e8;border-radius:28px;background:#fff;box-shadow:0 14px 42px #10384b12;padding:clamp(18px,3.2vw,40px);}
+.adventure-finder{background:linear-gradient(140deg,#fffefa,#f2fbfc 95%);}
+.adventure-finder-header,.park-planner-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:clamp(18px,3vw,30px);}
+.adventure-finder-header h2,.park-planner-header h2{font-size:clamp(30px,3.6vw,47px);line-height:1.08;letter-spacing:-.025em;}
+.adventure-finder-header p:not(.eyebrow),.park-planner-header p:not(.eyebrow){color:var(--muted);max-width:57ch;margin-top:8px;line-height:1.52;}
+.adventure-count{padding:10px 14px;background:#fff4df;border:1px solid #f3dbb4;border-radius:12px;color:var(--blue-dark);font-family:var(--condensed);font-size:13px;text-align:center;line-height:1.25;white-space:nowrap;}
+.adventure-count strong{display:block;font-size:23px;line-height:1;}
+.adventure-finder-body,.park-planner-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,3vw,32px);align-items:stretch;}
+.adventure-form,.park-planner-fields{min-width:0;background:#fff;border:1px solid #dce8e9;border-radius:20px;padding:clamp(16px,2.5vw,26px);}
+.adventure-fields,.planner-party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.adventure-fields label,.park-planner-fields label{display:grid;gap:6px;color:var(--blue-dark);font:700 clamp(15px,1.5vw,18px)/1.2 var(--condensed);min-width:0;}
+.adventure-fields select,.park-planner-fields select{display:block;width:100%;min-width:0;min-height:48px;padding:10px 12px;background:#f2f8fa;border:1px solid #bfd4de;border-radius:10px;color:var(--blue-dark);font:600 15px/1.25 var(--body);}
+.adventure-fields select:focus,.park-planner-fields select:focus{outline:2px solid var(--blue);outline-offset:1px;}
+.adventure-finder-small,.planner-note{font-size:12.5px;color:var(--muted);line-height:1.45;margin:16px 0;}
+.adventure-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.adventure-actions .button{font-size:15px;min-height:46px;}
+.adventure-map-card{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 30%,#2f8595,#123d55 80%);min-height:260px;color:white;display:grid;grid-template-columns:1fr;align-content:center;justify-items:center;padding:15px 16px 18px;isolation:isolate;}
+.adventure-mini-map{width:min(100%,260px);height:220px;overflow:visible;filter:drop-shadow(0 6px 9px #092c4560);}
+.adventure-pin{cursor:pointer;outline:none;}
+.adventure-pin:hover circle:last-child,.adventure-pin:focus-visible circle:last-child{stroke:#ffda86;stroke-width:9;}
+.adventure-pin.active circle:first-of-type{fill:#ef7f5f66;}
+.adventure-pin.active circle:last-of-type{stroke:#fff;stroke-width:7;}
+.adventure-map-caption{text-align:center;display:grid;gap:3px;}
+.adventure-map-caption small{font:700 11px/1.2 var(--condensed);letter-spacing:.1em;text-transform:uppercase;color:#ffdc8b;}
+.adventure-map-caption strong{font:800 27px/1.1 var(--condensed);color:white;}
+.adventure-map-caption span{font-size:13px;color:#e9f6f6;}
+.adventure-map-link{font:700 14px/1.2 var(--condensed);color:white;text-decoration:underline;text-decoration-color:#efae64;text-underline-offset:4px;margin-top:12px;}
+.adventure-results{border-top:1px solid #dbe5e8;margin-top:24px;padding-top:20px;}
+.adventure-results h3,.park-planner-options h3,.planner-related h3{font-size:clamp(22px,2.4vw,29px);line-height:1.13;}
+.adventure-result-grid,.planner-option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0;}
+.adventure-result{border:1px solid #dae6e8;background:#fff;border-radius:15px;overflow:hidden;min-width:0;padding:12px;}
+.adventure-result-city{font-size:12px;color:var(--coral-ink);font-family:var(--condensed);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 8px;}
+.adventure-result-image{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#dfeff3;}
+.adventure-result-image img{width:100%;height:100%;object-fit:cover;}
+.adventure-result h4{font-size:19px;margin:10px 0;line-height:1.2;}
+.adventure-result .text-link{display:inline-block;font-size:14px;margin:3px 12px 3px 0;}
+.adventure-result .vcard-body h3{font-size:19px;line-height:1.18;}
+.park-day-planner-section{padding-block:clamp(24px,4vw,46px) 10px;}
+.park-day-planner{background:linear-gradient(140deg,#fff7e8,#fff 65%);border-color:#eadfcf;}
+.planner-stamp{flex:none;width:76px;height:76px;border:2px solid #df9b54;border-radius:50%;color:#a94a2c;display:grid;place-content:center;text-align:center;line-height:1.1;font-family:var(--display);font-size:14px;transform:rotate(8deg);box-shadow:inset 0 0 0 3px #fff6e3,inset 0 0 0 4px #df9b54;}
+.park-planner-fields{display:grid;gap:15px;align-content:start;}
+.park-planner-fields .planner-note{margin:0;}
+.planner-child-ages{border:0;min-width:0;padding:0;margin:0;}
+.planner-child-ages legend{font:700 16px/1.2 var(--condensed);color:var(--blue-dark);margin:0 0 7px;}
+.planner-child-ages>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;}
+.planner-child-ages label{font-size:13px;}
+.park-planner-fields>.button{width:100%;font-size:15px;min-height:46px;}
+.park-planner-result{position:relative;border-radius:20px;overflow:hidden;background:#123e56;color:#fff;min-width:0;display:flex;flex-direction:column;}
+.park-planner-result>img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;}
+.park-planner-summary{padding:clamp(16px,2.6vw,26px);flex:1;background:linear-gradient(145deg,#164d64,#123e56);}
+.park-planner-summary .eyebrow{color:#ffdb85;font-size:12px;}
+.park-planner-summary h3{font-size:clamp(24px,2.8vw,35px);color:white;line-height:1.12;}
+.park-planner-summary>p:not(.eyebrow){color:#def1f6;line-height:1.42;margin-top:6px;font-size:14px;}
+.park-planner-summary .planner-total-label{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#ffdc86!important;margin-top:18px!important;}
+.planner-total{font-family:var(--display);font-size:clamp(40px,5vw,66px);line-height:1.03;color:#fff5d9;display:block;margin:4px 0 6px;}
+.park-planner-summary .planner-checked{font-size:11px!important;}
+.park-planner-options{margin-top:24px;padding-top:20px;border-top:1px solid #dce4e3;}
+.park-planner-options>p{font-size:14px;color:var(--muted);margin-top:6px;}
+.planner-option{padding:14px;border:1px solid #d8e6ea;border-radius:13px;background:#fff;min-width:0;display:flex;flex-direction:column;gap:9px;justify-content:space-between;}
+.planner-option h4{font-size:18px;line-height:1.2;}
+.planner-option .button{font-size:14px;letter-spacing:.035em;white-space:normal;padding:9px 12px;}
+.planner-related{border-radius:14px;background:#edf6f7;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.planner-related>div:last-child{display:flex;flex-wrap:wrap;gap:14px;}
+.park-day-planner>.planner-note{margin-bottom:0;}
+@media(max-width:750px){.adventure-finder-body,.park-planner-grid{grid-template-columns:minmax(0,1fr);gap:16px;}.adventure-finder-header,.park-planner-header{display:block;}.adventure-count{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;white-space:normal;}.adventure-count strong{font-size:17px;}.adventure-map-card{grid-template-columns:minmax(100px,.8fr) minmax(130px,1fr);min-height:0;gap:6px 10px;padding:13px;}.adventure-mini-map{height:140px;grid-row:1/3;}.adventure-map-caption{text-align:left;align-self:end;justify-self:start;}.adventure-map-caption strong{font-size:24px;}.adventure-map-link{font-size:13px;justify-self:start;align-self:start;margin:5px 0;}.adventure-result-grid,.planner-option-grid{grid-template-columns:minmax(0,1fr);}.adventure-result{display:block;}.planner-stamp{display:none;}.park-planner-result>img{aspect-ratio:16/9;}.planner-related>div:last-child{gap:7px 16px;}.park-day-planner-section,.home-adventure-section{padding-inline:18px;}}
+@media(max-width:420px){.adventure-fields{gap:13px 10px;}.adventure-fields label,.park-planner-fields label{font-size:15px;}.adventure-fields select,.park-planner-fields select{font-size:14px;padding-inline:8px;}.adventure-actions{display:grid;grid-template-columns:minmax(0,1fr);}.adventure-actions .button{width:100%;}.adventure-finder-header h2,.park-planner-header h2{font-size:30px;}.adventure-finder,.park-day-planner{border-radius:20px;padding:16px;}.adventure-form,.park-planner-fields{padding:14px;}.park-planner-fields>.button{white-space:normal;}.adventure-map-card{grid-template-columns:minmax(95px,.8fr) minmax(100px,1fr);}.adventure-map-caption strong{font-size:21px;}}
