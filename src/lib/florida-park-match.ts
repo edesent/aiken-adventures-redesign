@@ -2409,7 +2409,7 @@ export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChil
   const agePoints=ageEligible?average(c=>6*ageFit(park,c)/Math.max(1,...parks.map(p=>ageFit(p,c)))):0;
  const playPoints=ageEligible?average(c=>playWeight(c.age)*park.play.length/maxPlay):0;
  const walkPoints=ageEligible?average(child=>walkingAgePoints(park.slug,child.age)):0;
- return {park,counts,agePoints,playPoints,walkPoints,price:quotes.get(park.slug),total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints+walkPoints};
+ return {park,counts,agePoints,playPoints,walkPoints,ageDetails:children.map(child=>({age:child.age,count:ageFit(park,child),heightProvided:child.height!==undefined})),price:quotes.get(park.slug),total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints+walkPoints};
  }).sort((a,b)=>b.total-a.total);
 }
 export function floridaPricingHref(p:FloridaMatchPark){if(["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(p.pricingSlug))return "/parks/disney-world?park="+p.pricingSlug+"#tickets";if(["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"].includes(p.pricingSlug))return "/parks/universal-orlando#"+(p.pricingSlug==="volcano-bay"?"water-parks":p.pricingSlug);if(p.pricingSlug==="legoland-water-park")return "/parks/legoland#water-parks";return "/parks/"+p.pricingSlug+"#tickets";}
