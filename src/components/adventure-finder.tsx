@@ -59,7 +59,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    return undefined;
  };
  const inRange=(amount?:number)=>Boolean(selectedRange&&amount!==undefined&&amount>=selectedRange[0]&&amount<selectedRange[1]);
- const externalStart=(e:ExternalRecommendation)=>admissionStart(e.guideSlug??pricingSlug(e.coverage.find(c=>c.kind==="pricing")?.href));
+ const externalStart=(e?:ExternalRecommendation)=>e?admissionStart(e.guideSlug??pricingSlug(e.coverage.find(c=>c.kind==="pricing")?.href)):undefined;
  const externalBudget=(e:ExternalRecommendation)=>selectedRange?inRange(externalStart(e)):budget==="any"||(budget==="value"?e.budget==="low"||!!e.fit?.affordable||!!e.admission&&e.admission.max<=40:e.budget===budget);
  function familyFitScore(e:ExternalRecommendation){return age==="little"?(e.fit?.young==="excellent"?95:e.fit?.young==="good"?45:e.fit?.young==="conditional"?-25:0):age==="senior"&&e.relaxed?22:0;}
  function settingScore(e:ExternalRecommendation){return setting==="any"?0:e.fit?.setting===setting?85:e.fit?.setting==="mixed"?12:e.fit?.setting?-45:0;}
@@ -67,7 +67,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  function externalRank(e:ExternalRecommendation){return (interest==="any"?0:e.interests[0]===interest?100:externalInterest(e)?65:0)+(budget==="any"?0:externalBudget(e)?35:0)+familyFitScore(e)+settingScore(e)+priceFitScore(e)+(budget==="ticketed"&&e.coverage.some(c=>c.kind==="pricing")?8:0)+(e.coverage.length?2:0)+(age==="little"&&e.coverage.some(c=>c.kind==="pricing")?3:0);}
  const namedFit=(e:AdventureItem)=>regionalSuggestions.find(s=>s.fit&&s.aliases.some(a=>e.title.toLowerCase().includes(a.toLowerCase())));
  const interestMatch=(e:AdventureItem)=>interest==="any"||e.interests.includes(interest);
- const budgetMatch=(e:AdventureItem)=>selectedRange?inRange(admissionStart(pricingSlug(e.href))??externalStart(regionalSuggestions.find(s=>s.coverage.some(c=>c.href===e.href))??{coverage:[]} as ExternalRecommendation)):budget==="any"||(budget==="low"?e.lowCost:budget==="value"?e.lowCost||!!namedFit(e)?.fit?.affordable:e.ticketed);
+ const budgetMatch=(e:AdventureItem)=>selectedRange?inRange(admissionStart(pricingSlug(e.href))??externalStart(regionalSuggestions.find(s=>s.coverage.some(c=>c.href===e.href)))):budget==="any"||(budget==="low"?e.lowCost:budget==="value"?e.lowCost||!!namedFit(e)?.fit?.affordable:e.ticketed);
  const ageMatch=(e:AdventureItem)=>age==="little"?e.little:age==="older"?e.older:age==="senior"?e.relaxed:true;
  const regionName=beyond?"Beyond Florida":region==="disney-world"?"Walt Disney World":region==="theme-parks"?"Florida Theme Parks & Attractions":regions.find(r=>r.key===region)?.label??"All of Florida";
  function score(e:AdventureItem){
