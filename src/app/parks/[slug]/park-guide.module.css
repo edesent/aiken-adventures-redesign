@@ -25,3 +25,7 @@
 .universalTicketSources{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));align-items:start;gap:10px}
 .universalTicketSources a{white-space:normal;letter-spacing:.02em;text-align:center;font-size:15px;padding:12px 10px}
 @media(max-width:600px){.universalTicketSources{grid-template-columns:1fr 1fr;gap:8px}.universalTicketSources a{font-size:14px;line-height:1.2;padding:10px 7px;min-height:46px}.universalTicketRow{padding:16px 0}.universalTicketSources>div{min-width:0}.universalTicketSources>div>div{font-size:12px!important}}
+
+/* Consistent vivid travel-photo finish on pricing-guide heroes and media invitations. */
+.shell :global(.vcard-frame) img,.shell :global(.park-pricing-hero) img,.shell>img,.shell .block>a>img{filter:brightness(1.075) saturate(1.16) contrast(1.035);}
+.shell .hero :global(.vcard-frame),.shell :global(.park-pricing-hero){overflow:hidden;}
