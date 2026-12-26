@@ -10,7 +10,7 @@ import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
 import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { posts, site } from "@/lib/content";
-import { getLatestVideos, getShows, thumbnail, timeAgo, type Video, type Show } from "@/lib/youtube";
+import { getLatestVideos, getShows, timeAgo, type Video, type Show } from "@/lib/youtube";
 
 // Refresh current video data and the published article roll on the existing hourly cadence.
 export const revalidate = 3600;
@@ -26,12 +26,12 @@ export default async function Home() {
       <Hero feature={feature} />
       <section className="home-discovery-deck" aria-labelledby="home-discovery-heading">
         <div className="section-wrap">
-          <div className="home-discovery-intro"><p className="eyebrow">The world is waiting</p><h2 id="home-discovery-heading">Make your next adventure happen</h2><p>Four ways to make family memories. Tap a card to explore.</p></div>
+          <div className="home-discovery-intro"><p className="eyebrow">The world is waiting</p><h2 id="home-discovery-heading">Make your next adventure happen</h2><p>Choose what you need today. Each card opens a tool or collection to help you get started.</p></div>
           <div className="home-expand-grid">
-            <HomeDisclosure id="home-pricing" theme="pricing" eyebrow="Park tickets & pricing" title="How much will your park day cost?" description="Pick a park and your family’s ages to uncover verified starting prices and compare ticket sellers." action="Calculate my ticket prices" aliases={["park-day-planner","ticket-strip-heading","home-pricing-rail"]} media={<img src="/images/portfolio/seaworld-festival-orca.jpg" alt="" loading="lazy"/>}><TicketStrip/></HomeDisclosure>
-            <HomeDisclosure id="home-adventure" theme="planner" eyebrow="Your free adventure planner" title="Plan a getaway everyone will love" description="Choose a destination, what sounds fun and your budget. Get ideas, a hotel map and attraction deals matched to your trip." action="Build my adventure plan" aliases={["adventure-finder"]} media={<img src="/images/palm-beach-family-ocean.webp" alt="" loading="lazy"/>}><AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions} recommendations={getExternalRecommendations(adventureIndex.entries)} resources={regionResources}/></HomeDisclosure>
-            {video?<HomeDisclosure id="home-videos" theme="videos" eyebrow="Videos · new adventures every week" title="See the fun before you go" description="Come along with our family, see what places are really like, and discover a new favorite show." action="Find something to watch" aliases={["recent-preview-heading","home-video-rail"]} media={<img src="https://i.ytimg.com/vi/zDpaIHoejTA/mqdefault.jpg" alt="" loading="lazy"/>}><FreshVideos video={video} latest={latest} shows={shows}/></HomeDisclosure>:null}
-            {latestArticle?<HomeDisclosure id="home-articles" theme="articles" eyebrow={posts.length+" family-tested articles"} title="Know before you go" description="Find honest travel tips, itineraries and answers to the questions families ask before a trip." action="Find a travel guide" aliases={["blog-preview-heading","map","home-article-rail"]} media={<img src="/images/posts/st-augustine-blog-post-2.webp" alt="" loading="lazy"/>}><BlogPreview/></HomeDisclosure>:null}
+            <HomeDisclosure id="home-pricing" theme="pricing" eyebrow="Park tickets & pricing" title="How much will your park day cost?" description="Choose a park and your family’s ages. Compare checked ticket prices before you buy." action="Calculate my ticket prices" aliases={["park-day-planner","ticket-strip-heading","home-pricing-rail"]} media={<img src="/images/portfolio/seaworld-orca-ig.webp" alt="" loading="lazy"/>}><TicketStrip/></HomeDisclosure>
+            <HomeDisclosure id="home-adventure" theme="planner" eyebrow="Your free adventure planner" title="Plan a getaway everyone will love" description="Choose a destination and your interests. Discover things to do, nearby hotels and local ticket deals." action="Build my adventure plan" aliases={["adventure-finder"]} media={<img src="/images/portfolio/pcb-skywheel-ig.webp" alt="" loading="lazy"/>}><AdventureFinder entries={adventureIndex.entries} regions={adventureIndex.regions} recommendations={getExternalRecommendations(adventureIndex.entries)} resources={regionResources}/></HomeDisclosure>
+            {video?<HomeDisclosure id="home-videos" theme="videos" eyebrow="Videos · new adventures every week" title="See the fun before you go" description="See what destinations are really like in our latest videos and curated playlists." action="Find something to watch" aliases={["recent-preview-heading","home-video-rail"]} media={<img src="/images/portfolio/busch-gardens-family-ride.webp" alt="" loading="lazy"/>}><FreshVideos video={video} latest={latest} shows={shows}/></HomeDisclosure>:null}
+            {latestArticle?<HomeDisclosure id="home-articles" theme="articles" eyebrow={posts.length+" family-tested articles"} title="Know before you go" description="Explore honest travel tips, itineraries and answers to your real trip-planning questions." action="Find a travel guide" aliases={["blog-preview-heading","map","home-article-rail"]} media={<img src="/images/portfolio/staug-2023-historic-downtown.jpg" alt="" loading="lazy"/>}><BlogPreview/></HomeDisclosure>:null}
           </div>
         </div>
       </section>
@@ -55,7 +55,7 @@ function Hero({ feature }: { feature?: Video }) {
         <div className="hero-copy">
           <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1 className="sticker">{hero.heading}</h1>
-          <p className="hero-body">{hero.body}</p>
+          <p className="hero-body">We’re the Aikens! Find family-tested places to go, travel guides, and smarter ways to book tickets and stays across Florida and beyond.</p>
 
         </div>
 
@@ -102,7 +102,7 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
           <p>Four recent family adventures. Pick a video to watch.</p>
         </div>
         <div className="home-recent-video-grid" aria-label="Four recent videos">
-          {recentVideos.map(entry=><VideoCard key={entry.id} id={entry.id} title={entry.title} posterSrc={"https://i.ytimg.com/vi/"+entry.id+"/mqdefault.jpg"} meta={entry.published&&Number.isFinite(Date.parse(entry.published))?timeAgo(entry.published):undefined}/>)}
+          {recentVideos.map(entry=><VideoCard key={entry.id} id={entry.id} title={entry.title} posterSrc={"https://i.ytimg.com/vi/"+entry.id+"/sddefault.jpg"} meta={entry.published&&Number.isFinite(Date.parse(entry.published))?timeAgo(entry.published):undefined}/>)}
         </div>
         <div className="homepage-video-navigation">
           <Link className="button" href="/videos#latest">Watch more videos <span aria-hidden="true">→</span></Link>
