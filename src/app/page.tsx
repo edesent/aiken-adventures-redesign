@@ -30,7 +30,7 @@ function Hero({ feature }: { feature?: Video }) {
   const { hero } = site;
 
   return (
-    <section className="hero">
+    <section className="hero hero-home-layout">
       <picture className="hero-plate">
         <source media="(max-width: 700px)" srcSet={hero.mobileImage} />
         <img src={hero.image} alt="" fetchPriority="high" />
@@ -41,15 +41,7 @@ function Hero({ feature }: { feature?: Video }) {
           <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1 className="sticker">{hero.heading}</h1>
           <p className="hero-body">{hero.body}</p>
-          <div className="hero-buttons">
-            <Link className="button large" href={hero.primaryHref}>
-              {hero.primaryText}
-            </Link>
-            <Link className="button large light" href={hero.secondaryHref}>
-              <span className="play-glyph" aria-hidden="true" />
-              {hero.secondaryText}
-            </Link>
-          </div>
+
         </div>
 
         {feature ? (
@@ -68,6 +60,15 @@ function Hero({ feature }: { feature?: Video }) {
             </Link>
           </div>
         ) : null}
+          <div className="hero-buttons hero-cta">
+            <Link className="button large" href={hero.primaryHref}>
+              {hero.primaryText}
+            </Link>
+            <Link className="button large light" href={hero.secondaryHref}>
+              <span className="play-glyph" aria-hidden="true" />
+              {hero.secondaryText}
+            </Link>
+          </div>
       </div>
     </section>
   );
