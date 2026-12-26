@@ -1,4 +1,5 @@
 "use client";
+import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {useId,useState,useRef} from "react";
 import Link from "next/link";
 import {walkingLabel} from "@/lib/park-match-preferences";
@@ -58,7 +59,7 @@ export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}:
   </div>
   {result&&chosen?<div ref={resultsRef} className={styles.results} aria-live="polite">
    <div className={styles.resultHeading}><p className="eyebrow">Your personalized park match</p><h3>{result[0].total===0?"No documented matches for those interests":tied.length>1?"It’s a tie! Explore your top matches.":"Meet your best match!"}</h3></div>
-   <div className={styles.hero}><img src={chosen.park.slug==="epcot"?"/images/parks/epcot-park-match.jpg":thumb(chosen.park.hero)} alt="" loading="lazy"/><div><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p>{chosen.walkPoints>0?<p style={{marginTop:8,color:"#ffdf9a"}}>✓ {walkingLabel(chosen.park.slug)} · +{chosen.walkPoints} younger-child ease points</p>:null}</div></div>
+   <div className={styles.hero}><ParkResultArtwork slug={chosen.park.slug} name={chosen.park.name}/><div><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p>{chosen.walkPoints>0?<p style={{marginTop:8,color:"#ffdf9a"}}>✓ {walkingLabel(chosen.park.slug)} · +{chosen.walkPoints} younger-child ease points</p>:null}</div></div>
    <div className={styles.price}><p className="eyebrow">Ready to make memories?</p><h4>Compare {chosen.park.name} ticket prices</h4><p>See current admission options for your dates and family. Prices vary by park and date.</p>{chosen.price&&Date.now()<Date.parse(chosen.price.expiresAt)?<p className={styles.caption}><strong>Verified starting admission: ${chosen.price.amount.toFixed(2)} per person.</strong> {chosen.price.description}. {chosen.price.tax} Check current dates and final checkout total.</p>:null}{onPlanPark?<><a className="button" href={pricingTarget} onClick={()=>onPlanPark({slug:chosen.park.slug,childAges:children.map(c=>Number(c.age))})}>Compare {chosen.park.name} tickets in my plan →</a><p className={styles.caption}>Your park and children’s ages carry into Step 3. You can adjust your party there.</p><Link className="text-link" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>Open the full {chosen.park.name} pricing guide</Link></>:<Link className="button" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>See {chosen.park.name} tickets →</Link>}</div>
    <MoreFromUs key={chosen.park.slug} park={chosen.park}/>
    <h4 className={styles.rankTitle}>How all four parks scored</h4><p className={styles.caption}>Tap another park to explore its pricing and guides. Each interest has equal weight unless you selected a favorite.</p>
