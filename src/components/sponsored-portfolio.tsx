@@ -22,7 +22,7 @@ const groups = [
     {slug:"bulk-n-natural",image:"/images/portfolio/bulk-vivian-aisle-vertical.jpg",summary:"An engaging retail-store walkthrough that makes the products and visitor experience the focus."}
   ]},
   {id:"hospitality",title:"Resort stays & hospitality features",description:"Let prospective guests see the rooms, atmosphere and details that make a stay memorable.",examples:[
-    {slug:"dvc-reservations",image:"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",summary:"Room tours, dining and Disney resort experiences across a multi-year portfolio."},
+    {slug:"dvc-reservations",image:"https://i.ytimg.com/vi/fAGpAti1ikA/maxresdefault.jpg",summary:"Room tours, dining and Disney resort experiences across a multi-year portfolio."},
     {slug:"dvc-rental-store",image:"/images/portfolio/dvc-rental-lodge-family.webp",summary:"A family stay at Disney’s Animal Kingdom Lodge, with resort tours and practical vacation-planning content."},
     {slug:"floridas-historic-coast",image:"/images/portfolio/staug-2023-local-welcome-mural.jpg",summary:"Lifestyle imagery and destination storytelling featuring The Local, St. Augustine's vibrant retro pink boutique motel."},
     {slug:"jacksonville-pink-glamper",image:"/images/case-study-glamper-exterior-bright.jpg",summary:"Creative accommodation storytelling with original photography of a distinctive pink camper and outdoor living spaces."},
@@ -48,18 +48,160 @@ const groups = [
     {slug:"wekiva-island",summary:"Seasonal family recreation and holiday festivities."}
   ]}
 ] as const;
+const metrics: Record<string,[string,string]> = {
+  "this-magic-moment-travel-planners": [
+    "44,270",
+    "Featured video views"
+  ],
+  "dvc-reservations": [
+    "255,453",
+    "Reported campaign views · Feb 2024"
+  ],
+  "dvc-rental-store": [
+    "14,524",
+    "YouTube views · 6 videos"
+  ],
+  "groupon": [
+    "24",
+    "Published placements · 3 campaigns"
+  ],
+  "shibumi-shade": [
+    "6,931",
+    "Combined short-form views"
+  ],
+  "united-parks-seaworld": [
+    "3 platforms",
+    "1,368 vertical campaign views"
+  ],
+  "western-rise": [
+    "1 Reel + 4 photos",
+    "Featured creative samples"
+  ],
+  "tozo": [
+    "1,049",
+    "Measured video views"
+  ],
+  "b-duck": [
+    "707",
+    "Measured video views"
+  ],
+  "labebe": [
+    "13,552",
+    "Measured video views"
+  ],
+  "kiwifotos": [
+    "857",
+    "Featured video views"
+  ],
+  "insta360": [
+    "1,275",
+    "Review video views"
+  ],
+  "carnival-cruise-line": [
+    "23.7K",
+    "Combined post and video views"
+  ],
+  "bulk-n-natural": [
+    "1,904",
+    "Combined video views"
+  ],
+  "floridas-historic-coast": [
+    "8:49",
+    "Average YouTube watch duration · first 3 weeks"
+  ],
+  "jacksonville-pink-glamper": [
+    "824",
+    "Destination video views"
+  ],
+  "daytona-beach": [
+    "18 Stories",
+    "Original weekend campaign"
+  ],
+  "peppa-pig-legoland": [
+    "329K+",
+    "Featured video views"
+  ],
+  "panama-city-beach": [
+    "2,869",
+    "Campaign video views"
+  ],
+  "busch-gardens": [
+    "36,441",
+    "Toddler guide video views"
+  ],
+  "clearwater-marine-aquarium": [
+    "857",
+    "Long-form video views"
+  ],
+  "cayman-islands-turtle-centre": [
+    "972",
+    "Featured YouTube video views"
+  ],
+  "margaritaville-ocho-rios": [
+    "13,045",
+    "Measured video views"
+  ],
+  "kekes-breakfast-cafe": [
+    "1,885",
+    "YouTube video views"
+  ],
+  "rapids-waterpark": [
+    "14,738",
+    "YouTube views · two videos"
+  ],
+  "weeki-wachee": [
+    "814",
+    "Featured video views"
+  ],
+  "kanapaha-botanical-gardens": [
+    "6,056",
+    "Gainesville itinerary views"
+  ],
+  "imag-history-science-center": [
+    "23,406",
+    "YouTube views · two videos"
+  ],
+  "carson-springs": [
+    "6,056",
+    "Gainesville itinerary views"
+  ],
+  "colonial-experience": [
+    "51.7%",
+    "Short viewed · first 40 days"
+  ],
+  "edison-ford": [
+    "19,839",
+    "Fort Myers itinerary views"
+  ],
+  "sample-mcdougald-house": [
+    "13,092",
+    "Pompano Beach itinerary views"
+  ],
+  "airport-lanes": [
+    "242",
+    "Featured Short views"
+  ],
+  "wekiva-island": [
+    "408",
+    "Featured Short views"
+  ]
+};
+function AchievementBadge({slug}:{slug:string}){
+  const metric=metrics[slug]; if(!metric)return null;
+  return <div style={{position:"absolute",top:10,right:10,maxWidth:"76%",padding:"9px 13px",borderRadius:11,background:"linear-gradient(135deg,#fff4d1,#ffcb75)",color:"#10384d",border:"1px solid #f9e6ae",boxShadow:"0 4px 18px rgba(10,40,54,.28)",pointerEvents:"none",zIndex:2,textAlign:"right"}}><div style={{fontSize:"clamp(1.15rem,3.4vw,1.75rem)",fontWeight:900,lineHeight:1.05,letterSpacing:"-.02em"}}>{metric[0]}</div><div style={{fontSize:".68rem",fontWeight:750,lineHeight:1.15,marginTop:4}}>{metric[1]}</div></div>;
+}
 export function SponsoredPortfolio(){
  return <>
-   <section className="section-wrap" id="examples"><div className="section-heading"><p className="eyebrow">Advertising & brand storytelling</p><h2>YouTube commercial placements</h2><p>Original scripted and edited mid-roll advertisements, placed within relevant family travel videos. See exactly what a custom commercial can look like.</p></div>
+   <section className="section-wrap" id="examples"><div className="section-heading"><p className="eyebrow">Advertising & brand storytelling</p><h2>YouTube commercial placements</h2><p>Original scripted and edited mid-roll advertisements, placed within relevant family travel videos. See exactly what a custom commercial can look like. View counts are dated campaign or video totals rather than unique reach or ad-specific views; see each case study for the measurement details.</p></div>
    <nav aria-label="Advertising formats" style={{display:"flex",flexWrap:"wrap",gap:10,marginBottom:24}}><a href="#examples" className="button">Commercial placements</a>{groups.map(g=><a key={g.id} href={"#"+g.id} className="button">{g.title}</a>)}</nav>
    <div className="video-grid">
-   <div><VideoCard id="zCC5cnTvR4U" title="This Magic Moment Travel Planners" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={55} end={114} posterSrc="/images/portfolio/magic-moment-sponsor-opening.webp"/><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/this-magic-moment-travel-planners#original-advertisement">View case study →</Link></p></div>
-   <div><VideoCard id="HYxZsuz5OKA" title="DVCReservations.com" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={98} end={130} posterSrc="/images/portfolio/dvc-original-ad.jpg"/><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/dvc-reservations#original-advertisement">View case study →</Link></p></div>
+   <div><div style={{position:"relative"}}><VideoCard id="zCC5cnTvR4U" title="This Magic Moment Travel Planners" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={55} end={114} posterSrc="/images/portfolio/magic-moment-sponsor-opening.webp"/><AchievementBadge slug="this-magic-moment-travel-planners"/></div><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/this-magic-moment-travel-planners#original-advertisement">View case study →</Link></p></div>
+   <div><div style={{position:"relative"}}><VideoCard id="HYxZsuz5OKA" title="DVCReservations.com" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={98} end={130} posterSrc="/images/portfolio/dvc-original-ad.jpg"/><AchievementBadge slug="dvc-reservations"/></div><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/dvc-reservations#original-advertisement">View case study →</Link></p></div>
    </div></section>
    {groups.map(group=><section className="section-wrap" key={group.id} id={group.id} style={{scrollMarginTop:110}}><div className="section-heading"><p className="eyebrow">Creative examples</p><h2>{group.title}</h2><p>{group.description}</p></div><div className="video-grid">{group.examples.map(sample=>{
        const entry=caseStudies.find(c=>c.slug===sample.slug);if(!entry)return null;
        const image=("image" in sample?sample.image:undefined)??entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
-       return <article className="vcard" key={sample.slug}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",borderRadius:12}}/>:null}</Link>}<div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
+       return <article className="vcard" key={sample.slug}><div style={{position:"relative"}}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",borderRadius:12}}/>:null}</Link>}<AchievementBadge slug={sample.slug}/></div><div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
    })}</div></section>)}
  </>;
 }
