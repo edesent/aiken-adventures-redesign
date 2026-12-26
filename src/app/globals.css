@@ -3655,3 +3655,22 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .homepage-video-navigation>.button,.homepage-article-navigation>.button {width:100%;justify-content:center;margin-bottom:18px;}
 .homepage-video-navigation .show-jump,.homepage-article-navigation .show-jump {margin-top:9px;}
 .homepage-article-feature .editorial-article-list {margin-top:10px;}
+
+/* Shared show artwork: compact discovery grid inside the homepage panel. */
+.homepage-show-heading { margin: 12px 0 22px; }
+.homepage-show-heading h3 { font-size: clamp(26px,3vw,38px); }
+.homepage-show-heading p:not(.eyebrow) { color:var(--muted);margin-top:7px; }
+.homepage-show-grid { grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px; }
+.homepage-show-grid .show-card { min-width:0; }
+.homepage-show-grid .show-stack { margin-bottom:10px; }
+.homepage-show-grid .show-card h3 { font-size:clamp(15px,1.6vw,21px);line-height:1.2; }
+.homepage-show-grid .show-stack img {border-width:3px;border-radius:8px;}
+.homepage-show-grid .show-content-kind {font-size:11px;}
+.homepage-show-grid .show-card:focus-visible {outline:2px solid var(--blue);outline-offset:4px;}
+@media(max-width:980px) {
+  .homepage-show-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+  .homepage-show-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px; }
+  .homepage-show-grid .show-card h3 {font-size:17px;}
+}
