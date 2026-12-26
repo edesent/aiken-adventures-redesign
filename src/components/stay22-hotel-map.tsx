@@ -4,9 +4,10 @@ import "./stay22-hotel-map.css";
 import type {StayDestination} from "@/lib/stay22";
 import {stay22Link,stay22MapUrl} from "@/lib/stay22";
 
-type Props={destinations:StayDestination[];campaign:string;hotels?:[string,string][];selectedCity?:string;onCityChange?:(city:string)=>void};
-export function Stay22HotelMap({destinations,campaign,hotels=[],selectedCity,onCityChange}:Props){
+type Props={destinations:StayDestination[];campaign:string;hotels?:[string,string][];selectedCity?:string;onCityChange?:(city:string)=>void;onDestinationSearch?:(destination:string)=>void};
+export function Stay22HotelMap({destinations,campaign,hotels=[],selectedCity,onCityChange,onDestinationSearch}:Props){
  const [choice,setChoice]=useState("");
+ const [destinationQuery,setDestinationQuery]=useState("");
  const [loaded,setLoaded]=useState(false);
  const location=(selectedCity!==undefined?destinations.find(d=>d.name===selectedCity):destinations.find(d=>d.address===choice))??destinations[0];
  if(!location)return null;
@@ -17,7 +18,8 @@ export function Stay22HotelMap({destinations,campaign,hotels=[],selectedCity,onC
      <div><p className="eyebrow">Make a weekend of it</p><h2 id="stay22-heading">{destinations.length>1?"Find your family’s stay":`Find a place to stay near ${location.name}`}</h2></div>
    </div>
    <p>Compare nearby hotels and vacation rentals, choose dates and view current prices on our interactive map.</p>
-   {destinations.length>1?<label className="stay22-location">Choose your destination<select value={location.address} onChange={e=>{setChoice(e.target.value);const destination=destinations.find(d=>d.address===e.target.value);if(destination)onCityChange?.(destination.name);}}>{destinations.map(d=><option key={d.name} value={d.address}>{d.name}</option>)}</select></label>:null}
+   {onDestinationSearch?<form className="stay22-location" onSubmit={e=>{e.preventDefault();const query=destinationQuery.trim();if(!query)return;onDestinationSearch(query);setLoaded(true);}}><label htmlFor="stay22-world-search">Search anywhere in the world</label><input id="stay22-world-search" value={destinationQuery} onChange={e=>setDestinationQuery(e.target.value)} placeholder="City and country, e.g. Paris, France" required maxLength={120}/><button className="button" type="submit" disabled={!destinationQuery.trim()}>Explore hotels →</button><small>Or choose one of the places we’ve featured below.</small></form>:null}
+   {destinations.length>1?<label className="stay22-location">{onDestinationSearch?"Featured & searched destinations":"Choose your destination"}<select value={location.address} onChange={e=>{setChoice(e.target.value);const destination=destinations.find(d=>d.address===e.target.value);if(destination)onCityChange?.(destination.name);}}>{destinations.map(d=><option key={d.name} value={d.address}>{d.name}</option>)}</select></label>:null}
    {loaded?<div className="stay22-map-viewport"><iframe key={location.address} title={`Hotels and vacation rentals near ${location.name}, powered by Stay22`} src={stay22MapUrl(location,slug)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>:<div className="stay22-map-placeholder">
      <div className="stay22-map-illustration" aria-hidden="true"><i/><i/><i/><i/><b>⌖</b></div>
      <div><strong>Explore stays near {location.name}</strong><p>Open the live map to see nearby options.</p><button className="button" type="button" onClick={()=>setLoaded(true)}>Show hotel map →</button></div>
