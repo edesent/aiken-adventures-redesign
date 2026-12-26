@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import "./stay22-hotel-map.css";
 import type {StayDestination} from "@/lib/stay22";
 import {stay22Link,stay22MapUrl} from "@/lib/stay22";
 
