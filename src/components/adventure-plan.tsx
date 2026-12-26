@@ -39,12 +39,36 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    setArea(region);setCities(nextCities);setSelected(nextCities[0]??"");
  };
  const parkMode=area==="disney-world"||area==="theme-parks";
+ const areaName=area==="beyond-florida"?"Beyond Florida":area==="any"?"Anywhere in Florida":area==="disney-world"?"Walt Disney World":area==="theme-parks"?"Florida theme parks & attractions":regions.find(r=>r.key===area)?.label??"Florida";
+ const chooseCity=(next:string)=>{
+   const names=normalizeAdventureCities([next]);if(!names.length)return;
+   setCities(prev=>[...new Set([...prev,...names])]);setSelected(names[0]);
+ };
  return <div className="home-editorial adventure-plan-page">
-   <h1 className="sr-only">Plan your adventure</h1>
-   <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea}/>
-   <section className="section-wrap" aria-label="Find accommodation near your selected destinations">
+   <header className="section-wrap planner-masthead-wrap">
+      <div className="planner-masthead">
+        <p className="eyebrow">AikenAdventures · free trip planning</p>
+        <h1>Plan your adventure</h1>
+        <p>From deciding what sounds fun to finding hotels and comparing tickets, bring your next family getaway together in three simple steps.</p>
+        <span className="planner-current-area">Exploring: {areaName}</span>
+      </div>
+      <nav className="planner-journey-nav" aria-label="Explore all three planning steps">
+        <a href="#adventure-finder"><b>1</b><span><strong>Discover</strong><small>Find things to do</small></span></a>
+        <a href="#planner-stays"><b>2</b><span><strong>Stay</strong><small>Compare nearby hotels</small></span></a>
+        <a href="#planner-tickets"><b>3</b><span><strong>Save</strong><small>See attraction prices</small></span></a>
+      </nav>
+   </header>
+   <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
+   <section className="section-wrap planner-stage" id="planner-stays" aria-labelledby="planner-stays-title">
+      <div className="planner-step-heading"><span className="planner-step-number" aria-hidden="true">2</span><div><p className="eyebrow">Step 2 · Stay</p><h2 id="planner-stays-title">Find a place to stay</h2><p>Choose a destination from your adventure, then open the hotel map to compare prices and locations.</p></div></div>
+      <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>Change the destination here, and the attraction deals below will update too.</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected}/>
+      <a className="planner-next-link" href="#planner-tickets"><span><small>Next, plan the rest of your budget</small><strong>Compare attraction prices</strong></span><b aria-hidden="true">→</b></a>
    </section>
-   {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<section className="section-wrap" aria-label="Compare attraction pricing in your selected area"><CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected}/></section>}
+   <section className="section-wrap planner-stage" id="planner-tickets" aria-labelledby="planner-tickets-title">
+     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Save</p><h2 id="planner-tickets-title">Compare attraction prices</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
+     {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected}/>}
+     <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#adventure-finder">Back to step 1 ↑</a></div>
+   </section>
  </div>;
 }
