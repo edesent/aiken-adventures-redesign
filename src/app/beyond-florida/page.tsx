@@ -14,7 +14,7 @@ export default function BeyondFloridaPage() {
     .map(getPost).filter((post):post is Post=>Boolean(post));
   const guides=[...new Map([...selected,...posts.filter(post=>post.tags.includes("beyond-florida")||post.categories.includes("beyond-florida"))].map(post=>[post.slug,post])).values()];
   return <>
-    <Archive eyebrow="Adventure doesn't stop at the state line" title="Beyond Florida" description="Southern cities, Caribbean adventures, family road trips and cruising with kids." trail={[{label:"Travel blog",href:"/blog"},{label:"Beyond Florida"}]} posts={guides} layout="hub"/>
+    <Archive eyebrow="Adventure doesn't stop at the state line" title="Beyond Florida" description="Southern cities, Caribbean adventures, family road trips and cruising with kids." trail={[{label:"Travel blog",href:"/blog"},{label:"Beyond Florida"}]} posts={guides} layout="hub" videoCollection={<HubVideoCollections topic="beyond-florida"/>}/>
     <TopicFooter currentSlug="beyond-florida"/>
   </>;
 }
