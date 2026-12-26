@@ -14,6 +14,13 @@ const art:Record<string,{src:string;caption?:boolean}>={
   "legoland-water-park":{src:"/images/parks/legoland-water-park-park-art.jpg",caption:true},
   "disney-world":{src:"/images/portfolio/magic-moment-disney-castle.webp",caption:true},
   "fun-spot":{src:"/images/parks/fun-spot-park.webp",caption:true},
+  "fun-spot-orlando":{src:"/images/parks/fun-spot-park.webp",caption:true},
+  "animal-kingdom":{src:"/images/parks/animal-kingdom-park-art.jpg",caption:true},
+  "universal-orlando":{src:"/images/parks/universal-studios-florida-park-art.jpg",caption:true},
+  "universal-studios-florida":{src:"/images/parks/universal-studios-florida-park-art.jpg",caption:true},
+  "islands-of-adventure":{src:"/images/parks/islands-of-adventure-park-art.jpg",caption:true},
+  "wild-florida":{src:"/images/parks/wild-florida-park-art.jpg",caption:true},
+  "icon-park":{src:"/images/parks/icon-park-park-art.jpg",caption:true},
 };
 export function ParkResultArtwork({slug,name}:{slug:string;name:string}){
   const image=art[slug];
