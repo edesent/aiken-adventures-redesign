@@ -8,7 +8,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Compare the complete cost, not just gate price",
-      "Undercover Tourist was recommended to us when we planned our honeymoon, and it has become one of our go-to sources to compare. Check its ticket prices against Disney's own offers, including eligible hotel-and-ticket bundles and car-rental options if you need one. Look at the total after taxes and any fees. Entertainment.com is another option worth checking if you're a member, but first confirm that its current offer and the membership cost actually save your family money."
+      "Undercover Tourist was recommended to us when we planned our honeymoon, and it's one of our go-to sources for a complete vacation. Its greatest potential value is often when you bundle the tickets and resort stay, and add a rental car if you actually need one. Some packages can include a Disney dining plan. Compare the same room, dates, tickets, meals or optional dining plan, rental car, taxes and cancellation terms against Disney's package and booking separately. Don't pay for a car or dining plan you won't use. Entertainment.com may also help if you're a member, but factor in the membership cost."
     ],
     [
       "Don't overlook the resort and extras",
@@ -40,15 +40,18 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Compare Groupons, authorized resellers and packages",
-      "Our original pricing guide recommended checking Groupon because promotions can be worthwhile, but they come and go. Compare the eligible date, park, ticket type and final checkout price with Undercover Tourist and Universal's own offers. If you're staying overnight, compare hotel-and-ticket bundles and decide whether a rental car or on-property transportation fits your budget. Entertainment membership discounts may be worth checking if the offer is valid for the parks you need."
+      "Our original pricing guide recommended checking Groupon because promotions can be worthwhile, but they come and go. Compare the eligible date, park, ticket type and final checkout price with Undercover Tourist and Universal's own offers. If you're staying overnight, Undercover Tourist can offer extra savings when combining eligible tickets and hotel stays; qualifying prepaid car rentals may also be discounted when bundled with tickets or lodging. Quote the same dates, room, park access, rental car if needed, resort parking and taxes both bundled and separately. Compare that total with Universal's own packages; don't buy a car just to qualify for a deal. Entertainment membership discounts may be worth checking if the offer is valid for the parks you need."
     ],
     [
       "Budget for the day itself",
-      "Parking, meals, lockers and optional Express products can add substantially to the admission cost. Ride height restrictions and the interests of your children should guide what you purchase. A more expensive ticket doesn't necessarily mean a more enjoyable day for a family with little ones. Double-check the operating calendar, especially for seasonal water park visits.",
+      "Price parking per vehicle, meals and drinks for each guest, lockers and any optional Express products before buying. At participating Universal rides, small standard ride lockers are free for the duration of the ride; larger or all-day lockers cost extra, and Volcano Bay has separate all-day rentals. Staying on-site may reduce the need for a rental car, but check hotel parking charges and transportation. Ride height restrictions and the interests of your children should guide what you purchase. A more expensive ticket doesn't necessarily mean a more enjoyable day for a family with little ones. Double-check the operating calendar, especially for seasonal water park visits.",
       [
         [
           "Universal resort special offers",
           "https://www.universalorlando.com/web/en/us/places-to-stay/hotels/special-offers"
+        ],
+        ["Universal parking information","https://www.universalorlando.com/web/en/US/plan-your-visit/hours-information/directions-and-parking"],
+        ["Universal ride and all-day locker services","https://www.universalorlando.com/web/en/us/plan-your-visit/hours-information/theme-park-services"
         ],
         [
           "Orlando family ideas beyond theme parks",
@@ -116,7 +119,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Our approach to all-day dining and parking",
-      "We have found all-day dining to be useful when our family stays in the park long enough to eat several meals. We like setting a timer so we know when we're eligible to redeem again. Check the current redemption intervals, participating restaurants, child options and sharing rules; don't assume a meal voucher is the same as All-Day Dining. Compare the official advance parking and meal upgrade costs against what you'd spend at the park.",
+      "We have found All-Day Dining useful on a full park day when we eat several meals, and we like setting a timer to track redemption intervals. Compare a ticket-and-dining bundle with buying the same admission and dining separately. Price general parking per vehicle (check any pass benefit), meals and drinks per family member, and locker rental before you book. SeaWorld offers daily and selected single-use ride lockers for a fee. Check the 90-minute dining interval, participating locations, child options and sharing rules; a meal voucher is not the same as All-Day Dining.",
       [
         [
           "Compare SeaWorld parking and rentals",
@@ -126,6 +129,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
           "See dining and other upgrades",
           "https://seaworld.com/orlando/upgrades/"
         ],
+        ["Check locker rental and park information","https://seaworld.com/orlando/faq/"],
         [
           "Our full SeaWorld, Aquatica and Discovery Cove pricing advice",
           "/ultimate-guide-to-seaworld-pricing-aquatica"
@@ -158,8 +162,13 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Think beyond admission",
-      "Compare advance parking and upgrade prices, then add food, souvenirs and any optional encounters or queue upgrades. Check height requirements if you have small children. If you want to visit other Tampa attractions as well, consider a Tampa Bay CityPASS and compare its current admissions with individual ticket costs. Membership discounts from Entertainment.com are worth checking if available for your date.",
+      "Price admission plus advance parking per vehicle, meals and drinks for each guest, all-day or single-ride lockers, and optional encounters or queue upgrades. Check whether your pass includes parking; compare a ticket with All-Day Dining against admission alone plus the meals you expect to buy. Busch Gardens offers both all-day storage and selected ride lockers for fees, so decide which you actually need. Check height requirements if you have small children. If you want to visit other Tampa attractions as well, consider a Tampa Bay CityPASS and compare its current admissions with individual ticket costs. Membership discounts from Entertainment.com are worth checking if available for your date.",
       [
+        [
+          "Busch Gardens dining and parking upgrades",
+          "https://buschgardens.com/tampa/upgrades/"
+        ],
+        ["Busch Gardens locker rental information","https://buschgardens.com/tampa/FAQ/"],
         [
           "Tampa area attraction pass guide",
           "/best-deals-for-florida-family-travel"
@@ -178,12 +187,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Consider parking, storage and food",
-      "A water park visit involves more than admission. Check advance parking options and compare lockers, cabanas and rentals based on how long you'll be there. Look at current dining packages against what your family expects to eat. If you already have a multi-park annual pass, check whether parking or upgrades are covered before paying twice."
+      "A water park visit involves more than admission. At Aquatica, price advance parking per vehicle, all-day locker rental, any cabana or towel rental, and meals and drinks for each person. Compare admission plus All-Day Dining against separate meals. A cabana may include a locker, and a qualifying annual pass may cover parking; check inclusions so you do not pay twice."
     ],
     [
       "Make a plan around your family's needs",
       "Review the operating hours, seasonal dates, weather policy and ride requirements, particularly if you're bringing little children. Allow plenty of time to play, eat and rest instead of rushing between parks. Our full SeaWorld and Aquatica pricing article explains how to compare the total cost of multiple visits.",
       [
+        [
+          "Aquatica dining and parking upgrades", "https://aquatica.com/orlando/upgrades/"
+        ],
+        ["Aquatica locker rentals and policies","https://aquatica.com/orlando/faq/"],
         [
           "Our detailed SeaWorld and Aquatica pricing advice",
           "/ultimate-guide-to-seaworld-pricing-aquatica"
@@ -202,12 +215,16 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Look beyond the admission price",
-      "Check advance parking, locker rental, optional cabanas, meal plans and whether you expect to eat several times. If you have a Busch Gardens pass, confirm that Adventure Island and parking are included in your particular tier rather than buying another ticket."
+      "Price advance parking per vehicle, all-day lockers, food and drinks per guest, and optional cabanas. Compare admission with and without All-Day Dining based on the meals you actually expect to eat. Some cabanas include a locker, and qualifying passes can include parking. Confirm that Adventure Island is covered by your particular pass rather than buying another ticket."
     ],
     [
       "Plan for seasonal weather and little ones",
       "Check the calendar and weather policies before committing, as well as slide height requirements. A shorter relaxed water park day can be perfect for young kids; think about the real time your family will spend before paying for upgrades.",
       [
+        [
+          "Adventure Island dining and parking upgrades","https://adventureisland.com/upgrades-b/"
+        ],
+        ["Adventure Island locker information","https://adventureisland.com/park-info/faq/"],
         [
           "Compare Busch Gardens tickets",
           "/parks/busch-gardens-tampa"
@@ -222,7 +239,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
   "discovery-cove": [
     [
       "Discovery Cove is a different type of park day",
-      "Our original guide described it as a premium, reservation-based, all-inclusive day resort. Unlike a typical theme park, the base Day Resort package includes many meals, drinks, equipment and parking at Discovery Cove itself. Compare dates and availability early before buying a package. It's important to distinguish resort admission from a more expensive dolphin-swim experience."
+      "Our original guide described it as a premium, reservation-based, all-inclusive day resort. Unlike a typical theme park, base Day Resort admission includes meals, snacks, drinks, snorkeling equipment, towels, lockers and self-parking at Discovery Cove itself. Compare that all-inclusive total directly with admission plus dining, parking and storage at other parks. Compare dates and availability early before buying a package. It's important to distinguish resort admission from a more expensive dolphin-swim experience."
     ],
     [
       "Choose experiences based on your family's ages",
@@ -370,7 +387,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Consider the add-on only if you'll use it",
-      "If your itinerary also includes the four theme parks, compare the actual cost of the relevant water park ticket add-on against a separate water park day. Account for the children's ages, parking, food, locker rentals and the time you will spend there."
+      "If your itinerary also includes the four theme parks, compare the actual cost of the relevant water park ticket add-on against a separate water park day. Account for the children's ages, food and locker rentals and the time you will spend there. Disney's current water park guidance lists complimentary standard parking, unlike many other Florida water parks; check current inclusions before adding parking to the budget."
     ],
     [
       "A relaxed day for small children",
@@ -398,7 +415,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Plan for the water park day",
-      "Factor in optional lockers and rentals, meals, height requirements and weather-related closures. If you're visiting with children, a relaxed half or full day might be preferable to trying to fit in a theme park on the same day.",
+      "Factor in locker and optional rental costs, meals, height requirements and weather-related closures. Disney currently lists complimentary standard water-park parking; confirm current details before visiting. If you're visiting with children, a relaxed half or full day might be preferable to trying to fit in a theme park on the same day.",
       [
         [
           "Our Disney pricing guide",
@@ -422,7 +439,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Budget for the extras you actually need",
-      "Compare parking or resort transportation, lockers, meals, and optional upgrades. Check ride height rules and weather policies before committing. If you're traveling with small children, decide which areas are appropriate and how much time you will actually spend there.",
+      "Compare parking or resort transportation, all-day locker rental, meals and drinks for each guest, and optional upgrades. The water park has paid lockers, which are different from complimentary small ride lockers at participating Universal theme-park attractions. Check ride height rules and weather policies before committing. If you're traveling with small children, decide which areas are appropriate and how much time you will actually spend there.",
       [
         [
           "Universal resort pricing guide",
@@ -442,7 +459,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Compare one park day with a resort package",
-      "If you're also visiting Peppa Pig, SEA LIFE and the theme park, check the exact multi-park ticket or hotel package. The dates, number of visits and parking may differ by product. Compare the complete price against individual admission for the parks you intend to visit."
+      "If you're also visiting Peppa Pig, SEA LIFE and the theme park, check the exact multi-park ticket or hotel package. Dates, number of visits and parking can differ by product. Compare the complete price against individual admission for the parks you intend to visit, including food, parking and paid locker rental inside LEGOLAND Water Park."
     ],
     [
       "Take it at the family's pace",
