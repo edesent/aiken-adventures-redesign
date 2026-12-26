@@ -36,14 +36,32 @@ export function FloridaVideoHub({show}:{show:Show}) {
       <h1 className="sticker sticker-md">Explore Florida by Region</h1>
       <p className="archive-description">Discover family adventures, city tours, beaches and hidden gems. Tap a place on our video map or filter by region to watch our adventures right here.</p>
     </div></header>
-    <section className="section-wrap">
-      <div className="section-heading"><p className="eyebrow">First Florida adventure?</p><h2>Watch before exploring Florida</h2><p>Start with our favorite experiences across the Sunshine State.</p></div>
-      <div className="blog-topic-grid">
-        <div><VideoCard id="tSkwCwYsp5Y" title="Top 7 Best things to do in the ENTIRE state of Florida" variant="feature" eager/></div>
-        <a className="show-card" href={`https://www.youtube.com/playlist?list=${bestFloridaPlaylist}`} target="_blank" rel="noopener noreferrer">
-          <span className="show-stack" aria-hidden="true">{["RqcLnutBbXQ","FGpQjKaYBxw","DOxN1m3N6MU"].map(id=><img key={id} src={thumbnail(id)} alt="" loading="lazy" decoding="async"/>)}</span>
-          <small className="show-content-kind">▶ 4-video playlist</small><h3>Best of Florida</h3><p>Our statewide favorites: beaches, botanical gardens, restaurants and things to do.</p>
-        </a>
+    <section className="section-wrap start-here" id="essential-florida-videos">
+      <div className="section-heading">
+        <p className="eyebrow">First Florida trip?</p>
+        <h2>Watch before exploring Florida</h2>
+      </div>
+      <div className="start-grid">
+        <div className="start-lead essential-florida-feature">
+          <VideoCard id="tSkwCwYsp5Y" title="Top 7 Best things to do in the ENTIRE state of Florida" variant="feature" eager />
+          <span className="start-number">1</span>
+          <p>Start with our statewide roundup of favorite experiences from years of exploring Florida together.</p>
+        </div>
+        <div>
+          <ol className="start-list" start={2}>
+            {[
+              {id:"RqcLnutBbXQ",title:"Best Florida Beaches for Families",description:"Find inspiration for your next family beach day in Florida."},
+              {id:"FGpQjKaYBxw",title:"Florida’s 9 BEST Botanical Gardens",description:"Explore our favorite gardens across the Sunshine State."},
+              {id:"DOxN1m3N6MU",title:"Florida’s 11 Most Unbelievable Restaurants",description:"Discover memorable dining experiences from across Florida."},
+            ].map((video,index)=><li key={video.id}>
+              <a href={`https://www.youtube.com/watch?v=${video.id}&list=${bestFloridaPlaylist}`} target="_blank" rel="noopener noreferrer">
+                <span className="start-number">{index+2}</span>
+                <span><strong>{video.title}</strong><span>{video.description}</span></span>
+              </a>
+            </li>)}
+          </ol>
+          <div className="center-row essential-playlist-link"><a className="button" href={`https://www.youtube.com/playlist?list=${bestFloridaPlaylist}`} target="_blank" rel="noopener noreferrer">Watch the Best of Florida playlist →</a></div>
+        </div>
       </div>
     </section>
     {videoPlaces.length?<section className="map-section" id="video-map"><div className="section-wrap"><div className="section-heading on-dark"><p className="eyebrow">Florida, pin by pin</p><h2 className="sticker sticker-md">Explore Florida videos by map</h2><p>Tap any pin or choose a city below to see and play our videos without leaving this page.</p></div><FloridaMap places={videoPlaces} kind="video" initial={videoPlaces.some(place=>place.name==="Cocoa Beach")?"Cocoa Beach":videoPlaces[0].name}/></div></section>:null}
