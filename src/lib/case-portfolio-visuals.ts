@@ -194,6 +194,8 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
     }
   ],
   "groupon": [
+    {src:"/images/portfolio/groupon-seaworld-experience.webp",width:600,height:1066,alt:"SeaWorld sea lion and roller coaster during the original branded Groupon creative",caption:"Original campaign video still from the Groupon SeaWorld holiday creative."},
+    {src:"/images/portfolio/groupon-alaina-phone.webp",width:600,height:1066,alt:"Alaina in the original Groupon Orlando Explorer Pass campaign video",caption:"Original campaign video still from the Orlando Explorer Pass creative."},
     {
       "src": "/images/campaign-groupon-family.jpg",
       "alt": "Anthony and Pierce at a family attraction",
