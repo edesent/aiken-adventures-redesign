@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/florida"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/beyond-florida"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/videos"), changeFrequency: "daily", priority: 0.9 },
+    ...site.channel.shows.map(show=>({url:url(`/videos/${show.slug}`),changeFrequency:"weekly" as const,priority:0.8})),
+    { url: url("/videos/shorts"), changeFrequency: "weekly", priority: 0.7 },
     ...parkGuides.map(park => ({ url: url(`/parks/${park.slug}`), changeFrequency: "weekly" as const, priority: 0.9 })),
     ...brandServices.map(service=>({url:url(serviceHref(service.slug)),changeFrequency:"monthly" as const,priority:0.7})),
     ...caseStudies.map(entry=>({url:url(`/work-with-us/case-studies/${entry.slug}`),changeFrequency:"monthly" as const,priority:0.6})),
