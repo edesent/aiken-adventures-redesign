@@ -100,9 +100,9 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
           <div className="section-heading">
             <p className="eyebrow">Find your next adventure</p>
             <h2>Binge by shows</h2>
-            <p>Choose a series to browse and watch more of the adventures you love.</p>
+            <p>Swipe to discover another series and watch more of the adventures you love.</p>
           </div>
-          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage />
+          <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage carousel />
         </div>
       </div>
       </div>
@@ -137,9 +137,9 @@ function BlogPreview() {
           <div className="section-heading">
             <p className="eyebrow">Find your next adventure</p>
             <h2>Explore by type of article</h2>
-            <p>Choose a topic and discover more family-tested guides and stories.</p>
+            <p>Swipe to discover more family-tested guides and stories by topic.</p>
           </div>
-          <BlogTopicCards />
+          <BlogTopicCards carousel />
         </div>
       </div>
       </div>
