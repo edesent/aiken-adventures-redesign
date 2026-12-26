@@ -4051,3 +4051,13 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 
 /* Mobile discovery form: scan one full-width question at a time. */
 @media(max-width:600px){.adventure-fields{grid-template-columns:minmax(0,1fr);gap:12px;}.adventure-fields label{font-size:16px;}.adventure-fields select{font-size:16px;padding-inline:12px;min-height:48px;}.adventure-finder-small{font-size:12px;}.adventure-actions{gap:9px;}.adventure-finder-header p:not(.eyebrow){font-size:16px;}}
+
+/* Adventure finder: progressive results keep exploration compact, with clearly labeled regional alternatives. */
+.adventure-result-intro{font-size:14px;line-height:1.5;margin:8px 0 12px;color:var(--muted);}
+.adventure-more-button{font-size:14px;min-height:44px;letter-spacing:.025em;white-space:normal;margin:4px 0 16px;}
+.adventure-result-note{font-size:12px;line-height:1.4;color:var(--muted);margin:8px 0;}
+.adventure-related-results{border-top:1px solid #d5e5e8;margin:20px 0 15px;padding-top:12px;}
+.adventure-related-toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:14px 16px;border:1px solid #c7dce4;border-radius:12px;background:#edf7f8;color:var(--blue-dark);font:700 18px/1.2 var(--condensed);text-align:left;cursor:pointer;}
+.adventure-related-toggle span:last-child{font-size:26px;line-height:1;}
+.adventure-related-toggle:hover{background:#e2f0f3;}
+@media(max-width:680px){.adventure-more-button{width:100%;}.adventure-related-toggle{font-size:16px;}.adventure-related-results{margin-top:16px;}}
