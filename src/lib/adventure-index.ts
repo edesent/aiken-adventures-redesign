@@ -4,9 +4,10 @@ import playlistMemberships from "../../content/playlist-memberships.json";
 import {REGIONS, places, type RegionKey} from "@/lib/places";
 import {floridaRegions} from "@/lib/florida-video-regions";
 import {thumbnail} from "@/lib/youtube";
+import {articleToc,youtubeId} from "@/lib/article";
 
 export type AdventureInterest="city"|"theme"|"water"|"nature"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -23,7 +24,7 @@ function signals(title:string,tags:string="",categories:string="",details:string
   const text=plain(body).toLowerCase();
   const interests:AdventureInterest[]=[];
   if(/city tour|destination guide|floridaguides|best things to do|explor|things to do|day trip|family day|downtown|village|boardwalk|shopping|resort|road trip/.test(t))interests.push("city");
-  if(/theme park|themepark|disney|sea\s?world|busch gardens|legoland|peppa pig|universal|epcot|magic kingdom|fun spot|amusement park|family fun park|mini golf|skywheel|pcb wheel|wonderworks|ripley|adventure zone|roller coaster|arcade|go kart|water ?park/.test(t))interests.push("theme");
+  if(/theme park|themepark|disney|sea\s?world|busch gardens|legoland|peppa pig|universal|epcot|magic kingdom|fun spot|amusement park|family fun park|mini golf|miniature golf|putt putt|observation wheel|skywheel|pcb wheel|wonderworks|ripley|adventure zone|roller coaster|arcade|go kart|water ?park|gulfarium|aquarium|zoo ?world|gulf breeze zoo|marine adventure park|marine animal park|wildlife park|animal attraction|family attraction/.test(t))interests.push("theme");
   if(/beach|water park|waterpark|aquatica|volcano bay|typhoon lagoon|blizzard beach|adventure island|springs|lagoon|splash pad|snorkel|paddle|kayak|waterfront|ocean|shell island|boardwalk|swimming|water slide|sailing|boat tour/.test(t))interests.push("water");
   if(/zoo|aquarium|gulfarium|safari|wildlife|animal|garden|nature|springs|alligator|gator|manatee|bird|dolphin|airboat|marine|conservation|state park|wild day|turtle|hiking|trail|butterfl/.test(t))interests.push("nature");
   if(/museum|history|historic|science|space center|lighthouse|fort\b|estate|railroad|art gallery|veterans memorial|air force|armament|heritage|wonderworks|ripley|cultural|architecture/.test(t))interests.push("history");
@@ -31,10 +32,34 @@ function signals(title:string,tags:string="",categories:string="",details:string
   if(!interests.length)interests.push("city");
   const lowCost=/\bfree\b|no[- /]?cost|low[- /]?cost|budget[- ]friendly|inexpensive/.test(title.toLowerCase())||/\bfree (?:admission|entry|access)\b|\badmission (?:is|and parking are generally|and parking are) free\b|\bno admission charge\b|\bfree to visit\b|\bfree of charge\b/.test(reviewed?text:"");
   const budgetIdea=lowCost||/public beach|beach access|beaches|spend time on the beach|city park|public park|splash pad|conservation park|boardwalk|downtown|playground|state park|walking trail|picnic|nature trail|historic district|harborwalk|baytowne wharf|veterans memorial/.test(t);
-  return {interests,little:/toddler|preschool|baby|babies|little kids|little ones|small child|young child|peppa pig|family with kids|children’s museum|children's museum|kid friendly|family friendly|playground|splash pad/.test(t)||reviewed&&/\b(?:toddler|preschool|young children|small children|little ones)\b/.test(text),older:/thrill|roller coaster|science|space center|museum|history|hiking|zipline|water\s?park|mini golf|arcade|go kart|wildlife|aquarium|zoo|wonderworks|ripley|paddling|snorkel|lighthouse|fort\b/.test(t),lowCost,budgetIdea,ticketed:/theme park|themepark|disney world|epcot|magic kingdom|sea\s?world|aquatica|busch gardens|legoland|peppa pig|universal studios|epic universe|volcano bay|kennedy space center|icon park|fun spot|wild florida|ripley|gatorland|water park|waterpark|gulfarium|zooworld|zoo world|gulf breeze zoo|wonderworks|pcb wheel|skywheel|mini golf|adventure zone/.test(t)||reviewed&&/\badmission ticket\b|\bseparate paid\b|\bpark admission is listed\b|\bseparate admission\b|\bentry fee\b|\badmission fee\b/.test(text)};
+  return {interests,little:/toddler|preschool|baby|babies|little kids|little ones|small child|young child|peppa pig|family with kids|children’s museum|children's museum|kid friendly|family friendly|playground|splash pad/.test(t)||reviewed&&/\b(?:toddler|preschool|young children|small children|little ones)\b/.test(text),older:/thrill|roller coaster|science|space center|museum|history|hiking|zipline|water\s?park|mini golf|miniature golf|putt putt|observation wheel|gulfarium|arcade|go kart|wildlife|aquarium|zoo|wonderworks|ripley|paddling|snorkel|lighthouse|fort\b/.test(t),lowCost,budgetIdea,ticketed:/theme park|themepark|disney world|epcot|magic kingdom|sea\s?world|aquatica|busch gardens|legoland|peppa pig|universal studios|epic universe|volcano bay|kennedy space center|icon park|fun spot|wild florida|ripley|gatorland|water park|waterpark|gulfarium|zooworld|zoo world|gulf breeze zoo|wonderworks|pcb wheel|skywheel|mini golf|miniature golf|putt putt|observation wheel|marine adventure park|adventure zone/.test(t)||reviewed&&/\badmission ticket\b|\bseparate paid\b|\bpark admission is listed\b|\bseparate admission\b|\bentry fee\b|\badmission fee\b/.test(text)};
 }
 function videoSignals(id:string,title:string){
   return signals(title,(memberships.get(id)??[]).join(" "),"",metadata.get(id)?.description??"");
+}
+/** Individual destinations already covered inside reviewed city guides deserve
+ * their own discoverable result, linking to the exact existing article heading. */
+function sectionsFor(post:Post,place:{name:string;region:RegionKey},ownedIds:Set<string>):AdventureItem[]{
+  if(!post.reviewedDate||!/best things|things to do|favorite things|top \d+|explor|day trip|destination guide|no cost|low.cost|free and low.cost/i.test(post.title))return [];
+  const toc=articleToc(post.contentHtml);
+  const headings=[...post.contentHtml.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2\b|$)/gi)];
+  const items:AdventureItem[]=[];
+  for(const m of headings){
+    const raw=plain(m[1]);const entry=toc.find(e=>plain(e.label)===raw);if(!entry)continue;
+    const title=entry.label.replace(/^\d+[.)]\s*/,"").trim();
+    if(/^(?:introduction|conclusion|budget tip|planning|how we|where to stay|choose|choosing|tips|final thoughts|historical stop|getting around|before you go)/i.test(title)||/\bclosed\b/i.test(title))continue;
+    const body=m[2];
+    const specific=signals(title);
+    if(specific.interests.every(i=>i==="city")&&!/park|village|pier|boardwalk|downtown|market|district|square|fort|beach|garden|mall/i.test(title))continue;
+    const topic=signals(title,"","",plain(body).slice(0,900),body,true);
+    const embedded=[...body.matchAll(/href="([^"]+)"/gi)].map(x=>youtubeId(x[1])).find(id=>id&&ownedIds.has(id));
+    const photo=body.match(/<img[^>]*\bsrc="(\/[^"]+)"[^>]*>/i)?.[1];
+    // These verified, original photographs show the exact attraction.
+    const override=/pcb wheel|formerly skywheel/i.test(title)?"/images/portfolio/pcb-skywheel-editorial.jpg":undefined;
+    const image=override??photo??(embedded?thumbnail(embedded):post.image);
+    items.push({key:place.region+":"+post.slug+"#"+entry.id,kind:"article",title,city:place.name,region:place.region,image,href:"/"+post.slug+"#"+entry.id,parentTitle:post.title,section:true,videoId:embedded,views:0,primaryInterests:specific.interests,...topic});
+  }
+  return items;
 }
 export function getAdventureIndex(){
   const entries:AdventureItem[]=[];
@@ -46,6 +71,7 @@ export function getAdventureIndex(){
     if(mapped.has(key))continue;mapped.add(key);
     const videoId=post.videoId&&regionVideoIds.has(post.videoId)?post.videoId:undefined;
     entries.push({key,kind:"article",title:post.title,city:place.name,region:place.region,image:post.image,href:"/"+post.slug,videoId,primaryInterests:signals(post.title).interests,views:0,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "),articleTopics(post),post.contentHtml,!!post.reviewedDate)});
+    entries.push(...sectionsFor(post,place,regionVideoIds));
   }
   // A corresponding article and video are different experiences. Keep both searchable.
   const used=new Set<string>();
