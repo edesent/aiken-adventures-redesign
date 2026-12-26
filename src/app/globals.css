@@ -3586,3 +3586,28 @@ img[src="/images/case-study-dvc-castle.jpg"] {
   .editorial-list-excerpt { font-size: 14px; }
   .editorial-article-list-compact .editorial-article-row {grid-template-columns: 90px minmax(0,1fr) auto;align-items:center;}
 }
+
+/* Latest YouTube uploads: scan quickly, expand the player on demand. */
+.latest-video-list { display: grid; gap: 0; }
+.vcard-list {
+  display: grid;
+  grid-template-columns: minmax(145px,250px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(12px,2vw,24px);
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.vcard-list .vcard-frame {border-radius: 10px;}
+.vcard-list .vcard-body {padding: 0;}
+.vcard-list .vcard-body h3 {font-size: clamp(18px,2.3vw,25px);}
+.vcard-list .vcard-play {width: 40px;height: 29px;border-radius: 7px;}
+.vcard-list .vcard-play::after {border-width:6px 0 6px 10px;}
+.vcard-list .content-kind {display:none;}
+.vcard-list.vcard-playing {grid-template-columns:minmax(0,1fr);gap:8px;}
+.vcard-list.vcard-playing .vcard-frame {width:min(760px,100%);}
+@media (max-width: 680px) {
+  .vcard-list {grid-template-columns:minmax(100px,42%) minmax(0,1fr);gap:12px;padding:10px 0;}
+  .vcard-list .vcard-body h3 {font-size:18px;line-height:1.2;}
+  .vcard-list .vcard-body p {font-size:12px;margin-top:5px;}
+  .vcard-list.vcard-playing {grid-template-columns:minmax(0,1fr);}
+}
