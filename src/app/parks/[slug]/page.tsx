@@ -126,7 +126,7 @@ function DisneyDiscovery() {
   return <>
     <section className={styles.block} id="playlist">
       <Link href={videoHref} className="park-pricing-hero" aria-label="Explore our Disney World videos">
-        <Image src="https://i.ytimg.com/vi/zCC5cnTvR4U/hqdefault.jpg" alt="AikenAdventures Disney World park comparison video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
+        <Image src="https://i.ytimg.com/vi/qLzfJ69i-Iw/hqdefault.jpg" alt="AikenAdventures family visiting Magic Kingdom with a toddler" fill sizes="(max-width:800px) 90vw, 760px"/>
       </Link>
       <p className="eyebrow">See the magic with our family</p>
       <h2>Explore our Disney World videos</h2>
