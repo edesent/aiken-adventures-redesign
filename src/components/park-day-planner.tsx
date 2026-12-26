@@ -41,7 +41,7 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
    <div className="park-planner-header"><div><p className="eyebrow">Plan smarter before you book</p><h2 id="park-day-planner-title">Build your perfect Florida park day</h2><p>Pick your park and family size to compare verified ticket options and find the guides that help make the most of your visit.</p></div><span className="planner-stamp" aria-hidden="true">FAMILY<br/>DAY OUT</span></div>
    <div className="park-planner-grid">
     <div className="park-planner-fields">
-     {disneySelection?<p className="planner-note"><strong>From your Disney park quiz:</strong> We’ve carried over your selected park and children’s ages. We assumed two adults; guests age 10 and up use adult ticket pricing. Adjust your party below.</p>:null}
+     {disneySelection?<p className="planner-note"><strong>From your park quiz:</strong> We’ve carried over {disneySelection.parkLabel||"your selected park"} and children’s ages. We assumed two adults; guests age 10 and up use adult ticket pricing. Adjust your party below.</p>:null}
      <label>Where are you headed?<select value={park.slug} onChange={e=>setSlug(e.target.value)}>{groups.map(group=><optgroup label={group} key={group}>{parks.filter(p=>p.group===group).map(p=><option key={p.slug} value={p.slug}>{p.name}</option>)}</optgroup>)}</select></label>
      <div className="planner-party">
       <label>Adults / guests age 10+<select value={adults} onChange={e=>setAdults(Number(e.target.value))}>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
@@ -49,7 +49,7 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
      </div>
      {children.length>0?<fieldset className="planner-child-ages"><legend>Children’s ages on your visit</legend><div>{children.map((age,i)=><label key={i}>Child {i+1}<select value={age} onChange={e=>setChildren(prev=>prev.map((a,j)=>j===i?Number(e.target.value):a))}>{Array.from({length:10},(_,j)=>j).map(n=><option key={n} value={n}>{n===0?"Under 1":n}</option>)}</select></label>)}</div></fieldset>:null}
      <p className="planner-note">Children’s rates and free-entry rules vary by park. We only calculate a family starting estimate when a current ticket quote explicitly supports the ages selected.</p>
-     <Link className="button" href={["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(park.slug)?"/parks/disney-world?park="+park.slug+"#tickets":"/parks/"+park.slug}>Open {park.name} pricing guide <span aria-hidden="true">→</span></Link>
+     <Link className="button" href={["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(park.slug)?"/parks/disney-world?park="+park.slug+"#tickets":["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"].includes(park.slug)?"/parks/universal-orlando#"+(park.slug==="volcano-bay"?"water-parks":park.slug):park.slug==="legoland-water-park"?"/parks/legoland#water-parks":"/parks/"+park.slug}>Open {park.name} pricing guide <span aria-hidden="true">→</span></Link>
     </div>
     <div className="park-planner-result" aria-live="polite">
      {park.image?<img src={park.image} alt={park.name} loading="lazy" style={{objectFit:"cover",objectPosition:"center 31%",filter:"brightness(1.13) saturate(1.20)"}}/>:park.featured?<img src={"https://i.ytimg.com/vi/"+park.featured.id+"/sddefault.jpg"} alt="" loading="lazy"/>:null}
