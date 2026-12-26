@@ -23,7 +23,7 @@ const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:s
   "united-parks-seaworld": {src:"/images/portfolio/seaworld-festival-orca.jpg",alt:"An orca leaping during the March 2026 SeaWorld Orlando hosted Seven Seas Food Festival visit"},
   "rapids-waterpark": {src:"/images/portfolio/rapids-mega-mayhem-slide.jpg",alt:"Mega Mayhem dueling water coaster and yellow rafts during the April 4, 2024 Rapids Waterpark launch campaign"},
   "kanapaha-botanical-gardens": {src:"/images/portfolio/kanapaha-gazebo.webp",alt:"The white gazebo surrounded by flowers and tropical foliage at Kanapaha Botanical Gardens during the original August 2022 hosted visit",position:"50% 48%"},
-  "imag-history-science-center": {src:"/images/portfolio/imag-vivian-aquarium.jpg",alt:"Vivian exploring the large aquarium exhibit at IMAG History and Science Center during the August 4, 2022 hosted visit"},
+  "imag-history-science-center": {src:"/images/portfolio/imag-exterior.webp",alt:"Original sharp photograph of the IMAG History & Science Center entrance and blue water towers beneath a bright Florida sky on August 4, 2022",position:"50% 44%"},
   "kekes-breakfast-cafe": {src:"/images/portfolio/kekes-breakfast-plate.webp",alt:"Colorful breakfast entrée and branded Keke’s drink from the July 20, 2026 hosted Sarasota visit",position:"50% 58%"},
   "dvc-reservations": {src:"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",alt:"Disney's BoardWalk Inn entrance with vivid red flowers from the October 5, 2023 DVCReservations resort collaboration",position:"50% 56%"},
 };
