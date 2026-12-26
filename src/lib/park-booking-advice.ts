@@ -75,8 +75,8 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
           "/videos/theme-parks#video-park-legoland-peppa-pig"
         ],
         [
-          "Best places to eat near LEGOLAND",
-          "/best-places-to-eat-in-winter-haven-florida"
+          "Compare Peppa Pig tickets",
+          "/parks/peppa-pig"
         ]
       ]
     ]
