@@ -87,7 +87,14 @@ type Snapshot = { latest: Video[]; shows: Record<string, Video[]> };
 const saved = snapshot as Snapshot;
 
 export async function getLatestVideos(): Promise<Video[]> {
-  return (await readFeed(`channel_id=${site.channel.id}`)) ?? saved.latest;
+  const live=(await readFeed(`channel_id=${site.channel.id}`))??[];
+  const seen=new Set(live.map(video=>video.id));
+  return [...live,...saved.latest.filter(video=>!seen.has(video.id))];
+}
+
+export function videoMeta(video:Pick<Video,"published"|"views">) {
+  const age=video.published&&Number.isFinite(new Date(video.published).getTime())?timeAgo(video.published):"";
+  return [age,video.views>0?formatViews(video.views):""].filter(Boolean).join(" · ")||undefined;
 }
 
 export async function getShows(): Promise<Show[]> {
