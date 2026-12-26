@@ -888,7 +888,11 @@ export const parkGuides: ParkGuide[] = [
 export const disneyThemeParkSlugs = ["magic-kingdom","epcot","hollywood-studios","animal-kingdom"];
 export const disneyWaterParkSlugs = ["typhoon-lagoon","blizzard-beach"];
 export const isDisneyThemePark = (slug:string) => disneyThemeParkSlugs.includes(slug);
-export const pricingGuides = parkGuides.filter(park=>!isDisneyThemePark(park.slug));
+/** Universal’s three theme parks share the resort ticket comparison; its water park remains separately listed. */
+export const universalThemeParkSlugs = ["universal-studios-florida","islands-of-adventure","epic-universe"];
+export const universalWaterParkSlugs = ["volcano-bay"];
+export const isUniversalThemePark = (slug:string) => universalThemeParkSlugs.includes(slug);
+export const pricingGuides = parkGuides.filter(park=>!isDisneyThemePark(park.slug) && !isUniversalThemePark(park.slug));
 export const getParkGuide = (slug: string) => parkGuides.find(park => park.slug === slug);
 export const legacyParkSlugs: Record<string,string> = {"walt-disney-world":"disney-world", "busch-gardens-tampa-bay":"busch-gardens-tampa", "aquatica":"aquatica-orlando", "adventure-island-tampa-bay":"adventure-island", "ripley-s-believe-it-or-not":"ripleys"};
 export const parkPath = (id: string) => `/parks/${legacyParkSlugs[id] ?? id}`;
