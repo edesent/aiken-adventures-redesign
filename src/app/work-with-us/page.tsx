@@ -20,7 +20,7 @@ const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:s
   "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-ig.webp",alt:"The SkyWheel Panama City Beach entrance beneath a dramatic Florida sky from the March 10, 2025 hosted campaign",position:"50% 25%"},
   "peppa-pig-legoland": {src:"/images/portfolio/peppa-rainbow-entrance.jpg",alt:"Anthony walking beneath the colorful Peppa Pig Theme Park rainbow entrance with a stroller during the March 11, 2022 hosted visit"},
   "weeki-wachee": {src:"/images/portfolio/weeki-entrance-fountain-wide.jpg",alt:"Sunlit mermaid fountain and palms at the Weeki Wachee Springs entrance, from the March 25, 2024 visit"},
-  "united-parks-seaworld": {src:"/images/portfolio/seaworld-festival-orca.jpg",alt:"An orca leaping during the March 2026 SeaWorld Orlando hosted Seven Seas Food Festival visit"},
+  "united-parks-seaworld": {src:"/images/portfolio/seaworld-orca-ig.webp",alt:"An orca leaping during the March 2026 SeaWorld Orlando hosted Seven Seas Food Festival visit"},
   "rapids-waterpark": {src:"/images/portfolio/rapids-mega-mayhem-slide.jpg",alt:"Mega Mayhem dueling water coaster and yellow rafts during the April 4, 2024 Rapids Waterpark launch campaign"},
   "kanapaha-botanical-gardens": {src:"/images/portfolio/kanapaha-gazebo-ig.webp",alt:"The white gazebo surrounded by flowers and tropical foliage at Kanapaha Botanical Gardens during the original August 2022 hosted visit",position:"50% 48%"},
   "imag-history-science-center": {src:"/images/portfolio/imag-exterior.webp",alt:"Original sharp photograph of the IMAG History & Science Center entrance and blue water towers beneath a bright Florida sky on August 4, 2022",position:"50% 44%"},
