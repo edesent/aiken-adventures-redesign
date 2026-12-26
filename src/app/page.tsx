@@ -3,7 +3,6 @@ import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
-import { CompactVideoArchive } from "@/components/compact-video-archive";
 import { ShowCards } from "@/components/show-cards";
 import { ArticleList } from "@/components/blog-article-list";
 import { BlogTopicCards } from "@/components/blog-topic-cards";
@@ -62,9 +61,6 @@ function Hero() {
 
 function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[]; shows: Show[] }) {
   if (!video) return null;
-  const recentIds=new Set(latest.map(entry=>entry.id));
-  const past = new Map<string,{id:string;title:string;showSlug:string;showTitle:string;thumbnail:string}>();
-  for(const show of shows)for(const entry of show.videos)if(!entry.isShort && !recentIds.has(entry.id) && !past.has(entry.id)) past.set(entry.id,{id:entry.id,title:entry.title,showSlug:show.slug,showTitle:show.title,thumbnail:thumbnail(entry.id)});
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="recent-preview-heading">
@@ -83,7 +79,6 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
           <p className="recent-preview-meta">Recently posted: <strong>{video.title}</strong></p>
         </div>
       </div>
-      <CompactVideoArchive videos={[...past.values()]} />
       <div className="homepage-video-navigation">
         <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
         <div className="shows homepage-showcase">
