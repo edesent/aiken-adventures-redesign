@@ -4,7 +4,7 @@ import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
 import { CompactVideoArchive } from "@/components/compact-video-archive";
-import { BlogTopicLinks } from "@/components/blog-article-list";
+import { ArticleList, BlogTopicLinks } from "@/components/blog-article-list";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
 
@@ -106,7 +106,8 @@ function BlogPreview() {
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="blog-preview-heading">
-      <div className="recent-preview-card">
+      <div className="homepage-article-panel">
+      <div className="recent-preview-card homepage-article-feature">
         <Link href={`/${latest.slug}`} className="recent-preview-thumbnail" aria-label={`Read article: ${latest.title}`}>
           <ArticleCover post={latest} sizes="(max-width: 680px) 100vw, 360px" />
           <span className="content-kind content-kind-article">Read article</span>
@@ -115,20 +116,17 @@ function BlogPreview() {
           <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
           <h2 id="blog-preview-heading">Latest articles</h2>
           <p className="recent-preview-meta">Just published: <Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
-          <ul className="homepage-latest-links">
-            {others.map(post => <li key={post.slug}><Link href={`/${post.slug}`}>{post.title}</Link></li>)}
-          </ul>
+          <ArticleList posts={others} compact />
 
         </div>
       </div>
-      <div className="homepage-blog-topics" id="map">
-        <div className="section-heading split">
-          <div><p className="eyebrow">Find your next family adventure</p><h3>Explore by type of article</h3></div>
-          <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
-        </div>
+      <CompactArchiveRoll candidates={older} showLink={false} />
+      <div className="homepage-article-navigation" id="map">
+        <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
+        <p className="eyebrow">Explore by type of article</p>
         <BlogTopicLinks />
       </div>
-      <CompactArchiveRoll candidates={older} />
+      </div>
     </section>
   );
 }
