@@ -75,6 +75,10 @@
           "href": "/videos/perfect-family-days"
         },
         {
+          "label": "Florida Water Parks",
+          "href": "/videos/florida-water-parks"
+        },
+        {
           "label": "Shorts",
           "href": "/videos/shorts"
         }
@@ -295,6 +299,12 @@
         "title": "Perfect Family Days",
         "blurb": "A full day planned start to finish at one park.",
         "playlistId": "PLEQb1SPMFOqwrHDRfv8V_bOXCOsp8O34T"
+      },
+      {
+        "slug": "florida-water-parks",
+        "title": "Florida Water Parks",
+        "blurb": "Splash into Florida’s water parks, resort pools and family-friendly water adventures.",
+        "playlistId": "PLEQb1SPMFOqwDiNqd2VgWL2owZUYxT9Jl"
       }
     ],
     "totalViews": "4M+",
