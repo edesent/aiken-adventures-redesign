@@ -60,7 +60,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       <header className={styles.header}>
         <p className="eyebrow">AikenAdventures · family travel guide</p>
         <h1 className="sticker sticker-md">{park.name}</h1>
-        <p>Find the right admission for your family, compare actual ticket options and plan your next adventure.</p>
+        <p>Find the right admission for your family, compare actual ticket options and plan your next adventure.</p><p className={styles.notice}>Some booking links are affiliate links; we may earn a commission on eligible purchases at no extra cost to you.</p>
       </header>
       {disneyHub ? <DisneyParkMatcher/> : null}
       <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{(disneyHub || universalHub || legolandHub) ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}{disneyHub?<a className="button reverse" href="#resort-hotels" style={{marginLeft:8}}>Compare lodging</a>:null}</div>
