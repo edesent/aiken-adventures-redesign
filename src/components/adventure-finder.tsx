@@ -25,6 +25,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const planner=variant==="planner";
  const [results,setResults]=useState<{best:AdventureItem[];related:AdventureItem[];suggestions:ExternalRecommendation[];otherSuggestions:ExternalRecommendation[];externalExactCount:number;surprise:boolean}|null>(null);
  const [limit,setLimit]=useState(3);
+ const [articleLimit,setArticleLimit]=useState(3);
  const [suggestionLimit,setSuggestionLimit]=useState(3);
  const [relatedLimit,setRelatedLimit]=useState(3);
  const [relatedOpen,setRelatedOpen]=useState(false);
@@ -68,7 +69,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  function discover(surprise=false){
    if(beyond){
      const own=regional;
-     setLimit(6);setResults({best:own,related:[],suggestions:[],otherSuggestions:[],externalExactCount:0,surprise:false});
+     setLimit(3);setArticleLimit(3);setResults({best:own,related:[],suggestions:[],otherSuggestions:[],externalExactCount:0,surprise:false});
      onDestinationsChange?.([...new Set(own.map(e=>e.city))].filter(c=>c.includes(",")&&!/Labadee|Haiti/i.test(c)),region);
      recordAdventureSearch({region,interest:"any",party:"any",budget:"any",surprise:false,externalMatches:0,ownMatches:own.length,uncoveredCount:0,missingArticles:0,missingVideos:0,missingPricing:0,displayedUncovered:[]});
      return;
@@ -79,7 +80,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    const suggestions=regionalSuggestions.filter(e=>externalInterest(e)&&externalBudget(e)).sort((a,b)=>externalRank(b)-externalRank(a));
    const matchedIds=new Set(suggestions.map(e=>e.id));
    const alternatives=regionalSuggestions.filter(e=>!matchedIds.has(e.id)).sort((a,b)=>externalRank(b)-externalRank(a));
-   setLimit(3);setRelatedLimit(3);setRelatedOpen(best.length<3);setSuggestionLimit(3);
+   setLimit(3);setRelatedLimit(3);setRelatedOpen(false);setSuggestionLimit(3);
    let chosen:ExternalRecommendation[]=[];
    const suggestionPool=suggestions.length?suggestions:alternatives;
    if(surprise&&suggestionPool.length)chosen=[suggestionPool[Math.floor(Math.random()*suggestionPool.length)]];
@@ -138,6 +139,8 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    const note=noteFor(item,related);
    return item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/>{note?<p className="adventure-result-note">{note}</p>:null}</div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">{item.kind==="pricing"?"Pricing guide":item.section?"Guide section":"Read article"}</span></Link><h4><Link href={item.href}>{item.title}</Link></h4>{item.parentTitle?<p className="adventure-result-note">From {item.parentTitle}</p>:null}{note?<p className="adventure-result-note">{note}</p>:null}<Link className="text-link" href={item.href}>{item.kind==="pricing"?"Compare ticket prices":item.section?"Read this section":"Explore this guide"}</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>;
  }
+ const beyondArticles=results?.best.filter(e=>e.kind==="article")??[];
+ const beyondVideos=results?.best.filter(e=>e.kind==="video")??[];
  const choices=[regionName,...(beyond?[]:[age==="little"?"Babies & toddlers":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":"Any budget"])];
  const showFilters=!planner||!results||editing;
  return <section className={`section-wrap home-adventure-section ${planner?"planner-discover":"homepage-adventure-finder"}`} id="adventure-finder" aria-labelledby="adventure-finder-title">
@@ -167,7 +170,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
         <div className="adventure-map-actions"><button type="button" className="adventure-map-switch" onClick={()=>chooseRegion(beyond?"any":"beyond-florida")}>{beyond?"Explore Florida instead →":"Explore beyond Florida →"}</button>{!beyond?<Link className="adventure-map-detail" href="/florida#map">Full Florida map ↗</Link>:null}</div>
       </div>
     </div>
-    {results!==null&&beyond?<div className="adventure-results" id="adventure-matches" aria-live="polite"><p className="eyebrow">From the Aikens · beyond Florida</p><h3>Read our travel guides</h3><p>These are our own articles about family adventures outside Florida.</p><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="article").map(e=>renderResult(e))}</div><h3>Watch our adventures</h3><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="video").slice(0,limit).map(e=>renderResult(e))}</div>{results.best.filter(e=>e.kind==="video").length>limit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(n=>n+6)}>Show more videos →</button>:null}<Link className="text-link" href="/videos/beyond-florida">Explore our Beyond Florida video hub →</Link></div>:results!==null?<div className="adventure-results" id="adventure-matches" aria-live="polite">
+    {results!==null&&beyond?<div className="adventure-results" id="adventure-matches" aria-live="polite"><p className="eyebrow">From the Aikens · beyond Florida</p><h3>Read our travel guides</h3><p>These are our own articles about family adventures outside Florida.</p><div className="adventure-result-grid">{beyondArticles.slice(0,articleLimit).map(e=>renderResult(e))}</div>{beyondArticles.length>articleLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setArticleLimit(n=>n+3)}>Show {Math.min(3,beyondArticles.length-articleLimit)} more articles →</button>:articleLimit>3?<button className="button reverse adventure-more-button" type="button" onClick={()=>setArticleLimit(3)}>Show fewer articles ↑</button>:null}<h3>Watch our adventures</h3><div className="adventure-result-grid">{beyondVideos.slice(0,limit).map(e=>renderResult(e))}</div>{beyondVideos.length>limit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(n=>n+3)}>Show {Math.min(3,beyondVideos.length-limit)} more videos →</button>:limit>3?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(3)}>Show fewer videos ↑</button>:null}<Link className="text-link" href="/videos/beyond-florida">Explore our Beyond Florida video hub →</Link></div>:results!==null?<div className="adventure-results" id="adventure-matches" aria-live="polite">
       <p className="eyebrow">{results.surprise?"A little adventure inspiration":results.externalExactCount+" sourced place"+(results.externalExactCount===1?"":"s")+" match your choices"}</p>
       <h3>{results.surprise?"Your surprise adventure!":results.suggestions.length?"Places to explore":"Explore other ideas in "+regionName}</h3>
       {(results.suggestions.length||results.otherSuggestions.length)?<p className="adventure-result-intro">Independent suggestions from official attraction and tourism websites. Links to our own content appear when we have a relevant match. Always confirm current details with the destination.</p>:null}
@@ -179,10 +182,10 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
       {results.best.length||results.related.length?<div className="adventure-own-results-heading"><p className="eyebrow">From our family’s adventures</p><h3>{results.best.length?results.best.length+" published guides, videos & ticket resources":"Other guides from this region"}</h3></div>:null}
       {!results.surprise&&age!=="any"&&results.best.length?<p className="adventure-result-intro">We prioritize content for your selected ages and travel preferences, without excluding other relevant outings.</p>:null}
       {results.best.length?<div className="adventure-result-grid">{results.best.slice(0,limit).map(item=>renderResult(item))}</div>:null}
-      {!results.surprise&&results.best.length>limit?<button type="button" className="button reverse adventure-more-button" onClick={()=>setLimit(n=>n+6)}>Show {Math.min(6,results.best.length-limit)} more matches ({results.best.length-limit} remaining) →</button>:null}
+      {!results.surprise&&results.best.length>limit?<button type="button" className="button reverse adventure-more-button" onClick={()=>setLimit(n=>n+3)}>Show {Math.min(3,results.best.length-limit)} more matches ({results.best.length-limit} remaining) →</button>:null}
       {results.related.length?<div className="adventure-related-results">
         {!results.surprise?<button type="button" aria-expanded={relatedOpen} className="adventure-related-toggle" onClick={()=>setRelatedOpen(open=>!open)}><span>{relatedOpen?"More ideas in ":"Explore more ideas in "}{regionName} ({results.related.length})</span><span aria-hidden="true">{relatedOpen?"−":"+"}</span></button>:null}
-        {relatedOpen||results.surprise?<><p className="adventure-result-intro">These are other adventures in your selected region that may not match every preference. Check activities and costs before visiting.</p><div className="adventure-result-grid">{results.related.slice(0,relatedLimit).map(item=>renderResult(item,true))}</div>{!results.surprise&&results.related.length>relatedLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setRelatedLimit(n=>n+6)}>Show {Math.min(6,results.related.length-relatedLimit)} more regional guides ({results.related.length-relatedLimit} remaining) →</button>:null}</>:null}
+        {relatedOpen||results.surprise?<><p className="adventure-result-intro">These are other adventures in your selected region that may not match every preference. Check activities and costs before visiting.</p><div className="adventure-result-grid">{results.related.slice(0,relatedLimit).map(item=>renderResult(item,true))}</div>{!results.surprise&&results.related.length>relatedLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setRelatedLimit(n=>n+3)}>Show {Math.min(3,results.related.length-relatedLimit)} more regional guides ({results.related.length-relatedLimit} remaining) →</button>:null}</>:null}
       </div>:null}
       {!results.best.length&&!results.related.length?<p>No exact AikenAdventures match yet. Explore the official suggestions above or the full Florida library.</p>:null}
       <Link className="text-link" href={guideHref}>Explore {regionName} guides</Link>
