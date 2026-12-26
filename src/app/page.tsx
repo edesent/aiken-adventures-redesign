@@ -3,9 +3,14 @@ import Link from "next/link";
 import { FloridaMap } from "@/components/florida-map";
 import { TicketStrip } from "@/components/ticket-deals";
 import { VideoCard } from "@/components/video-card";
+import { PostCard } from "@/components/post-card";
+import { RollingArticles } from "@/components/rolling-articles";
 import { getCategory, getPost, posts, site, type Post } from "@/lib/content";
 import { places } from "@/lib/places";
 import { getLatestVideos, getShows, thumbnail, timeAgo, type Show, type Video } from "@/lib/youtube";
+
+// Refresh current video data and the published article roll on the existing hourly cadence.
+export const revalidate = 3600;
 
 export default async function Home() {
   const [latest, shows] = await Promise.all([getLatestVideos(), getShows()]);
@@ -21,6 +26,7 @@ export default async function Home() {
       <Shows shows={shows} />
       <StartHere />
       <MapSection />
+      <HomeArticles />
       <TripTypes />
       <Family />
       <WorkWithUs />
@@ -157,6 +163,44 @@ function TripTypes() {
         <div className="center-row"><Link className="text-link" href="/blog">Browse all article categories</Link></div>
       </div>
     </section>
+  );
+}
+
+function HomeArticles() {
+  // Date means publication date, not the date an older guide was corrected.
+  // Resolve same-day publications by the newest article ID.
+  const newest = [...posts]
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
+    .slice(0, 3);
+  const newestSlugs = new Set(newest.map(post => post.slug));
+  // Promote articles already reviewed or built from verified video transcripts.
+  // As the editorial audit advances, the rotating archive grows automatically.
+  const older = posts.filter(post =>
+    !newestSlugs.has(post.slug) && Boolean(post.reviewedDate || post.videoId)
+  );
+
+  if (!newest.length) return null;
+
+  return (
+    <>
+      <section className="section-wrap" aria-labelledby="latest-articles-heading">
+        <div className="section-heading split">
+          <div>
+            <p className="eyebrow">Just published</p>
+            <h2 id="latest-articles-heading">Latest articles</h2>
+            <p>Our newest written guides, family experiences and travel discoveries.</p>
+          </div>
+          <Link className="text-link" href="/blog">Browse all articles</Link>
+        </div>
+        <div className="card-grid">
+          {newest.map(post => <PostCard key={post.slug} post={post} />)}
+        </div>
+      </section>
+      <RollingArticles candidates={older.map(post => ({
+        slug: post.slug,
+        card: <PostCard post={post} />,
+      }))} />
+    </>
   );
 }
 
