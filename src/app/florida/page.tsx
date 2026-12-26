@@ -37,6 +37,7 @@ export default function FloridaHub() {
     </header>
     <StartHere />
     <MapSection />
+    <section className="section-wrap"><HubVideoCollections topic="florida"/></section>
     <section className="section-wrap" id="florida-articles">
       <div className="section-heading">
         <p className="eyebrow">Find your next family adventure</p>
