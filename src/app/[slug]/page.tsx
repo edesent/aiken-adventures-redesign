@@ -31,7 +31,7 @@ type EntryPageProps = {
 
 export function generateStaticParams() {
   /* These two have their own purpose-built routes. */
-  const custom = new Set(["best-deals-attraction-tickets", "work-with-us"]);
+  const custom = new Set(["best-deals-attraction-tickets", "work-with-us", "contact"]);
   return [...posts, ...pages].filter((entry) => !custom.has(entry.slug)).map((entry) => ({ slug: entry.slug }));
 }
 
