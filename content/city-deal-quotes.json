@@ -1,0 +1,180 @@
+[
+  {
+    "id": "emerald-coast-pass",
+    "cities": [
+      "Pensacola",
+      "Fort Walton Beach",
+      "Destin",
+      "Panama City Beach"
+    ],
+    "name": "GetOut Emerald Coast",
+    "location": "Emerald Coast",
+    "source": "https://www.groupon.com/deals/pogo-pass-26",
+    "amount": 44.95,
+    "unit": "per person / 12 months",
+    "description": "Standard pass to 20+ venues; Plus tier $74.95 includes select water parks. Confirm participating venues and renewal terms.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "destin-dolphin",
+    "cities": [
+      "Destin"
+    ],
+    "name": "SeaQuest daytime dolphin cruise",
+    "location": "Destin",
+    "source": "https://www.groupon.com/deals/viator-a-j-s-water-adventures-1",
+    "amount": 28.8,
+    "unit": "starting tour ticket",
+    "description": "90-minute daytime cruise; select date and guest ages.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "st-augustine-trolley",
+    "cities": [
+      "Saint Augustine"
+    ],
+    "name": "Old Town Trolley + 3 museums",
+    "location": "St. Augustine",
+    "source": "https://www.groupon.com/deals/gl-old-town-trolley-tours-st-augustine-3",
+    "amount": 65.97,
+    "unit": "starting combo ticket",
+    "description": "One-day trolley plus Old Jail, Oldest Store Museum and St. Augustine History Museum; date-based, nonrefundable.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "game-time",
+    "cities": [
+      "Daytona Beach",
+      "Fort Myers",
+      "Kissimmee",
+      "Miami"
+    ],
+    "name": "GameTime arcade",
+    "location": "Multiple participating cities",
+    "source": "https://www.groupon.com/deals/game-time-7?isGift=true",
+    "amount": 18.99,
+    "unit": "per person",
+    "description": "75-minute timed arcade wristband, excluding prize games and e-tickets. Cannot be redeemed within two hours of purchase.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "game-time-family",
+    "cities": [
+      "Daytona Beach",
+      "Fort Myers",
+      "Kissimmee",
+      "Miami"
+    ],
+    "name": "GameTime family arcade & pizza",
+    "location": "Multiple participating cities",
+    "source": "https://www.groupon.com/deals/game-time-7?isGift=true",
+    "amount": 42.99,
+    "unit": "for four people",
+    "description": "Four 30-minute timed arcade cards and a large one-topping pizza; excludes prize games.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "golf-n-gator",
+    "cities": [
+      "Cocoa Beach",
+      "Kennedy Space Center",
+      "Cape Canaveral"
+    ],
+    "name": "Golf N Gator mini golf",
+    "location": "Cape Canaveral",
+    "source": "https://www.groupon.com/deals/golf-n-gator-2",
+    "amount": 23,
+    "unit": "for two people",
+    "description": "36 holes plus chips or ice cream for two; check location and current options.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "sarasota-kayak",
+    "cities": [
+      "Sarasota"
+    ],
+    "name": "Sharkey’s glass-bottom night kayak",
+    "location": "Sarasota",
+    "source": "https://www.groupon.com/deals/gl-sharkeys-glass-bottom-tours-sarasota?adsafe_category=limited%2Crestricted%2Crestricted_cft",
+    "amount": 54.6,
+    "unit": "starting tour ticket",
+    "description": "75-minute illuminated guided kayak tour with fish feeding; nonrefundable.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "clearwater-aquarium",
+    "cities": [
+      "Clearwater",
+      "Clearwater Beach",
+      "St. Petersburg"
+    ],
+    "name": "Clearwater Marine Aquarium",
+    "location": "Clearwater",
+    "source": "https://www.groupon.com/deals/clearwater-marine-aquarium-10-16?adsafe_category=limited%2Crestricted%2Crestricted_cft",
+    "amount": 29.99,
+    "unit": "per child (3–12)",
+    "description": "Child admission; adult $38.99, senior $36.99; parking and premium experiences extra.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "zoo-miami",
+    "cities": [
+      "Miami"
+    ],
+    "name": "Zoo Miami",
+    "location": "Miami",
+    "source": "https://www.groupon.com/deals/viator-zoo-miami",
+    "amount": 27.77,
+    "unit": "starting admission ticket",
+    "description": "General admission only (separate from food package). Select guest age and date.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  },
+  {
+    "id": "zoo-miami-official",
+    "cities": [
+      "Miami"
+    ],
+    "name": "Zoo Miami",
+    "location": "Miami",
+    "source": "https://www.zoomiami.org/pricing",
+    "amount": 26,
+    "unit": "per child (3–12)",
+    "description": "Official regular admission; ages 13+ $30, ages 2 and younger free.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Official tickets"
+  },
+  {
+    "id": "jungle-island",
+    "cities": [
+      "Miami"
+    ],
+    "name": "Jungle Island animal encounter",
+    "location": "Miami",
+    "source": "https://www.groupon.com/deals/viator-jungle-island-5",
+    "amount": 45,
+    "unit": "starting encounter ticket",
+    "description": "Bunny Buddies experience with general admission; select dates.",
+    "checkedAt": "2026-12-26T15:57:00.000Z",
+    "expiresAt": "2026-12-27T15:57:00.000Z",
+    "merchant": "Groupon"
+  }
+]
