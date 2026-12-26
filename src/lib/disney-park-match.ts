@@ -506,17 +506,20 @@ export const disneyInterests = [
 export type DisneyInterest=typeof disneyInterests[number][0];
 export type DisneyChild={age:number;height?:number};
 export type DisneyMatchPark=typeof disneyMatchParks[number];
-// Use the same activity-count rule for every interest. Age fit is a modest
+// Normalize each interest against the largest documented count, preventing large parks or categories from dominating. Age fit is a modest
 // bonus so adults' selected interests still matter. Free play is a separate
 // bonus, greatest for toddlers and preschoolers, decreasing as children age.
-export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild[]) {
+export function normalizedInterestPoints(count:number,bestCount:number,priority=false){return Math.round(20*count/Math.max(1,bestCount))*(priority?2:1);}
+export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild[],priority?:DisneyInterest|"") {
  const eligible=(park:DisneyMatchPark,child:DisneyChild)=>park.thrills.filter(ride=>!child.height||child.height>=ride.height).length;
  const ageFit=(park:DisneyMatchPark,child:DisneyChild)=>child.age<6?park.gentle.length:child.age<13?park.gentle.length+eligible(park,child):eligible(park,child);
  const playWeight=(age:number)=>age<6?5:age<10?3:age<13?1:0;
  const maxPlay=Math.max(1,...disneyMatchParks.map(p=>p.play.length));
+ const countFor=(park:DisneyMatchPark,key:DisneyInterest)=>key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const categoryBest=new Map(selected.map(key=>[key,Math.max(1,...disneyMatchParks.map(p=>countFor(p,key)))]));
  const average=(f:(child:DisneyChild)=>number)=>children.length?Math.round(children.reduce((sum,child)=>sum+f(child),0)/children.length):0;
  return disneyMatchParks.map(park=>{
-  const counts=selected.map(key=>({key,points:key==="dining"||key==="shopping"?park[key]:park[key].length}));
+  const counts=selected.map(key=>{const count=countFor(park,key),best=categoryBest.get(key)??1;return {key,count,points:normalizedInterestPoints(count,best,key===priority)};});
   const agePoints=average(child=>6*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child))));
   const playPoints=average(child=>playWeight(child.age)*park.play.length/maxPlay);
   return {park,counts,agePoints,playPoints,total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints};
