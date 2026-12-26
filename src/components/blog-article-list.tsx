@@ -15,7 +15,7 @@ export function BlogTopicLinks({ mode="sections", exclude, includeFocused=false 
   const extras=includeFocused?categories.filter(category=>!(blogTopicSlugs as readonly string[]).includes(category.slug)):[];
   return <nav className="show-jump blog-topic-links" aria-label={mode==="sections"?"Browse types of articles":"Explore other blog topics"}>
     {[...primary,...extras].map(category=>category && category.slug!==exclude?<Link key={category.slug} href={mode==="sections"?`/blog#${topicSectionId(category.slug)}`:`/category/${category.slug}`}>{category.title}</Link>:null)}
-    {mode==="sections"?<><Link href="/blog#beyond-florida-heading">Beyond Florida</Link><Link id="map" href="/blog#map">Florida map</Link></>:null}
+    {mode==="sections"?<><Link href="/blog#beyond-florida-heading">Beyond Florida</Link><Link href="/blog#map">Florida map</Link></>:null}
   </nav>;
 }
 
