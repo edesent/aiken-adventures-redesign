@@ -1,5 +1,7 @@
 "use client";
 import {useState} from "react";
+import {HomeDisclosure} from "@/components/home-disclosure";
+import "./planner-cards.css";
 import {AdventureFinder,type AdventureFilters,type Area} from "@/components/adventure-finder";
 import type {AdventureItem} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
@@ -23,6 +25,7 @@ function startingCities(region:Area,recs:ExternalRecommendation[]){
 }
 export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals}:Props){
  const [area,setArea]=useState<Area>(initial.region);
+ const [hasResults,setHasResults]=useState(Boolean(initial.run));
  const [tripInterest,setTripInterest]=useState<AdventureFilters["interest"]>(initial.interest);
  const [cities,setCities]=useState(()=>startingCities(initial.region,recommendations));
  const [selected,setSelected]=useState("");
@@ -43,12 +46,12 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    setSearchedDestinations(prev=>existing?prev:[...new Set([...prev,chosen])]);setSelected(chosen);
  };
  const changeArea=(next:Area)=>{
-   setArea(next);setSearchedDestinations([]);
+   setHasResults(false);setArea(next);setSearchedDestinations([]);
    const nextCities=startingCities(next,recommendations);
    setCities(nextCities);setSelected(nextCities[0]??"");
  };
  const updateCities=(next:string[],region:Area,interest:AdventureFilters["interest"])=>{
-   setTripInterest(interest);
+   setHasResults(true);setTripInterest(interest);
    const normal=normalizeAdventureCities(next);
    const nextCities=normal.length?normal:startingCities(region,recommendations);
    setArea(region);setCities(nextCities);setSelected(nextCities[0]??"");
@@ -69,24 +72,33 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
         <span className="planner-current-area">Exploring: {areaName}</span>
       </div>
       <nav className="planner-journey-nav" aria-label="Explore all three planning steps">
-        <a href="#adventure-finder"><b>1</b><span><strong>Discover</strong><small>Find things to do</small></span></a>
+        <a href="#planner-discover"><b>1</b><span><strong>Discover</strong><small>Find things to do</small></span></a>
         <a href="#planner-stays"><b>2</b><span><strong>Stay</strong><small>Compare nearby hotels</small></span></a>
         <a href="#planner-tickets"><b>3</b><span><strong>Explore</strong><small>Compare attractions &amp; tickets</small></span></a>
       </nav>
    </header>
-   <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
-   <section className="section-wrap planner-stage" id="planner-stays" aria-labelledby="planner-stays-title">
-      <div className="planner-step-heading"><span className="planner-step-number" aria-hidden="true">2</span><div><p className="eyebrow">Step 2 · Stay</p><h2 id="planner-stays-title">Find a place to stay</h2><p>{worldwide?"Search any city worldwide, or choose a destination from our travels, to explore hotels and vacation rentals.":"Choose a destination from your adventure, then open the hotel map to compare prices and locations."}</p></div></div>
+   <div className="section-wrap planner-card-deck">
+      <p className="planner-card-prompt">Your choices carry from one step to the next. Open the card you need whenever you're ready.</p>
+      <div className="planner-card-grid">
+        <HomeDisclosure id="planner-discover" theme="articles" eyebrow="Step 1 · Discover" title="Find things to do" description={`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
+          <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
+        </HomeDisclosure>
+        <HomeDisclosure id="planner-stays" theme="planner" eyebrow="Step 2 · Stay" title="Find your family's stay" description={worldwide?"Choose any destination worldwide and compare hotels and vacation rentals on the map.":`Compare hotel locations and prices near ${city||areaName}, or choose another destination from your plan.`} action="Find nearby hotels" media={<img src="/images/portfolio/staug-2023-local-pool-family.jpg" alt="" loading="lazy"/>}>
+        <section className="planner-stage planner-stage-body" aria-label="Find a place to stay">
       <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected} onDestinationSearch={worldwide?searchDestination:undefined}/>
       {area==="disney-world"?<DisneyStayExtras/>:null}
-   </section>
-   <section className="section-wrap planner-stage" id="planner-tickets" aria-labelledby="planner-tickets-title">
-     <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Explore</p><h2 id="planner-tickets-title">{worldwide?"Find activities & experiences":"Compare attraction prices"}</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":worldwide?"Browse tours, attractions and experiences around the world using our booking partners.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
+        </section>
+        </HomeDisclosure>
+        <HomeDisclosure id="planner-tickets" theme="pricing" eyebrow="Step 3 · Explore" title={worldwide?"Find activities & experiences":"Compare attraction prices"} description={parkMode?"Choose a park, enter your family’s ages and compare current admission options.":worldwide?"Browse tours, attractions and experiences worldwide with our booking partners.":`Find attraction deals and checked starting prices near ${city||areaName}.`} action={worldwide?"Browse experiences":"Compare ticket deals"} media={<img src="/images/portfolio/busch-gardens-colorful-tower.webp" alt="" loading="lazy"/>}>
+        <section className="planner-stage planner-stage-body" aria-label="Attraction tickets and experiences">
      {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected} browseOnly={worldwide}/>}
      {showStroller?<div className="planner-stroller-offer"><div><p className="eyebrow">Traveling with little ones?</p><h3>Leave the stroller at home</h3><p>Staying in the Orlando area? Compare stroller rentals from Kingdom Strollers, with delivery to eligible hotels and resorts. Check delivery locations and rental terms for your trip.</p></div><a className="button" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Compare stroller rentals →</a><small>Affiliate link: we may earn a commission at no extra cost to you.</small></div>:null}
-     <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#adventure-finder">Back to step 1 ↑</a></div>
-   </section>
+     <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#planner-discover">Back to step 1 ↑</a></div>
+        </section>
+        </HomeDisclosure>
+      </div>
+   </div>
  </div>;
 }
 
