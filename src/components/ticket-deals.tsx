@@ -44,7 +44,7 @@ export function TicketStrip() {
           <div>
             <p className="eyebrow">Before you pay gate price</p>
             <h2 id="ticket-strip-heading">Theme park &amp; attraction pricing guides</h2>
-            <p>Choose an attraction and compare current tickets, passes and packages.</p>
+            <p>Swipe to compare attraction tickets, passes and packages.</p>
           </div>
           <Link className="button large" href={DEALS_PATH}>
             All {pricingGuides.length+1} pricing guides
