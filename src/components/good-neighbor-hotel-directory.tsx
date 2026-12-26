@@ -3,6 +3,7 @@ import {useState,useRef} from "react";
 import Link from "next/link";
 import catalog from "../../content/good-neighbor-hotels.json";
 import {Stay22HotelMap} from "@/components/stay22-hotel-map";
+import {VisualResourceLink} from "@/components/visual-resource-link";
 import {stay22Link,type StayDestination} from "@/lib/stay22";
 import styles from "./good-neighbor-hotel-directory.module.css";
 
