@@ -63,7 +63,7 @@ export function TicketStrip() {
         <div id="home-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
-              <Link href={parkPath(park.id)} className="ticket-card-image" tabIndex={-1} aria-hidden="true">
+              <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
                 {park.image ? <Image src={park.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" /> : park.video ? <img src={`https://i.ytimg.com/vi/${park.video.id}/${park.id==="peppa-pig"?"maxresdefault":"hqdefault"}.jpg`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}} /> : null}
               </Link>
               <div className="ticket-card-body">
