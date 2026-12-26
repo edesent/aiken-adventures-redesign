@@ -4,7 +4,7 @@ import { caseStudies } from "@/lib/case-studies";
 
 const groups = [
   {id:"integration",title:"YouTube brand integrations",description:"Build your service naturally into a story viewers already want to watch.",examples:[
-    {slug:"dvc-rental-store",image:"/images/portfolio/dvc-rental-lodge-family.webp",summary:"Animal Kingdom Lodge resort storytelling that explains the value of renting Disney Vacation Club points while showing the experience first-hand."}
+    {slug:"dvc-rental-store",videoId:"qWz3f_5z3D4",image:"/images/portfolio/dvc-rental-lodge-family.webp",summary:"Animal Kingdom Lodge resort storytelling that explains the value of renting Disney Vacation Club points while showing the experience first-hand."}
   ]},
   {id:"social-posts",title:"Short-form social campaigns",description:"Purposeful vertical videos, compelling hooks and lifestyle storytelling for social platforms.",examples:[
     {slug:"groupon",image:"/images/campaign-groupon-seaworld.jpg",summary:"Seasonal family experiences, creative calls to action and attraction-focused short videos for multiple campaigns."},
@@ -59,7 +59,7 @@ export function SponsoredPortfolio(){
    {groups.map(group=><section className="section-wrap" key={group.id} id={group.id} style={{scrollMarginTop:110}}><div className="section-heading"><p className="eyebrow">Creative examples</p><h2>{group.title}</h2><p>{group.description}</p></div><div className="video-grid">{group.examples.map(sample=>{
        const entry=caseStudies.find(c=>c.slug===sample.slug);if(!entry)return null;
        const image=("image" in sample?sample.image:undefined)??entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
-       return <article className="vcard" key={sample.slug}><Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",borderRadius:12}}/>:null}</Link><div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
+       return <article className="vcard" key={sample.slug}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",borderRadius:12}}/>:null}</Link>}<div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
    })}</div></section>)}
  </>;
 }
