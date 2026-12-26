@@ -1,4 +1,5 @@
 "use client";
+import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
 import {useState} from "react";
 import Link from "next/link";
 import {VideoCard} from "@/components/video-card";
@@ -78,6 +79,8 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
  }
  function renderSuggestion(item:ExternalRecommendation,alternative=false){
    const officialDomain=new URL(item.sourceUrl).hostname.replace(/^www\./,"");
+   const visitorHref=seaWorldAffiliateHref(item.sourceUrl);
+   const affiliateVisitor=visitorHref!==item.sourceUrl;
    const links=item.coverage;
    return <article className="external-adventure-row" key={item.id}>
       <div className="external-adventure-main">
@@ -86,7 +89,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
         <p>{item.summary}</p>
         {alternative&&!externalInterest(item)?<p className="adventure-result-note">Another activity in your area.</p>:null}
         {alternative&&!externalBudget(item)?<p className="adventure-result-note">May differ from your budget preference.</p>:null}
-        <a className="external-source-link" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official visitor information <span aria-hidden="true">↗</span> <small>({officialDomain})</small></a>
+        <a className="external-source-link" href={visitorHref} target="_blank" rel={affiliateVisitor?"sponsored noopener noreferrer":"noopener noreferrer"}>Official visitor information <span aria-hidden="true">↗</span> <small>({officialDomain}{affiliateVisitor?" · affiliate link":""})</small></a>
       </div>
       {links.length?<div className="external-coverage"><p>From AikenAdventures</p><div>{links.map(c=><a key={c.href} href={c.href} {...(c.href.startsWith("https://")?{target:"_blank",rel:"noopener noreferrer"}:{})} aria-label={c.title} title={c.title}>{c.kind==="pricing"?"Compare tickets":c.kind==="video"?"▶ Watch our video":"Read our guide"} <span aria-hidden="true">→</span></a>)}</div></div>:item.nearby.length?<div className="external-coverage nearby"><p>Explore nearby with us</p><div>{item.nearby.map(c=><a key={c.href} href={c.href} {...(c.href.startsWith("https://")?{target:"_blank",rel:"noopener noreferrer"}:{})} aria-label={c.title} title={c.title}>{c.kind==="video"?"▶ Related video":"Related guide"} <span aria-hidden="true">→</span></a>)}</div></div>:null}
    </article>;
