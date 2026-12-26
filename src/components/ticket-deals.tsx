@@ -26,7 +26,7 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
-  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando"].flatMap(slug => {
+  const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap(slug => {
     const guide=parkGuides.find(p=>p.slug===slug);
     if(!guide) return [];
     return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured,quotes:guidePriceQuotes(guide)}];
@@ -42,8 +42,8 @@ export function TicketStrip() {
         <div className="section-heading split">
           <div>
             <p className="eyebrow">Before you pay gate price</p>
-            <h2 id="ticket-strip-heading">Theme park pricing guides</h2>
-            <p>Pick a park for our video guide and compare current tickets, passes and packages.</p>
+            <h2 id="ticket-strip-heading">Theme park &amp; attraction pricing guides</h2>
+            <p>Choose an attraction and compare current tickets, passes and packages.</p>
           </div>
           <Link className="button large" href={DEALS_PATH}>
             All {pricingGuides.length} pricing guides
