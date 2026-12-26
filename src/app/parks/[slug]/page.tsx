@@ -11,6 +11,7 @@ import { ParkResultArtwork } from "@/components/park-result-artwork";
 import { PriceButton } from "@/components/price-button";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { ResidentPassOptions } from "@/components/resident-pass-options";
+import { VisualResourceLink } from "@/components/visual-resource-link";
 import { FloridaMultiParkSection } from "@/components/florida-multipark";
 import { priceForOffer, ticketPrices } from "@/lib/ticket-prices";
 import { WildFloridaPackages } from "@/components/wild-florida-packages";
