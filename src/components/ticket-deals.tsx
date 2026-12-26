@@ -50,7 +50,7 @@ export function TicketStrip() {
             All {pricingGuides.length+1} pricing guides
           </Link>
         </div>
-        <div className="ticket-grid">
+        <div className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className="ticket-card-image" tabIndex={-1} aria-hidden="true">
