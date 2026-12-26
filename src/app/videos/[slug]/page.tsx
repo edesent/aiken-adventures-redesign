@@ -15,7 +15,7 @@ export const revalidate=3600;
 type Props={params:Promise<{slug:string}>};
 type HubVideo={id:string;title:string;description?:string;meta?:string};
 
-export function generateStaticParams(){return [...site.channel.shows.map(show=>({slug:show.slug})),{slug:"shorts"}];}
+export function generateStaticParams(){return [...site.channel.shows.filter(show=>show.slug!=="florida-city-tours").map(show=>({slug:show.slug})),{slug:"shorts"}];}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {slug}=await params;
   const show=site.channel.shows.find(show=>show.slug===slug);
