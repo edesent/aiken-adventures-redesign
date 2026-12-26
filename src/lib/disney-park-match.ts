@@ -124,6 +124,11 @@ export const disneyMatchParks = [
         "slug": "magic-kingdom-itinerary-with-kids-disney-expert",
         "title": "Can I Hire Someone to Plan My Disney World Itinerary? Our Magic Kingdom Experience",
         "image": "https://i.ytimg.com/vi/WLqfPRvd4b4/hqdefault.jpg"
+      },
+      {
+        "slug": "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks",
+        "title": "What Time Should You Arrive at Magic Kingdom With Toddlers to Stay for Fireworks?",
+        "image": "https://i.ytimg.com/vi/FInY2KO5ogE/hqdefault.jpg"
       }
     ]
   },
@@ -512,7 +517,7 @@ export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild
  const average=(f:(child:DisneyChild)=>number)=>children.length?Math.round(children.reduce((sum,child)=>sum+f(child),0)/children.length):0;
  return disneyMatchParks.map(park=>{
   const counts=selected.map(key=>({key,points:key==="dining"||key==="shopping"?park[key]:park[key].length}));
-  const agePoints=average(child=>5*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child))));
+  const agePoints=average(child=>6*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child))));
   const playPoints=average(child=>playWeight(child.age)*park.play.length/maxPlay);
   return {park,counts,agePoints,playPoints,total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints};
  }).sort((a,b)=>b.total-a.total);
