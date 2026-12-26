@@ -17,7 +17,13 @@
       "skywheel",
       "mini golf"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "A shorter outing with wheel and mini-golf choices, rather than a full-size theme park day.",
+      "affordable": false
+    }
   },
   {
     "id": "gulfarium",
@@ -36,7 +42,13 @@
     "aliases": [
       "gulfarium"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "mixed",
+      "why": "Animal presentations and marine exhibits are especially engaging for children who love wildlife.",
+      "affordable": false
+    }
   },
   {
     "id": "naval-aviation",
@@ -74,7 +86,13 @@
     "aliases": [
       "gulf breeze zoo"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "Animals and a manageable outing for families who enjoy wildlife.",
+      "affordable": false
+    }
   },
   {
     "id": "henderson-beach",
@@ -225,7 +243,13 @@
     "aliases": [
       "jacksonville zoo"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "Animal exhibits and outdoor exploration; plan breaks for children.",
+      "affordable": false
+    }
   },
   {
     "id": "castillo",
@@ -263,7 +287,13 @@
     "aliases": [
       "alligator farm"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "A wildlife-focused attraction with exhibits and opportunities to see alligators.",
+      "affordable": false
+    }
   },
   {
     "id": "anastasia",
@@ -397,7 +427,13 @@
       "icon park",
       "orlando eye"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "conditional",
+      "setting": "mixed",
+      "why": "The wheel and individual indoor attractions can work for kids, but compare each attraction rather than buying an expensive bundle.",
+      "affordable": false
+    }
   },
   {
     "id": "disney",
@@ -417,7 +453,13 @@
       "magic kingdom",
       "epcot"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "mixed",
+      "why": "Magic Kingdom has substantial family rides; a full resort day typically involves walking, queues and higher admission costs.",
+      "affordable": false
+    }
   },
   {
     "id": "universal",
@@ -437,7 +479,13 @@
       "epic universe",
       "islands of adventure"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "conditional",
+      "setting": "mixed",
+      "why": "Young kids may enjoy play areas and characters, but many headline attractions have height requirements.",
+      "affordable": false
+    }
   },
   {
     "id": "seaworld",
@@ -457,7 +505,13 @@
       "seaworld orlando",
       "seaworld"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "mixed",
+      "why": "Strong choice for animal lovers and shows; many headline rides are aimed at thrill seekers. Check current Sesame Street Land rides.",
+      "affordable": false
+    }
   },
   {
     "id": "peppa",
@@ -474,7 +528,13 @@
     "aliases": [
       "peppa pig"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "outdoor",
+      "why": "Designed for preschoolers: smaller footprint, rides and hands-on free play with shorter walking distances.",
+      "affordable": false
+    }
   },
   {
     "id": "legoland",
@@ -492,7 +552,13 @@
     "aliases": [
       "legoland"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "mixed",
+      "why": "A great fit for younger children who love rides and independent play; compare height requirements and park combinations.",
+      "affordable": false
+    }
   },
   {
     "id": "leu",
@@ -572,24 +638,30 @@
   },
   {
     "id": "central-science",
-    "title": "Orlando area indoor attractions",
+    "title": "Orlando Science Center",
     "city": "Orlando",
     "region": "central",
     "interests": [
-      "history",
       "theme",
+      "history",
       "city"
     ],
     "budget": "ticketed",
     "relaxed": true,
-    "summary": "Discover science-inspired and interactive indoor attractions along I-Drive.",
-    "sourceUrl": "https://www.visitorlando.com/blog/post/international-drive-orlando/",
+    "summary": "Indoor hands-on science exhibits, including KidsTown play experiences designed for ages seven and under.",
+    "sourceUrl": "https://www.osc.org/visit/",
     "aliases": [
-      "wonderworks",
-      "museum of illusions",
-      "orlando science center"
+      "orlando science center",
+      "kidstown"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "indoor",
+      "why": "KidsTown is designed for children seven and under, with hands-on play, water activities and a toddler area.",
+      "affordable": true,
+      "source": "https://www.osc.org/visit/exhibits/kidstown/"
+    }
   },
   {
     "id": "ksc",
@@ -609,7 +681,13 @@
       "kennedy space center",
       "visitor complex"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "conditional",
+      "setting": "mixed",
+      "why": "Planet Play serves ages 2–12, but much of the complex is exhibits, films and presentations. Our family generally recommends it more for upper elementary and older; consider sound sensitivities.",
+      "affordable": false
+    }
   },
   {
     "id": "brevard",
@@ -628,7 +706,13 @@
     "aliases": [
       "brevard zoo"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "Good for animal-loving children and families who want to explore at their own pace.",
+      "affordable": false
+    }
   },
   {
     "id": "ponce-lighthouse",
@@ -1027,7 +1111,13 @@
     "aliases": [
       "palm beach zoo"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "A wildlife day with outdoor exhibits; check heat and walking needs.",
+      "affordable": false
+    }
   },
   {
     "id": "flamingo-gardens",
@@ -1101,7 +1191,13 @@
     "aliases": [
       "zoo miami"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "Large outdoor zoo with lots for animal lovers; plan rest stops and transport.",
+      "affordable": false
+    }
   },
   {
     "id": "shark-valley",
@@ -1276,7 +1372,13 @@
       "butterfly and nature conservatory",
       "key west butterfly"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "indoor",
+      "why": "A shorter indoor nature outing for children who enjoy butterflies.",
+      "affordable": false
+    }
   },
   {
     "id": "hemingway",
@@ -1332,7 +1434,13 @@
     "aliases": [
       "busch gardens"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "conditional",
+      "setting": "mixed",
+      "why": "Wildlife exhibits and family areas are inviting, but the headline coasters have height requirements.",
+      "affordable": false
+    }
   },
   {
     "id": "adventure-island",
@@ -1370,7 +1478,13 @@
     "aliases": [
       "florida aquarium"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "indoor",
+      "why": "Indoor aquarium exhibits are especially helpful for younger animal-loving children and poor weather.",
+      "affordable": false
+    }
   },
   {
     "id": "zootampa",
@@ -1390,7 +1504,13 @@
       "zootampa",
       "lowry park"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "outdoor",
+      "why": "Family wildlife exhibits and children's activities; check current rides and splash areas.",
+      "affordable": false
+    }
   },
   {
     "id": "selby",
@@ -1451,7 +1571,13 @@
       "mote sea",
       "mote marine"
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "indoor",
+      "why": "An indoor marine science outing for families who enjoy animals and learning.",
+      "affordable": false
+    }
   },
   {
     "id": "siesta",
@@ -1567,5 +1693,108 @@
       "saint armands"
     ],
     "checked": "2026-12-26"
+  },
+  {
+    "id": "crayola-experience",
+    "title": "Crayola Experience Orlando",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "theme",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Indoor hands-on color, art and creative play in the Florida Mall; a family-tested alternative to the big theme parks.",
+    "sourceUrl": "https://www.crayolaexperience.com/orlando/buy-tickets",
+    "aliases": [
+      "crayola experience",
+      "crayola"
+    ],
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "indoor",
+      "why": "Creativity and free-form hands-on play, no need for roller coasters; younger children can explore at their own pace. Ages 2 and under free.",
+      "affordable": true
+    },
+    "guideSlug": "crayola-experience",
+    "editorialHref": "/central-florida-with-toddlers-best-things-to-do"
+  },
+  {
+    "id": "lion-country-safari",
+    "title": "Lion Country Safari",
+    "city": "Loxahatchee",
+    "region": "south",
+    "interests": [
+      "zoos",
+      "theme",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Four-mile drive-through wildlife preserve and walkable Gardens near West Palm Beach; both included in daily admission.",
+    "sourceUrl": "https://www.lioncountrysafari.com/ticket-page",
+    "aliases": [
+      "lion country safari"
+    ],
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "mixed",
+      "why": "See animals from your own vehicle with less walking on the safari portion; ages two and under free. Gardens are outdoors.",
+      "affordable": false
+    },
+    "guideSlug": "lion-country-safari"
+  },
+  {
+    "id": "gatorland",
+    "title": "Gatorland",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "zoos",
+      "theme",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "An animal-focused alternative to the major theme parks; alligator exhibits and scheduled shows.",
+    "sourceUrl": "https://www.gatorland.com/plan-your-visit/hours-and-prices/",
+    "aliases": [
+      "gatorland"
+    ],
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "good",
+      "setting": "outdoor",
+      "why": "Good for animal lovers, with more time to explore at their own pace and a comparatively modest admission cost.",
+      "affordable": true
+    }
+  },
+  {
+    "id": "dinosaur-world",
+    "title": "Dinosaur World",
+    "city": "Plant City",
+    "region": "gulf",
+    "interests": [
+      "theme",
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Outdoor dinosaur-themed museum and playground near Tampa, Lakeland and Central Florida.",
+    "sourceUrl": "https://www.dinosaurworld.com/florida-tickets",
+    "aliases": [
+      "dinosaur world"
+    ],
+    "checked": "2026-12-26",
+    "fit": {
+      "young": "excellent",
+      "setting": "outdoor",
+      "why": "Dinosaur exhibits and playground for young children who enjoy imaginative play.",
+      "affordable": false
+    }
   }
 ]
