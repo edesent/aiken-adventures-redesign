@@ -894,5 +894,7 @@ export const universalWaterParkSlugs = ["volcano-bay"];
 export const isUniversalThemePark = (slug:string) => universalThemeParkSlugs.includes(slug);
 export const pricingGuides = parkGuides.filter(park=>!isDisneyThemePark(park.slug) && !isUniversalThemePark(park.slug) && park.slug !== "legoland-water-park");
 export const getParkGuide = (slug: string) => parkGuides.find(park => park.slug === slug);
+/** Original AikenAdventures photography, preferred over older imported thumbnails. */
+export const parkCoverImages: Record<string,string> = { "aquatica-orlando": "/images/parks/aquatica-waterpark.webp", "typhoon-lagoon": "/images/parks/typhoon-lagoon.webp" };
 export const legacyParkSlugs: Record<string,string> = {"walt-disney-world":"disney-world", "busch-gardens-tampa-bay":"busch-gardens-tampa", "aquatica":"aquatica-orlando", "adventure-island-tampa-bay":"adventure-island", "ripley-s-believe-it-or-not":"ripleys"};
 export const parkPath = (id: string) => `/parks/${legacyParkSlugs[id] ?? id}`;
