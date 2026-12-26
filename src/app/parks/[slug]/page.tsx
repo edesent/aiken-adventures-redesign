@@ -7,7 +7,7 @@ import { PlaylistGallery } from "@/components/playlist-gallery";
 import { getParkPlaylistEntries } from "@/lib/youtube";
 import { PriceButton } from "@/components/price-button";
 import { priceForOffer } from "@/lib/ticket-prices";
-import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark } from "@/lib/park-guides";
+import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
 type Props = { params: Promise<{slug:string}> };
@@ -33,6 +33,11 @@ export default async function ParkGuidePage({params}:Props) {
   const disneyHub=park.slug==="disney-world";
   const disneyIndividual=isDisneyThemePark(park.slug);
   const disneyWaterGuide=getParkGuide("typhoon-lagoon");
+  const universalHub=park.slug==="universal-orlando";
+  const universalIndividual=isUniversalThemePark(park.slug);
+  const legolandHub=park.slug==="legoland";
+  const legolandWaterIndividual=park.slug==="legoland-water-park";
+  const resortWaterGuide=getParkGuide(universalHub?"volcano-bay":"legoland-water-park");
   return (
     <div className={styles.shell}>
       <Breadcrumbs trail={[{label:"Ticket Deals",href:"/best-deals-attraction-tickets"},{label:park.name}]} />
@@ -45,13 +50,13 @@ export default async function ParkGuidePage({params}:Props) {
         <VideoCard id={park.featured.id} title={park.featured.title} variant="feature" eager />
         <p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links below for current prices and policies.</p>
       </div> : <p className={styles.notice}>We do not have a verified dedicated video for this attraction on this page yet. See related AikenAdventures videos below.</p>}
-      <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{disneyHub ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}</div>
+      <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{(disneyHub || universalHub || legolandHub) ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}</div>
       <section className={styles.block} id="tickets">
         <p className="eyebrow">Compare before you book</p>
-        <h2>{disneyHub ? "Disney World theme park tickets & pricing" : park.name+" ticket prices & options"}</h2>
+        <h2>{disneyHub ? "Disney World theme park tickets & pricing" : universalHub ? "Universal Orlando theme park tickets & pricing" : park.name+" ticket prices & options"}</h2>
         <p>Prices vary by date, age, residency, promotions and ticket package. Verified starting prices are displayed with their last check time; when unavailable or outdated, use the seller link to check current pricing. Compare the same dates and inclusions.</p>
         <p className={styles.notice}>Disclosure: Some links are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
-        {disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href="/parks/disney-world#tickets">Find Disney World tickets & pricing</Link></div>:<><div className={styles.offers}>
+        {disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href="/parks/disney-world#tickets">Find Disney World tickets & pricing</Link></div>:universalIndividual ? <div className={styles.offer}><h3>Compare all Universal Orlando theme park tickets</h3><p>Choose a ticket that specifically includes {park.name}, and compare the same dates and number of parks. Some ticket types exclude Epic Universe.</p><Link className="button large" href="/parks/universal-orlando#tickets">Find Universal Orlando tickets &amp; pricing</Link></div>:legolandWaterIndividual ? <div className={styles.offer}><h3>Compare LEGOLAND Water Park admission</h3><p>Use our shared resort guide to select a package explicitly including the water park.</p><Link className="button large" href="/parks/legoland#water-parks">Find LEGOLAND water park tickets</Link></div>:<><div className={styles.offers}>
           {park.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
             <h3>{offer.label}</h3><p>{offer.note}</p>
             <PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} />
@@ -59,6 +64,8 @@ export default async function ParkGuidePage({params}:Props) {
         </div>
         <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p></>}
         {disneyHub ? <p>Compare tickets for all four theme parks, Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom. One-day prices can vary by both date and park; multi-day tickets and Park Hopper add-ons work differently.</p>:null}
+        {universalHub ? <p>Compare Universal Studios Florida, Islands of Adventure and Epic Universe. The displayed one-day base quote for Universal Studios Florida or Islands of Adventure does not represent the price of an Epic Universe ticket; select the parks you want and compare ticket inclusions. For Volcano Bay, see the water park options below.</p>:null}
+        {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
       </section>
       {disneyHub && disneyWaterGuide ? <section className={styles.block} id="water-parks">
         <p className="eyebrow">Separate admission or eligible add-on</p>
@@ -77,12 +84,29 @@ export default async function ParkGuidePage({params}:Props) {
         <p>Our individual park guides include real family experiences, toddler travel tips and video playlists. The shared ticket comparison above works across all four parks.</p>
         <div className={styles.offers}>{disneyThemeParkSlugs.map(disneySlug=>{const guide=getParkGuide(disneySlug);return guide?<article key={disneySlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
       </section>:null}
+      {(universalHub || legolandHub) && resortWaterGuide ? <section className={styles.block} id="water-parks">
+        <p className="eyebrow">Water park admission &amp; combinations</p>
+        <h2>{resortWaterGuide.name} tickets &amp; pricing</h2>
+        <p>{universalHub ? "Compare admission and multi-park options that specifically include Volcano Bay, and confirm opening dates before you book." : "Compare LEGOLAND resort ticket options that explicitly include the water park. Theme park or SEA LIFE admission alone does not necessarily include the water park."}</p>
+        {resortWaterGuide.featured ? <VideoCard id={resortWaterGuide.featured.id} title={resortWaterGuide.featured.title} /> : null}
+        <div className={styles.offers}>{resortWaterGuide.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
+          <h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(resortWaterGuide.slug,offer)} primary={index===0} />
+        </article>)}</div>
+        <ul className={styles.tips}>{resortWaterGuide.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
+        <div className={styles.related}><Link href={"/parks/"+resortWaterGuide.slug}>{resortWaterGuide.name} guide &amp; videos</Link></div>
+      </section>:null}
+      {universalHub ? <section className={styles.block} id="theme-parks">
+        <p className="eyebrow">Choose your adventure</p>
+        <h2>Explore each Universal Orlando theme park</h2>
+        <p>Choose the park you want to visit, explore our available family videos and return to the shared ticket comparison to select the correct admission.</p>
+        <div className={styles.offers}>{universalThemeParkSlugs.map(universalSlug=>{const guide=getParkGuide(universalSlug);return guide?<article key={universalSlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
+      </section>:null}
       <section className={styles.block}>
         <h2>What to budget for</h2>
         <ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
-      {!disneyHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
+      {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
       <section className={styles.block}>
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
