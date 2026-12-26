@@ -3779,5 +3779,21 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .video-collection-more:hover,.video-collection-less:hover {border-color:var(--blue);}
 .video-collection-more {display:flex;justify-content:space-between;align-items:center;gap:15px;flex:1;max-width:340px;}
 .video-collection-less {border-color:transparent;background:transparent;font-size:15px;}
+/* Park hubs: feature video, compact related reading, short expandable playlist, pricing. */
+.compact-park-video-collection .videos-lead {margin-bottom:10px;}
+.compact-park-video-collection .section-heading {margin-bottom:14px;}
+.video-article-bundle-compact {margin:16px 0;padding:16px 12px;}
+.video-article-bundle-compact .show-card {max-width:none;display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:18px;align-items:center;}
+.video-article-bundle-compact .show-stack {margin:0 0 0 4px;}
+.video-article-bundle-compact .show-stack img {border-width:3px;border-radius:7px;}
+.video-article-copy {display:block;}
+.video-article-bundle-compact .video-article-copy h3 {font-size:clamp(17px,2.4vw,24px);line-height:1.15;margin:4px 0;}
+.video-article-bundle-compact .video-article-copy p {font-size:clamp(13px,1.5vw,16px);line-height:1.35;margin:4px 0 0;}
+.video-article-bundle-compact .blog-show-kind {margin:0;font-size:11px;}
+.park-video-ticket-links {padding-top:15px;border-top:1px solid var(--line);margin-top:16px;}
+.park-video-ticket-links nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.park-video-ticket-links .button {font-size:14px;padding:10px 15px;min-height:42px;}
+@media(max-width:680px){.compact-park-video-collection {padding:16px;}.video-article-bundle-compact .show-card{gap:13px;grid-template-columns:minmax(0,38%) minmax(0,1fr);}.video-article-bundle-compact .video-article-copy p{font-size:13px;}.park-video-ticket-links .button{padding:9px 12px;}}
+
 
 
