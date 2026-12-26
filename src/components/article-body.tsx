@@ -49,8 +49,9 @@ function ArticleContent({ html, storySliders = false }: { html: string; storySli
 export function ArticleBody({html,storySliders=false,compact}:{html:string;storySliders?:boolean;compact?:{slug:string;excerpt:string}}){
  if(compact){
   const sections=compactArticleSections(html,compact.slug);
-  const affiliate=/rel="[^"]*sponsored|(?:anrdoezrs|tkqlhce|kqzyfj|dpbolvw|jdoqocy|qksrv)\.\w+\/click-|kingdomstrollers\.com\/\?ref=|amazon\.[^/]+\/[^"]*tag=/i.test(html);
-  return <>{affiliate?<p className={styles.disclosure}>Some links are affiliate links; we may earn a commission at no additional cost to you.</p>:null}<ArticleExplorer excerpt={compact.excerpt} sections={sections.map(({html:sectionHtml,...section})=>({...section,body:<ArticleContent html={sectionHtml}/> }))}/><EmailReveal/></>;
+  const amazonAffiliate=/amzn\.to\/|amazon\.[^/]+\/[^"]*tag=/i.test(html);
+  const affiliate=amazonAffiliate||/rel="[^"]*sponsored|(?:anrdoezrs|tkqlhce|kqzyfj|dpbolvw|jdoqocy|qksrv)\.\w+\/click-|kingdomstrollers\.com\/\?ref=|amazon\.[^/]+\/[^"]*tag=/i.test(html);
+  return <>{affiliate?<p className={styles.disclosure}>Some links are affiliate links; we may earn a commission at no additional cost to you.{amazonAffiliate?" As an Amazon Associate I earn from qualifying purchases.":null}</p>:null}<ArticleExplorer excerpt={compact.excerpt} sections={sections.map(({html:sectionHtml,...section})=>({...section,body:<ArticleContent html={sectionHtml}/> }))}/><EmailReveal/></>;
  }
  return <><ArticleContent html={html} storySliders={storySliders}/><EmailReveal/></>;
 }
