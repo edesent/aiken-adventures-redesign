@@ -9,17 +9,20 @@ import type {AdventureItem,AdventureInterest} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
 import type {ExternalRecommendation} from "@/lib/external-adventures";
 import {recordAdventureSearch} from "@/lib/adventure-analytics";
+import "./adventure-journey.css";
 export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
 export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
-export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area)=>void;onRegionChange?:(area:Area)=>void}){
+export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string)=>void}){
  const router=useRouter();
  const [region,setRegion]=useState<Area>(initial?.region??"beyond-florida");
  const [interest,setInterest]=useState<"any"|AdventureInterest>(initial?.interest??"any");
  const [age,setAge]=useState(initial?.age??"any");
  const [budget,setBudget]=useState(initial?.budget??"any");
  const started=useRef(false);
+ const [editing,setEditing]=useState(false);
+ const planner=variant==="planner";
  const [results,setResults]=useState<{best:AdventureItem[];related:AdventureItem[];suggestions:ExternalRecommendation[];otherSuggestions:ExternalRecommendation[];externalExactCount:number;surprise:boolean}|null>(null);
  const [limit,setLimit]=useState(3);
  const [suggestionLimit,setSuggestionLimit]=useState(3);
@@ -100,6 +103,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    if(variant==="home"){router.push(href);return;}
    window.history.replaceState(null,"",href);
    discover(surprise);
+   setEditing(false);
  }
  useEffect(()=>{
    if(variant==="planner"&&initial?.run&&!started.current){started.current=true;discover(Boolean(initial.surprise));}
@@ -118,7 +122,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
         <p>{item.summary}</p>
         {alternative&&!externalInterest(item)?<p className="adventure-result-note">Another activity in your area.</p>:null}
         {alternative&&!externalBudget(item)?<p className="adventure-result-note">May differ from your budget preference.</p>:null}
-        <a className="external-source-link" href={visitorHref} target="_blank" rel={affiliateVisitor?"sponsored noopener noreferrer":"noopener noreferrer"}>Official visitor information <span aria-hidden="true">↗</span> <small>({officialDomain}{affiliateVisitor?" · affiliate link":""})</small></a>
+        <div className="adventure-place-actions"><a className="external-source-link" href={visitorHref} target="_blank" rel={affiliateVisitor?"sponsored noopener noreferrer":"noopener noreferrer"}>Official visitor information <span aria-hidden="true">↗</span> <small>({officialDomain}{affiliateVisitor?" · affiliate link":""})</small></a>{planner&&onCityPick?<a className="adventure-city-pick" href="#planner-stays" onClick={()=>onCityPick(item.city)}>Plan around {item.city} <span aria-hidden="true">→</span></a>:null}</div>
       </div>
       {links.length?<div className="external-coverage"><p>From AikenAdventures</p><div>{links.map(c=><a key={c.href} href={c.href} {...(c.href.startsWith("https://")?{target:"_blank",rel:"noopener noreferrer"}:{})} aria-label={c.title} title={c.title}>{c.kind==="pricing"?"Compare tickets":c.kind==="video"?"▶ Watch our video":"Read our guide"} <span aria-hidden="true">→</span></a>)}</div></div>:item.nearby.length?<div className="external-coverage nearby"><p>Explore nearby with us</p><div>{item.nearby.map(c=><a key={c.href} href={c.href} {...(c.href.startsWith("https://")?{target:"_blank",rel:"noopener noreferrer"}:{})} aria-label={c.title} title={c.title}>{c.kind==="video"?"▶ Related video":"Related guide"} <span aria-hidden="true">→</span></a>)}</div></div>:null}
    </article>;
@@ -134,10 +138,14 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    const note=noteFor(item,related);
    return item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/>{note?<p className="adventure-result-note">{note}</p>:null}</div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">{item.kind==="pricing"?"Pricing guide":item.section?"Guide section":"Read article"}</span></Link><h4><Link href={item.href}>{item.title}</Link></h4>{item.parentTitle?<p className="adventure-result-note">From {item.parentTitle}</p>:null}{note?<p className="adventure-result-note">{note}</p>:null}<Link className="text-link" href={item.href}>{item.kind==="pricing"?"Compare ticket prices":item.section?"Read this section":"Explore this guide"}</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>;
  }
- return <section className="section-wrap home-adventure-section" id="adventure-finder" aria-labelledby="adventure-finder-title">
+ const choices=[regionName,...(beyond?[]:[age==="little"?"Babies & toddlers":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":"Any budget"])];
+ const showFilters=!planner||!results||editing;
+ return <section className={`section-wrap home-adventure-section ${planner?"planner-discover":"homepage-adventure-finder"}`} id="adventure-finder" aria-labelledby="adventure-finder-title">
   <div className="adventure-finder">
-    <div className="adventure-finder-header"><div><p className="eyebrow">Your next family adventure awaits</p><h2 id="adventure-finder-title">Plan your next adventure…</h2><p>{beyond?"Explore the places our family has visited outside Florida, through our own articles and videos.":"Tell us what sounds fun. Discover Florida destinations from official travel sources, with our family’s guides and videos when available."}</p></div><span className="adventure-count"><strong>{beyond?regional.length:recommendations.length}</strong> {beyond?"family guides & videos":"sourced places"}</span></div>
-    <div className="adventure-finder-body">
+    <div className="adventure-finder-header"><div><p className="eyebrow">{planner?"Step 1 · Discover":"Free family adventure planner"}</p><h2 id="adventure-finder-title">{planner?"Find things to do":"Plan your next adventure…"}</h2><p>{planner?"Discover places worth visiting, with practical tips from our family and official travel information.":"One quick search brings together things to do, nearby places to stay, and attraction ticket deals for your next trip."}</p></div><span className="adventure-count"><strong>{beyond?regional.length:regionalSuggestions.length}</strong> {beyond?"family guides & videos":"places to explore"}</span></div>
+    {!planner?<div className="adventure-benefits" aria-label="What's included"><span><b>01</b> Things to do</span><span><b>02</b> Hotels nearby</span><span><b>03</b> Ticket deals</span></div>:null}
+    {planner&&results?<div className="adventure-search-summary"><div><p>Your adventure choices</p><div className="adventure-choice-chips">{choices.map((label,i)=><span key={i}>{label}</span>)}</div></div><button className="adventure-edit" type="button" aria-expanded={editing} aria-controls="adventure-preferences" onClick={()=>setEditing(e=>!e)}>{editing?"Hide filters":"Edit choices"} <span aria-hidden="true">{editing?"−":"✎"}</span></button></div>:null}
+    {showFilters?<div className="adventure-finder-body" id="adventure-preferences">
       <form className="adventure-form" onSubmit={e=>{e.preventDefault();submitAdventure();}}>
         <div className="adventure-fields">
           <label>Where are you exploring?<select value={region} onChange={e=>chooseRegion(e.target.value as Area)}><option value="beyond-florida">Beyond Florida</option><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
@@ -145,8 +153,9 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
           <label>What sounds fun?<select disabled={beyond} value={interest} onChange={e=>{setInterest(e.target.value as "any"|AdventureInterest);setResults(null);}}>{interests.map(i=><option key={i.key} value={i.key}>{i.label}</option>)}</select></label>
           <label>What’s your budget?<select disabled={beyond} value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget</option><option value="low">Free &amp; low-cost ideas</option><option value="ticketed">Ticketed attractions</option></select></label>
         </div>
-        <p className="adventure-finder-small">{beyond?"Browse all of our Beyond Florida stories and videos; the other filters apply to Florida travel only.":"Age and budget selections are preferences, not guarantees. Check current admission, height, age and accessibility details with each attraction before visiting."}</p>
-        <div className="adventure-actions"><button className="button" type="submit">{beyond?"Explore beyond Florida":variant==="home"?"Plan my adventure":"Find my adventure"} <span aria-hidden="true">→</span></button>{!beyond?<button className="button reverse" type="button" onClick={()=>submitAdventure(true)}>✦ Surprise me</button>:null}</div>
+        <p className="adventure-finder-small">{beyond?"Beyond Florida shows our own stories and videos. Choose a Florida region to unlock the remaining filters.":"Choose the preferences that matter to you; leave the others at any. Always confirm attraction fees and age or accessibility requirements."}</p>
+        <div className="adventure-actions"><button className="button" type="submit">{beyond?"Explore beyond Florida":planner?"See my matches":"Build my adventure plan"} <span aria-hidden="true">→</span></button>{!beyond?<button className="button reverse" type="button" onClick={()=>submitAdventure(true)}>✦ Surprise me</button>:null}</div>
+        {!planner?<p className="adventure-next-hint">Next: your personalized ideas, hotel map and local ticket prices.</p>:null}
       </form>
       <div className="adventure-map-card">
         {beyond?<svg viewBox="0 0 692 671" role="img" aria-label="Globe representing adventures beyond Florida" className="adventure-mini-map"><defs><linearGradient id="adventure-ocean" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#c6edea"/><stop offset="100%" stopColor="#6bc5c4"/></linearGradient></defs><circle cx="346" cy="330" r="260" fill="url(#adventure-ocean)" stroke="#fff3dd" strokeWidth="7"/><ellipse cx="346" cy="330" rx="155" ry="260" fill="none" stroke="#fff9e8" strokeOpacity=".8" strokeWidth="4"/><ellipse cx="346" cy="330" rx="260" ry="95" fill="none" stroke="#fff9e8" strokeOpacity=".72" strokeWidth="4"/><path d="M86 330h520M346 70v520M121 205h450M121 455h450" stroke="#fff9e8" strokeOpacity=".58" fill="none" strokeWidth="4"/><path d="M205 123l-43 58 25 44 55-5 18 56 55 21 37-47 27-54-36-41-70-14zM289 338l54 24 25 53-17 70-49 66-31-57 10-61-22-43zM406 145l71 9 46 47-14 56-43 25-18-38-36 10-33-65zM416 311l58 9 34 53-5 57-33 53-55-39-22-74zM516 470l52-10 20 49-43 24-34-24z" fill="#f9cd79" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/><circle cx="245" cy="236" r="20" fill="#ef7f5f" stroke="#fff" strokeWidth="6"/><circle cx="294" cy="345" r="20" fill="#ef7f5f" stroke="#fff" strokeWidth="6"/></svg>:<svg viewBox="0 0 692 671" role="group" aria-label="Florida map with selectable regions" className="adventure-mini-map">
@@ -154,11 +163,11 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
           <path d={FLORIDA_PATH} fill="url(#adventure-land)" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/>
           {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key||region==="disney-world"&&r.key==="central"?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>chooseRegion(r.key)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseRegion(r.key)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key||region==="disney-world"&&r.key==="central"?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
         </svg>}
-        <div className="adventure-map-caption"><small>{beyond?"Beyond the Sunshine State":"Explore the Sunshine State"}</small><strong>{regionName}</strong><span>{beyond?`${regional.filter(e=>e.kind==="article").length} articles · ${regional.filter(e=>e.kind==="video").length} videos`:`${regionalSuggestions.length} sourced places · ${regional.length} family resources`}</span></div>
-        <Link href={beyond?"/beyond-florida":"/florida#map"} className="adventure-map-link">{beyond?"Explore our travel guides →":"Open the full interactive map →"}</Link>
+        <div className="adventure-map-caption"><small>{beyond?"From Florida to the world":"Tap a marker to choose a region"}</small><strong>{regionName}</strong><span>{beyond?`${regional.filter(e=>e.kind==="article").length} articles · ${regional.filter(e=>e.kind==="video").length} videos`:`${regionalSuggestions.length} sourced places · ${regional.length} family resources`}</span></div>
+        <button type="button" className="adventure-map-switch" onClick={()=>chooseRegion(beyond?"any":"beyond-florida")}>{beyond?"Explore Florida instead →":"Explore beyond Florida →"}</button>
       </div>
-    </div>
-    {results!==null&&beyond?<div className="adventure-results" aria-live="polite"><p className="eyebrow">From the Aikens · beyond Florida</p><h3>Read our travel guides</h3><p>These are our own articles about family adventures outside Florida.</p><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="article").map(e=>renderResult(e))}</div><h3>Watch our adventures</h3><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="video").slice(0,limit).map(e=>renderResult(e))}</div>{results.best.filter(e=>e.kind==="video").length>limit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(n=>n+6)}>Show more videos →</button>:null}<Link className="text-link" href="/videos/beyond-florida">Explore our Beyond Florida video hub →</Link></div>:results!==null?<div className="adventure-results" aria-live="polite">
+    </div>:null}
+    {results!==null&&beyond?<div className="adventure-results" id="adventure-matches" aria-live="polite"><p className="eyebrow">From the Aikens · beyond Florida</p><h3>Read our travel guides</h3><p>These are our own articles about family adventures outside Florida.</p><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="article").map(e=>renderResult(e))}</div><h3>Watch our adventures</h3><div className="adventure-result-grid">{results.best.filter(e=>e.kind==="video").slice(0,limit).map(e=>renderResult(e))}</div>{results.best.filter(e=>e.kind==="video").length>limit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(n=>n+6)}>Show more videos →</button>:null}<Link className="text-link" href="/videos/beyond-florida">Explore our Beyond Florida video hub →</Link></div>:results!==null?<div className="adventure-results" id="adventure-matches" aria-live="polite">
       <p className="eyebrow">{results.surprise?"A little adventure inspiration":results.externalExactCount+" sourced place"+(results.externalExactCount===1?"":"s")+" match your choices"}</p>
       <h3>{results.surprise?"Your surprise adventure!":results.suggestions.length?"Places to explore":"Explore other ideas in "+regionName}</h3>
       {(results.suggestions.length||results.otherSuggestions.length)?<p className="adventure-result-intro">Independent suggestions from official attraction and tourism websites. Links to our own content appear when we have a relevant match. Always confirm current details with the destination.</p>:null}
@@ -178,6 +187,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
       {!results.best.length&&!results.related.length?<p>No exact AikenAdventures match yet. Explore the official suggestions above or the full Florida library.</p>:null}
       <Link className="text-link" href={guideHref}>Explore {regionName} guides</Link>
     </div>:null}
+    {planner&&results?<a className="planner-next-link" href="#planner-stays"><span><small>Ready for the next step?</small><strong>Find a place to stay</strong></span><b aria-hidden="true">→</b></a>:null}
   </div>
  </section>;
 }
