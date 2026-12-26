@@ -2,7 +2,7 @@
 import {disneyInterests,type DisneyChild} from "@/lib/disney-park-match";
 export const floridaInterests=[...disneyInterests,["potter","⚡","Harry Potter"],["nintendo","🎮","Super Nintendo"],["lego","🧱","LEGO building"],["preschool","🧸","Preschool favorites"],["water","💦","Water rides & splash play"]] as const;
 export type FloridaInterest=typeof floridaInterests[number][0];
-export type FloridaMatchPark={slug:string;pricingSlug:string;name:string;region:string;kind:"theme"|"water";blurb:string;dining:number;shopping:number;animals:string[];thrills:{name:string;height:number|null}[];shows:string[];characters:string[];gentle:string[];play:string[];princess:string[];pixar:string[];starwars:string[];culture:string[];potter:string[];nintendo:string[];lego:string[];preschool:string[];water:string[];sources:string[];videos:{id:string;title:string}[];articles:{slug:string;title:string;image?:string}[];hero:string;relatedMedia:boolean};
+export type FloridaMatchPark={slug:string;pricingSlug:string;name:string;region:string;kind:"theme"|"water"|"animal";blurb:string;dining:number;shopping:number;animals:string[];thrills:{name:string;height:number|null}[];shows:string[];characters:string[];gentle:string[];play:string[];princess:string[];pixar:string[];starwars:string[];culture:string[];potter:string[];nintendo:string[];lego:string[];preschool:string[];water:string[];sources:string[];videos:{id:string;title:string}[];articles:{slug:string;title:string;image?:string}[];hero:string;relatedMedia:boolean};
 export const floridaMatchParks:FloridaMatchPark[]=[
   {
     "slug": "magic-kingdom",
@@ -2335,7 +2335,7 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "name": "Discovery Cove",
     "pricingSlug": "discovery-cove",
     "region": "Orlando",
-    "kind": "water",
+    "kind": "animal",
     "blurb": "An all-inclusive, reservation-based animal and water resort, rather than a coaster park. Dolphin programs have separate package and age requirements.",
     "dining": 1,
     "shopping": 0,
@@ -2389,9 +2389,11 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "relatedMedia": true
   }
 ];
-export type ParkType="theme"|"water"|"all";
+export type ParkType="theme"|"water"|"animal"|"all";
+const animalFocused=new Set(["animal-kingdom","seaworld-orlando","busch-gardens-tampa","discovery-cove"]);
+export function parksForScope(scope:ParkType){return floridaMatchParks.filter(p=>scope==="all"||scope==="animal"&&animalFocused.has(p.slug)||p.kind===scope);}
 export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChild[],scope:ParkType){
- const parks=floridaMatchParks.filter(p=>scope==="all"||p.kind===scope);
+ const parks=parksForScope(scope);
  const ageFit=(p:FloridaMatchPark,c:DisneyChild)=>c.age<6?p.gentle.length:c.age<13?p.gentle.length+p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length:p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length;
  const playWeight=(a:number)=>a<6?5:a<10?3:a<13?1:0;
  const maxPlay=Math.max(1,...parks.map(p=>p.play.length));
