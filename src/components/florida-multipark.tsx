@@ -5,7 +5,7 @@ import Link from "next/link";
 const offers:ParkOffer[]=[
   {
     "label": "Official two-park ticket",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
+    "href": "https://www.kqzyfj.com/click-100656272-14533359",
     "note": "",
     "affiliate": true
   },
@@ -23,7 +23,7 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Official three-park ticket",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
+    "href": "https://www.kqzyfj.com/click-100656272-14533359",
     "note": "",
     "affiliate": true
   },
@@ -41,7 +41,7 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Official unlimited four-park ticket",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
+    "href": "https://www.kqzyfj.com/click-100656272-14533359",
     "note": "",
     "affiliate": true
   },
@@ -53,7 +53,7 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "SeaWorld + Aquatica Bronze pass",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
+    "href": "https://www.tkqlhce.com/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
     "affiliate": true
   },
@@ -65,13 +65,13 @@ const offers:ParkOffer[]=[
   },
   {
     "label": "Four Florida parks Bronze pass",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
+    "href": "https://www.tkqlhce.com/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
     "affiliate": true
   },
   {
     "label": "Platinum pass",
-    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
+    "href": "https://www.tkqlhce.com/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "note": "",
     "affiliate": true
   }
