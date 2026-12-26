@@ -1692,9 +1692,42 @@
           "https://www.ftc.gov/node/60343"
         ],
         "notes": "Updated YPP early and ad revenue thresholds, course offerings and no-guarantee language; preserved Anthony's actual Project 24/Acabado, Sidewalker and Top Flight experiences, all five existing external tutorial embeds, original Amazon tracking URL without updating tag. Current Top Flight paid course not confirmed; separate paid-course review vs free material. Removed unrelated RVshare banner and stale course price guarantees. Public article verified live."
+      },
+      {
+        "slug": "essential-apps-for-cell-phone-vlogging",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://help.dropbox.com/storage-space/earn-space-referring-friends",
+          "https://apps.apple.com/us/app/imovie/id377298193",
+          "https://helpx.adobe.com/premiere-rush/premiere-rush-discontinuation.html",
+          "https://luma-touch.com/luma-fusion-for-ios/",
+          "https://luma-touch.com/purchase/",
+          "https://www.canva.com/create/youtube-thumbnails/",
+          "https://www.epidemicsound.com/pricing/",
+          "https://www.dji.com/downloads/djiapp/dji-mimo",
+          "https://apps.apple.com/us/app/deshake-video-stabilization/id1104260355",
+          "https://support.vidiq.com/en/articles/13928456-features-credits-by-plan",
+          "https://vidiq.com/plans/"
+        ],
+        "notes": "Preserved authentic app usage and opinions, updated discontinued Premiere Rush and replaced with Premiere on mobile; clarified LumaFusion base purchase vs add-ons, Dropbox qualifying referral, historical export issue, Canva free vs paid, vidIQ limits and Epidemic Sound licensing. Existing Dropbox and Epidemic links retained with conditional disclosures; historic Canva/vidIQ tracking and Amazon widget preserved in unchanged original source, not republished pending verification. Public article verified live."
+      },
+      {
+        "slug": "vlogging-with-a-iphone-essential-start-up-kit",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.shure.com/en-US/docs/guide/MV88",
+          "https://www.shure.com/en-US/products/microphones/mv88usbc",
+          "https://support.apple.com/en-us/105099",
+          "https://www.dji.com/osmo-mobile-6/specs",
+          "https://www.dji.com/support/product/osmo-mobile-6",
+          "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries",
+          "https://www.epidemicsound.com/pricing/",
+          "https://affiliate-program.amazon.com/help/node/topic/GJV3KJAYNY5BQYPH"
+        ],
+        "notes": "Updated Lightning vs USB-C models, gimbal dimensions and receiver weight, removed unsupported guarantee of canceling background music, infinite solar charging and one-size-fits-all gear claims. Preserved original Shure, DJI and gifted lights experience and exact disclosed Epidemic link; seven legacy Amazon product widgets remain in preserved original source pending verified current product links and Associate account, not re-created. Public article verified live."
       }
     ],
-    "pending": "10 of 103 original posts remain to be fact-checked."
+    "pending": "8 of 103 original posts remain to be fact-checked."
   },
   "videoPosts": [
     {
