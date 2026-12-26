@@ -4,7 +4,7 @@ import { VideoCard } from "@/components/video-card";
 import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { ShowCards } from "@/components/show-cards";
 import { site } from "@/lib/content";
-import { formatViews, getLatestVideos, getShows, timeAgo } from "@/lib/youtube";
+import { getLatestVideos, getShows, videoMeta } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Videos",
@@ -42,14 +42,14 @@ export default async function VideosPage() {
             <VideoCard
               id={feature.id}
               title={feature.title}
-              meta={`${timeAgo(feature.published)} · ${formatViews(feature.views)}`}
+              meta={videoMeta(feature)}
               flag="Newest"
               variant="feature"
               eager
             />
             <p>{feature.description}</p>
           </div>
-          <ExpandableVideoList videos={rest.map(video=>({...video,meta:`${timeAgo(video.published)} · ${formatViews(video.views)}`}))}/>
+          <ExpandableVideoList videos={rest.map(video=>({...video,meta:videoMeta(video)}))}/>
         </section>
       ) : null}
 
