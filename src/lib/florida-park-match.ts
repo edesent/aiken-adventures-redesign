@@ -1771,7 +1771,7 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "pricingSlug": "volcano-bay",
     "region": "Orlando",
     "kind": "water",
-    "blurb": "A tropical water theme park with high-speed slides, raft rides and dedicated kids’ splash areas.",
+    "blurb": "A tropical water theme park with high-speed slides and kids’ splash areas. Seasonal maintenance closure through spring 2027 is currently listed; verify your dates before booking.",
     "dining": 7,
     "shopping": 1,
     "animals": [],
@@ -2403,4 +2403,4 @@ export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChil
  return {park,counts,agePoints,playPoints,total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints};
  }).sort((a,b)=>b.total-a.total);
 }
-export function floridaPricingHref(p:FloridaMatchPark){if(["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(p.pricingSlug))return "/parks/disney-world?park="+p.pricingSlug+"#tickets";return "/parks/"+p.pricingSlug+"#tickets";}
+export function floridaPricingHref(p:FloridaMatchPark){if(["magic-kingdom","epcot","hollywood-studios","animal-kingdom"].includes(p.pricingSlug))return "/parks/disney-world?park="+p.pricingSlug+"#tickets";if(["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"].includes(p.pricingSlug))return "/parks/universal-orlando#"+(p.pricingSlug==="volcano-bay"?"water-parks":p.pricingSlug);if(p.pricingSlug==="legoland-water-park")return "/parks/legoland#water-parks";return "/parks/"+p.pricingSlug+"#tickets";}
