@@ -20,5 +20,5 @@ export function RotatingCardPhoto({card,photos}:{card:string;photos:readonly str
     window.addEventListener("pageshow",restored);
     return ()=>window.removeEventListener("pageshow",restored);
   },[card,photos]);
-  return <Image src={src} alt="" fill loading="lazy" sizes="(max-width: 850px) 92vw, 550px" onError={()=>{if(src!==photos[0])setSrc(photos[0]);}}/>;
+  return <Image src={src} alt="" fill loading="lazy" sizes="(max-width: 850px) 92vw, 550px" style={src.endsWith("/peppa-splash.webp")?{objectPosition:"50% 25%"}:undefined} onError={()=>{if(src!==photos[0])setSrc(photos[0]);}}/>;
 }
