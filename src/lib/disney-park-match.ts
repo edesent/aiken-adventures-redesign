@@ -1,3 +1,4 @@
+import {walkingEase,walkingLabel,walkingAgePoints,comparableAdmission,estimateLabel,affordabilityPoints} from "@/lib/park-match-preferences";
 // Planning inventory based on Disney's official park directories, reviewed December 26, 2026.
 export const disneyMatchParks = [
   {
@@ -501,7 +502,7 @@ export const disneyInterests = [
  ["animals","🐾","Animals & wildlife"],["thrills","🎢","Thrill rides"],["shows","🎭","Shows, parades & films"],
  ["characters","✨","Character meet & greets"],["dining","🍽️","Food & dining"],["shopping","🛍️","Shopping"],
  ["gentle","🎠","Gentle rides"],["play","🧩","Free play & hands-on fun"],["princess","👑","Princesses"],
- ["pixar","🧸","Toy Story & Pixar"],["starwars","🌌","Star Wars"],["culture","🌍","World cultures"]
+ ["pixar","🧸","Toy Story & Pixar"],["starwars","🌌","Star Wars"],["culture","🌍","World cultures"],["walking","👟","Less walking & compact parks"],["budget","💵","Lower ticket cost"]
 ] as const;
 export type DisneyInterest=typeof disneyInterests[number][0];
 export type DisneyChild={age:number;height?:number};
@@ -515,13 +516,16 @@ export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild
  const ageFit=(park:DisneyMatchPark,child:DisneyChild)=>child.age<6?park.gentle.length:child.age<13?park.gentle.length+eligible(park,child):eligible(park,child);
  const playWeight=(age:number)=>age<6?5:age<10?3:age<13?1:0;
  const maxPlay=Math.max(1,...disneyMatchParks.map(p=>p.play.length));
- const countFor=(park:DisneyMatchPark,key:DisneyInterest)=>key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const countFor=(park:DisneyMatchPark,key:DisneyInterest)=>key==="walking"?walkingEase(park.slug):key==="budget"?0:key==="dining"||key==="shopping"?park[key]:park[key].length;
+ const now=Date.now(),quotes=new Map(disneyMatchParks.map(p=>[p.slug,comparableAdmission(p.slug,now)]));
+ const lowest=Math.min(...[...quotes.values()].flatMap(q=>q?[q.amount]:[]));
  const categoryBest=new Map(selected.map(key=>[key,Math.max(1,...disneyMatchParks.map(p=>countFor(p,key)))]));
  const average=(f:(child:DisneyChild)=>number)=>children.length?Math.round(children.reduce((sum,child)=>sum+f(child),0)/children.length):0;
  return disneyMatchParks.map(park=>{
-  const counts=selected.map(key=>{const count=countFor(park,key),best=categoryBest.get(key)??1;return {key,count,points:normalizedInterestPoints(count,best,key===priority)};});
+  const counts=selected.map(key=>{const count=countFor(park,key),best=key==="walking"?4:categoryBest.get(key)??1,price=quotes.get(park.slug)?.amount;return {key,count,points:key==="budget"?affordabilityPoints(price,lowest,key===priority):normalizedInterestPoints(count,best,key===priority),detail:key==="budget"?price?estimateLabel(price):"No current comparable price":key==="walking"?walkingLabel(park.slug):count+" listed"};});
   const agePoints=average(child=>6*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child))));
   const playPoints=average(child=>playWeight(child.age)*park.play.length/maxPlay);
-  return {park,counts,agePoints,playPoints,total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints};
+  const walkPoints=average(child=>walkingAgePoints(park.slug,child.age));
+  return {park,counts,agePoints,playPoints,walkPoints,price:quotes.get(park.slug),total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints+walkPoints};
  }).sort((a,b)=>b.total-a.total);
 }
