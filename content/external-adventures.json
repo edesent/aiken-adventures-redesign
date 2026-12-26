@@ -1,0 +1,1571 @@
+[
+  {
+    "id": "pcb-wheel",
+    "title": "PCB Wheel & Mini Golf",
+    "city": "Panama City Beach",
+    "region": "panhandle",
+    "interests": [
+      "theme",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Observation wheel and an 18-hole miniature golf course at Pier Park.",
+    "sourceUrl": "https://pcbwheel.com/plan-your-visit",
+    "aliases": [
+      "pcb wheel",
+      "skywheel",
+      "mini golf"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "gulfarium",
+    "title": "Gulfarium Marine Adventure Park",
+    "city": "Fort Walton Beach",
+    "region": "panhandle",
+    "interests": [
+      "theme",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Marine exhibits and scheduled animal presentations, including dolphins and sea lions.",
+    "sourceUrl": "https://www.visitflorida.com/listing/gulfarium-marine-adventure-park/26774/",
+    "aliases": [
+      "gulfarium"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "naval-aviation",
+    "title": "National Naval Aviation Museum",
+    "city": "Pensacola",
+    "region": "panhandle",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Aircraft collections and aviation history; free museum admission, with separate NAS access requirements.",
+    "sourceUrl": "https://navalaviationmuseum.org/plan-your-visit/",
+    "aliases": [
+      "national naval aviation museum",
+      "naval aviation museum"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "gulf-breeze-zoo",
+    "title": "Gulf Breeze Zoo",
+    "city": "Gulf Breeze",
+    "region": "panhandle",
+    "interests": [
+      "theme",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Wildlife habitats and animal experiences; review ticket and feeding options.",
+    "sourceUrl": "https://gbzoo.com/visit/tickets-and-hours/",
+    "aliases": [
+      "gulf breeze zoo"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "henderson-beach",
+    "title": "Henderson Beach State Park",
+    "city": "Destin",
+    "region": "panhandle",
+    "interests": [
+      "beach",
+      "water",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Dunes, shoreline and a nature trail; reserve day-use admission before visiting.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/henderson-beach-state-park",
+    "aliases": [
+      "henderson beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "florida-caverns",
+    "title": "Florida Caverns State Park",
+    "city": "Marianna",
+    "region": "panhandle",
+    "interests": [
+      "nature",
+      "history",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Guided cave tours explore unusual limestone formations; check tour availability and physical requirements.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/florida-caverns-state-park",
+    "aliases": [
+      "florida caverns"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "wakulla",
+    "title": "Wakulla Springs State Park",
+    "city": "Wakulla Springs",
+    "region": "panhandle",
+    "interests": [
+      "springs",
+      "nature",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Forest and freshwater spring scenery, plus optional guided riverboat tours.",
+    "sourceUrl": "https://www.floridastateparks.org/WakullaSprings",
+    "aliases": [
+      "wakulla springs"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "pensacola-beach",
+    "title": "Pensacola Beach",
+    "city": "Pensacola",
+    "region": "panhandle",
+    "interests": [
+      "beach",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Explore the Gulf shoreline; verify parking, surf conditions and guarded access.",
+    "sourceUrl": "https://www.visitflorida.com/places-to-go/northwest/pensacola/",
+    "aliases": [
+      "pensacola beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "pcb-dining",
+    "title": "Pier Park & Panama City Beach dining",
+    "city": "Panama City Beach",
+    "region": "panhandle",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Seafood and a variety of dining choices around the beach and Pier Park.",
+    "sourceUrl": "https://www.visitpanamacitybeach.com/blog/post/unique-things-to-do-in-panama-city-beach/",
+    "aliases": [
+      "pier park",
+      "panama city beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "pensacola-history",
+    "title": "Historic Pensacola museums",
+    "city": "Pensacola",
+    "region": "panhandle",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Explore the city’s history, art and maritime heritage through its museums.",
+    "sourceUrl": "https://www.visitpensacola.com/things-to-do/history-heritage/museums/",
+    "aliases": [
+      "historic pensacola",
+      "pensacola museum of history"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "cummer",
+    "title": "Cummer Museum of Art & Gardens",
+    "city": "Jacksonville",
+    "region": "northeast",
+    "interests": [
+      "history",
+      "gardens"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Art galleries and riverside gardens; check admission and occasional free days.",
+    "sourceUrl": "https://www.cummermuseum.org/visit/",
+    "aliases": [
+      "cummer museum"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "jax-zoo",
+    "title": "Jacksonville Zoo & Botanical Gardens",
+    "city": "Jacksonville",
+    "region": "northeast",
+    "interests": [
+      "zoos",
+      "nature",
+      "gardens",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Wildlife exhibits and gardens; review ticket and attraction options.",
+    "sourceUrl": "https://www.jacksonvillezoo.org/guidelines",
+    "aliases": [
+      "jacksonville zoo"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "castillo",
+    "title": "Castillo de San Marcos",
+    "city": "Saint Augustine",
+    "region": "northeast",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Explore the historic Spanish fort and the surrounding waterfront.",
+    "sourceUrl": "https://www.floridashistoriccoast.com/things-to-do/",
+    "aliases": [
+      "castillo de san marcos",
+      "castillo"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "st-aug-alligator",
+    "title": "St. Augustine Alligator Farm",
+    "city": "Saint Augustine",
+    "region": "northeast",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Observe reptiles and other animals at the historic zoological park.",
+    "sourceUrl": "https://www.floridashistoriccoast.com/things-to-do/",
+    "aliases": [
+      "alligator farm"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "anastasia",
+    "title": "Anastasia State Park",
+    "city": "Saint Augustine",
+    "region": "northeast",
+    "interests": [
+      "beach",
+      "water",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Protected coastline, dunes and trails; check park entrance fees.",
+    "sourceUrl": "https://www.floridashistoriccoast.com/beaches/anastasia-state-park/",
+    "aliases": [
+      "anastasia state park"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ravine",
+    "title": "Ravine Gardens State Park",
+    "city": "Palatka",
+    "region": "northeast",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": false,
+    "summary": "Historic gardens and ravine trails; check terrain and current access.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/ravine-gardens-state-park",
+    "aliases": [
+      "ravine gardens"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "washington-oaks",
+    "title": "Washington Oaks Gardens State Park",
+    "city": "Palm Coast",
+    "region": "northeast",
+    "interests": [
+      "gardens",
+      "beach",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Formal gardens and an Atlantic coquina shoreline.",
+    "sourceUrl": "https://www.visitflagler.com/directory/washington-oaks-gardens-state-park/",
+    "aliases": [
+      "washington oaks"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ichetucknee",
+    "title": "Ichetucknee Springs State Park",
+    "city": "Fort White",
+    "region": "northeast",
+    "interests": [
+      "springs",
+      "water",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": false,
+    "summary": "Clear spring waters, nature trails and seasonal tubing access.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park",
+    "aliases": [
+      "ichetucknee"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "st-aug-food",
+    "title": "Anastasia Boulevard dining",
+    "city": "Saint Augustine",
+    "region": "northeast",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Explore locally owned restaurants and shops on Anastasia Island.",
+    "sourceUrl": "https://www.floridashistoriccoast.com/blog/experience-anastasia-boulevard/",
+    "aliases": [
+      "anastasia boulevard",
+      "st. augustine",
+      "saint augustine"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "idrive-food",
+    "title": "International Drive restaurants",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "From themed restaurants to local dining and casual stops along I-Drive.",
+    "sourceUrl": "https://www.visitorlando.com/blog/post/international-drive-orlando/",
+    "aliases": [
+      "international drive",
+      "i-drive"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "icon-park",
+    "title": "ICON Park",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "theme",
+      "city",
+      "food"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "The observation wheel, individual attractions and a dining district.",
+    "sourceUrl": "https://www.visitorlando.com/blog/post/reasons-to-visit-icon-park-orlando/",
+    "aliases": [
+      "icon park",
+      "orlando eye"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "disney",
+    "title": "Walt Disney World",
+    "city": "Walt Disney World",
+    "region": "central",
+    "interests": [
+      "theme",
+      "food"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Four distinct theme parks; compare date-based admission and park choices.",
+    "sourceUrl": "https://disneyworld.disney.go.com/admission/tickets/",
+    "aliases": [
+      "disney world",
+      "magic kingdom",
+      "epcot"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "universal",
+    "title": "Universal Orlando Resort",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "theme",
+      "waterpark"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Compare the resort’s theme parks and water park ticket options.",
+    "sourceUrl": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+    "aliases": [
+      "universal orlando",
+      "epic universe",
+      "islands of adventure"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "seaworld",
+    "title": "SeaWorld Orlando",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "theme",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Marine presentations, animal exhibits and rides; compare tickets and schedules.",
+    "sourceUrl": "https://seaworld.com/orlando/tickets/",
+    "aliases": [
+      "seaworld orlando",
+      "seaworld"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "peppa",
+    "title": "Peppa Pig Theme Park",
+    "city": "Winter Haven",
+    "region": "central",
+    "interests": [
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Preschool-oriented rides and activities; review height requirements.",
+    "sourceUrl": "https://www.peppapigthemepark.com/florida/tickets-passes/tickets/",
+    "aliases": [
+      "peppa pig"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "legoland",
+    "title": "LEGOLAND Florida",
+    "city": "Winter Haven",
+    "region": "central",
+    "interests": [
+      "theme",
+      "waterpark"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "LEGO-themed rides, shows and resort combination tickets.",
+    "sourceUrl": "https://www.legoland.com/florida/tickets-passes/",
+    "aliases": [
+      "legoland"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "leu",
+    "title": "Harry P. Leu Gardens",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Botanical collections and peaceful garden paths; check current exhibit access.",
+    "sourceUrl": "https://www.leugardens.org/Visit/Admission-Hours",
+    "aliases": [
+      "leu gardens"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "bok",
+    "title": "Bok Tower Gardens",
+    "city": "Lake Wales",
+    "region": "central",
+    "interests": [
+      "gardens",
+      "history",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Historic gardens, the Singing Tower and optional estate tours.",
+    "sourceUrl": "https://boktowergardens.org/admission/",
+    "aliases": [
+      "bok tower"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "silver",
+    "title": "Silver Springs State Park",
+    "city": "Ocala",
+    "region": "central",
+    "interests": [
+      "springs",
+      "nature",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Spring scenery and historic glass-bottom boat tours; activities may cost extra.",
+    "sourceUrl": "https://www.floridastateparks.org/silversprings",
+    "aliases": [
+      "silver springs"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "wekiwa",
+    "title": "Wekiwa Springs State Park",
+    "city": "Apopka",
+    "region": "central",
+    "interests": [
+      "springs",
+      "water",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": false,
+    "summary": "Spring swimming, trails and paddling; check capacity and conditions.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/wekiwa-springs-state-park",
+    "aliases": [
+      "wekiwa springs",
+      "wekiva springs"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "central-science",
+    "title": "Orlando area indoor attractions",
+    "city": "Orlando",
+    "region": "central",
+    "interests": [
+      "history",
+      "theme",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Discover science-inspired and interactive indoor attractions along I-Drive.",
+    "sourceUrl": "https://www.visitorlando.com/blog/post/international-drive-orlando/",
+    "aliases": [
+      "wonderworks",
+      "museum of illusions",
+      "orlando science center"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ksc",
+    "title": "Kennedy Space Center Visitor Complex",
+    "city": "Titusville",
+    "region": "space",
+    "interests": [
+      "history",
+      "theme",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Space exploration exhibits and NASA history; explore current visitor ticket options.",
+    "sourceUrl": "https://www.kennedyspacecenter.com/info/tickets",
+    "aliases": [
+      "kennedy space center",
+      "visitor complex"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "brevard",
+    "title": "Brevard Zoo",
+    "city": "Melbourne",
+    "region": "space",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Wildlife habitats and educational activities; review admission and optional experiences.",
+    "sourceUrl": "https://brevardzoo.org/visit/",
+    "aliases": [
+      "brevard zoo"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ponce-lighthouse",
+    "title": "Ponce Inlet Lighthouse & Museum",
+    "city": "Ponce Inlet",
+    "region": "space",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Historic lighthouse and exhibits; the tower climb is optional.",
+    "sourceUrl": "https://www.daytonabeach.com/things-to-do/attractions/ponce-inlet-lighthouse/",
+    "aliases": [
+      "ponce inlet lighthouse"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "marine-science",
+    "title": "Marine Science Center",
+    "city": "Ponce Inlet",
+    "region": "space",
+    "interests": [
+      "nature",
+      "zoos",
+      "history"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Learn about marine habitats and wildlife rehabilitation; verify hours.",
+    "sourceUrl": "https://www.daytonabeach.com/travel-trade/itineraries/discover-ponce-inlet/",
+    "aliases": [
+      "marine science center"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "daytona-lagoon",
+    "title": "Daytona Lagoon",
+    "city": "Daytona Beach",
+    "region": "space",
+    "interests": [
+      "waterpark",
+      "water",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Water slides and family amusement activities; review current season and tickets.",
+    "sourceUrl": "https://daytonalagoon.com/tickets-and-passes/day-tickets/",
+    "aliases": [
+      "daytona lagoon"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "daytona-beach",
+    "title": "Daytona Beach shoreline",
+    "city": "Daytona Beach",
+    "region": "space",
+    "interests": [
+      "beach",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Explore Atlantic beaches and public access areas; parking and driving fees can vary.",
+    "sourceUrl": "https://www.daytonabeach.com/plan/about-the-area/cities-and-towns/",
+    "aliases": [
+      "daytona beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "daytona-free",
+    "title": "Angell & Phelps Chocolate Factory",
+    "city": "Daytona Beach",
+    "region": "space",
+    "interests": [
+      "food",
+      "history",
+      "city"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Watch chocolate being made during posted operating hours; check current visitor information.",
+    "sourceUrl": "https://www.daytonabeach.com/things-to-do/free-things-to-see-and-do/",
+    "aliases": [
+      "angell",
+      "phelps",
+      "chocolate factory"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ponce-dining",
+    "title": "Ponce Inlet waterfront dining",
+    "city": "Ponce Inlet",
+    "region": "space",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Explore waterfront restaurants and the historic inlet area.",
+    "sourceUrl": "https://www.daytonabeach.com/things-to-do/districts/ponce-inlet/",
+    "aliases": [
+      "ponce inlet"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "blue-spring",
+    "title": "Blue Spring State Park",
+    "city": "Orange City",
+    "region": "space",
+    "interests": [
+      "springs",
+      "nature",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Spring waters and seasonal manatee observation; check swimming closures and parking.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails?keywords=&parks%5B0%5D=amenities%3A274&parks%5B1%5D=amenities%3A276&parks%5B2%5D=amenities%3A321&parks%5B3%5D=park_type%3A73&parks%5B4%5D=park_type%3A75",
+    "aliases": [
+      "blue spring"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "nsm-beach",
+    "title": "New Smyrna Beach",
+    "city": "New Smyrna Beach",
+    "region": "space",
+    "interests": [
+      "beach",
+      "water",
+      "city"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Explore the coastal town and public beach access; confirm beach conditions.",
+    "sourceUrl": "https://www.visitflorida.com/places-to-go/central-east/new-smyrna-beach/",
+    "aliases": [
+      "new smyrna beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "psl-garden",
+    "title": "Port St. Lucie Botanical Gardens",
+    "city": "Port St. Lucie",
+    "region": "treasure",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Tropical gardens and a suggested admission donation.",
+    "sourceUrl": "https://www.pslbg.org/admission/",
+    "aliases": [
+      "port st. lucie botanical",
+      "port saint lucie botanical",
+      "port st lucie botanical"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "seal",
+    "title": "National Navy UDT-SEAL Museum",
+    "city": "Fort Pierce",
+    "region": "treasure",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Museum exhibits and memorials exploring naval special warfare history.",
+    "sourceUrl": "https://www.navysealmuseum.org/visit",
+    "aliases": [
+      "navy seal museum",
+      "navy udt seal"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "manatee-center",
+    "title": "Manatee Education Center",
+    "city": "Fort Pierce",
+    "region": "treasure",
+    "interests": [
+      "zoos",
+      "nature",
+      "history"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Educational exhibits and a waterfront observation area; wildlife is not guaranteed.",
+    "sourceUrl": "https://visitstlucie.com/can-see-manatee/",
+    "aliases": [
+      "manatee observation",
+      "manatee education",
+      "manatee center"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "mckee",
+    "title": "McKee Botanical Garden",
+    "city": "Vero Beach",
+    "region": "treasure",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Tropical botanical displays and family-friendly garden features.",
+    "sourceUrl": "https://mckeegarden.org/visit-us/",
+    "aliases": [
+      "mckee botanical"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "vero-beach",
+    "title": "Vero Beach shoreline",
+    "city": "Vero Beach",
+    "region": "treasure",
+    "interests": [
+      "beach",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Quiet Atlantic shoreline and public beach access; check local rules.",
+    "sourceUrl": "https://visitindianrivercounty.com/vero-beach/about/",
+    "aliases": [
+      "vero beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "elliott",
+    "title": "Elliott Museum",
+    "city": "Stuart",
+    "region": "treasure",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Collections spanning vehicles, art, history and technology.",
+    "sourceUrl": "https://discovermartin.com/communities/hutchinson-island/",
+    "aliases": [
+      "elliott museum"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "oceanographic",
+    "title": "Florida Oceanographic Coastal Center",
+    "city": "Stuart",
+    "region": "treasure",
+    "interests": [
+      "zoos",
+      "nature",
+      "history"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Lagoon exhibits and nature-focused educational activities.",
+    "sourceUrl": "https://discovermartin.com/communities/hutchinson-island/",
+    "aliases": [
+      "florida oceanographic"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "jensen",
+    "title": "Jensen Beach",
+    "city": "Jensen Beach",
+    "region": "treasure",
+    "interests": [
+      "beach",
+      "water",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Public Atlantic beach access and nearby lunch options.",
+    "sourceUrl": "https://discovermartin.com/itinerary/beaches/",
+    "aliases": [
+      "jensen beach",
+      "sea turtle beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "stuart-food",
+    "title": "Downtown Stuart restaurants",
+    "city": "Stuart",
+    "region": "treasure",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Explore local restaurants and shops in historic downtown Stuart.",
+    "sourceUrl": "https://discovermartin.com/",
+    "aliases": [
+      "downtown stuart",
+      "stuart"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "morikami",
+    "title": "Morikami Museum & Japanese Gardens",
+    "city": "Delray Beach",
+    "region": "south",
+    "interests": [
+      "gardens",
+      "history",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Japanese gardens, cultural exhibits and a lakeside café.",
+    "sourceUrl": "https://www.thepalmbeaches.com/morikami-museum-and-japanese-gardens",
+    "aliases": [
+      "morikami"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "manatee-lagoon",
+    "title": "Manatee Lagoon",
+    "city": "West Palm Beach",
+    "region": "south",
+    "interests": [
+      "zoos",
+      "nature",
+      "history"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Free educational center with a waterfront viewing area; sightings vary.",
+    "sourceUrl": "https://visitmanateelagoon.com/visit/",
+    "aliases": [
+      "manatee lagoon"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "rapids",
+    "title": "Rapids Water Park",
+    "city": "Riviera Beach",
+    "region": "south",
+    "interests": [
+      "waterpark",
+      "theme",
+      "water"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Slides, pools and water activities; verify seasonal opening dates.",
+    "sourceUrl": "https://rapidswaterpark.com/tickets-cabanas/daily-tickets/",
+    "aliases": [
+      "rapids water"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "palm-beach-zoo",
+    "title": "Palm Beach Zoo & Conservation Society",
+    "city": "West Palm Beach",
+    "region": "south",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Shaded tropical grounds and wildlife exhibits.",
+    "sourceUrl": "https://www.thepalmbeaches.com/blog/blog-summer-in-the-palm-beaches",
+    "aliases": [
+      "palm beach zoo"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "flamingo-gardens",
+    "title": "Flamingo Gardens",
+    "city": "Davie",
+    "region": "south",
+    "interests": [
+      "gardens",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Botanical collections and wildlife areas, with optional tours.",
+    "sourceUrl": "https://www.visitlauderdale.com/blog/stories/post/flamingo-gardens-guide/",
+    "aliases": [
+      "flamingo gardens"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "fairchild",
+    "title": "Fairchild Tropical Botanic Garden",
+    "city": "Coral Gables",
+    "region": "south",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Tropical plant collections, pathways and butterfly exhibits.",
+    "sourceUrl": "https://www.miamiandbeaches.com/l/outdoor-experiences/fairchild-tropical-botanic-garden/2149",
+    "aliases": [
+      "fairchild"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "vizcaya",
+    "title": "Vizcaya Museum & Gardens",
+    "city": "Miami",
+    "region": "south",
+    "interests": [
+      "gardens",
+      "history"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Historic estate, decorative interiors and gardens.",
+    "sourceUrl": "https://www.miamiandbeaches.com/things-to-do/parks-recreation/explore-nature-parks-gardens-in-miami",
+    "aliases": [
+      "vizcaya"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "zoo-miami",
+    "title": "Zoo Miami",
+    "city": "Miami",
+    "region": "south",
+    "interests": [
+      "zoos",
+      "theme",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Large outdoor wildlife park; consider heat, distances and accessibility.",
+    "sourceUrl": "https://www.miamiandbeaches.com/plan-your-trip/insider-guides/guide-to-south-dade",
+    "aliases": [
+      "zoo miami"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "shark-valley",
+    "title": "Shark Valley, Everglades National Park",
+    "city": "Miami",
+    "region": "south",
+    "interests": [
+      "nature",
+      "water",
+      "history"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Wildlife observation and optional tram tours; check conditions and fees.",
+    "sourceUrl": "https://www.nps.gov/ever/planyourvisit/svdirections.htm",
+    "aliases": [
+      "shark valley",
+      "everglades"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "fort-laud-beach",
+    "title": "Fort Lauderdale Beach",
+    "city": "Fort Lauderdale",
+    "region": "south",
+    "interests": [
+      "beach",
+      "water",
+      "food"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Atlantic beach and pedestrian promenade; dining and parking vary.",
+    "sourceUrl": "https://www.visitlauderdale.com/beaches-and-beyond/beaches/fort-lauderdale/",
+    "aliases": [
+      "fort lauderdale beach"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "south-dining",
+    "title": "Fort Lauderdale beachfront dining",
+    "city": "Fort Lauderdale",
+    "region": "south",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Discover restaurants and cafés along the beachfront and nearby districts.",
+    "sourceUrl": "https://www.visitlauderdale.com/beaches-and-beyond/beaches/fort-lauderdale/",
+    "aliases": [
+      "fort lauderdale",
+      "beachfront promenade"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "pennekamp",
+    "title": "John Pennekamp Coral Reef State Park",
+    "city": "Key Largo",
+    "region": "keys",
+    "interests": [
+      "nature",
+      "water",
+      "zoos"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Explore the marine sanctuary through on-water experiences and park facilities; boat tours may cost extra.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park",
+    "aliases": [
+      "john pennekamp",
+      "pennekamp"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "bahia-honda",
+    "title": "Bahia Honda State Park",
+    "city": "Big Pine Key",
+    "region": "keys",
+    "interests": [
+      "beach",
+      "water",
+      "nature",
+      "history"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Island beaches, views of a historic railway bridge and shoreline walks.",
+    "sourceUrl": "https://www.floridastateparks.org/BahiaHonda",
+    "aliases": [
+      "bahia honda"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "curry-hammock",
+    "title": "Curry Hammock State Park",
+    "city": "Marathon",
+    "region": "keys",
+    "interests": [
+      "nature",
+      "water",
+      "beach"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Undeveloped Keys scenery and paddling opportunities; entrance fees apply.",
+    "sourceUrl": "https://www.floridastateparks.org/parks-and-trails/curry-hammock-state-park",
+    "aliases": [
+      "curry hammock"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "turtle-hospital",
+    "title": "The Turtle Hospital",
+    "city": "Marathon",
+    "region": "keys",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Learn about sea turtle rehabilitation; scheduled visit availability varies.",
+    "sourceUrl": "https://www.turtlehospital.org/visit-us/",
+    "aliases": [
+      "turtle hospital"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "dolphin-research",
+    "title": "Dolphin Research Center",
+    "city": "Grassy Key",
+    "region": "keys",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Observe marine animals and educational programming; review admission options.",
+    "sourceUrl": "https://dolphins.org/visit",
+    "aliases": [
+      "dolphin research center"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "key-west-butterfly",
+    "title": "Key West Butterfly & Nature Conservatory",
+    "city": "Key West",
+    "region": "keys",
+    "interests": [
+      "gardens",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Explore a conservatory featuring butterflies and tropical plants.",
+    "sourceUrl": "https://floridakeys.com/which-is-the-best-florida-key-to-visit/",
+    "aliases": [
+      "butterfly and nature conservatory",
+      "key west butterfly"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "hemingway",
+    "title": "Hemingway Home & Museum",
+    "city": "Key West",
+    "region": "keys",
+    "interests": [
+      "history",
+      "city"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Tour the writer’s historic home and grounds.",
+    "sourceUrl": "https://floridakeys.com/which-is-the-best-florida-key-to-visit/",
+    "aliases": [
+      "hemingway"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "keys-food",
+    "title": "Florida Keys waterfront seafood",
+    "city": "Marathon",
+    "region": "keys",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Explore waterfront dining and local seafood choices in the Keys.",
+    "sourceUrl": "https://fla-keys.com/marathon/",
+    "aliases": [
+      "marathon",
+      "florida keys"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "busch",
+    "title": "Busch Gardens Tampa Bay",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "theme",
+      "zoos",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Theme park rides and wildlife; compare ticket and pass options.",
+    "sourceUrl": "https://buschgardens.com/tampa/tickets/theme-park-tickets/",
+    "aliases": [
+      "busch gardens"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "adventure-island",
+    "title": "Adventure Island",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "waterpark",
+      "water",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": false,
+    "summary": "Water slides and family water play; check operating season.",
+    "sourceUrl": "https://adventureisland.com/tickets/",
+    "aliases": [
+      "adventure island"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "fl-aquarium",
+    "title": "Florida Aquarium",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Aquatic exhibits and conservation education in downtown Tampa.",
+    "sourceUrl": "https://www.visittampabay.com/tour-the-riverwalk.html",
+    "aliases": [
+      "florida aquarium"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "zootampa",
+    "title": "ZooTampa at Lowry Park",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "zoos",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Animal exhibits and wildlife-focused family activities.",
+    "sourceUrl": "https://www.visittampabay.com/citypass/",
+    "aliases": [
+      "zootampa",
+      "lowry park"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "selby",
+    "title": "Marie Selby Botanical Gardens",
+    "city": "Sarasota",
+    "region": "gulf",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Tropical botanical collections and gardens overlooking Sarasota Bay.",
+    "sourceUrl": "https://www.visitsarasota.com/article/things-do-besides-beach-sarasota",
+    "aliases": [
+      "selby botanical",
+      "marie selby"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "ringling",
+    "title": "The Ringling",
+    "city": "Sarasota",
+    "region": "gulf",
+    "interests": [
+      "history",
+      "gardens"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Art museum, circus history, historic estate and gardens; compare admission options.",
+    "sourceUrl": "https://www.visitsarasota.com/article/things-do-besides-beach-sarasota",
+    "aliases": [
+      "the ringling",
+      "ringling museum",
+      "ca’ d’zan"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "mote-sea",
+    "title": "Mote Science Education Aquarium (SEA)",
+    "city": "Sarasota",
+    "region": "gulf",
+    "interests": [
+      "zoos",
+      "history",
+      "nature",
+      "theme"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Marine science and aquarium exhibits; check current visitor information.",
+    "sourceUrl": "https://www.visitsarasota.com/things-do-faq",
+    "aliases": [
+      "mote science education aquarium",
+      "mote sea",
+      "mote marine"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "siesta",
+    "title": "Siesta Key Beach",
+    "city": "Sarasota",
+    "region": "gulf",
+    "interests": [
+      "beach",
+      "water"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "White-sand Gulf shoreline; check parking, beach conditions and access.",
+    "sourceUrl": "https://www.visitsarasota.com/faq",
+    "aliases": [
+      "siesta key"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "sunken",
+    "title": "Sunken Gardens",
+    "city": "Saint Petersburg",
+    "region": "gulf",
+    "interests": [
+      "gardens",
+      "nature"
+    ],
+    "budget": "ticketed",
+    "relaxed": true,
+    "summary": "Historic tropical garden with winding paths and plant collections.",
+    "sourceUrl": "https://www.visitstpeteclearwater.com/profile/sunken-gardens/138324",
+    "aliases": [
+      "sunken gardens"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "weeki",
+    "title": "Weeki Wachee Springs State Park",
+    "city": "Weeki Wachee",
+    "region": "gulf",
+    "interests": [
+      "springs",
+      "water",
+      "nature",
+      "theme"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Spring scenery and mermaid presentations; confirm capacity, schedules and swimming access.",
+    "sourceUrl": "https://www.floridastateparks.org/WeekiWachee",
+    "aliases": [
+      "weeki wachee"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "riverwalk",
+    "title": "Tampa Riverwalk",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "city",
+      "history",
+      "food",
+      "nature"
+    ],
+    "budget": "low",
+    "relaxed": true,
+    "summary": "Walk the waterfront and explore parks, museums and restaurants; attractions charge separately.",
+    "sourceUrl": "https://www.visittampabay.com/tour-the-riverwalk.html",
+    "aliases": [
+      "tampa riverwalk"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "riverwalk-food",
+    "title": "Tampa Riverwalk restaurants",
+    "city": "Tampa",
+    "region": "gulf",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Waterfront dining around Tampa’s Riverwalk and Tampa Heights.",
+    "sourceUrl": "https://www.visittampabay.com/tour-the-riverwalk.html",
+    "aliases": [
+      "tampa riverwalk",
+      "ulele"
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "sarasota-food",
+    "title": "St. Armands Circle dining",
+    "city": "Sarasota",
+    "region": "gulf",
+    "interests": [
+      "food",
+      "city"
+    ],
+    "budget": "unknown",
+    "relaxed": true,
+    "summary": "Restaurants, shops and a stroll near Lido Key.",
+    "sourceUrl": "https://www.visitsarasota.com/faq",
+    "aliases": [
+      "st. armands",
+      "st armands",
+      "saint armands"
+    ],
+    "checked": "2026-12-26"
+  }
+]
