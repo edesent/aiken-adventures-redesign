@@ -8,7 +8,7 @@ import {articleToc,youtubeId} from "@/lib/article";
 import {pricingGuides,parkCoverImages} from "@/lib/park-guides";
 
 export type AdventureInterest="city"|"theme"|"water"|"beach"|"waterpark"|"springs"|"nature"|"gardens"|"zoos"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;detailPrice?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;detailPrice?:boolean;parkScopes?:("disney-world"|"theme-parks")[];interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -129,6 +129,26 @@ export function getAdventureIndex(){
   for(const park of pricingGuides)for(const location of locations[park.slug]??[]){
     const topic=signals(park.name);
     entries.push({key:"price:"+location.region+":"+park.slug,kind:"pricing",title:park.name+" Pricing Guide",city:location.city,region:location.region,image:photos[park.slug]??parkCoverImages[park.slug]??(park.featured?thumbnail(park.featured.id):"/images/category-pricing-guides.png"),href:"/parks/"+park.slug,primaryInterests:topic.interests,views:0,...topic,interests:[...new Set<AdventureInterest>([...topic.interests,"theme"])],ticketed:true});
+  }
+  // A destination scope is independent from a geographic region and the
+  // selected activity. Disney food, resorts and advice stay searchable.
+  const disneyNamed=/\b(?:walt disney world|disney world|magic kingdom|epcot|animal kingdom|hollywood studios|disney springs|blizzard beach|typhoon lagoon|disney resorts?|disney food|disney hotels?|kidcot|fantasmic)\b/i;
+  const themeCollection=/florida theme parks|walt disney world|disney world with a toddler|our best disney world tips|disney food challenge|legoland|peppa pig theme park|seaworld|busch gardens|universal orlando|florida water parks/i;
+  const disneyPlaylist=(title:string)=>!/^Florida Theme Parks and Disney World$/i.test(title)&&/walt disney world|disney world with a toddler|our best disney world tips|disney food challenge/i.test(title);
+  // Keep the verified theme-park playlists discoverable, even when a video
+  // has no geographic city assignment yet. Do not invent its city.
+  for(const [id,lists] of memberships){
+    if(used.has(id)||!lists.some(title=>themeCollection.test(title)))continue;
+    const v=metadata.get(id);if(!v?.title)continue;
+    const disney=disneyNamed.test(v.title)||lists.some(disneyPlaylist);
+    used.add(id);
+    entries.push({key:"park-video:"+id,kind:"video",title:v.title,city:disney?"Walt Disney World":"Florida theme parks & attractions",region:disney?"central":"statewide",image:thumbnail(id),href:"https://www.youtube.com/watch?v="+id,videoId:id,primaryInterests:signals(v.title).interests,views:v.views??0,...videoSignals(id,v.title)});
+  }
+  for(const e of entries){
+    const lists=e.videoId?memberships.get(e.videoId)??[]:[];
+    const disney=e.city==="Walt Disney World"||lists.some(disneyPlaylist)||(disneyNamed.test(e.title)&&!/\b(?:besides|other than|without)\s+(?:visiting\s+)?disney(?: world)?\b/i.test(e.title));
+    const theme=disney||e.primaryInterests.includes("theme")||e.interests.includes("waterpark")||lists.some(title=>themeCollection.test(title))||e.kind==="pricing"&&e.interests.includes("theme");
+    e.parkScopes=disney?["disney-world","theme-parks"]:theme?["theme-parks"]:[];
   }
   const anchorNames:Record<RegionKey,string>={panhandle:"Pensacola",northeast:"Saint Augustine",central:"Orlando",space:"Cocoa Beach",treasure:"Fort Pierce",south:"Miami",keys:"Key West",gulf:"Sarasota"};
   const regions=REGIONS.map(r=>{const anchor=places.find(p=>p.name===anchorNames[r.key])??places.find(p=>p.region===r.key);return{...r,x:anchor?.x,y:anchor?.y,count:entries.filter(e=>e.region===r.key).length}});
