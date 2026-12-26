@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FloridaMap } from "@/components/florida-map";
 import { VideoCard } from "@/components/video-card";
+import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { floridaRegions, getFloridaRegionArticles, type RegionVideo } from "@/lib/florida-video-regions";
 import { places, type Place } from "@/lib/places";
 import { project } from "@/lib/florida-shape";
@@ -85,7 +86,7 @@ function VideoOutline({id,eyebrow,title,description,groups}:{id:string;eyebrow:s
     <div className="florida-guide-outline-groups">
       {groups.map(group=><details key={group.label}>
         <summary><span>{group.label}</span><small>{group.videos.length} {group.videos.length===1?"video":"videos"}</small><span className="florida-outline-chevron" aria-hidden="true"/></summary>
-        <div className="florida-outline-contents florida-video-outline-contents">{group.videos.map(video=><VideoCard key={video.id} id={video.id} title={video.title} variant="list"/>)}{group.playlistIds?.map((pid,index)=><p key={pid}><a className="text-link" href={`https://www.youtube.com/playlist?list=${pid}`} target="_blank" rel="noopener noreferrer">Watch original playlist{group.playlistIds!.length>1?` ${index+1}`:""} on YouTube →</a></p>)}</div>
+        <div className="florida-outline-contents florida-video-outline-contents"><ExpandableVideoList videos={group.videos}/>{group.playlistIds?.map((pid,index)=><p key={pid}><a className="text-link" href={`https://www.youtube.com/playlist?list=${pid}`} target="_blank" rel="noopener noreferrer">Watch original playlist{group.playlistIds!.length>1?` ${index+1}`:""} on YouTube →</a></p>)}</div>
       </details>)}
     </div>
   </section>;
