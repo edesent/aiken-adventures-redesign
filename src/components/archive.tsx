@@ -16,6 +16,7 @@ type ArchiveProps = {
   emptyMessage?: string;
   /** Rendered between the header and the grid, e.g. the Florida map. */
   children?: React.ReactNode;
+  videoCollection?: React.ReactNode;
 };
 
 export function Archive({
@@ -28,6 +29,7 @@ export function Archive({
   layout = "grid",
   emptyMessage = "New guides are on the way.",
   children,
+  videoCollection,
 }: ArchiveProps) {
   return (
     <>
@@ -46,7 +48,7 @@ export function Archive({
       {children}
 
       <section className="section-wrap">
-        {posts.length ? (layout === "hub" ? <HubArticles posts={posts} /> : layout === "list" ? <ArticleList posts={newestFirst(posts)} /> : (
+        {posts.length ? (layout === "hub" ? <HubArticles posts={posts} videoCollection={videoCollection} /> : layout === "list" ? <ArticleList posts={newestFirst(posts)} /> : (
           <div className="card-grid">
             {posts.map((post, index) => (
               <PostCard key={post.slug} post={post} categorySlug={categorySlug} priority={index < 3} />
@@ -60,7 +62,7 @@ export function Archive({
   );
 }
 
-function HubArticles({posts}:{posts:Post[]}) {
+function HubArticles({posts,videoCollection}:{posts:Post[];videoCollection?:React.ReactNode}) {
   const [feature,...more]=newestFirst(posts);
   if(!feature)return null;
   return <>
@@ -77,6 +79,7 @@ function HubArticles({posts}:{posts:Post[]}) {
         <Link className="text-link" href={`/${feature.slug}`}>Read the article →</Link>
       </div>
     </div>
+    {videoCollection}
     {more.length?<><div className="section-heading"><h2>More articles in this topic</h2><p>Browse every article in this collection, newest first.</p></div><ArticleList posts={more}/></>:null}
   </>;
 }
