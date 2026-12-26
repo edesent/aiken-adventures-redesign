@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import { VideoCard } from "@/components/video-card";
 import { PriceButton } from "@/components/price-button";
 import { FloridaMultiParkSection } from "@/components/florida-multipark";
@@ -15,7 +16,7 @@ import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
 import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
-type Props = { params: Promise<{slug:string}> };
+type Props = { params: Promise<{slug:string}>; searchParams?: Promise<{park?:string|string[]}> };
 
 export function generateStaticParams() {
   return parkGuides.map(({slug}) => ({slug}));
@@ -28,7 +29,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   return {title:park.name+" Tickets, Prices & Family Guide",description:"Compare "+park.name+" ticket options, family planning tips and AikenAdventures videos.",alternates:{canonical:"/parks/"+slug}};
 }
 
-export default async function ParkGuidePage({params}:Props) {
+export default async function ParkGuidePage({params,searchParams}:Props) {
   const {slug}=await params;
   const park=getParkGuide(slug);
   if(!park) notFound();
@@ -39,6 +40,8 @@ export default async function ParkGuidePage({params}:Props) {
   const parkAnnualOffers=isUnited?park.offers.filter(offer=>/annual pass/i.test(offer.label)).map(offer=>({parkSlug:park.slug,offer})):[];
   const dayOffers=isUnited?park.offers.filter(offer=>!/annual pass/i.test(offer.label)):park.offers;
   const disneyHub=park.slug==="disney-world";
+  const query=disneyHub&&searchParams?await searchParams:undefined;
+  const selectedDisneyPark=typeof query?.park==="string"&&disneyThemeParkSlugs.includes(query.park)?getParkGuide(query.park):undefined;
   const disneyIndividual=isDisneyThemePark(park.slug);
   const disneyWaterGuide=getParkGuide("typhoon-lagoon");
   const universalHub=park.slug==="universal-orlando";
@@ -55,10 +58,11 @@ export default async function ParkGuidePage({params}:Props) {
         <h1 className="sticker sticker-md">{park.name}</h1>
         <p>Find the right admission for your family, compare actual ticket options and plan your next adventure.</p>
       </header>
-      {park.featured ? <div className={styles.hero}>
+      {disneyHub ? <DisneyParkMatcher/> : null}
+      {!disneyHub && (park.featured ? <div className={styles.hero}>
         <VideoCard id={park.featured.id} title={park.featured.title} variant="feature" eager />
         <p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links below for current prices and policies.</p>
-      </div> : <p className={styles.notice}>We do not have a verified dedicated video for this attraction on this page yet. See related AikenAdventures videos below.</p>}
+      </div> : <p className={styles.notice}>We do not have a verified dedicated video for this attraction on this page yet. See related AikenAdventures videos below.</p>)}
       <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{(disneyHub || universalHub || legolandHub) ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}</div>
       <ParkBookingAdvice slug={park.slug}/>
       <section className={styles.block} id="tickets">
@@ -66,7 +70,8 @@ export default async function ParkGuidePage({params}:Props) {
         <h2>{disneyHub ? "Disney World theme park tickets & pricing" : universalHub ? "Universal Orlando theme park tickets & pricing" : park.name+" ticket prices & options"}</h2>
         <p>Prices vary by date, age, residency, promotions and ticket package. Verified starting prices are displayed with their last check time; when unavailable or outdated, use the seller link to check current pricing. Compare the same dates and inclusions.</p>
         <p className={styles.notice}>Disclosure: Some links are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
-        {disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href="/parks/disney-world#tickets">Find Disney World tickets & pricing</Link></div>:universalIndividual ? <div className={styles.offer}><h3>Compare all Universal Orlando theme park tickets</h3><p>Choose a ticket that specifically includes {park.name}, and compare the same dates and number of parks. Some ticket types exclude Epic Universe.</p><Link className="button large" href="/parks/universal-orlando#tickets">Find Universal Orlando tickets &amp; pricing</Link></div>:legolandWaterIndividual ? <div className={styles.offer}><h3>Compare LEGOLAND Water Park admission</h3><p>Use our shared resort guide to select a package explicitly including the water park.</p><Link className="button large" href="/parks/legoland#water-parks">Find LEGOLAND water park tickets</Link></div>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
+        {disneyHub && selectedDisneyPark ? <div className={styles.offer}><p className="eyebrow">Your selected Disney park</p><h3>{selectedDisneyPark.name} ticket options</h3><p>For a one-day ticket, select {selectedDisneyPark.name} and your visit date with the seller. Shared multi-day and Park Hopper offers may cover multiple parks; verify inclusions.</p><div className={styles.offers}>{selectedDisneyPark.offers.map((offer,index)=><article key={offer.label} className={styles.offer}><h4>{offer.label}</h4><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(selectedDisneyPark.slug,offer)} primary={index===0}/></article>)}</div><Link className="text-link" href={"/parks/"+selectedDisneyPark.slug}>Explore {selectedDisneyPark.name} →</Link></div>:null}
+        {disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href={"/parks/disney-world?park="+park.slug+"#tickets"}>Find Disney World tickets & pricing</Link></div>:universalIndividual ? <div className={styles.offer}><h3>Compare all Universal Orlando theme park tickets</h3><p>Choose a ticket that specifically includes {park.name}, and compare the same dates and number of parks. Some ticket types exclude Epic Universe.</p><Link className="button large" href="/parks/universal-orlando#tickets">Find Universal Orlando tickets &amp; pricing</Link></div>:legolandWaterIndividual ? <div className={styles.offer}><h3>Compare LEGOLAND Water Park admission</h3><p>Use our shared resort guide to select a package explicitly including the water park.</p><Link className="button large" href="/parks/legoland#water-parks">Find LEGOLAND water park tickets</Link></div>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
           {dayOffers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
             <h3>{offer.label}</h3><p>{offer.note}</p>
             <PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} />
@@ -77,6 +82,7 @@ export default async function ParkGuidePage({params}:Props) {
         {universalHub ? <p>Compare Universal Studios Florida, Islands of Adventure and Epic Universe. The displayed one-day base quote for Universal Studios Florida or Islands of Adventure does not represent the price of an Epic Universe ticket; select the parks you want and compare ticket inclusions. For Volcano Bay, see the water park options below.</p>:null}
         {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
       </section>
+      {disneyHub&&park.featured?<div className={styles.hero}><p className="eyebrow">Our family’s park comparison</p><VideoCard id={park.featured.id} title={park.featured.title} variant="feature"/><p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links above for current prices and policies.</p></div>:null}
       {isUnited ? <FloridaMultiParkSection parkAnnualOffers={parkAnnualOffers}/> : null}
       {disneyHub && disneyWaterGuide ? <section className={styles.block} id="water-parks">
         <p className="eyebrow">Separate admission or eligible add-on</p>
