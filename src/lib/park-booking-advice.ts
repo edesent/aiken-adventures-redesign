@@ -368,8 +368,7 @@ export const parkBookingAdvice:Record<string,BookingAdviceSection[]> = {
     ],
     [
       "Compare Groupon and member discounts",
-      "Groupon lists a two-attraction Orlando museum and Mirror Maze combo in separate child (ages 3–11) and adult (12+) options, when available. Compare the final total with the official ticket site. For purchases December 18, 2026 through January 2, 2027 only, Ripley's Orlando advertises 25% off online combo tickets with code WINTER26. Entertainment.com is a paid membership with possible attraction discounts; specific Ripley's Florida offers were not publicly verified. Don't buy a membership based on an unconfirmed offer.",
-      [["Official Orlando seasonal offer terms","https://www.ripleys.com/attractions/ripleys-believe-it-or-not-orlando/winter-break-promo"]]
+      "Groupon lists a two-attraction Orlando museum and Mirror Maze combo in separate child (ages 3–11) and adult (12+) options, when available. Compare the final total with the official ticket site. Check the current official ticket page for available seasonal offers. Entertainment.com is a paid membership with possible attraction discounts; specific Ripley's Florida offers were not publicly verified. Don't buy a membership based on an unconfirmed offer."
     ],
     [
       "Group rates, school trips and birthdays",
