@@ -27,7 +27,7 @@ export default function DealsPage() {
       <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
     </div></header>
     <ParkDayPlanner parks={plannerParks()}/>
-    <div className="section-wrap">
+    <div className="section-wrap pricing-directory">
       {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
         <div className="section-heading"><h2>{group}</h2></div>
         <div className="ticket-grid">
