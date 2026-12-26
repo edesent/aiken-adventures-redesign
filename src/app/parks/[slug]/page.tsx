@@ -30,6 +30,7 @@ export default async function ParkGuidePage({params}:Props) {
   const {slug}=await params;
   const park=getParkGuide(slug);
   if(!park) notFound();
+  if(park.slug==="universal-orlando") return <UniversalPricingPage/>;
   const waterPark=["aquatica-orlando","volcano-bay","legoland-water-park","typhoon-lagoon","blizzard-beach","adventure-island"].includes(park.slug);
   const playlistVideos=park.playlist && park.slug!=="disney-world" && !waterPark ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
@@ -170,5 +171,48 @@ function WaterParkDiscovery({parkSlug}:{parkSlug:string}) {
       <p>Find firsthand water park experiences and family travel advice.</p>
       <Link className="button park-pricing-button" href={articleHref}>Browse water park articles →</Link>
     </section>:null}
+  </>;
+}
+
+/** A ticket-first resort page: select a park, then compare the actual sellers. */
+function UniversalPricingPage() {
+  const groups=["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"];
+  const merchant=(href:string)=>href.includes("groupon.com")||href.includes("groupon.com%")?"Groupon":href.includes("undercovertourist")?"Undercover Tourist":"Universal official tickets";
+  return <>
+    <div className={styles.shell}>
+      <Breadcrumbs trail={[{label:"Pricing Guides",href:"/best-deals-attraction-tickets"},{label:"Universal Orlando Resort"}]}/>
+      <header className={styles.header}>
+        <p className="eyebrow">AikenAdventures · pricing guide</p>
+        <h1 className="sticker sticker-md">Universal Orlando Resort</h1>
+        <p>Choose the parks your family wants to visit and compare ticket sources for the same dates.</p>
+      </header>
+      <section className={styles.block}>
+        <p className="eyebrow">Consider before buying</p>
+        <h2>Plan your Universal visit</h2>
+        <p>Prices vary by date, age and inclusions. Single-park and Park-to-Park tickets are different; the Hogwarts Express requires same-day admission to both Universal Studios Florida and Islands of Adventure.</p>
+        <p>Epic Universe and Volcano Bay require tickets that explicitly include those parks. Confirm Volcano Bay opening dates and weather policies, ride height restrictions, parking, lockers and any optional Express upgrades.</p>
+        <p>Compare final prices including taxes and fees. A verified one-day base price for Universal Studios Florida or Islands of Adventure does not represent the price of Epic Universe or Volcano Bay admission.</p>
+        <p>If you&rsquo;re staying in the Orlando area with little ones, <a href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">compare stroller rentals</a>.</p>
+        <p className={styles.notice}>Some ticket links are affiliate links. We may earn a commission at no extra cost to you. Confirm all prices, inclusions and restrictions before booking.</p>
+      </section>
+      <section className={styles.block} id="tickets">
+        <p className="eyebrow">Choose your park</p>
+        <h2>Compare Universal Orlando tickets</h2>
+        <div className={styles.universalTicketList}>
+          {groups.map(slug=>{
+            const guide=getParkGuide(slug);
+            if(!guide)return null;
+            return <article key={slug} className={styles.universalTicketRow} id={slug==="volcano-bay"?"water-parks":slug}>
+              <h3>{guide.name}</h3>
+              <div className={styles.universalTicketSources}>
+                {guide.offers.map((offer,index)=><PriceButton key={offer.href} offer={offer} quote={priceForOffer(guide.slug,offer)} primary={index===0} merchantLabel={merchant(offer.href)}/>)}
+              </div>
+            </article>;
+          })}
+        </div>
+      </section>
+      <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park pricing guides</Link></div>
+    </div>
+    <DiscoveryCarousels first="videos"/>
   </>;
 }
