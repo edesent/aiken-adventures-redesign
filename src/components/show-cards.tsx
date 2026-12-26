@@ -10,7 +10,7 @@ export function ShowCards({shows, shorts = [], homepage = false}:{shows: Show[];
   if (!cards.length) return null;
   return <div className="show-grid">
     {cards.map(show => (
-      <Link key={show.slug} href={`${homepage ? "/videos" : ""}#${show.slug}`} className="show-card">
+      <Link key={show.slug} href={`/videos/${show.slug}`} id={homepage?undefined:show.slug} className="show-card">
         <span className="show-stack" aria-hidden="true">
           {show.videos.slice(0,3).map(video => (
             <img key={video.id} src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
