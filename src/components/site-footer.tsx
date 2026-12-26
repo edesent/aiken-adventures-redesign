@@ -25,9 +25,10 @@ export function SiteFooter() {
           </Link>
           <p>{site.tagline}</p>
           <SocialIcons />
+          <Link className="text-link" href="/plan-your-adventure">Plan your next adventure →</Link>
         </div>
 
-        {site.navigation.map(group => (
+        {site.navigation.filter(group=>group.children?.length).map(group => (
           <nav key={group.label} className="footer-column" aria-label={group.label}>
             <h2><Link href={group.href}>{group.label}</Link></h2>
             {group.children?.map(child => (
