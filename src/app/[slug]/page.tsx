@@ -80,7 +80,7 @@ export default async function EntryPage({ params }: EntryPageProps) {
 }
 
 function PostArticle({ post }: { post: Post }) {
-  const related = getRelatedPosts(post);
+  const related = getRelatedPosts(post, 2);
   const category = getCategoryTitle(post.category);
   const toc = articleToc(post.contentHtml);
   const videoCount = articleVideoIds(post.contentHtml).length;
@@ -196,15 +196,16 @@ function PostArticle({ post }: { post: Post }) {
         <section className="section-wrap related">
           <div className="section-heading">
             <p className="eyebrow">Keep reading</p>
-            <h2>More {category}</h2>
+            <h2>You may also enjoy</h2>
           </div>
-          <div className="card-grid">
+          <div className="card-grid post-recommendations">
             {related.map((entry) => (
               <PostCard key={entry.slug} post={entry} />
             ))}
           </div>
         </section>
       ) : null}
+      <DiscoveryCarousels first="articles" />
     </article>
   );
 }
