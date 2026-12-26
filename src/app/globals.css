@@ -3708,3 +3708,15 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .theme-park-article-group .blog-topic-grid:has(> div:only-child) {grid-template-columns:minmax(0,1fr);max-width:760px;}
 .theme-park-article-group .post-card-body p {margin:6px 0 0;}
 .show-card[id] {scroll-margin-top:calc(var(--header-h) + 18px);}
+/* Video stacks in written-guide hubs: article first, watch next, more reading last. */
+.hub-video-collections {margin:clamp(26px,4vw,44px) 0;padding:clamp(20px,3vw,32px);border-radius:var(--radius);background:var(--sand);}
+.hub-video-collections>.eyebrow {margin-bottom:20px;}
+.hub-video-collections .show-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;max-width:960px;}
+.hub-video-collections .show-card {max-width:500px;}
+.park-video-collections {display:grid;gap:22px;margin-top:24px;}
+.park-video-collections:empty {display:none;margin:0;}
+.hub-park-video {padding:18px 14px;background:var(--sand);border-radius:14px;}
+.hub-park-video .show-stack {max-width:520px;margin:0 auto 12px;}
+.hub-park-video .show-card h3 {font-size:clamp(20px,2vw,25px);}
+.hub-video-stack {max-width:520px;}
+@media(max-width:680px){.hub-video-collections .show-grid{grid-template-columns:minmax(0,1fr);}.hub-video-collections {padding:16px;}}
