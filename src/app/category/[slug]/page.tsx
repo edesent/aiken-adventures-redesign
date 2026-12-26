@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { ThemeParkArticleHub } from "@/components/theme-park-article-hub";
 import { TopicFooter } from "@/components/blog-article-list";
 import { categories, getCategory, getPostsByCategory, site } from "@/lib/content";
 
@@ -35,6 +36,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   if (!category) {
     notFound();
   }
+
+  if (category.slug === "themeparkguides") return <ThemeParkArticleHub category={category} posts={getPostsByCategory(category.slug)} />;
 
   return (
     <>
