@@ -23,8 +23,8 @@ export function HomeDisclosure({id,eyebrow,title,description,action,media,childr
    };
    followHash();
    window.addEventListener("hashchange",followHash);
-   document.addEventListener("click",click);
-   return ()=>{window.removeEventListener("hashchange",followHash);document.removeEventListener("click",click);};
+   document.addEventListener("click",click,true);
+   return ()=>{window.removeEventListener("hashchange",followHash);document.removeEventListener("click",click,true);};
  },[anchorKeys]);
  return <details ref={details} id={id} className={"home-expand home-expand-"+theme}>
    <summary className="home-expand-summary">
