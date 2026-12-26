@@ -1,11 +1,11 @@
-// SeaWorld's CJ-enabled advertiser creative, generated for the AikenAdventures.com
-// promotional property. Keep the original destination path with the established
-// deep-link format; commission eligibility remains subject to program terms.
-const SEA_WORLD_CJ_DEEP_LINK = "https://www.anrdoezrs.net/click-100656272-13031468";
+import verifiedSeaWorldLinks from "../../content/seaworld-affiliate-links.json";
 
+// Exact destination URLs produced by CJ's Get Code tool for the active
+// SeaWorld Parks creative 14533359 and AikenAdventures.com property 100656272.
+// New destinations must be generated in CJ before being added here.
+const links = verifiedSeaWorldLinks as Record<string,string>;
 export function seaWorldAffiliateHref(href: string) {
-  if (!/^https?:\/\/(?:www\.)?seaworld\.com(?:\/|$)/i.test(href)) return href;
-  return SEA_WORLD_CJ_DEEP_LINK + "?url=" + encodeURIComponent(href.replace(/&amp;/g, "&"));
+  return links[href.replace(/&amp;/g, "&")] ?? href;
 }
 
 export function seaWorldAffiliateOffer<T extends { href: string; affiliate: boolean }>(offer: T): T {
