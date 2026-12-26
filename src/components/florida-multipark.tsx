@@ -88,7 +88,7 @@ function ParkOfferGroup({group,showTitle=true}:{group:(typeof groups)[number];sh
 }
 export function FloridaMultiParkSection({showWaterLink=true,parkAnnualOffers=[]}:{showWaterLink?:boolean;parkAnnualOffers?:{parkSlug:string;offer:ParkOffer}[]}){
  return <>
-  <div style={{margin:"20px 0"}}><PricingDisclosure id="multi-park-tickets" eyebrow="More than one park?" title="Compare multi-park tickets" hint="Two-park, three-park and unlimited four-park tickets, including dining options.">
+  <div style={{margin:"20px 0"}}><PricingDisclosure id="multi-park-tickets" photo="/images/portfolio/seaworld-festival-orca.jpg" eyebrow="More than one park?" title="Compare multi-park tickets" hint="Two-park, three-park and unlimited four-park tickets, including dining options.">
     <p>Combine SeaWorld Orlando, Busch Gardens Tampa, Aquatica and Adventure Island for your vacation. Two- and three-visit tickets are not same-day park-hoppers; compare the unlimited option if you want flexibility. Water parks have seasonal hours. Discovery Cove requires separate admission; some packages include access to other parks.</p>
     {groups.slice(0,3).map(group=><ParkOfferGroup key={group.title} group={group}/>)}
     <p>Compare actual checkout totals, ages, dates, parking and meal inclusions. Some links are affiliate links.</p>
