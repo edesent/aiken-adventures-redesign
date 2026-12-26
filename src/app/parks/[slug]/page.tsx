@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { getPost } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DiscoveryCarousels } from "@/components/article-hub-footer";
+import { ParkMediaCarousel } from "@/components/park-media-carousel";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import { VideoCard } from "@/components/video-card";
@@ -17,7 +15,7 @@ import { priceForOffer, ticketPrices } from "@/lib/ticket-prices";
 import { WildFloridaPackages } from "@/components/wild-florida-packages";
 import { parkBookingAdvice } from "@/lib/park-booking-advice";
 import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
-import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
+import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
 type Props = { params: Promise<{slug:string}>; searchParams?: Promise<{park?:string|string[]}> };
@@ -38,7 +36,6 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
   const park=getParkGuide(slug);
   if(!park) notFound();
   if(park.slug==="universal-orlando") return <UniversalPricingPage/>;
-  const waterPark=["aquatica-orlando","volcano-bay","legoland-water-park","typhoon-lagoon","blizzard-beach","adventure-island"].includes(park.slug);
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const isUnited=park.group==="United Parks";
   const parkAnnualOffers=isUnited?park.offers.filter(offer=>/annual pass/i.test(offer.label)).map(offer=>({parkSlug:park.slug,offer})):[];
@@ -83,7 +80,6 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         <p className={styles.finePrint}>Prices vary by date, ages, residency and package. Verified starting prices show the last check time; if a price is unavailable or outdated, use the seller link. Compare the same dates and inclusions.</p>
       </PricingDisclosure>
       <ParkBookingAdvice slug={park.slug}/>
-      {disneyHub&&park.featured?<PricingDisclosure className={styles.block} title="Watch our Disney World park comparison" hint="See how our family compares the parks."><VideoCard id={park.featured.id} title={park.featured.title} variant="feature"/><p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links above for current prices and policies.</p></PricingDisclosure>:null}
       {isUnited ? <FloridaMultiParkSection parkAnnualOffers={parkAnnualOffers}/> : null}
       {park.slug!=="discovery-cove"?<ResidentPassOptions group={park.group}/>:null}
       {disneyHub && disneyWaterGuide ? <PricingDisclosure className={styles.block} id="water-parks" eyebrow="Separate admission or eligible add-on" title="Disney water park tickets & pricing" hint="Compare Typhoon Lagoon and Blizzard Beach admission and combinations.">
@@ -116,66 +112,12 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       </PricingDisclosure>
       {!disneyHub && !universalHub && related.length ? <PricingDisclosure className={styles.block} title={park.group==="Other Florida attractions"?"Explore more Florida attractions":"Plan another nearby adventure"} hint="More park and attraction pricing guides."><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></PricingDisclosure>:null}
       {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
-      {!disneyHub&&park.featured?<PricingDisclosure className={styles.block} title="See our family’s visit before you go" hint="Watch the original AikenAdventures park video."><VideoCard id={park.featured.id} title={park.featured.title} variant="feature"/><p className={styles.notice}>Our video reflects the visit when it was filmed. Check above for current prices and policies.</p></PricingDisclosure>:null}
-      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : park.slug==="peppa-pig" ? <PeppaVideoInvite/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <ParkVideoInvite park={park}/>}
+      {disneyHub?<DisneyResortOptions/>:null}
+      <ParkMediaCarousel slug={park.slug}/>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
-    {!disneyHub&&!waterPark?<DiscoveryCarousels first="videos"/>:null}
     </>
   );
-}
-
-function DisneyDiscovery() {
-  const videoHref="/videos/theme-parks#video-park-disney-world";
-  const articleHref="/category/themeparkguides#park-guides-disney-world";
-  const article=getPost("genius-tips-for-taking-toddlers-to-disney-world");
-  return <>
-    <PricingDisclosure className={styles.block} id="playlist" title="Explore our family’s park videos" hint="Watch firsthand park adventures and practical tips.">
-      <Link href={videoHref} className="park-pricing-hero" aria-label="Explore our Disney World videos">
-        <Image src="https://i.ytimg.com/vi/qLzfJ69i-Iw/hqdefault.jpg" alt="AikenAdventures family visiting Magic Kingdom with a toddler" fill sizes="(max-width:800px) 90vw, 760px"/>
-      </Link>
-      <p className="eyebrow">See the magic with our family</p>
-      <h2>Explore our Disney World videos</h2>
-      <p>Watch park tours, ride recommendations, family experiences and tips for visiting Disney World with kids.</p>
-      <Link className="button park-pricing-button" href={videoHref}>Browse Disney videos →</Link>
-    </PricingDisclosure>
-    <PricingDisclosure className={styles.block} id="disney-articles" title="Discover our Disney World articles" hint="Read family planning tips and park guides.">
-      <Link href={articleHref} className="park-pricing-hero" aria-label="Explore our Disney World articles">
-        <Image src={article?.image||"https://i.ytimg.com/vi/eZtr1CoOxOI/hqdefault.jpg"} alt="The Aiken family's Disney World toddler travel guide" fill sizes="(max-width:800px) 90vw, 760px"/>
-      </Link>
-      <p className="eyebrow">Prefer to read?</p>
-      <h2>Discover our Disney World articles</h2>
-      <p>Read our firsthand park guides, travel tips, accessibility advice and practical ideas for making memories with your family.</p>
-      <Link className="button park-pricing-button" href={articleHref}>Browse Disney articles →</Link>
-    </PricingDisclosure>
-  </>;
-}
-
-function WaterParkDiscovery({parkSlug}:{parkSlug:string}) {
-  const videoHref="/videos/theme-parks#video-park-water-parks";
-  const articleHref="/tag/playlist-florida-water-parks";
-  const article=getPost("visiting-disney-worlds-typhoon-lagoon-with-a-small-child");
-  const heroId=parkSlug==="typhoon-lagoon"?"vF4VdR3eSRc":parkSlug==="legoland-water-park"?"e83dBQK4fGE":parkSlug==="aquatica-orlando"?"eO4aLZF-ZZM":"vF4VdR3eSRc";
-  return <>
-    <PricingDisclosure className={styles.block} id="playlist" title="Explore our family’s park videos" hint="Watch firsthand park adventures and practical tips.">
-      <Link href={videoHref} className="park-pricing-hero" aria-label="Explore our Florida Water Parks videos">
-        <Image src={`https://i.ytimg.com/vi/${heroId}/hqdefault.jpg`} alt="AikenAdventures Florida water park video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
-      </Link>
-      <p className="eyebrow">Make a splash with our family</p>
-      <h2>Explore our Florida Water Parks videos</h2>
-      <p>Watch family experiences at water parks and splash-filled resorts across Florida.</p>
-      <Link className="button park-pricing-button" href={videoHref}>Browse water park videos →</Link>
-    </PricingDisclosure>
-    {article?<PricingDisclosure className={styles.block} id="water-park-articles" title="Discover our water park articles" hint="Read family water park advice.">
-      <Link href={articleHref} className="park-pricing-hero" aria-label="Explore our Florida water park articles">
-        <Image src={article.image} alt="AikenAdventures Florida water park article" fill sizes="(max-width:800px) 90vw, 760px"/>
-      </Link>
-      <p className="eyebrow">Prefer to read?</p>
-      <h2>Discover our water park articles</h2>
-      <p>Find firsthand water park experiences and family travel advice.</p>
-      <Link className="button park-pricing-button" href={articleHref}>Browse water park articles →</Link>
-    </PricingDisclosure>:null}
-  </>;
 }
 
 /** A ticket-first resort page: select a park, then compare the actual sellers. */
@@ -227,9 +169,9 @@ function UniversalPricingPage() {
         </div>
       </PricingDisclosure>
       <ParkBookingAdvice slug="universal-orlando"/>
+      <ParkMediaCarousel slug="universal-orlando"/>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park pricing guides</Link></div>
     </div>
-    <DiscoveryCarousels first="videos"/>
   </>;
 }
 
@@ -281,42 +223,6 @@ function LegoResortOptions(){
     </div>
   </PricingDisclosure>;
 }
-
-function PeppaVideoInvite(){
-  const href="/videos/theme-parks#video-park-legoland-peppa-pig";
-  return <PricingDisclosure className={styles.block} id="playlist" title="Explore more family park videos" hint="See the park with us and find helpful tips.">
-    <Link href={href} className="park-pricing-hero" aria-label="Watch our Peppa Pig and LEGOLAND videos">
-      <Image src="https://i.ytimg.com/vi/m8oUiQRNaEk/hqdefault.jpg" alt="AikenAdventures' Perfect Day at Peppa Pig Theme Park video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
-    </Link>
-    <p className="eyebrow">See the park with us</p>
-    <h2>Explore our Peppa Pig videos</h2>
-    <p>Watch our family&rsquo;s firsthand Peppa Pig trips, tips and adventures at neighboring LEGOLAND.</p>
-    <Link className="button park-pricing-button" href={href}>Browse theme park videos →</Link>
-  </PricingDisclosure>;
-}
-
-/** Each pricing guide offers a short, park-relevant path to the video hub
- * rather than duplicating an entire playlist already organized there. */
-function ParkVideoInvite({park}:{park:ParkGuide}){
-  const lego=["legoland","peppa-pig"].includes(park.slug);
-  const sea=["seaworld-orlando","busch-gardens-tampa","discovery-cove"].includes(park.slug);
-  const group=lego?"legoland-peppa-pig":sea?"seaworld-busch-gardens":isDisneyThemePark(park.slug)?"disney-world":isUniversalThemePark(park.slug)?"universal-orlando":"other-than-theme-parks";
-  const heroIds:Record<string,string>={"legoland":"mRU3fD9ubjw","seaworld-orlando":"WFNO9eLgYik","busch-gardens-tampa":"CTJDEay-13M"};
-  const defaults:Record<string,string>={"legoland-peppa-pig":"U168ruPumuU","seaworld-busch-gardens":"WFNO9eLgYik","disney-world":"qLzfJ69i-Iw","universal-orlando":"fJvte9U7pd4","other-than-theme-parks":"X-yNT_3ZtX4"};
-  const heroId=heroIds[park.slug]||park.featured?.id||defaults[group];
-  const href=`/videos/theme-parks#video-park-${group}`;
-  const hasDedicated=!!(heroIds[park.slug]||park.featured);
-  return <PricingDisclosure className={styles.block} id="playlist" title="Explore more family park videos" hint="See the park with us and find helpful tips.">
-    <Link href={href} className="park-pricing-hero" aria-label="Explore our related theme park videos">
-      <Image src={`https://i.ytimg.com/vi/${heroId}/hqdefault.jpg`} alt={hasDedicated?`AikenAdventures ${park.name} video thumbnail`:"AikenAdventures related Florida attraction video thumbnail"} fill sizes="(max-width:800px) 90vw, 760px"/>
-    </Link>
-    <p className="eyebrow">See the adventures with us</p>
-    <h2>{hasDedicated?`Explore our ${park.name} videos`:"Explore related Florida theme park videos"}</h2>
-    <p>Find more family adventures, park experiences and practical tips in our theme park video hub.</p>
-    <Link className="button park-pricing-button" href={href}>Browse theme park videos →</Link>
-  </PricingDisclosure>;
-}
-
 
 function ParkBookingAdvice({slug}:{slug:string}){
  const sections=parkBookingAdvice[slug];if(!sections?.length)return null;
