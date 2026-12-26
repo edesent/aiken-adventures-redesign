@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
-import { HomeRailControls } from "@/components/home-rail-controls";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
 
@@ -73,7 +72,6 @@ export function TicketStrip() {
             </article>
           ))}
         </div>
-        <HomeRailControls targetId="home-pricing-rail" label="pricing guides" />
         <p className="ticket-note">
           Some of these are affiliate links. If you buy through one we may earn a commission, at no extra cost to you.
         </p>
