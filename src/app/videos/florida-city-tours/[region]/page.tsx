@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { FloridaRegionArticleStack } from "@/components/florida-video-hub";
-import { floridaRegions, getFloridaRegion } from "@/lib/florida-video-regions";
+import { floridaRegions, getFloridaRegion, getLiveFloridaRegions } from "@/lib/florida-video-regions";
 
 type Props={params:Promise<{region:string}>};
 export function generateStaticParams(){return floridaRegions.filter(region=>region.videos.length).map(region=>({region:region.key}));}
@@ -14,7 +14,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   return region?{title:`${region.label} Florida Videos`,description:`Explore ${region.label} family travel videos, city tours and related articles.`,alternates:{canonical:`/videos/florida-city-tours/${key}`}}:{};
 }
 export default async function RegionVideos({params}:Props) {
-  const {region:key}=await params;const region=getFloridaRegion(key);
+  const {region:key}=await params;const region=(await getLiveFloridaRegions()).find(region=>region.key===key);
   if(!region||!region.videos.length)notFound();
   const [feature]=region.videos;
   const seen=new Set<string>([feature.id]);
