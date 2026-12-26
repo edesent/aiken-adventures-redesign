@@ -188,3 +188,42 @@ export function readingMinutes(contentHtml: string) {
   const words = contentHtml.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 225));
 }
+
+/** Split at safe, top-level headings so original section markup/media and anchor IDs are preserved. */
+export type CompactArticleSection={id:string;title:string;preview:string;image?:string;html:string};
+const sectionPhotographs:Record<string,Record<string,string>>={
+ "best-things-to-do-in-gainesville-florida":{
+  "Carson Springs Wildlife Conservation Foundation":"/images/portfolio/carson-rhino.webp",
+  "Kanapaha Botanical Gardens":"/images/portfolio/kanapaha-gazebo-ig.webp"
+ }
+};
+function compactPreview(html:string){
+ const paragraphs=[...html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi,"").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+ for(const match of paragraphs){const text=headingText(match[1]).replace(EMAIL,"").replace(/https?:\/\/\S+/g,"").trim();if(text.length<30)continue;return text.length<=125?text:text.slice(0,122).replace(/\s+\S*$/,"")+"…"}
+ return "";
+}
+export function compactArticleSections(contentHtml:string,slug:string):CompactArticleSection[]{
+ const source=anchorHeadings(contentHtml.replace(HIDDEN_EMBED_IFRAME,""));
+ const headings=[...source.matchAll(H2)];
+ // Don't split through a gallery, list or other enclosing structure. Those headings
+ // stay in the associated full-content card, with their original anchors intact.
+ const wrappers=/<(\/?)(div|section|article|aside|blockquote|figure|table|ul|ol|li|details)\b[^>]*>/gi;
+ const tokens=[...source.matchAll(wrappers)];
+ let depth=0,t=0;
+ const safe=headings.filter(h=>{while(t<tokens.length&&tokens[t].index!<h.index!){depth=Math.max(0,depth+(tokens[t][1]==="/" ? -1:1));t++}return depth===0});
+ const sections:CompactArticleSection[]=[];
+ function add(id:string,title:string,html:string){
+  if(!html.trim())return;
+  const photo=sectionPhotographs[slug]?.[title];
+  const local=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>({src:attribute(m[0],"src"),alt:attribute(m[0],"alt")})).find(x=>/^\/images\//.test(x.src)&&!/logo|advertis|affiliate|banner|pixel/i.test(x.src+" "+x.alt))?.src;
+  const vid=toArticleBlocks(html).find((block):block is Extract<ArticleBlock,{kind:"video"}>=>block.kind==="video");
+  sections.push({id,title,preview:compactPreview(html),image:photo||local||(vid?"https://i.ytimg.com/vi/"+vid.videoId+"/hqdefault.jpg":undefined),html});
+ }
+ if(!safe.length){add("read-full-guide","Read the full guide",source);return sections;}
+ const first=safe[0].index!;
+ if(source.slice(0,first).trim())add("guide-intro","Start here",source.slice(0,first));
+ safe.forEach((h,i)=>{const title=headingText(h[2]);const id=attribute(h[1],"id")||headingSlug(title,i);const end=safe[i+1]?.index??source.length;
+  const html=source.slice(h.index!+h[0].length,end);if(html.trim())add(id,title||"Explore more",html);
+ });
+ return sections;
+}
