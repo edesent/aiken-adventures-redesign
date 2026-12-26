@@ -6,7 +6,7 @@ import {floridaRegions} from "@/lib/florida-video-regions";
 import {thumbnail} from "@/lib/youtube";
 
 export type AdventureInterest="city"|"theme"|"water"|"nature"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;interests:AdventureInterest[];little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -45,16 +45,17 @@ export function getAdventureIndex(){
     const key=place.region+":"+post.slug;
     if(mapped.has(key))continue;mapped.add(key);
     const videoId=post.videoId&&regionVideoIds.has(post.videoId)?post.videoId:undefined;
-    entries.push({key,kind:"article",title:post.title,city:place.name,region:place.region,image:post.image,href:"/"+post.slug,videoId,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "),articleTopics(post),post.contentHtml,!!post.reviewedDate)});
+    entries.push({key,kind:"article",title:post.title,city:place.name,region:place.region,image:post.image,href:"/"+post.slug,videoId,primaryInterests:signals(post.title).interests,views:0,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "),articleTopics(post),post.contentHtml,!!post.reviewedDate)});
   }
-  const used=new Set(entries.flatMap(e=>e.videoId?[e.videoId]:[]));
+  // A corresponding article and video are different experiences. Keep both searchable.
+  const used=new Set<string>();
   for(const region of floridaRegions) for(const city of region.cities) for(const v of city.videos){
     if(used.has(v.id))continue;used.add(v.id);
-    entries.push({key:"video:"+v.id,kind:"video",city:city.name,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...videoSignals(v.id,v.title)});
+    entries.push({key:"video:"+v.id,kind:"video",city:city.name,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,primaryInterests:signals(v.title).interests,views:metadata.get(v.id)?.views??0,...videoSignals(v.id,v.title)});
   }
   for(const region of floridaRegions) for(const v of region.videos){
     if(used.has(v.id))continue;used.add(v.id);
-    entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,...videoSignals(v.id,v.title)});
+    entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,primaryInterests:signals(v.title).interests,views:metadata.get(v.id)?.views??0,...videoSignals(v.id,v.title)});
   }
   const anchorNames:Record<RegionKey,string>={panhandle:"Pensacola",northeast:"Saint Augustine",central:"Orlando",space:"Cocoa Beach",treasure:"Fort Pierce",south:"Miami",keys:"Key West",gulf:"Sarasota"};
   const regions=REGIONS.map(r=>{const anchor=places.find(p=>p.name===anchorNames[r.key])??places.find(p=>p.region===r.key);return{...r,x:anchor?.x,y:anchor?.y,count:entries.filter(e=>e.region===r.key).length}});
