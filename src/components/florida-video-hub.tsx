@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FloridaMap } from "@/components/florida-map";
 import { VideoCard } from "@/components/video-card";
 import { ExpandableVideoList } from "@/components/expandable-video-list";
-import { floridaRegions, getFloridaRegionArticles, type RegionVideo } from "@/lib/florida-video-regions";
+import { getLiveFloridaRegions, getFloridaRegionArticles, type RegionVideo } from "@/lib/florida-video-regions";
 import { places, type Place } from "@/lib/places";
 import { project } from "@/lib/florida-shape";
 import { getPostsByCategory } from "@/lib/content";
@@ -24,7 +24,8 @@ export function FloridaRegionArticleStack({region}:{region?:string}) {
   </div>;
 }
 
-export function FloridaVideoHub({show}:{show:Show}) {
+export async function FloridaVideoHub({show}:{show:Show}) {
+  const floridaRegions=await getLiveFloridaRegions();
   const bestFloridaPlaylist="PLEQb1SPMFOqyFzjnBg3IISe0JVQw6az5e";
   const videoPlaces:Place[]=floridaRegions.flatMap(region=>region.cities.flatMap(city=>{
     const place=places.find(entry=>entry.name===city.name);
