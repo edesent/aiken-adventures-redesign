@@ -87,6 +87,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       <ParkBookingAdvice slug={park.slug}/>
       {disneyHub&&park.featured?<div className={styles.hero}><p className="eyebrow">Our family’s park comparison</p><VideoCard id={park.featured.id} title={park.featured.title} variant="feature"/><p className={styles.notice}>Our video reflects the visit when it was filmed. Check the links above for current prices and policies.</p></div>:null}
       {isUnited ? <FloridaMultiParkSection parkAnnualOffers={parkAnnualOffers}/> : null}
+      {park.slug!=="discovery-cove"?<ResidentPassOptions group={park.group}/>:null}
       {disneyHub && disneyWaterGuide ? <PricingDisclosure className={styles.block} id="water-parks" eyebrow="Separate admission or eligible add-on" title="Disney water park tickets & pricing" hint="Compare Typhoon Lagoon and Blizzard Beach admission and combinations.">
         <p>Compare standalone tickets for either Blizzard Beach or Typhoon Lagoon when the park is open. These do not include admission to the four Disney theme parks. If you&rsquo;re visiting the theme parks too, compare the water park add-on options above.</p>
         <div className={styles.offers}>
