@@ -57,10 +57,9 @@ export function TicketStrip() {
                 {park.image ? <Image src={park.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" /> : park.video ? <img src={`https://i.ytimg.com/vi/${park.video.id}/${park.id==="peppa-pig"?"maxresdefault":"hqdefault"}.jpg`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}} /> : null}
               </Link>
               <div className="ticket-card-body">
-                <h3>
-                  <Link href={parkPath(park.id)}>{park.name} Pricing Guide</Link>
-                </h3>
-                {park.id==="water-parks" ? <Link className="button reverse" href="/parks/water-parks">Compare water park prices →</Link> : <GuidePriceLink href={parkPath(park.id)} quotes={park.quotes} />}
+                <p className="eyebrow homepage-pricing-kind">Pricing guide</p>
+                <h3><Link href={parkPath(park.id)}>{park.name}</Link></h3>
+                <GuidePriceLink href={parkPath(park.id)} quotes={park.quotes} compact caption={park.id==="water-parks"?"Compare Florida water park ticket options.":undefined} />
               </div>
             </article>
           ))}
