@@ -91,6 +91,12 @@ export default async function VideoHub({params}:Props){
       {groups?<>{groups.map(group=>group.videos.length?<VideoCollection key={group.slug} group={group.slug} title={group.name} videos={group.videos} topic={slug}/>:null)}{other.length?<VideoCollection group="other-than-theme-parks" title="Other Than Theme Parks" videos={other} topic={slug}/>:null}</>:<VideoCollection title="Watch this collection" videos={videos} topic={slug}/>}
       {!videos.length&&!groups?<p className="empty-state">More videos in this collection are on the way.</p>:null}
     </div>
+    {groups?<section className="section-wrap park-pricing-invite"><div className="topic-footer">
+      <p className="eyebrow">Ready to plan your park day?</p>
+      <h2>Compare Florida theme park ticket prices</h2>
+      <p>Explore our pricing guides, ticket options and practical advice for choosing the right parks for your family.</p>
+      <Link className="button large" href="/best-deals-attraction-tickets">Explore all park pricing guides <span aria-hidden="true">→</span></Link>
+    </div></section>:null}
     {groups?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
       <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>Explore our theme park articles</h2><p>Swipe to choose a park and find our family-tested travel guides.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse park article collections" tabIndex={0}>
