@@ -11,6 +11,8 @@ const dollars=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",curren
 const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone/i;
 const freeUnder:Record<string,number>={"seaworld-orlando":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3,"disney-world":3,"magic-kingdom":3,"epcot":3,"hollywood-studios":3,"animal-kingdom":3};
 function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[]){
+ // Ripley’s age 12+ break differs from this form’s 10+ bucket; do not fabricate a family total.
+ if(slug==="ripleys")return null;
  if(q.unit!=="per person"||excludes.test(q.description))return null;
  const childPrice=q.description.match(/child(?:ren)?\s+ages?\s+3[–-]9\s+\$([\d.]+)/i);
  const ageFloor=q.description.match(/ages?\s+(2|3)\+/i);
