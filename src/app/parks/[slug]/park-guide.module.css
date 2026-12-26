@@ -29,3 +29,9 @@
 /* Consistent vivid travel-photo finish on pricing-guide heroes and media invitations. */
 .shell :global(.vcard-frame) img,.shell :global(.park-pricing-hero) img,.shell>img,.shell .block>a>img{filter:brightness(1.075) saturate(1.16) contrast(1.035);}
 .shell .hero :global(.vcard-frame),.shell :global(.park-pricing-hero){overflow:hidden;}
+
+/* Compact, consistently styled section headers without double padding. */
+.block:has(>summary){padding:0;margin:20px 0;box-shadow:var(--shadow-sm)}
+.block:has(>summary) h2{margin-bottom:0}
+.ticketMore{margin:18px 0}
+.universalTicketList>details{margin:0 0 12px}
