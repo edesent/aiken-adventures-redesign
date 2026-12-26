@@ -18,7 +18,7 @@ export function ShowCards({shows, shorts = [], homepage = false}:{shows: Show[];
         </span>
         <small className="show-content-kind">▶ {show.kind}</small>
         <h3>{show.title}</h3>
-        {!homepage ? <p>{show.blurb}</p> : null}
+        <p>{show.blurb}</p>
       </Link>
     ))}
   </div>;
