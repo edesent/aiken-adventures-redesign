@@ -64,9 +64,9 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
       "caption": "Original family photography from the August 12, 2022 hosted visit."
     },
     {
-      "src": "/images/portfolio/kanapaha-gazebo.webp",
-      "width": 1400,
-      "height": 1050,
+      "src": "/images/portfolio/kanapaha-gazebo-ig.webp",
+      "width": 1000,
+      "height": 750,
       "alt": "A white gazebo surrounded by foliage and red flowers at Kanapaha Botanical Gardens",
       "caption": "Flowers and landscaped garden spaces on the campaign day."
     },
@@ -475,9 +475,9 @@ export const caseVisuals: Record<string,CampaignVisual[]> = {
   ],
   "panama-city-beach": [
     {
-      "src": "/images/portfolio/pcb-skywheel-editorial.jpg",
-      "width": 1600,
-      "height": 1200,
+      "src": "/images/portfolio/pcb-skywheel-ig.webp",
+      "width": 1400,
+      "height": 1050,
       "alt": "SkyWheel Panama City Beach framed by blue skies",
       "caption": "Original March 10, 2025 campaign photograph of the SkyWheel entrance."
     },
