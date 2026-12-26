@@ -1,4 +1,6 @@
-import { toArticleBlocks } from "@/lib/article";
+import { toArticleBlocks, compactArticleSections } from "@/lib/article";
+import { ArticleExplorer } from "@/components/article-explorer";
+import styles from "./article-explorer.module.css";
 import { EmailReveal } from "@/components/email-reveal";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { StoryPhotoSlider } from "@/components/story-photo-slider";
@@ -7,7 +9,7 @@ const storyGallery = /<figure\b[^>]*class="[^"]*\bwp-block-gallery\b[^"]*"[^>]*>
 const storyLabels = ["Early travel memories", "Marriage and honeymoon travel", "Early marriage travels"];
 
 /** Only compact the imported About Us galleries. Preserve original HTML, videos and navigation elsewhere. */
-export function ArticleBody({ html, storySliders = false }: { html: string; storySliders?: boolean }) {
+function ArticleContent({ html, storySliders = false }: { html: string; storySliders?: boolean }) {
   const blocks = toArticleBlocks(html);
   let galleryIndex = 0;
   return (
@@ -40,7 +42,15 @@ export function ArticleBody({ html, storySliders = false }: { html: string; stor
         if (rest.trim()) pieces.push(<div key={`html-${index}-${cursor}`} dangerouslySetInnerHTML={{ __html: rest }} />);
         return pieces;
       })}
-      <EmailReveal />
     </div>
   );
+}
+
+export function ArticleBody({html,storySliders=false,compact}:{html:string;storySliders?:boolean;compact?:{slug:string;excerpt:string}}){
+ if(compact){
+  const sections=compactArticleSections(html,compact.slug);
+  const affiliate=/rel="[^"]*sponsored|(?:anrdoezrs|tkqlhce|kqzyfj|dpbolvw|jdoqocy|qksrv)\.\w+\/click-|kingdomstrollers\.com\/\?ref=|amazon\.[^/]+\/[^"]*tag=/i.test(html);
+  return <>{affiliate?<p className={styles.disclosure}>Some links are affiliate links; we may earn a commission at no additional cost to you.</p>:null}<ArticleExplorer excerpt={compact.excerpt} sections={sections.map(({html:sectionHtml,...section})=>({...section,body:<ArticleContent html={sectionHtml}/> }))}/><EmailReveal/></>;
+ }
+ return <><ArticleContent html={html} storySliders={storySliders}/><EmailReveal/></>;
 }
