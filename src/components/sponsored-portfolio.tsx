@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VideoCard } from "@/components/video-card";
+import { CampaignCover } from "@/components/campaign-cover";
 import { caseStudies } from "@/lib/case-studies";
 
 const groups = [
@@ -30,7 +31,7 @@ const groups = [
   ]},
   {id:"destination-features",title:"Attraction, destination & dining features",description:"First-hand family experiences that help travelers discover places, imagine their visit and plan with confidence.",examples:[
     {slug:"peppa-pig-legoland",image:"https://i.ytimg.com/vi/U168ruPumuU/maxresdefault.jpg",summary:"A detailed theme park walkthrough for families with preschoolers."},
-    {slug:"panama-city-beach",image:"/images/portfolio/pcb-skywheel-editorial.jpg",summary:"A family destination itinerary featuring attractions and memorable experiences."},
+    {slug:"panama-city-beach",image:"/images/portfolio/pcb-skywheel-ig.webp",summary:"A family destination itinerary featuring attractions and memorable experiences."},
     {slug:"busch-gardens",image:"/images/portfolio/busch-gardens-colorful-tower.webp",summary:"Theme park and coaster experiences with family-oriented travel advice."},
     {slug:"clearwater-marine-aquarium",summary:"A first-hand marine-life experience for families."},
     {slug:"cayman-islands-turtle-centre",summary:"A family cruise-port wildlife encounter and destination feature."},
@@ -38,7 +39,7 @@ const groups = [
     {slug:"kekes-breakfast-cafe",image:"/images/portfolio/kekes-breakfast-plate.webp",summary:"First-hand breakfast and restaurant storytelling in Sarasota."},
     {slug:"rapids-waterpark",image:"/images/portfolio/rapids-mega-mayhem-slide.jpg",summary:"Water park coverage featuring the Mega Mayhem dueling water coaster."},
     {slug:"weeki-wachee",image:"/images/portfolio/weeki-entrance-fountain-wide.jpg",summary:"Florida's historic mermaid show and springs experience."},
-    {slug:"kanapaha-botanical-gardens",image:"/images/portfolio/kanapaha-gazebo.webp",summary:"Cinematic garden and destination discovery."},
+    {slug:"kanapaha-botanical-gardens",image:"/images/portfolio/kanapaha-gazebo-ig.webp",summary:"Cinematic garden and destination discovery."},
     {slug:"imag-history-science-center",image:"/images/portfolio/imag-exterior.webp",summary:"Hands-on family science and interactive Fort Myers experiences."},
     {slug:"carson-springs",summary:"Wildlife close-ups and conservation-focused storytelling."},
     {slug:"colonial-experience",summary:"Living history and interactive exploration in St. Augustine."},
@@ -201,7 +202,7 @@ export function SponsoredPortfolio(){
    {groups.map(group=><section className="section-wrap" key={group.id} id={group.id} style={{scrollMarginTop:110}}><div className="section-heading"><p className="eyebrow">Creative examples</p><h2>{group.title}</h2><p>{group.description}</p></div><div className="video-grid">{group.examples.map(sample=>{
        const entry=caseStudies.find(c=>c.slug===sample.slug);if(!entry)return null;
        const image=("image" in sample?sample.image:undefined)??entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
-       return <article className="vcard" key={sample.slug}><div style={{position:"relative"}}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"contain",background:"#e4eef2",borderRadius:12}}/>:null}</Link>}<AchievementBadge slug={sample.slug}/></div><div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
+       return <article className="vcard" key={sample.slug}><div style={{position:"relative"}}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{sample.slug==="groupon"?<CampaignCover slug="groupon"/>:image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"contain",background:"#e4eef2",borderRadius:12}}/>:null}</Link>}<AchievementBadge slug={sample.slug}/></div><div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
    })}</div></section>)}
  </>;
 }
