@@ -7,10 +7,11 @@ import type {AdventureItem,AdventureInterest} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
 import type {ExternalRecommendation} from "@/lib/external-adventures";
 import {recordAdventureSearch} from "@/lib/adventure-analytics";
+type Area="any"|RegionKey|"disney-world"|"theme-parks";
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
 export function AdventureFinder({entries,regions,recommendations,resources}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>}){
- const [region,setRegion]=useState<"any"|RegionKey>("any");
+ const [region,setRegion]=useState<Area>("any");
  const [interest,setInterest]=useState<"any"|AdventureInterest>("any");
  const [age,setAge]=useState("any");
  const [budget,setBudget]=useState("any");
@@ -19,20 +20,23 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
  const [suggestionLimit,setSuggestionLimit]=useState(3);
  const [relatedLimit,setRelatedLimit]=useState(3);
  const [relatedOpen,setRelatedOpen]=useState(false);
- const regional=entries.filter(e=>region==="any"||e.region===region);
- const regionalSuggestions=recommendations.filter(e=>region==="any"||e.region===region);
+ const parkScope=region==="disney-world"||region==="theme-parks"?region:null;
+ const regional=entries.filter(e=>region==="any"||(parkScope?e.parkScopes?.includes(parkScope):e.region===region));
+ const regionalSuggestions=recommendations.filter(e=>region==="any"||(region==="disney-world"?e.id==="disney"||e.city==="Walt Disney World":region==="theme-parks"?e.interests.includes("theme")||e.interests.includes("waterpark"):e.region===region));
+ const resource=region==="disney-world"?{title:"Explore Walt Disney World",url:recommendations.find(e=>e.id==="disney")?.sourceUrl??"https://disneyworld.disney.go.com/"}:region==="theme-parks"?{title:"Explore more Florida attractions",url:resources.any.url}:resources[region];
+ const guideHref=region==="disney-world"?"/parks/disney-world":region==="theme-parks"?"/category/themeparkguides":region==="any"?"/florida":"/florida/"+region;
  const externalInterest=(e:ExternalRecommendation)=>interest==="any"||e.interests.includes(interest);
  const externalBudget=(e:ExternalRecommendation)=>budget==="any"||e.budget===budget;
  function externalRank(e:ExternalRecommendation){return (interest==="any"?0:e.interests[0]===interest?100:externalInterest(e)?65:0)+(budget==="any"?0:externalBudget(e)?35:0)+(age==="senior"&&e.relaxed?13:0)+(budget==="ticketed"&&e.coverage.some(c=>c.kind==="pricing")?28:0)+(e.coverage.length?2:0);}
  const interestMatch=(e:AdventureItem)=>interest==="any"||e.interests.includes(interest);
  const budgetMatch=(e:AdventureItem)=>budget==="any"||(budget==="low"?e.lowCost:e.ticketed);
  const ageMatch=(e:AdventureItem)=>age==="little"?e.little:age==="older"?e.older:age==="senior"?e.relaxed:true;
- const regionName=regions.find(r=>r.key===region)?.label??"All of Florida";
+ const regionName=region==="disney-world"?"Walt Disney World":region==="theme-parks"?"Florida Theme Parks & Attractions":regions.find(r=>r.key===region)?.label??"All of Florida";
  function score(e:AdventureItem){
    const subject=interest==="any"?0:e.primaryInterests.includes(interest)?100:interestMatch(e)?55:0;
    const cost=budget==="any"?0:budgetMatch(e)?35:budget==="low"&&e.budgetIdea?13:0;
    const ageScore=age!=="any"&&ageMatch(e)?(age==="senior"?16:5):0;
-   const pricePriority=e.kind==="pricing"&&budget==="ticketed"&&interestMatch(e)?65:0;
+   const pricePriority=e.kind==="pricing"&&interestMatch(e)?budget==="ticketed"?65:parkScope&&budget==="any"?28:0:0;
    const sectionFocus=e.section&&interest!=="any"&&e.primaryInterests.includes(interest)?12:0;
    const detailPriority=e.detailPrice&&budget==="ticketed"&&interestMatch(e)?5:0;
    const statewidePriority=e.region==="statewide"&&region==="any"&&interest!=="any"?14:0;
@@ -104,7 +108,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
     <div className="adventure-finder-body">
       <form className="adventure-form" onSubmit={e=>{e.preventDefault();discover();}}>
         <div className="adventure-fields">
-          <label>Where are you exploring?<select value={region} onChange={e=>{setRegion(e.target.value as "any"|RegionKey);setResults(null);}}><option value="any">Anywhere in Florida</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
+          <label>Where are you exploring?<select value={region} onChange={e=>{setRegion(e.target.value as Area);setResults(null);}}><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
           <label>Who’s coming along?<select value={age} onChange={e=>{setAge(e.target.value);setResults(null);}}><option value="any">Any ages</option><option value="little">Babies &amp; toddlers</option><option value="older">School-age kids &amp; teens</option><option value="senior">Senior travelers / relaxed pace</option></select></label>
           <label>What sounds fun?<select value={interest} onChange={e=>{setInterest(e.target.value as "any"|AdventureInterest);setResults(null);}}>{interests.map(i=><option key={i.key} value={i.key}>{i.label}</option>)}</select></label>
           <label>What’s your budget?<select value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget</option><option value="low">Free &amp; low-cost ideas</option><option value="ticketed">Ticketed attractions</option></select></label>
@@ -116,7 +120,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
         <svg viewBox="0 0 692 671" role="group" aria-label="Florida map with selectable regions" className="adventure-mini-map">
           <defs><linearGradient id="adventure-land" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stopColor="#d4eadc"/><stop offset="100%" stopColor="#9dd0c6"/></linearGradient></defs>
           <path d={FLORIDA_PATH} fill="url(#adventure-land)" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/>
-          {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>{setRegion(r.key);setResults(null);}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setRegion(r.key);setResults(null)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
+          {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key||region==="disney-world"&&r.key==="central"?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>{setRegion(r.key);setResults(null);}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setRegion(r.key);setResults(null)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key||region==="disney-world"&&r.key==="central"?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
         </svg>
         <div className="adventure-map-caption"><small>Explore the Sunshine State</small><strong>{regionName}</strong><span>{regionalSuggestions.length} sourced places · {regional.length} family resources</span></div>
         <Link href="/florida#map" className="adventure-map-link">Open the full interactive map →</Link>
@@ -130,7 +134,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
       {!results.surprise&&results.suggestions.length>suggestionLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setSuggestionLimit(n=>n+5)}>Show {Math.min(5,results.suggestions.length-suggestionLimit)} more suggested places →</button>:null}
       {!results.suggestions.length&&results.otherSuggestions.length?<div className="external-adventure-list">{results.otherSuggestions.slice(0,suggestionLimit).map(item=>renderSuggestion(item,true))}</div>:null}
       {!results.surprise&&!results.suggestions.length&&results.otherSuggestions.length>suggestionLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setSuggestionLimit(n=>n+5)}>Show more regional places →</button>:null}
-      <p className="external-region-link"><a className="text-link" href={resources[region].url} target="_blank" rel="noopener noreferrer">{resources[region].title} for even more ideas</a></p>
+      <p className="external-region-link"><a className="text-link" href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title} for even more ideas</a></p>
       {results.best.length||results.related.length?<div className="adventure-own-results-heading"><p className="eyebrow">From our family’s adventures</p><h3>{results.best.length?results.best.length+" published guides, videos & ticket resources":"Other guides from this region"}</h3></div>:null}
       {!results.surprise&&age!=="any"&&results.best.length?<p className="adventure-result-intro">We prioritize content for your selected ages and travel preferences, without excluding other relevant outings.</p>:null}
       {results.best.length?<div className="adventure-result-grid">{results.best.slice(0,limit).map(item=>renderResult(item))}</div>:null}
@@ -140,7 +144,7 @@ export function AdventureFinder({entries,regions,recommendations,resources}:{ent
         {relatedOpen||results.surprise?<><p className="adventure-result-intro">These are other adventures in your selected region that may not match every preference. Check activities and costs before visiting.</p><div className="adventure-result-grid">{results.related.slice(0,relatedLimit).map(item=>renderResult(item,true))}</div>{!results.surprise&&results.related.length>relatedLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setRelatedLimit(n=>n+6)}>Show {Math.min(6,results.related.length-relatedLimit)} more regional guides ({results.related.length-relatedLimit} remaining) →</button>:null}</>:null}
       </div>:null}
       {!results.best.length&&!results.related.length?<p>No exact AikenAdventures match yet. Explore the official suggestions above or the full Florida library.</p>:null}
-      <Link className="text-link" href={region==="any"?"/florida":"/florida/"+region}>Explore {regionName} destination guides</Link>
+      <Link className="text-link" href={guideHref}>Explore {regionName} guides</Link>
     </div>:null}
   </div>
  </section>;
