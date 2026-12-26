@@ -601,6 +601,66 @@ export const ticketPrices: TicketPrice[] = [
     "source": "https://seaworld.com/orlando/annual-pass/",
     "checkedAt": "2026-12-26T04:27:00.000Z",
     "expiresAt": "2026-12-26T05:00:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Splash Harbour Water Park tickets",
+    "href": "https://www.splashharbourwaterpark.com/tickets/",
+    "amount": 29.95,
+    "unit": "per person",
+    "description": "Regular admission over 48 inches, weekday (weekend/holiday $32.95); junior $27.95; ages 2 and under free",
+    "tax": "Taxes or fees may apply.",
+    "source": "https://www.splashharbourwaterpark.com/tickets/",
+    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "expiresAt": "2026-12-27T06:45:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Big Kahuna’s Water & Adventure Park tickets",
+    "href": "https://bigkahunas.com/destin/tickets-and-deals/",
+    "amount": 54.99,
+    "unit": "per person",
+    "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
+    "tax": "Taxes or fees may apply.",
+    "source": "https://bigkahunas.com/destin/tickets-and-deals/",
+    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "expiresAt": "2026-12-27T06:45:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Shipwreck Island Waterpark tickets",
+    "href": "https://shipwreckisland.com/tickets-and-deals/",
+    "amount": 49.99,
+    "unit": "per person",
+    "description": "Advertised date-selected single-day ticket; verify 2027 seasonal availability",
+    "tax": "Taxes or fees may apply.",
+    "source": "https://shipwreckisland.com/tickets-and-deals/",
+    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "expiresAt": "2026-12-27T06:45:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Sun Splash Family Waterpark tickets",
+    "href": "https://sunsplashwaterpark.com/",
+    "amount": 49.99,
+    "unit": "per person per season",
+    "description": "Advertised 2027 season pass, holiday offer; confirm purchase deadline",
+    "tax": "Taxes or fees may apply.",
+    "source": "https://sunsplashwaterpark.com/",
+    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "expiresAt": "2026-12-26T05:00:00.000Z"
+  },
+  {
+    "park": "water-parks",
+    "offerLabel": "Daytona Lagoon tickets",
+    "href": "https://daytonalagoon.com/tickets-and-passes/day-tickets/",
+    "amount": 74.99,
+    "unit": "per person per season",
+    "description": "2027 season pass holiday offer, includes $10 arcade gift card; verify checkout terms",
+    "tax": "Taxes or fees may apply.",
+    "source": "https://daytonalagoon.com/tickets-and-passes/day-tickets/",
+    "checkedAt": "2026-12-26T04:45:00.000Z",
+    "expiresAt": "2026-12-26T05:00:00.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
