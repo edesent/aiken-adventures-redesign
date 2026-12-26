@@ -8,7 +8,7 @@ import {articleToc,youtubeId} from "@/lib/article";
 import {pricingGuides,parkCoverImages} from "@/lib/park-guides";
 
 export type AdventureInterest="city"|"theme"|"water"|"beach"|"waterpark"|"springs"|"nature"|"gardens"|"zoos"|"history"|"food";
-export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey;image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
+export type AdventureItem={key:string;kind:"article"|"video"|"pricing";title:string;city:string;region:RegionKey|"statewide";image:string;href:string;videoId?:string;parentTitle?:string;section?:boolean;interests:AdventureInterest[];primaryInterests:AdventureInterest[];views:number;little:boolean;older:boolean;relaxed:boolean;lowCost:boolean;budgetIdea:boolean;ticketed:boolean;};
 const plain=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(?:amp|#038);/g,"&").replace(/&(?:rsquo|#8217);/g,"’").replace(/&(?:nbsp|#160);/g," ").replace(/\s+/g," ").trim();
 function articleTopics(post:Post){
   const headings=[...post.contentHtml.matchAll(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi)].map(m=>plain(m[1])).filter(heading=>!/(?:closed to visitors|historical stop|closed\))/i.test(heading));
@@ -32,7 +32,7 @@ function signals(title:string,tags:string="",categories:string="",details:string
   if(/food|restaurant|dining|places to eat|breakfast|lunch|dinner|buffet|foodie|seafood|shanty|caf[eé]|ice cream|bakery|market|fudpucker|eatery/.test(t))interests.push("food");
   if(/\bbeach(?:es)?\b|seashore|shell island|coastline|sandcastle|oceanfront|beach access/.test(t)&&!/beach (?:hotel|resort|food|restaurants)/.test(title.toLowerCase()))interests.push("beach");
   if(/water ?park|aquatica|volcano bay|typhoon lagoon|blizzard beach|adventure island|shipwreck island|rapids water|splash harbour|sun splash/.test(t))interests.push("waterpark");
-  if(/(?:natural|freshwater|florida|state park|silver|rainbow|weeki wachee|blue|rock|juniper|ithchetucknee|wakulla|de leon|wekiwa|fanning) springs|\bsprings state park\b|\bspring run\b|\bglass bottom boat\b|\bbathing springs\b/.test(t.replace(/coral springs/g,"")))interests.push("springs");
+  if(/(?:natural|freshwater|florida|state park|silver|rainbow|weeki wachee|blue|rock|juniper|ichetucknee|wakulla|de leon|wekiwa|fanning) springs|\bsprings state park\b|\bspring run\b|\bglass bottom boat\b|\bbathing springs\b/.test(t.replace(/coral springs/g,"")))interests.push("springs");
   if(/botanical garden|botanic garden|sunken garden|arboretum|orchid|bromeliad|formal garden|flower garden|gardens\b/.test(t.replace(/busch gardens/g,"")))interests.push("gardens");
   if(/\bzoo\b|zooworld|zoo world|aquarium|gulfarium|marine adventure park|marine park|safari|wildlife sanctuary|animal park|animal attraction|manatee lagoon|dolphin show|animal encounter/.test(t))interests.push("zoos");
   if(!interests.length)interests.push("city");
@@ -88,6 +88,21 @@ export function getAdventureIndex(){
   for(const region of floridaRegions) for(const v of region.videos){
     if(used.has(v.id))continue;used.add(v.id);
     entries.push({key:"video:"+v.id,kind:"video",city:region.label,region:region.key,title:v.title,image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,primaryInterests:signals(v.title).interests,views:metadata.get(v.id)?.views??0,...videoSignals(v.id,v.title)});
+  }
+  // Statewide compilations are valuable for travelers still choosing a region.
+  const stateVideos=[
+    {id:"FGpQjKaYBxw",title:"Florida’s 9 BEST Botanical Gardens"},
+    {id:"RqcLnutBbXQ",title:"Best Florida Beaches for Families"},
+    {id:"tSkwCwYsp5Y",title:"Top 7 Best things to do in the ENTIRE state of Florida"},
+    {id:"DOxN1m6N6MU",title:"Florida’s 11 Most Unbelievable Restaurants"}
+  ];
+  for(const v of stateVideos)if(!used.has(v.id)){
+    used.add(v.id);
+    entries.push({key:"state-video:"+v.id,kind:"video",title:v.title,city:"Across Florida",region:"statewide",image:thumbnail(v.id),href:"https://www.youtube.com/watch?v="+v.id,videoId:v.id,primaryInterests:signals(v.title).interests,views:metadata.get(v.id)?.views??0,...videoSignals(v.id,v.title)});
+  }
+  for(const slug of ["best-childrens-museums-in-florida","best-florida-springs","best-florida-beach-towns","best-zoos-in-florida","best-florida-botanical-gardens","floridas-top-4-natural-springs","which-florida-beaches-allow-dogs"]){
+    const post=getPost(slug);if(!post||!post.image)continue;
+    entries.push({key:"state-article:"+slug,kind:"article",title:post.title,city:"Across Florida",region:"statewide",image:post.image,href:"/"+slug,primaryInterests:signals(post.title).interests,views:0,...signals(post.title,post.tags.join(" "),[post.category,...post.categories].join(" "),articleTopics(post),post.contentHtml,!!post.reviewedDate)});
   }
   // These are the actual site pricing pages, mapped to the park's location.
   // Ripley's has several Florida locations and one shared guide.
