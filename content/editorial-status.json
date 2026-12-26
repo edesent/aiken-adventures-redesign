@@ -2504,10 +2504,11 @@
       "slug": "do-you-need-a-stroller-at-disney-world-for-a-4-year-old",
       "additionalSlugs": [
         "what-rides-can-a-1-year-old-go-on-at-magic-kingdom",
-        "is-lightning-lane-worth-it-with-toddlers-at-disney-world"
+        "is-lightning-lane-worth-it-with-toddlers-at-disney-world",
+        "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks"
       ],
       "status": "published",
-      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified.",
+      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified. Further real question at 44:30–47:50 on arrival time for fireworks with preschoolers, supported by 18:43 and final rest-day discussion; current schedule and transport verified.",
       "sources": [
         "https://www.youtube.com/watch?v=FInY2KO5ogE",
         "https://disneyworld.disney.go.com/guest-services/stroller-rentals/",
@@ -2518,7 +2519,12 @@
         "https://disneyworld.disney.go.com/guest-services/baby-care-centers/",
         "https://disneyworld.disney.go.com/admission/tickets/theme-parks/",
         "https://disneyworld.disney.go.com/lightning-lane-passes/",
-        "https://plandisney.disney.go.com/question/need-buy-ticket-kid-635285/"
+        "https://plandisney.disney.go.com/question/need-buy-ticket-kid-635285/",
+        "https://disneyworld.disney.go.com/entertainment/magic-kingdom/happily-ever-after-fireworks/",
+        "https://disneyworld.disney.go.com/guest-services/monorail-transportation/",
+        "https://disneyworld.disney.go.com/guest-services/water-transportation/",
+        "https://disneyworld.disney.go.com/guest-services/early-entry/",
+        "https://disneyworld.disney.go.com/guest-services/park-reservations/"
       ]
     }
   ],
@@ -2636,6 +2642,12 @@
         "time": "44:00, 53:31",
         "question": "Do we need a paid Lightning Lane pass for toddler rides?",
         "slug": "is-lightning-lane-worth-it-with-toddlers-at-disney-world"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "44:30–47:50",
+        "question": "When should families with toddlers arrive at Magic Kingdom if staying for fireworks?",
+        "slug": "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks"
       }
     ]
   }
