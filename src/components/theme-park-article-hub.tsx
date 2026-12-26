@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
-import { ParkVideoStack } from "@/components/hub-video-collections";
+import { HubVideoCollections, ParkVideoStack } from "@/components/hub-video-collections";
 import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
 import type { Category, Post } from "@/lib/content";
 
@@ -10,12 +10,6 @@ const parkGroups = [
   {slug:"universal-orlando",name:"Universal Orlando Resort",matches:(slug:string)=>/universal|islands-of-adventure|epic-universe|volcano-bay/.test(slug)},
   {slug:"legoland-peppa-pig",name:"LEGOLAND / Peppa Pig",matches:(slug:string)=>/legoland|peppa-pig|cypress-gardens/.test(slug)},
   {slug:"seaworld-busch-gardens",name:"SeaWorld / Busch Gardens",matches:(slug:string)=>/seaworld|aquatica|discovery-cove|busch-gardens|adventure-island/.test(slug)},
-  {slug:"icon-park",name:"ICON Park",matches:(slug:string)=>/icon-park/.test(slug)},
-  {slug:"fun-spot",name:"Fun Spot America",matches:(slug:string)=>/fun-spot/.test(slug)},
-  {slug:"gatorland",name:"Gatorland",matches:(slug:string)=>/gatorland/.test(slug)},
-  {slug:"wild-florida",name:"Wild Florida",matches:(slug:string)=>/wild-florida/.test(slug)},
-  {slug:"kennedy-space-center",name:"Kennedy Space Center",matches:(slug:string)=>/kennedy-space-center/.test(slug)},
-  {slug:"florida-aquarium",name:"The Florida Aquarium",matches:(slug:string)=>/florida-aquarium/.test(slug)},
 ];
 
 export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Post[]}) {
@@ -26,7 +20,8 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
     return articles.length?[{slug:group.slug,name:group.name,articles}]:[];
   });
   const other=newestFirst(posts.filter(post=>!used.has(post.slug)));
-  if(other.length)groups.push({slug:"planning",name:"Planning your park adventure",articles:other});
+  const otherHero=other.find(post=>post.slug==="what-can-you-do-in-orlando-besides-theme-parks");
+  if(other.length)groups.push({slug:"other-than-theme-parks",name:"Other Than Theme Parks",articles:otherHero?[otherHero,...other.filter(post=>post.slug!==otherHero.slug)]:other});
   return <>
     <header className="archive-header">
       <div className="section-wrap archive-header-inner">
@@ -35,7 +30,7 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
         <h1 className="sticker sticker-md">{category.title}</h1>
         <p className="archive-description">Choose a park to discover our family’s favorite rides, practical tips, accessibility guides and firsthand experiences.</p>
         <p className="archive-count">{posts.length} articles</p>
-        <nav className="show-jump" aria-label="Jump to a theme park">
+        <nav className="show-jump" aria-label="Jump to a resort or attraction collection">
           {groups.map(group=><a key={group.slug} href={`#park-guides-${group.slug}`}>{group.name}</a>)}
         </nav>
       </div>
@@ -57,10 +52,10 @@ export function ThemeParkArticleHub({category,posts}:{category:Category;posts:Po
                 </>:group.slug==="seaworld-busch-gardens"?<>
                   <ParkVideoStack groupSlug="seaworld" articles={group.articles}/>
                   <ParkVideoStack groupSlug="busch-gardens" articles={group.articles}/>
-                </>:<ParkVideoStack groupSlug={group.slug} articles={group.articles}/>}
+                </>:group.slug==="other-than-theme-parks"?<HubVideoCollections topic="floridaguides"/>:<ParkVideoStack groupSlug={group.slug} articles={group.articles}/>}
               </div>
             </div>
-            {rest.length?<div><p className="eyebrow topic-feature-label">More guides for this park</p><ArticleList posts={rest} compact/></div>:null}
+            {rest.length?<div><p className="eyebrow topic-feature-label">{group.slug==="other-than-theme-parks"?"More attraction and planning guides":"More guides for this resort"}</p><ArticleList posts={rest} compact/></div>:null}
           </div>
         </section>;
       })}
