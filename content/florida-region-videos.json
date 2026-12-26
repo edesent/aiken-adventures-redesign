@@ -17,6 +17,10 @@
           {
             "id": "YsIPDuS-g_0",
             "title": "Fort Walton Beach and Okaloosa Island Best Things To Do"
+          },
+          {
+            "id": "-YkJS23p_Gk",
+            "title": "Dive into the Fun of Gulfarium | Fort Walton Beach"
           }
         ]
       },
@@ -35,6 +39,18 @@
           {
             "id": "vko3lpBGU4A",
             "title": "Best Things to do in Panama City Beach, Florida"
+          },
+          {
+            "id": "8dnMif38KDk",
+            "title": "Zoo World | Things to do in Panama City Beach, Florida"
+          },
+          {
+            "id": "z4YOoQgbaEI",
+            "title": "Ripley's vs. WonderWorks | Things to do in Panama City Beach, Florida"
+          },
+          {
+            "id": "riv8bbwgwTY",
+            "title": "Exploring the Best Things to do in Panama City Beach"
           }
         ]
       }
@@ -49,6 +65,14 @@
           {
             "id": "juLJoZbNIag",
             "title": "Jacksonville’s Number One Attraction"
+          },
+          {
+            "id": "FdrhNTgoSus",
+            "title": "Exploring the Avenues in Jacksonville"
+          },
+          {
+            "id": "To3EEhLD4ZY",
+            "title": "48 Hours in Jacksonville, FL"
           }
         ]
       },
@@ -58,6 +82,36 @@
           {
             "id": "2S-rdu0yHQo",
             "title": "60 Hours in America's Oldest City"
+          },
+          {
+            "id": "2zn6DK-zZvY",
+            "title": "Saint Augustine | Things to Do and See in Saint Augustine, Florida"
+          }
+        ]
+      },
+      {
+        "name": "Palatka",
+        "videos": [
+          {
+            "id": "7FX0C2ojCfQ",
+            "title": "Best Things to do in Palatka, FL"
+          },
+          {
+            "id": "_mS0uHYgfnE",
+            "title": "Palatka, Florida | Low / No Cost Things to do in Palatka, FL"
+          }
+        ]
+      },
+      {
+        "name": "Flagler Beach",
+        "videos": [
+          {
+            "id": "DFpkjZPNjT0",
+            "title": "Most UNDERRATED Beach Town in all of Florida"
+          },
+          {
+            "id": "djaZ_ngTYO8",
+            "title": "Flagler Beach, Florida | Low / No Cost Things to do in Flagler, FL"
           }
         ]
       }
@@ -67,11 +121,169 @@
     "region": "central",
     "cities": [
       {
+        "name": "Gainesville",
+        "videos": [
+          {
+            "id": "jJr3pQpEO68",
+            "title": "Gainesville, Florida | Best Things To Do"
+          },
+          {
+            "id": "CgXTEdCPcv4",
+            "title": "Exploring Florida Museum of Natural History with Small Children"
+          },
+          {
+            "id": "kpp6XVNSr-s",
+            "title": "Up Close Animal Encounters at Carson Springs Wildlife Conservation Foundation"
+          },
+          {
+            "id": "Q7FO4CRQVWI",
+            "title": "GORGEOUS Gardens in Gainesville, FL"
+          }
+        ]
+      },
+      {
+        "name": "Mount Dora",
+        "videos": [
+          {
+            "id": "qV5O0ovBoUM",
+            "title": "Discover the Hidden Charm of Mount Dora, Florida"
+          }
+        ]
+      },
+      {
+        "name": "Orlando",
+        "videos": [
+          {
+            "id": "BDAgf2IRPQg",
+            "title": "What to do in Orlando Besides Disney World"
+          },
+          {
+            "id": "nwMXqNgO3ps",
+            "title": "Best Things to do on International Drive | Orlando, Florida"
+          },
+          {
+            "id": "xwGTJhs9H0M",
+            "title": "ICON Park | International Drive | Orlando, Florida"
+          },
+          {
+            "id": "jzD4jFg-H-c",
+            "title": "Perfect Theme Park Alternative or AMUSEMENT PARK NIGHTMARE!?!?"
+          },
+          {
+            "id": "7k3FA4eWEbA",
+            "title": "WonderWorks International Drive | Orlando, FL"
+          },
+          {
+            "id": "ZvgvluiJsB4",
+            "title": "Be Totally Creeped Out on International Drive"
+          },
+          {
+            "id": "wmAJNUvNWFA",
+            "title": "The ONLY Ticket you NEED to buy on iDrive"
+          },
+          {
+            "id": "WOIuO9pOTa4",
+            "title": "Orlando International Premium Outlets | International Drive Orlando | Shop With Me"
+          },
+          {
+            "id": "gl4DP95mITA",
+            "title": "We Visited The World's Largest Entertainment McDonald's | International Drive | Orlando, Florida"
+          },
+          {
+            "id": "Am9VVUBYK1c",
+            "title": "Our Night at Pirate Dinner Adventure Was Wild!"
+          },
+          {
+            "id": "3JXD3jOIaNs",
+            "title": "Best Places to Eat on International Drive | Orlando, Florida"
+          },
+          {
+            "id": "zgnnDU6jzJg",
+            "title": "Boston Lobster Feast |  Orlando, Florida"
+          },
+          {
+            "id": "lfSXpKXYph8",
+            "title": "Genius Tips for Visiting SeaWorld Orlando, Florida"
+          },
+          {
+            "id": "Hv-8IklUeEQ",
+            "title": "Our First Time at SeaWorld"
+          },
+          {
+            "id": "3v2_NzkJM_s",
+            "title": "Gatorland | UNBELIEVABLE Alligator Shows & More!"
+          }
+        ]
+      },
+      {
+        "name": "Walt Disney World",
+        "videos": [
+          {
+            "id": "aRNcqQVzVpI",
+            "title": "What We Loved and Hated About Typhoon Lagoon"
+          },
+          {
+            "id": "qLzfJ69i-Iw",
+            "title": "Magic Kingdom with a toddler"
+          },
+          {
+            "id": "bT1gyw07k0w",
+            "title": "EPCOT | Best Rides and Things to Do With a Toddler"
+          },
+          {
+            "id": "HYxZsuz5OKA",
+            "title": "Best Things to do with a Toddler at Animal Kingdom"
+          },
+          {
+            "id": "qWz3f_5z3D4",
+            "title": "Genius Tips to Make the Most of Animal Kingdom Lodge"
+          },
+          {
+            "id": "Yo_rimWpa8M",
+            "title": "Our First Time at Animal Kingdom with a Baby & Toddler"
+          },
+          {
+            "id": "sumc0PPscoY",
+            "title": "Hollywood Studios with a Toddler"
+          }
+        ]
+      },
+      {
         "name": "Kissimmee",
         "videos": [
           {
             "id": "qcbvpcr3ay0",
             "title": "Kissimmee, Florida Top 10 BEST Things To Do!"
+          },
+          {
+            "id": "MeNSftRFIIA",
+            "title": "First Time Taking our Toddler to Fun Spot and Old Town Kissimmee"
+          },
+          {
+            "id": "ej8aXxuxpnU",
+            "title": "MAGNIFICENT Medieval Exhibition or totally EXPENSIVE GARBAGE!?!?!?"
+          },
+          {
+            "id": "Foby3zFdJ8E",
+            "title": "Christmas at Gaylord Palms 2021 | Kissimmee, FL | 25 Nights of Lights 8 of 25"
+          }
+        ]
+      },
+      {
+        "name": "Plant City",
+        "videos": [
+          {
+            "id": "9pdsDW5ics4",
+            "title": "7 Best Things to do in Central, Florida with a Toddler | Orlando, FL"
+          }
+        ]
+      },
+      {
+        "name": "Kenansville",
+        "videos": [
+          {
+            "id": "5hvPZyIuNTg",
+            "title": "Florida’s BEST ALL-AROUND Animal Experience!"
           }
         ]
       },
@@ -81,6 +293,27 @@
           {
             "id": "P0cSz3oPoPM",
             "title": "Sebring Florida | Best Things To Do"
+          }
+        ]
+      },
+      {
+        "name": "Winter Haven",
+        "videos": [
+          {
+            "id": "U168ruPumuU",
+            "title": "Ultimate Tour | Everything You Need to Know"
+          },
+          {
+            "id": "xU_TXRPDDxE",
+            "title": "Why Vivian and Pierce Can't Get Enough of Peppa Pig Theme Park"
+          },
+          {
+            "id": "L6JmZ3zQg14",
+            "title": "Genius Tips for Visiting Legoland Resort in Florida"
+          },
+          {
+            "id": "mRU3fD9ubjw",
+            "title": "Best Things to do with a Toddler | Legoland Florida"
           }
         ]
       }
@@ -95,6 +328,57 @@
           {
             "id": "dmxKJ0xgxZw",
             "title": "Daytona Beach, Florida | Top 5 Best Things to Do"
+          },
+          {
+            "id": "ifKZTcT_f0s",
+            "title": "Magic of Lights Daytona International Speedway | Daytona Beach, FL | 25 Nights of Lights 6 of 25"
+          },
+          {
+            "id": "_2NZtP0pilI",
+            "title": "Largest Gas Station in Florida | Bucees Daytona Beach"
+          },
+          {
+            "id": "x5pKjStfTjE",
+            "title": "48 Hours in Daytona Beach, FL"
+          }
+        ]
+      },
+      {
+        "name": "New Smyrna Beach",
+        "videos": [
+          {
+            "id": "pf8GJUEZ2Sg",
+            "title": "Best Things to do in New Smyrna Beach, Florida"
+          },
+          {
+            "id": "Oh6qUmPiMdE",
+            "title": "New Smyrna Beach | Our Top Five Favorite Things to do in New Smyrna Beach Florida"
+          }
+        ]
+      },
+      {
+        "name": "Titusville",
+        "videos": [
+          {
+            "id": "X_30ZVU4MsM",
+            "title": "Titusville, Florida | Best Things To Do!"
+          },
+          {
+            "id": "9pM_Ej_6swU",
+            "title": "Titusville, Florida | Low / No Cost Things to do in Titusville"
+          }
+        ]
+      },
+      {
+        "name": "Kennedy Space Center",
+        "videos": [
+          {
+            "id": "X-yNT_3ZtX4",
+            "title": "Kennedy Space Center with a TODDLER | NASA | Cape Canaveral, Florida"
+          },
+          {
+            "id": "WGKbozMDKrc",
+            "title": "Kennedy Space Center Tour & Titusville, Florida Adventure"
           }
         ]
       },
@@ -117,6 +401,30 @@
           {
             "id": "GWhahFyd6o0",
             "title": "Melbourne, Florida | Best Things to do"
+          },
+          {
+            "id": "FscA_xPjs1o",
+            "title": "Space Coast Lightfest | Melbourne, FL | 25 Nights of Lights 5 of 25"
+          },
+          {
+            "id": "W7VVWgvViI0",
+            "title": "Brevard Zoo | Things to do in Melbourne, Florida | Brevard County"
+          },
+          {
+            "id": "Jye1VTt2eps",
+            "title": "Checking into Sketchy VRBO in Melbourne, FL"
+          },
+          {
+            "id": "55lpUIiEHHo",
+            "title": "From Downtown Melbourne, FL to Pirates Dinner Adventure"
+          },
+          {
+            "id": "L2faTWgrUfY",
+            "title": "CRAZY HUGE Flea Market in Melbourne, FL"
+          },
+          {
+            "id": "CwUgfGSoBBM",
+            "title": "We Checked Out of Our SKETCHY VRBO EARLY!!! Melbourne, FL"
           }
         ]
       }
@@ -126,11 +434,32 @@
     "region": "treasure",
     "cities": [
       {
+        "name": "Sebastian",
+        "videos": [
+          {
+            "id": "v-wNeelkaFY",
+            "title": "Best Things to Do in Sebastian Florida"
+          },
+          {
+            "id": "b6eewmwrHCE",
+            "title": "Sebastian & Fellsmere Florida | Low / No Cost Things to do in Sebastian & Fellsmere"
+          }
+        ]
+      },
+      {
         "name": "Vero Beach",
         "videos": [
           {
             "id": "rKTIDK8q7bo",
             "title": "Vero Beach Florida | Things to do in Vero Beach, FL"
+          },
+          {
+            "id": "cbFgj2uOa9c",
+            "title": "McKee Botanical Gardens Adventure | Vero Beach, Florida"
+          },
+          {
+            "id": "F7hOyqonoTs",
+            "title": "Vero Beach, Florida | Low / No Cost Things to Do in Vero"
           }
         ]
       },
@@ -140,6 +469,14 @@
           {
             "id": "Ktg892ud3OI",
             "title": "Fort Pierce, Florida | Best Things To Do"
+          },
+          {
+            "id": "KjS2OTey9Bo",
+            "title": "Fort Pierce, Florida | Three Things to do with your Children in Fort Pierce"
+          },
+          {
+            "id": "HAJkYY-ITGc",
+            "title": "One Day in Fort Pierce"
           }
         ]
       },
@@ -149,6 +486,31 @@
           {
             "id": "uI6c92uJjPs",
             "title": "Port Saint Lucie, Florida | Best Things to do in Port St. Lucie"
+          },
+          {
+            "id": "zoDtK28btRw",
+            "title": "Port Saint Lucie Botanical Gardens | Relaxing Scenery and Music | Port Saint Lucie, Florida"
+          },
+          {
+            "id": "g_Kn0_zGy0s",
+            "title": "Holiday Lights at Port Saint Lucie Botanical Gardens | 25 Nights of Lights 12 of 25"
+          },
+          {
+            "id": "_mz7ZHxo2s4",
+            "title": "Festival of Lights | Port Saint Lucie, FL | 25 Nights of Lights 10 of 25"
+          }
+        ]
+      },
+      {
+        "name": "Jensen Beach",
+        "videos": [
+          {
+            "id": "8qulUkAiDIo",
+            "title": "Jensen Beach, Florida | Best Things  To Do"
+          },
+          {
+            "id": "k-AQWqiEt-4",
+            "title": "Jensen Beach | Things to do in Jensen Beach, Florida"
           }
         ]
       },
@@ -158,6 +520,27 @@
           {
             "id": "0mQ3QjWTBaU",
             "title": "Stuart Florida | Top Five Best Things to Do In Stuart"
+          },
+          {
+            "id": "0nZaR9vQ6hY",
+            "title": "Oceanographic Center and Treasure Coast Children's Museum | Stuart and Jensen Beach Florida"
+          },
+          {
+            "id": "01oTLCOWISY",
+            "title": "Our Favorite things to do in Stuart, Florida"
+          }
+        ]
+      },
+      {
+        "name": "Hobe Sound",
+        "videos": [
+          {
+            "id": "UkyV_gM-lTA",
+            "title": "Exploring Hobe Sound, Florida"
+          },
+          {
+            "id": "Tyk6X3B0-Mk",
+            "title": "Hobe Sound, Florida | Top 5 things to do in Hobe Sound"
           }
         ]
       }
@@ -167,11 +550,83 @@
     "region": "south",
     "cities": [
       {
+        "name": "Jupiter",
+        "videos": [
+          {
+            "id": "IlBvO6InFMo",
+            "title": "Jupiter, Florida | Low / No Cost Things To Do In Jupiter"
+          },
+          {
+            "id": "eAw6K8ojrww",
+            "title": "Exploring Busch Wildlife Sanctuary"
+          }
+        ]
+      },
+      {
+        "name": "Riviera Beach",
+        "videos": [
+          {
+            "id": "lLixqxFMQG8",
+            "title": "Riviera Beach Florida"
+          }
+        ]
+      },
+      {
         "name": "West Palm Beach",
         "videos": [
           {
             "id": "IHVAR9WCqiI",
             "title": "West Palm Beach | Best Things To Do"
+          },
+          {
+            "id": "36oNZDcpUMk",
+            "title": "Palm Beach Zoo | West Palm Beach, Florida"
+          },
+          {
+            "id": "ob9IMUbzLhs",
+            "title": "ONE DAY in West Palm Beach"
+          },
+          {
+            "id": "rdeLbOwJsZg",
+            "title": "Sandi Tree | West Palm Beach, FL | 25 Nights of Lights 7 of 25"
+          },
+          {
+            "id": "cLwbLKONEUw",
+            "title": "Mounts Botanical Garden of Lights | West Palm Beach, FL | 25 Nights of Lights 19 of 25"
+          },
+          {
+            "id": "Ks34Sl4ytmI",
+            "title": "Lights 4 Hope @ Okeeheelee Park | West Palm Beach, FL | 25 Nights of Lights 4 of 25"
+          },
+          {
+            "id": "7xMMr8TlvPU",
+            "title": "West Palm Beach | Our Top 5 Best Things to do in West Palm Beach Florida"
+          },
+          {
+            "id": "z5QI-jUsLo8",
+            "title": "Are we buying a yacht?"
+          },
+          {
+            "id": "W2Gz1-s4P1I",
+            "title": "Best things to do in West Palm Beach"
+          }
+        ]
+      },
+      {
+        "name": "Wellington",
+        "videos": [
+          {
+            "id": "aUR3u_ZXggg",
+            "title": "Wellington Florida | Things to do in Wellington, FL"
+          }
+        ]
+      },
+      {
+        "name": "Delray Beach",
+        "videos": [
+          {
+            "id": "zvl_0bkcNa8",
+            "title": "Things to do in Delray Beach, Florida"
           }
         ]
       },
@@ -181,6 +636,27 @@
           {
             "id": "bre_lprdxno",
             "title": "Boca Raton, Florida | Top 5 Best Things to Do"
+          },
+          {
+            "id": "zRNOvIE5N3E",
+            "title": "HEART-STIRRING Sea Turtle Experience!"
+          }
+        ]
+      },
+      {
+        "name": "Coconut Creek",
+        "videos": [
+          {
+            "id": "lvBbrHTC3hk",
+            "title": "Coconut Creek, FL | Best Things To Do"
+          },
+          {
+            "id": "plEGrODnzvI",
+            "title": "The Butterfly Capitol of the World"
+          },
+          {
+            "id": "5phS_awkkVo",
+            "title": "Holiday Fantasy of Lights Tradewinds Park | Coconut Creek, FL | 25 Nights of Lights 16 of 25"
           }
         ]
       },
@@ -190,6 +666,75 @@
           {
             "id": "anraYUX_qHQ",
             "title": "Fort Lauderdale, Florida | Best Things To Do"
+          },
+          {
+            "id": "a-edHP0QU_s",
+            "title": "Jungle Queen Riverboat Cruise | Best Things to do in Fort Lauderdale, Florida"
+          },
+          {
+            "id": "fhF1HvuKl48",
+            "title": "What it’s really like to take your Toddler to the Beach!!!"
+          },
+          {
+            "id": "sdB3ApKHo6Y",
+            "title": "Exploring Fort Lauderdale’s “Main Street” District"
+          },
+          {
+            "id": "DPSGyeM0m80",
+            "title": "Best Way To Tour Fort Lauderdale | Water Taxi, Best Things to do in Fort Lauderdale"
+          },
+          {
+            "id": "pnAL9sNxxX0",
+            "title": "Museum of Discovery and Science MODS Fort Lauderdale | Best Things To Do"
+          },
+          {
+            "id": "BwFoI2QzgnU",
+            "title": "Bonnet House Museum and Gardens in Fort Lauderdale Florida"
+          },
+          {
+            "id": "3P81HF9i9U0",
+            "title": "Fort Lauderdale’s FASCINATING Origins!"
+          },
+          {
+            "id": "zd1E91pGc0U",
+            "title": "🦩 Flamingo Gardens 🦩 | Davie (Fort Lauderdale), FL"
+          }
+        ]
+      },
+      {
+        "name": "Miami",
+        "videos": [
+          {
+            "id": "rCN9tHJB7LU",
+            "title": "Best Things to do in Miami"
+          },
+          {
+            "id": "EYR1bW2imY4",
+            "title": "Exploring Miami’s South Beach with Small Children"
+          },
+          {
+            "id": "ZrIJla8Zob0",
+            "title": "Florida's Largest Zoo | Zoo Miami"
+          },
+          {
+            "id": "UAm3qaf_Tpc",
+            "title": "Exhilarating Marine Life Spectacle or Deluge of Devastation!?!?"
+          },
+          {
+            "id": "_3Fji-Xs48Q",
+            "title": "Miami Florida Tour | Things to do in Miami | Big Bus Tours Miami"
+          },
+          {
+            "id": "ctNh6xqGgEI",
+            "title": "Miami Florida Boat Tour | Things to do in Miami FL"
+          },
+          {
+            "id": "fLkidDxHp94",
+            "title": "Florida’s MOST BEAUTIFUL Historic Home"
+          },
+          {
+            "id": "otoIhz8XciI",
+            "title": "Miami's Must-See Science Museum"
           }
         ]
       }
@@ -203,11 +748,61 @@
     "region": "gulf",
     "cities": [
       {
+        "name": "Tampa",
+        "videos": [
+          {
+            "id": "wkVq3RyUZfM",
+            "title": "Florida’s LARGEST Aquarium"
+          },
+          {
+            "id": "MAnbuHIQFKw",
+            "title": "Busch Gardens with a Toddler"
+          },
+          {
+            "id": "CTJDEay-13M",
+            "title": "Genius Tips for Visiting Busch Gardens Tampa Bay!"
+          }
+        ]
+      },
+      {
         "name": "Sarasota",
         "videos": [
           {
             "id": "Gu3tZsgyTvs",
             "title": "The Ringling | Sarasota, FL"
+          },
+          {
+            "id": "uy87M9iufWY",
+            "title": "🦩 Sarasota Jungle Gardens 🦩 | Sarasota, Florida"
+          },
+          {
+            "id": "Ic27kpIWYeo",
+            "title": "Mote Marine Laboratory and Aquarium Guide | Sarasota, Florida"
+          },
+          {
+            "id": "2vko7PTnUcY",
+            "title": "Is this the MOST BEAUTIFUL Botanical Garden in Florida?"
+          },
+          {
+            "id": "hv2nB7MUWVs",
+            "title": "All the Shopping Malls of Sarasota, Florida"
+          }
+        ]
+      },
+      {
+        "name": "Fort Myers",
+        "videos": [
+          {
+            "id": "bdW1yZgGjbw",
+            "title": "Fort Myers, Florida | Best Things to Eat, See, and Do"
+          },
+          {
+            "id": "90sNTsOuTYk",
+            "title": "Edison - Ford Winter Estates"
+          },
+          {
+            "id": "FO7bFi9XsNU",
+            "title": "IMAG Fort Myers"
           }
         ]
       }
