@@ -318,6 +318,7 @@
     "description": "The original April 2024 mid-roll advertisement, written and edited by Anthony Aiken. Full original sequence and audio preserved.",
     "label": "Original sponsored commercial · sound available",
     "date": "April 19, 2024",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "soundAvailable": true
   }
 }
