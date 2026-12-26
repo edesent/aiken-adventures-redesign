@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
+import { HomeRailControls } from "@/components/home-rail-controls";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
 
@@ -24,13 +25,22 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
   );
 }
 
+const homeParkPhotos:Record<string,string>={
+  "disney-world":"/images/portfolio/magic-moment-disney-castle.webp",
+  "peppa-pig":"/images/portfolio/peppa-family.webp",
+  "seaworld-orlando":"/images/portfolio/seaworld-festival-family.webp",
+  "busch-gardens-tampa":"/images/portfolio/busch-gardens-family-entrance.webp",
+  "kennedy-space-center":"/images/ksc-family-2021.jpg",
+  "ripleys":"/images/portfolio/pcb-ripleys.webp"
+};
+
 /** Homepage strip: the parks with a photo, each one click from the seller. */
 export function TicketStrip() {
   const featured = ["disney-world","peppa-pig","legoland","seaworld-orlando","busch-gardens-tampa","universal-orlando","water-parks", ...pricingGuides.filter(p=>p.group==="Other Florida attractions").map(p=>p.slug)].flatMap<{id:string;name:string;image?:string|null;video:{id:string;title:string}|null;quotes:ReturnType<typeof guidePriceQuotes>}>(slug => {
     if(slug==="water-parks") return [{id:slug,name:"Florida Water Parks",image:"/images/parks/aquatica-waterpark.webp",video:null,quotes:[]}];
     const guide=parkGuides.find(p=>p.slug===slug);
     if(!guide) return [];
-    return [{id:slug,name:guide.name,image:deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured,quotes:guidePriceQuotes(guide)}];
+    return [{id:slug,name:guide.name,image:homeParkPhotos[slug]??deals.parks.find(p=>parkPath(p.id)==="/parks/"+slug)?.image,video:guide.featured,quotes:guidePriceQuotes(guide)}];
   });
 
   if (!featured.length) {
@@ -50,7 +60,7 @@ export function TicketStrip() {
             All {pricingGuides.length+1} pricing guides
           </Link>
         </div>
-        <div className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
+        <div id="home-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className="ticket-card-image" tabIndex={-1} aria-hidden="true">
@@ -64,6 +74,7 @@ export function TicketStrip() {
             </article>
           ))}
         </div>
+        <HomeRailControls targetId="home-pricing-rail" label="pricing guides" />
         <p className="ticket-note">
           Some of these are affiliate links. If you buy through one we may earn a commission, at no extra cost to you.
         </p>
