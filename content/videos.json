@@ -2463,6 +2463,88 @@
         "isShort": false,
         "description": ""
       }
+    ],
+    "florida-water-parks": [
+      {
+        "id": "eO4aLZF-ZZM",
+        "title": "Our Experience at Holiday Inn Waterpark Resort Orlando, FL",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "vF4VdR3eSRc",
+        "title": "Our First Time at Aquatica with Kids",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "ei2bH1KD7bM",
+        "title": "South Florida's Ultimate Waterpark Experience",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "tiA0cZYl-Zs",
+        "title": "Florida’s First Ever Dueling Water Coaster Ride",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "wxKpReUPmRg",
+        "title": "Your Complete Guide to Sailfish Splash in Stuart, Florida",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "K9jBHS-TbxI",
+        "title": "Daytona’s Water Park",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "aRNcqQVzVpI",
+        "title": "What We Loved and Hated About Typhoon Lagoon",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "e83dBQK4fGE",
+        "title": "The Perfect Day at Legoland Water Park",
+        "published": "2025-08-22T22:26:46+00:00",
+        "views": 2210,
+        "isShort": false,
+        "description": "We set out to have the perfect day at Legoland Florida’s Waterpark! Did we succeed?"
+      },
+      {
+        "id": "VflryRZ1m2o",
+        "title": "We Survived the Cheapest Waterpark Resort",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      },
+      {
+        "id": "3MhuLulB54c",
+        "title": "Florida’s Historic Mermaid Show! | Weeki Wachee Springs",
+        "published": "",
+        "views": 0,
+        "isShort": false,
+        "description": ""
+      }
     ]
   }
 }
