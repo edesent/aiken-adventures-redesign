@@ -33,9 +33,10 @@ export default function DealsPage() {
               </Link>:null}
               <div className="ticket-card-body">
                 <h3><Link href={"/parks/"+park.slug}>{park.name} Pricing Guide</Link></h3>
-                <p>{park.slug==="disney-world" ? "One ticket guide for Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom and both Disney water parks." : park.slug==="universal-orlando" ? "One shared ticket guide for Universal Studios Florida, Islands of Adventure and Epic Universe, plus Volcano Bay water park options." : park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
+                <p>{park.slug==="disney-world" ? "One ticket guide for Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom and both Disney water parks." : park.slug==="universal-orlando" ? "One shared ticket guide for Universal Studios Florida, Islands of Adventure and Epic Universe, plus Volcano Bay water park options." : park.slug==="legoland" ? "LEGOLAND Florida theme park, water park and resort ticket combinations." : park.featured?"Family video & current ticket options":"Current ticket options & planning tips"}</p>
                 {park.slug==="disney-world" ? <div style={{display:"flex",flexWrap:"wrap",gap:"6px 12px",fontSize:"0.88rem",marginBottom:10}}>{disneyThemeParkSlugs.map((slug,index)=><Link key={slug} id={slug} href={"/parks/"+slug}>{["Magic Kingdom","EPCOT","Hollywood Studios","Animal Kingdom"][index]}</Link>)}</div>:null}
                 {park.slug==="universal-orlando" ? <div style={{display:"flex",flexWrap:"wrap",gap:"6px 12px",fontSize:"0.88rem",marginBottom:10}}>{universalThemeParkSlugs.map((slug,index)=><Link key={slug} id={slug} href={"/parks/"+slug}>{["Universal Studios Florida","Islands of Adventure","Epic Universe"][index]}</Link>)}</div>:null}
+                {park.slug==="legoland" ? <div style={{fontSize:"0.88rem",marginBottom:10}}><Link id="legoland-water-park" href="/parks/legoland#water-parks">LEGOLAND Water Park tickets &amp; guide</Link></div>:null}
                 <GuidePriceLink href={"/parks/"+park.slug} quotes={guidePriceQuotes(park)} />
               </div>
             </article>;
