@@ -24,16 +24,9 @@ export default async function VideosPage() {
           <Breadcrumbs trail={[{ label: "Videos" }]} />
           <h1 className="sticker sticker-md">Watch AikenAdventures</h1>
           <p className="archive-description">
-            {channel.videoCount} videos since {channel.since}, and a new one most weeks. This page pulls straight from
-            our YouTube channel, so it is never behind.
+            {channel.videoCount} videos since {channel.since}, and a new one most weeks. Browse our recent YouTube uploads, then binge your favorite series.
           </p>
-          <nav className="show-jump" aria-label="Jump to a show">
-            {shows.map((show) => (
-              <a key={show.slug} href={`#${show.slug}`}>
-                {show.title}
-              </a>
-            ))}
-          </nav>
+
         </div>
       </header>
 
@@ -67,20 +60,28 @@ export default async function VideosPage() {
         </section>
       ) : null}
 
-      {shorts.length ? (
-        <section className="section-wrap shorts">
-          <div className="section-heading">
-            <p className="eyebrow">Under a minute</p>
-            <h2>Shorts</h2>
-          </div>
-          <div className="shorts-row">
-            {shorts.map((video) => (
-              <a key={video.id} href={watchUrl(video)} rel="noopener noreferrer" target="_blank">
-                {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster */}
-                <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
-                <span>{video.title}</span>
-              </a>
-            ))}
+      {shows.some(show => show.videos.length) ? (
+        <section className="shows" aria-labelledby="binge-by-shows-heading">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">Find your next adventure</p>
+              <h2 id="binge-by-shows-heading">Binge by shows</h2>
+              <p>Choose a series to browse and watch more of the adventures you love.</p>
+            </div>
+            <div className="show-grid">
+              {shows.filter(show => show.videos.length).map(show => (
+                <a key={show.slug} href={`#${show.slug}`} className="show-card">
+                  <span className="show-stack" aria-hidden="true">
+                    {show.videos.slice(0,3).map(video => (
+                      <img key={video.id} src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
+                    ))}
+                  </span>
+                  <small className="show-content-kind">▶ Video series</small>
+                  <h3>{show.title}</h3>
+                  <p>{show.blurb}</p>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
@@ -113,6 +114,24 @@ export default async function VideosPage() {
           </section>
         ) : null,
       )}
+      {shorts.length ? (
+        <section className="section-wrap shorts">
+          <div className="section-heading">
+            <p className="eyebrow">Under a minute</p>
+            <h2>Shorts</h2>
+          </div>
+          <div className="shorts-row">
+            {shorts.map((video) => (
+              <a key={video.id} href={watchUrl(video)} rel="noopener noreferrer" target="_blank">
+                {/* eslint-disable-next-line @next/next/no-img-element -- YouTube poster */}
+                <img src={thumbnail(video.id)} alt="" loading="lazy" decoding="async" />
+                <span>{video.title}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
     </>
   );
 }
