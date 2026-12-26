@@ -4098,3 +4098,144 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .external-region-link{margin:14px 0;}
 .adventure-own-results-heading{border-top:1px solid #d5e5e8;margin-top:24px;padding-top:18px;}
 @media(max-width:680px){.external-adventure-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px;}.external-coverage{padding:12px;}.external-budget{margin-left:2px;}.external-source-link{font-size:14px;}}
+
+/* Article discovery: a cohesive sunny travel-editorial finish, not four plain link lists. */
+.article-discovery-footer {
+  --discovery-warm: #fff7e8;
+  --discovery-cool: #eaf5f6;
+  border-top: 1px solid #e6d8bb;
+  overflow: hidden;
+}
+.article-discovery-footer .section-wrap { padding-block: clamp(30px, 4.8vw, 58px); }
+.article-discovery-footer .section-heading { margin-bottom: 18px; }
+.article-discovery-footer .section-heading h2 {
+  font-size: clamp(28px, 3.8vw, 43px);
+  line-height: 1.08; letter-spacing: -.025em;
+}
+.article-discovery-footer .section-heading .eyebrow {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 12px; letter-spacing: .15em;
+  margin-bottom: 10px;
+}
+.article-discovery-footer .section-heading .eyebrow::before {
+  content: ""; display: inline-block; width: 20px; height: 3px;
+  flex: 0 0 20px; background: var(--coral); border-radius: 99px;
+}
+.article-discovery-footer .section-heading p:not(.eyebrow) {
+  font-size: 15px; line-height: 1.5; margin-top: 9px;
+}
+.article-discovery-footer .article-ticket-strip {
+  background: radial-gradient(ellipse at 90% 0%, #ffe6ba 0%, transparent 52%), linear-gradient(145deg,#fff6e3,#fffcf7);
+}
+.article-discovery-footer .article-ticket-strip .section-heading { align-items: center; }
+.article-discovery-footer .article-ticket-strip .section-heading .button {
+  background: var(--coral); color: #391608; box-shadow: 0 4px 0 #b8441f;
+  white-space: nowrap; min-height: 42px; padding-inline: 20px;
+}
+.article-discovery-footer .homepage-ticket-swipe { padding: 10px 7px 18px; }
+.article-discovery-footer .ticket-card {
+  border: 1px solid #e1d4bd; border-radius: 19px; background: #fffefa;
+  box-shadow: 0 8px 21px #543a1720; align-self: stretch;
+}
+.article-discovery-footer .ticket-card-image { overflow: hidden; }
+.article-discovery-footer .ticket-card-image img {
+  filter: brightness(1.065) saturate(1.13) contrast(1.02);
+  transition: transform .24s ease;
+}
+.article-discovery-footer .ticket-card-body {
+  flex: 1; grid-template-rows: auto minmax(2.3em,auto) 1fr; padding: 14px 16px 18px;
+}
+.article-discovery-footer .ticket-card h3 { font-size: clamp(20px,2.2vw,24px); }
+.article-discovery-footer .homepage-price-link { align-self: end; }
+.article-discovery-footer .homepage-price-link .button {
+  background: var(--coral); color: #391608; border: 0; box-shadow: 0 3px 0 #b8441f;
+  font-size: 14px; min-height: 44px; white-space: normal; text-align: center;
+}
+.article-discovery-footer .ticket-note { font-size: 12px; line-height: 1.45; margin: 8px 0 0; }
+/* An editorial pairing: compact real photos, readable titles and a clear click target. */
+.article-recommendations-section { background: #f4f9fa; }
+.article-discovery-footer .related { border: 0; }
+.article-discovery-footer .post-recommendations { max-width: none; gap: 16px; }
+.article-discovery-footer .post-recommendations .post-card {
+  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+  border: 1px solid #d5e5e8; border-radius: 18px; background: white;
+  box-shadow: 0 8px 20px #16405c0c;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.article-discovery-footer .post-recommendations .post-card-image { border-radius: 0; box-shadow: none; }
+.article-discovery-footer .post-recommendations .post-card:hover .post-card-image { transform: none; }
+.article-discovery-footer .post-recommendations .post-card-body { padding: 15px 17px 18px; }
+.article-discovery-footer .post-recommendations .post-card h3 { font-size: clamp(20px,2.2vw,25px); text-wrap: pretty; }
+.article-discovery-footer .post-recommendations .post-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.article-discovery-footer .post-recommendations .meta-line a { position: relative; z-index: 2; }
+.article-discovery-footer .post-recommendations .post-card-excerpt { font-size: 14px; -webkit-line-clamp: 2; }
+.article-discovery-footer .post-recommendations .post-card-body::after {
+  content: "Read guide →"; display: inline-block; margin-top: 10px;
+  font: 800 14px/1.25 var(--condensed); color: var(--blue);
+}
+.article-discovery-footer .post-card:focus-within { outline: 3px solid var(--coral-ink); outline-offset: 2px; }
+/* Two distinct, photo-first postcard rails. Cards are the links; no extra controls. */
+.article-discovery-footer .article-topic-swipe-section {
+  background: linear-gradient(135deg, #fffaf1, #fff0da);
+  border-block: 1px solid #e9dbc1;
+}
+.article-discovery-footer .article-video-swipe-section {
+  background: radial-gradient(ellipse at 90% 0%, #cde9e9, transparent 54%), linear-gradient(145deg,#eef8fa,#e5f2f5);
+  border: 0;
+}
+.article-discovery-footer .show-grid.show-swipe-grid {
+  grid-auto-columns: calc((100% - 48px)/3.25); gap: 18px; padding: 7px 7px 18px;
+  scrollbar-width: thin; scrollbar-color: #b1ccd2 transparent;
+}
+.article-discovery-footer .show-swipe-grid .show-card {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 14px 14px 17px; border: 1px solid #dedcd0; border-radius: 18px;
+  background: #fffefa; box-shadow: 0 8px 18px #203c4f14;
+  transition: box-shadow .2s ease,border-color .2s ease;
+}
+.article-discovery-footer .article-video-swipe-section .show-card { border-color: #cbdfe4; }
+.article-discovery-footer .show-swipe-grid .show-stack { aspect-ratio: 16/10; margin-bottom: 10px; }
+.article-discovery-footer .show-swipe-grid .show-stack img { border-width: 4px; border-radius: 10px; box-shadow: 0 8px 15px #203c4f28; }
+.article-discovery-footer .show-swipe-grid .show-card h3 {
+  font-size: clamp(20px,2.2vw,25px); line-height: 1.12; margin-bottom: 8px; text-wrap: pretty;
+}
+.article-discovery-footer .show-card .blog-show-kind,
+.article-discovery-footer .show-card .show-content-kind { font-size: 11px; margin: 0 0 6px; }
+.article-discovery-footer .show-card::after {
+  margin-top: auto; padding-top: 6px; content: "Explore guides →";
+  font: 800 14px/1.2 var(--condensed); color: var(--blue);
+}
+.article-discovery-footer .article-video-swipe-section .show-card::after { content: "Watch series →"; }
+.article-discovery-footer .center-row { margin: 9px 0 0; }
+.article-discovery-footer .center-row .button { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+@media(hover:hover) {
+  .article-discovery-footer .ticket-card:hover .ticket-card-image img { transform: scale(1.04); }
+  .article-discovery-footer .show-card:hover,
+  .article-discovery-footer .post-recommendations .post-card:hover { box-shadow: 0 13px 28px #17384e20; border-color: #94b4c2; }
+  .article-discovery-footer .show-card:hover::after { color: var(--coral-ink); }
+}
+@media(max-width:900px) {
+  .article-discovery-footer .show-grid.show-swipe-grid { grid-auto-columns: 44%; }
+}
+@media(max-width:680px) {
+  .article-discovery-footer .section-wrap { padding-block: 28px; }
+  .article-discovery-footer .section-heading { margin-bottom: 13px; }
+  .article-discovery-footer .section-heading h2 { font-size: 30px; }
+  .article-discovery-footer .section-heading p:not(.eyebrow) { font-size: 14px; }
+  .article-discovery-footer .article-ticket-strip .section-heading { gap: 12px; }
+  .article-discovery-footer .homepage-ticket-swipe { grid-auto-columns: 81%; gap: 13px; scrollbar-width: none; }
+  .article-discovery-footer .show-grid.show-swipe-grid { grid-auto-columns: 78%; gap: 13px; scrollbar-width: none; }
+  .article-discovery-footer .show-grid.show-swipe-grid::-webkit-scrollbar,
+  .article-discovery-footer .homepage-ticket-swipe::-webkit-scrollbar { display: none; }
+  .article-discovery-footer .post-recommendations { grid-template-columns: 1fr; gap: 12px; }
+  .article-discovery-footer .post-recommendations .post-card { display: grid; grid-template-columns: minmax(100px,37%) minmax(0,1fr); align-items: stretch; }
+  .article-discovery-footer .post-recommendations .post-card-image { aspect-ratio: auto; min-height: 125px; height: 100%; }
+  .article-discovery-footer .post-recommendations .post-card-image img { object-fit: cover; }
+  .article-discovery-footer .post-recommendations .content-kind { display: none; }
+  .article-discovery-footer .post-recommendations .post-card-body { padding: 12px 12px 13px; }
+  .article-discovery-footer .post-recommendations .post-card h3 { font-size: 19px; line-height: 1.14; }
+  .article-discovery-footer .post-recommendations .meta-line { font-size: 10px; line-height: 1.3; margin-bottom: 5px; }
+  .article-discovery-footer .post-recommendations .post-card-excerpt { display: none; }
+  .article-discovery-footer .post-recommendations .post-card-body::after { font-size: 13px; margin-top: 8px; }
+}
+
