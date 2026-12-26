@@ -1,0 +1,47 @@
+/* Planner postcard deck. The tools stay mounted so hotel and ticket choices
+   continue to share the same destination even while a card is folded. */
+.adventure-plan-page .planner-card-deck{padding-block:14px clamp(24px,4vw,48px)}
+.planner-card-prompt{margin:0 0 14px;color:#486574;font-size:.94rem;line-height:1.45}
+.planner-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.planner-card-grid .home-expand{min-width:0}
+.planner-card-grid .home-expand[open]{grid-column:1/-1}
+.planner-card-grid .home-expand-image::after{font-size:11px}
+.planner-card-grid #planner-discover .home-expand-image::after{content:"Discover your destination"}
+.planner-card-grid #planner-stays .home-expand-image::after{content:"Compare places to stay"}
+.planner-card-grid #planner-tickets .home-expand-image::after{content:"Explore & book"}
+.planner-card-grid #planner-discover .home-expand-image>img{object-position:center 42%}
+.planner-card-grid #planner-stays .home-expand-image>img{object-position:center 50%}
+.planner-card-grid #planner-tickets .home-expand-image>img{object-position:center 38%}
+.planner-card-grid .home-expand:not([open]) .home-expand-title{font-size:clamp(25px,2.3vw,31px)}
+.planner-card-grid .home-expand:not([open]) .home-expand-copy{min-height:148px}
+.planner-card-grid .home-expand-description{font-size:1rem}
+.planner-card-grid .home-expand-body .planner-stage-body{padding:clamp(8px,1.5vw,18px)!important;max-width:none;width:auto;margin:0}
+.planner-card-grid .home-expand-body>.planner-discover{padding:clamp(8px,1.5vw,18px)!important}
+.planner-card-grid .planner-discover .adventure-finder{margin:0;box-shadow:none}
+.planner-card-grid .planner-discover .adventure-finder-header .eyebrow{display:none}
+.planner-card-grid .planner-stage-body>.planner-city-status{margin-bottom:14px}
+.planner-card-grid .planner-stage-body .park-day-planner-section{padding:0!important}
+.planner-card-grid .planner-stage-body .planner-finish{margin-top:16px}
+.planner-card-grid .home-expand-body .stay22-card,.planner-card-grid .home-expand-body .city-deals{max-width:none;width:auto}
+@media(min-width:1000px){
+ .planner-card-grid:not(:has(.home-expand[open])) .home-expand:not([open]) .home-expand-summary{grid-template-rows:auto 1fr auto;min-height:390px}
+ .planner-card-grid:has(.home-expand[open]){grid-template-columns:minmax(0,1fr)}
+ .planner-card-grid:has(.home-expand[open]) .home-expand:not([open]) .home-expand-summary{grid-template-columns:minmax(130px,24%) minmax(0,1fr) minmax(150px,24%);gap:18px;padding:12px;align-items:center}
+ .planner-card-grid:has(.home-expand[open]) .home-expand:not([open]) .home-expand-copy{min-height:0;padding:4px}
+ .planner-card-grid:has(.home-expand[open]) .home-expand:not([open]) .home-expand-image{aspect-ratio:16/9;max-height:145px}
+ .planner-card-grid:has(.home-expand[open]) .home-expand:not([open]) .home-expand-action{margin:0}
+}
+@media(max-width:999px){
+ .planner-card-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .planner-card-grid .home-expand:not([open]) .home-expand-copy{min-height:0}
+ .planner-card-grid .home-expand:not([open]) .home-expand-image{max-height:320px}
+}
+@media(max-width:680px){
+ .adventure-plan-page .planner-card-deck{padding-top:10px}
+ .planner-card-prompt{font-size:.86rem;margin-bottom:11px}
+ .planner-card-grid .home-expand:not([open]) .home-expand-image{max-height:none}
+ .planner-card-grid .home-expand:not([open]) .home-expand-title{font-size:28px}
+ .planner-card-grid .home-expand-description{font-size:.94rem;line-height:1.42}
+ .planner-card-grid .home-expand-body .planner-stage-body,.planner-card-grid .home-expand-body>.planner-discover{padding:5px!important}
+ .planner-card-grid .home-expand-body .stay22-card,.planner-card-grid .home-expand-body .city-deals{margin:0}
+}
