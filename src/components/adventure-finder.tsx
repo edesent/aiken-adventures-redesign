@@ -13,7 +13,7 @@ export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
 export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
-export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[])=>void}){
+export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area)=>void;onRegionChange?:(area:Area)=>void}){
  const router=useRouter();
  const [region,setRegion]=useState<Area>(initial?.region??"beyond-florida");
  const [interest,setInterest]=useState<"any"|AdventureInterest>(initial?.interest??"any");
@@ -25,6 +25,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const [suggestionLimit,setSuggestionLimit]=useState(3);
  const [relatedLimit,setRelatedLimit]=useState(3);
  const [relatedOpen,setRelatedOpen]=useState(false);
+ function chooseRegion(next:Area){setRegion(next);setResults(null);onRegionChange?.(next);if(next==="beyond-florida"){setAge("any");setInterest("any");setBudget("any");}}
  const beyond=region==="beyond-florida";
  const parkScope=region==="disney-world"||region==="theme-parks"?region:null;
  const regional=entries.filter(e=>beyond?e.region==="beyond-florida":e.region!=="beyond-florida"&&(region==="any"||(parkScope?e.parkScopes?.includes(parkScope):e.region===region)));
@@ -65,7 +66,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    if(beyond){
      const own=regional;
      setLimit(6);setResults({best:own,related:[],suggestions:[],otherSuggestions:[],externalExactCount:0,surprise:false});
-     onDestinationsChange?.([...new Set(own.map(e=>e.city))].filter(c=>c.includes(",")&&!/Labadee|Haiti/i.test(c)));
+     onDestinationsChange?.([...new Set(own.map(e=>e.city))].filter(c=>c.includes(",")&&!/Labadee|Haiti/i.test(c)),region);
      recordAdventureSearch({region,interest:"any",party:"any",budget:"any",surprise:false,externalMatches:0,ownMatches:own.length,uncoveredCount:0,missingArticles:0,missingVideos:0,missingPricing:0,displayedUncovered:[]});
      return;
    }
@@ -82,8 +83,8 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    const displayed=surprise?chosen:(suggestions.length?suggestions:alternatives).slice(0,3);
    recordAdventureSearch({region,interest,party:age,budget,surprise,externalMatches:suggestions.length,ownMatches:best.length,uncoveredCount:suggestions.filter(e=>!e.coverage.length).length,missingArticles:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="article")).length,missingVideos:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="video")).length,missingPricing:suggestions.filter(e=>e.budget==="ticketed"&&!e.coverage.some(c=>c.kind==="pricing")).length,displayedUncovered:displayed.filter(e=>!e.coverage.length).map(e=>({id:e.id,title:e.title}))});
    const lodgingCities=[...new Set((surprise?chosen:displayed.concat(suggestions.slice(0,12))).map(e=>e.city).concat(best.slice(0,8).map(e=>e.city)))].filter(city=>city&&!/^(?:all of florida|florida|statewide|florida theme parks & attractions)$/i.test(city));
-   if(region==="disney-world")onDestinationsChange?.(["Walt Disney World"]);
-   else onDestinationsChange?.(lodgingCities.slice(0,15));
+   if(region==="disney-world")onDestinationsChange?.(["Walt Disney World"],region);
+   else onDestinationsChange?.(lodgingCities.slice(0,15),region);
    if(surprise&&chosen.length){
      const links=new Set(chosen[0].coverage.map(c=>c.href));
      setResults({suggestions:suggestions.length?chosen:[],otherSuggestions:suggestions.length?[]:chosen,externalExactCount:suggestions.length,best:best.filter(e=>links.has(e.href)),related:[],surprise:true});
@@ -139,7 +140,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
     <div className="adventure-finder-body">
       <form className="adventure-form" onSubmit={e=>{e.preventDefault();submitAdventure();}}>
         <div className="adventure-fields">
-          <label>Where are you exploring?<select value={region} onChange={e=>{const next=e.target.value as Area;setRegion(next);setResults(null);if(next==="beyond-florida"){setAge("any");setInterest("any");setBudget("any");}}}><option value="beyond-florida">Beyond Florida</option><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
+          <label>Where are you exploring?<select value={region} onChange={e=>chooseRegion(e.target.value as Area)}><option value="beyond-florida">Beyond Florida</option><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}</select></label>
           <label>Who’s coming along?<select disabled={beyond} value={age} onChange={e=>{setAge(e.target.value);setResults(null);}}><option value="any">Any ages</option><option value="little">Babies &amp; toddlers</option><option value="older">School-age kids &amp; teens</option><option value="senior">Senior travelers / relaxed pace</option></select></label>
           <label>What sounds fun?<select disabled={beyond} value={interest} onChange={e=>{setInterest(e.target.value as "any"|AdventureInterest);setResults(null);}}>{interests.map(i=><option key={i.key} value={i.key}>{i.label}</option>)}</select></label>
           <label>What’s your budget?<select disabled={beyond} value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget</option><option value="low">Free &amp; low-cost ideas</option><option value="ticketed">Ticketed attractions</option></select></label>
@@ -151,7 +152,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
         {beyond?<svg viewBox="0 0 692 671" role="img" aria-label="Globe representing adventures beyond Florida" className="adventure-mini-map"><defs><linearGradient id="adventure-ocean" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#c6edea"/><stop offset="100%" stopColor="#6bc5c4"/></linearGradient></defs><circle cx="346" cy="330" r="260" fill="url(#adventure-ocean)" stroke="#fff3dd" strokeWidth="7"/><ellipse cx="346" cy="330" rx="155" ry="260" fill="none" stroke="#fff9e8" strokeOpacity=".8" strokeWidth="4"/><ellipse cx="346" cy="330" rx="260" ry="95" fill="none" stroke="#fff9e8" strokeOpacity=".72" strokeWidth="4"/><path d="M86 330h520M346 70v520M121 205h450M121 455h450" stroke="#fff9e8" strokeOpacity=".58" fill="none" strokeWidth="4"/><path d="M205 123l-43 58 25 44 55-5 18 56 55 21 37-47 27-54-36-41-70-14zM289 338l54 24 25 53-17 70-49 66-31-57 10-61-22-43zM406 145l71 9 46 47-14 56-43 25-18-38-36 10-33-65zM416 311l58 9 34 53-5 57-33 53-55-39-22-74zM516 470l52-10 20 49-43 24-34-24z" fill="#f9cd79" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/><circle cx="245" cy="236" r="20" fill="#ef7f5f" stroke="#fff" strokeWidth="6"/><circle cx="294" cy="345" r="20" fill="#ef7f5f" stroke="#fff" strokeWidth="6"/></svg>:<svg viewBox="0 0 692 671" role="group" aria-label="Florida map with selectable regions" className="adventure-mini-map">
           <defs><linearGradient id="adventure-land" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stopColor="#d4eadc"/><stop offset="100%" stopColor="#9dd0c6"/></linearGradient></defs>
           <path d={FLORIDA_PATH} fill="url(#adventure-land)" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/>
-          {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key||region==="disney-world"&&r.key==="central"?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>{setRegion(r.key);setResults(null);}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setRegion(r.key);setResults(null)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key||region==="disney-world"&&r.key==="central"?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
+          {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key||region==="disney-world"&&r.key==="central"?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>chooseRegion(r.key)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseRegion(r.key)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key||region==="disney-world"&&r.key==="central"?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
         </svg>}
         <div className="adventure-map-caption"><small>{beyond?"Beyond the Sunshine State":"Explore the Sunshine State"}</small><strong>{regionName}</strong><span>{beyond?`${regional.filter(e=>e.kind==="article").length} articles · ${regional.filter(e=>e.kind==="video").length} videos`:`${regionalSuggestions.length} sourced places · ${regional.length} family resources`}</span></div>
         <Link href={beyond?"/beyond-florida":"/florida#map"} className="adventure-map-link">{beyond?"Explore our travel guides →":"Open the full interactive map →"}</Link>
