@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { FloridaRegionArticleStack } from "@/components/florida-video-hub";
 import { floridaRegions, getFloridaRegion } from "@/lib/florida-video-regions";
 
@@ -32,7 +33,7 @@ export default async function RegionVideos({params}:Props) {
         const more=city.videos.filter(video=>{if(seen.has(video.id))return false;seen.add(video.id);return true;});
         return more.length?<section key={city.name} className="topic-footer region-city-collection">
           <div className="section-heading"><p className="eyebrow">City video collection</p><h2>{city.name}</h2></div>
-          <div className="latest-video-list">{more.map(video=><VideoCard key={video.id} id={video.id} title={video.title} variant="list" anchorId={`video-${video.id}`}/>)}</div>
+          <ExpandableVideoList videos={more.map(video=>({...video,anchorId:`video-${video.id}`}))}/>
         </section>:null;
       })}
       <div className="center-row"><Link className="button" href="/videos/florida-city-tours#video-map">Explore another Florida destination →</Link></div>
