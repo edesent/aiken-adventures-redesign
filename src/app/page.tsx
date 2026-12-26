@@ -42,7 +42,7 @@ function Hero({ feature }: { feature?: Video }) {
 
       <div className="hero-inner">
         <div className="hero-copy">
-          <p className="hero-eyebrow"><span className="home-sun" aria-hidden="true">✦</span>{hero.eyebrow}</p>
+          <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1 className="sticker">{hero.heading}</h1>
           <p className="hero-body">{hero.body}</p>
 
