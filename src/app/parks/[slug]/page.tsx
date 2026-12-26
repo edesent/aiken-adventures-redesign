@@ -9,6 +9,7 @@ import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import { VideoCard } from "@/components/video-card";
 import { PriceButton } from "@/components/price-button";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
+import { ResidentPassOptions } from "@/components/resident-pass-options";
 import { FloridaMultiParkSection } from "@/components/florida-multipark";
 import { priceForOffer, ticketPrices } from "@/lib/ticket-prices";
 import { WildFloridaPackages } from "@/components/wild-florida-packages";
