@@ -64,7 +64,7 @@ export function RollingArticles({ candidates }: { candidates: ArchiveCard[] }) {
 
 type ArchiveLink = { slug: string; title: string; image: string };
 
-export function CompactArchiveRoll({ candidates }: { candidates: ArchiveLink[] }) {
+export function CompactArchiveRoll({ candidates, showLink=true }: { candidates: ArchiveLink[]; showLink?:boolean }) {
   const count = Math.min(5, candidates.length);
   const [indices, setIndices] = useState(() => Array.from({length:count},(_,index)=>index));
   useEffect(() => {
@@ -83,7 +83,7 @@ export function CompactArchiveRoll({ candidates }: { candidates: ArchiveLink[] }
           <p className="eyebrow">Rediscover an adventure</p>
           <h3 id="compact-archives-heading">From the archives</h3>
         </div>
-        <Link className="text-link" href="/blog#rolling-articles-heading">Explore more past articles</Link>
+        {showLink?<Link className="text-link" href="/blog#rolling-articles-heading">Explore more past articles</Link>:null}
       </div>
       <ul className="compact-archive-list">
         {indices.map(index=>{const entry=candidates[index];return entry?<li key={entry.slug}>
