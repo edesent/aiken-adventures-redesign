@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {DisneyParkMatcher,type DisneyPlanSelection} from "@/components/disney-park-matcher";
 import {HomeDisclosure} from "@/components/home-disclosure";
 import "./planner-cards.css";
 import {AdventureFinder,type AdventureFilters,type Area} from "@/components/adventure-finder";
@@ -25,6 +26,7 @@ function startingCities(region:Area,recs:ExternalRecommendation[]){
 }
 export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals}:Props){
  const [area,setArea]=useState<Area>(initial.region);
+ const [disneySelection,setDisneySelection]=useState<DisneyPlanSelection|null>(null);
  const [hasResults,setHasResults]=useState(Boolean(initial.run));
  const [tripInterest,setTripInterest]=useState<AdventureFilters["interest"]>(initial.interest);
  const [cities,setCities]=useState(()=>startingCities(initial.region,recommendations));
@@ -46,7 +48,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    setSearchedDestinations(prev=>existing?prev:[...new Set([...prev,chosen])]);setSelected(chosen);
  };
  const changeArea=(next:Area)=>{
-   setHasResults(false);setArea(next);setSearchedDestinations([]);
+   setHasResults(false);setArea(next);setSearchedDestinations([]);if(next!=="disney-world")setDisneySelection(null);
    const nextCities=startingCities(next,recommendations);
    setCities(nextCities);setSelected(nextCities[0]??"");
  };
@@ -57,6 +59,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    setArea(region);setCities(nextCities);setSelected(nextCities[0]??"");
  };
  const parkMode=area==="disney-world"||area==="theme-parks";
+ const matchedPark=area==="disney-world"&&disneySelection?parks.find(p=>p.slug===disneySelection.slug):undefined;
  const showStroller=!worldwide&&(parkMode||tripInterest==="theme"||tripInterest==="waterpark");
  const areaName=area==="beyond-florida"?"Beyond Florida":area==="any"?"Anywhere in Florida":area==="disney-world"?"Walt Disney World":area==="theme-parks"?"Florida theme parks & attractions":regions.find(r=>r.key===area)?.label??"Florida";
  const chooseCity=(next:string)=>{
@@ -80,19 +83,19 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    <div className="section-wrap planner-card-deck">
       <p className="planner-card-prompt">Your choices carry from one step to the next. Open the card you need whenever you're ready.</p>
       <div className="planner-card-grid">
-        <HomeDisclosure id="planner-discover" theme="articles" eyebrow="Step 1 · Discover" title="Find things to do" description={`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
-          <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity}/>
+        <HomeDisclosure id="planner-discover" theme="articles" eyebrow="Step 1 · Discover" title="Find things to do" description={area==="disney-world"?"Find the right Disney park for your family, then explore our guides, videos and tips.":`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={area==="disney-world"?"Find my Disney park":hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
+          <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity} disneyPicker={area==="disney-world"?<DisneyParkMatcher onPlanPark={setDisneySelection}/>:undefined}/>
         </HomeDisclosure>
         <HomeDisclosure id="planner-stays" theme="planner" eyebrow="Step 2 · Stay" title="Find your family's stay" description={worldwide?"Choose any destination worldwide and compare hotels and vacation rentals on the map.":`Compare hotel locations and prices near ${city||areaName}, or choose another destination from your plan.`} action="Find nearby hotels" media={<img src="/images/portfolio/staug-2023-local-pool-family.jpg" alt="" loading="lazy"/>}>
         <section className="planner-stage planner-stage-body" aria-label="Find a place to stay">
-      <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
+      <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?matchedPark?"Your park choice is "+matchedPark.name+". Compare nearby hotels, then check admission in Step 3.":"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected} onDestinationSearch={worldwide?searchDestination:undefined}/>
       {area==="disney-world"?<DisneyStayExtras/>:null}
         </section>
         </HomeDisclosure>
-        <HomeDisclosure id="planner-tickets" theme="pricing" eyebrow="Step 3 · Explore" title={worldwide?"Find activities & experiences":"Compare attraction prices"} description={parkMode?"Choose a park, enter your family’s ages and compare current admission options.":worldwide?"Browse tours, attractions and experiences worldwide with our booking partners.":`Find attraction deals and checked starting prices near ${city||areaName}.`} action={worldwide?"Browse experiences":"Compare ticket deals"} media={<img src="/images/portfolio/busch-gardens-colorful-tower.webp" alt="" loading="lazy"/>}>
+        <HomeDisclosure id="planner-tickets" theme="pricing" eyebrow="Step 3 · Explore" title={worldwide?"Find activities & experiences":"Compare attraction prices"} description={matchedPark?`Your Disney match is ${matchedPark.name}. Compare admission for your family using your quiz choices.`:parkMode?"Choose a park, enter your family’s ages and compare current admission options.":worldwide?"Browse tours, attractions and experiences worldwide with our booking partners.":`Find attraction deals and checked starting prices near ${city||areaName}.`} action={matchedPark?`Compare ${matchedPark.name} tickets`:worldwide?"Browse experiences":"Compare ticket deals"} media={<img src="/images/portfolio/busch-gardens-colorful-tower.webp" alt="" loading="lazy"/>}>
         <section className="planner-stage planner-stage-body" aria-label="Attraction tickets and experiences">
-     {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected} browseOnly={worldwide}/>}
+     {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks} disneySelection={area==="disney-world"?disneySelection:null}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected} browseOnly={worldwide}/>}
      {showStroller?<div className="planner-stroller-offer"><div><p className="eyebrow">Traveling with little ones?</p><h3>Leave the stroller at home</h3><p>Staying in the Orlando area? Compare stroller rentals from Kingdom Strollers, with delivery to eligible hotels and resorts. Check delivery locations and rental terms for your trip.</p></div><a className="button" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Compare stroller rentals →</a><small>Affiliate link: we may earn a commission at no extra cost to you.</small></div>:null}
      <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#planner-discover">Back to step 1 ↑</a></div>
         </section>
