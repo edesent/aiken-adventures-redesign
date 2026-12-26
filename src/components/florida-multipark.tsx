@@ -77,7 +77,7 @@ const offers:ParkOffer[]=[
   }
 ];
 const groups=[{title:"Two park visits",description:"Two separate single-park days within 14 days. Compare ticket-only and meal-voucher bundles.",indices:[0,1,2]},{title:"Three park visits",description:"Three separate single-park days within 14 days. Meal bundles include one voucher per visit.",indices:[3,4,5]},{title:"Four parks, unlimited visits",description:"Visit SeaWorld Orlando, Aquatica, Busch Gardens Tampa and Adventure Island for 14 consecutive days; general parking included.",indices:[6,7]},{title:"Annual passes for repeat visits",description:"Annual pass tiers and benefits differ. Bronze has blockout dates and generally does not include free parking. Prices are annual totals, not monthly installments.",indices:[8,9,10,11]}];
-export function FloridaMultiParkSection(){
+export function FloridaMultiParkSection({showWaterLink=true}:{showWaterLink?:boolean}){
 return <section id="multi-park-tickets" className="recent-preview-card" style={{padding:"clamp(16px,3vw,32px)",margin:"32px 0",display:"block"}}>
 <p className="eyebrow">More than one park?</p><h2>Compare multi-park tickets &amp; annual passes</h2>
 <p>Save by combining SeaWorld Orlando, Busch Gardens Tampa, Aquatica and Adventure Island. Two- and three-visit tickets are not same-day park-hoppers; compare the unlimited option if you want flexibility. Water parks have seasonal hours. Discovery Cove requires separate admission; some packages include access to other parks.</p>
