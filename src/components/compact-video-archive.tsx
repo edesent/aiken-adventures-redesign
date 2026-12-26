@@ -25,7 +25,6 @@ export function CompactVideoArchive({videos}:{videos:ArchivedVideo[]}) {
   return <div className="compact-archive-roll compact-video-archive" aria-labelledby="compact-videos-heading">
     <div className="section-heading split">
       <div><p className="eyebrow">Discover something different</p><h3 id="compact-videos-heading">From our video archives</h3></div>
-      <Link href="/videos#binge-by-shows-heading" className="text-link">Explore every show</Link>
     </div>
     <ul className="compact-archive-list">
       {indices.map(i=>{const video=videos[i];return video?<li key={video.id}><Link href={`/videos#${video.showSlug}-${video.id}`} aria-label={`Browse video: ${video.title}`}>
