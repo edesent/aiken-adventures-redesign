@@ -41,6 +41,7 @@ export function CityDealWidget({groups}:{groups:CityDealGroup[]}){
    <div className="city-deal-browse"><h3>Find more local discounts</h3>
      {group.groupon?<a href={group.groupon} rel="sponsored noopener noreferrer" target="_blank"><span><strong>Groupon</strong><small>Browse activities around {group.city}; check the location and current offer.</small></span><b>Browse ↗</b></a>:null}
      {group.entertainment?<a href={group.entertainment} rel="sponsored noopener noreferrer" target="_blank"><span><strong>Entertainment.com</strong><small>Paid membership with local coupons; check participating attractions and membership terms.</small></span><b>Explore ↗</b></a>:null}
+     <a href={group.activities} rel="sponsored noopener noreferrer" target="_blank"><span><strong>GetYourGuide · via Stay22</strong><small>Find tours, excursions and experiences in {group.city}. Check live availability and prices.</small></span><b>Browse ↗</b></a>
    </div>
    <p className="city-deal-disclosure">Some links are affiliate links; we may earn a commission at no extra cost to you. Availability, fees, eligibility and dates vary. Independent listings are not necessarily places we’ve personally visited.</p>
  </section>;
