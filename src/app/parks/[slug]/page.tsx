@@ -107,7 +107,7 @@ export default async function ParkGuidePage({params}:Props) {
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
-      <section className={styles.block}>
+      <section className={styles.block} id="playlist">
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
