@@ -4,7 +4,7 @@ import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
-import { ParkDayPlanner } from "@/components/park-day-planner";
+import { FloridaPricingTools } from "@/components/florida-pricing-tools";
 import { plannerParks } from "@/lib/park-planner";
 
 /** Buttons that go straight to the ticket seller through the family's own links. */
@@ -62,7 +62,7 @@ export function TicketStrip({ variant = "home" }: { variant?: "home" | "article"
             All {pricingGuides.length+1} pricing guides
           </Link>:null}
         </div>
-        {!onArticle?<div className="home-pricing-planner" style={{marginTop:"1.2rem"}}><ParkDayPlanner parks={plannerParks()}/><div style={{marginTop:"1.2rem",display:"flex",justifyContent:"center"}}><Link className="button large" href={DEALS_PATH}>All {pricingGuides.length+1} pricing guides</Link></div></div>:<div id="article-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
+        {!onArticle?<div className="home-pricing-planner" style={{marginTop:"1.2rem"}}><FloridaPricingTools parks={plannerParks()} embedded/><div style={{marginTop:"1.2rem",display:"flex",justifyContent:"center"}}><Link className="button large" href={DEALS_PATH}>All {pricingGuides.length+1} pricing guides</Link></div></div>:<div id="article-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
