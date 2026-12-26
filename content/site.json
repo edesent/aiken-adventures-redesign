@@ -29,24 +29,72 @@
           "href": "/parks/disney-world"
         },
         {
-          "label": "Universal Orlando",
-          "href": "/best-deals-attraction-tickets#group-universal-orlando"
+          "label": "Universal Orlando Resort",
+          "href": "/parks/universal-orlando"
         },
         {
-          "label": "LEGOLAND & Peppa Pig",
-          "href": "/best-deals-attraction-tickets#group-winter-haven"
+          "label": "LEGOLAND Florida",
+          "href": "/parks/legoland"
         },
         {
-          "label": "SeaWorld & Busch Gardens",
-          "href": "/best-deals-attraction-tickets#group-united-parks"
+          "label": "Peppa Pig Theme Park",
+          "href": "/parks/peppa-pig"
+        },
+        {
+          "label": "SeaWorld Orlando",
+          "href": "/parks/seaworld-orlando"
+        },
+        {
+          "label": "Aquatica Orlando",
+          "href": "/parks/aquatica-orlando"
+        },
+        {
+          "label": "Discovery Cove",
+          "href": "/parks/discovery-cove"
+        },
+        {
+          "label": "Busch Gardens Tampa Bay",
+          "href": "/parks/busch-gardens-tampa"
+        },
+        {
+          "label": "Adventure Island Tampa Bay",
+          "href": "/parks/adventure-island"
+        },
+        {
+          "label": "Volcano Bay",
+          "href": "/parks/volcano-bay"
+        },
+        {
+          "label": "Disney’s Typhoon Lagoon",
+          "href": "/parks/typhoon-lagoon"
+        },
+        {
+          "label": "Disney’s Blizzard Beach",
+          "href": "/parks/blizzard-beach"
+        },
+        {
+          "label": "Fun Spot America",
+          "href": "/parks/fun-spot"
+        },
+        {
+          "label": "Kennedy Space Center",
+          "href": "/parks/kennedy-space-center"
+        },
+        {
+          "label": "Wild Florida",
+          "href": "/parks/wild-florida"
+        },
+        {
+          "label": "ICON Park",
+          "href": "/parks/icon-park"
+        },
+        {
+          "label": "Ripley’s Believe It or Not!",
+          "href": "/parks/ripleys"
         },
         {
           "label": "Florida Water Park Comparison",
           "href": "/parks/water-parks"
-        },
-        {
-          "label": "Other Florida Attractions",
-          "href": "/best-deals-attraction-tickets#group-other-florida-attractions"
         }
       ]
     },
