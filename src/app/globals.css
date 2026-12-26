@@ -4238,4 +4238,9 @@ img[src="/images/case-study-dvc-castle.jpg"] {
   .article-discovery-footer .post-recommendations .post-card-excerpt { display: none; }
   .article-discovery-footer .post-recommendations .post-card-body::after { font-size: 13px; margin-top: 8px; }
 }
+/* Geography modes: inactive Florida preferences remain obvious but readable. */
+.adventure-fields select:disabled{background:#e9edf0;color:#768590;border-color:#d8dfe2;opacity:1;cursor:not-allowed;}
+.adventure-fields label:has(select:disabled){color:#758592;}
+.adventure-plan-page>.home-adventure-section{padding-top:clamp(22px,4vw,52px);}
+.adventure-plan-page>.section-wrap:last-child{padding-bottom:clamp(30px,5vw,70px);}
 
