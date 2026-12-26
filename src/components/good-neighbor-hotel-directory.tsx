@@ -40,10 +40,8 @@ export function GoodNeighborHotelDirectory(){
      const location=destinations.find(d=>d.name===neighborhood)??destinations[0];
      const directoryHref="https://www.wdwgoodneighborhotels.com/"+h.slug;
      return <article className={styles.hotel} key={h.slug}>
-       <p className="eyebrow">{h.category} · {h.location}</p>
-       <h3>{h.name}</h3>
+       <VisualResourceLink kind="hotel" affiliate href={stay22Link(location.address,campaign,h.name)} title={h.name} description={h.category+" · "+h.location} label="Compare nightly rates"/>
        <div className={styles.actions}>
-         <a className="button" href={stay22Link(location.address,campaign,h.name)} target="_blank" rel="sponsored noopener noreferrer">Compare nightly rates ↗</a>
          <a className="text-link" href={directoryHref} target="_blank" rel="noopener noreferrer">Official hotel details ↗</a>
          <button type="button" className={styles.mapButton} onClick={()=>{setMapArea(neighborhood);mapRef.current?.scrollIntoView({block:"start",behavior:"smooth"});}}>Show area on map</button>
        </div>
