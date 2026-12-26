@@ -4061,3 +4061,5 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .adventure-related-toggle span:last-child{font-size:26px;line-height:1;}
 .adventure-related-toggle:hover{background:#e2f0f3;}
 @media(max-width:680px){.adventure-more-button{width:100%;}.adventure-related-toggle{font-size:16px;}.adventure-related-results{margin-top:16px;}}
+
+.pricing-directory .ticket-card-image img,.park-planner-result>img{filter:brightness(1.075) saturate(1.16) contrast(1.035);}
