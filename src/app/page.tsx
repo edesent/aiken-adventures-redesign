@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
+import { BlogTopicLinks } from "@/components/blog-article-list";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, thumbnail, type Video } from "@/lib/youtube";
 
@@ -90,37 +91,27 @@ function BlogPreview() {
 
   return (
     <section className="section-wrap recent-preview" aria-labelledby="blog-preview-heading">
-      <div className="section-heading split">
-        <div>
-          <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
-          <h2 id="blog-preview-heading">Explore the travel blog</h2>
-          <p>Family-tested guides, park tips and discoveries in Florida and beyond.</p>
-        </div>
-        <Link className="button" href="/blog">Browse all guides <span aria-hidden="true">→</span></Link>
-      </div>
-      <nav className="show-jump" aria-label="Jump to a travel blog section" style={{marginTop:0,marginBottom:"1.25rem"}}>
-        <Link href="/blog#latest-articles-heading">Latest articles</Link>
-        <Link href="/blog#rolling-articles-heading">From the archives</Link>
-        <Link href="/blog#planning-guides">Plan your trip</Link>
-        <Link href="/blog#beyond-florida-heading">Beyond Florida</Link>
-        <Link href="/blog#theme-park-discoveries-heading">Disney &amp; theme parks</Link>
-        <Link id="map" href="/blog#map">Florida map</Link>
-        <Link href="/blog#article-topics-heading">Browse by topic</Link>
-      </nav>
       <div className="recent-preview-card">
         <Link href={`/${latest.slug}`} className="recent-preview-thumbnail" aria-label={`Read article: ${latest.title}`}>
           <ArticleCover post={latest} sizes="(max-width: 680px) 100vw, 360px" />
           <span className="content-kind content-kind-article">Read article</span>
         </Link>
         <div className="recent-preview-copy">
-          <p className="eyebrow">Just published</p>
-          <h3>Latest articles</h3>
+          <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
+          <h2 id="blog-preview-heading">Latest articles</h2>
           <p className="recent-preview-meta">Just published: <Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
           <ul className="homepage-latest-links">
             {others.map(post => <li key={post.slug}><Link href={`/${post.slug}`}>{post.title}</Link></li>)}
           </ul>
 
         </div>
+      </div>
+      <div className="homepage-blog-topics">
+        <div className="section-heading split">
+          <div><p className="eyebrow">Find your next family adventure</p><h3>Explore by type of article</h3></div>
+          <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
+        </div>
+        <BlogTopicLinks />
       </div>
       <CompactArchiveRoll candidates={older} />
     </section>
