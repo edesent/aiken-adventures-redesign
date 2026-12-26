@@ -1,6 +1,6 @@
 "use client";
 import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
 import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {VideoCard} from "@/components/video-card";
@@ -14,7 +14,7 @@ export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
 export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
-export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area,interest:"any"|AdventureInterest)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string)=>void}){
+export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick,disneyPicker}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area,interest:"any"|AdventureInterest)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string)=>void;disneyPicker?:ReactNode}){
  const router=useRouter();
  const [region,setRegion]=useState<Area>(initial?.region??"any");
  const [interest,setInterest]=useState<"any"|AdventureInterest>(initial?.interest??"any");
@@ -170,6 +170,8 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
         <div className="adventure-map-actions"><button type="button" className="adventure-map-switch" onClick={()=>chooseRegion(beyond?"any":"beyond-florida")}>{beyond?"Explore Florida instead →":"Explore beyond Florida →"}</button>{!beyond?<Link className="adventure-map-detail" href="/florida#map">Full Florida map ↗</Link>:null}</div>
       </div>
     </div>
+    {planner&&region==="disney-world"&&disneyPicker?<div aria-label="Find the right Disney park">{disneyPicker}</div>:null}
+    {planner&&region==="theme-parks"?<div className="adventure-search-summary" style={{marginTop:16}}><div><p>Planning to visit Disney World?</p><span>Compare all four parks by your family’s ages and interests.</span></div><button type="button" className="adventure-edit" onClick={()=>chooseRegion("disney-world")}>Find my Disney park →</button></div>:null}
     {results!==null&&beyond?<div className="adventure-results" id="adventure-matches" aria-live="polite"><p className="eyebrow">From the Aikens · beyond Florida</p><h3>Read our travel guides</h3><p>These are our own articles about family adventures outside Florida.</p><div className="adventure-result-grid">{beyondArticles.slice(0,articleLimit).map(e=>renderResult(e))}</div>{beyondArticles.length>articleLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setArticleLimit(n=>n+3)}>Show {Math.min(3,beyondArticles.length-articleLimit)} more articles →</button>:articleLimit>3?<button className="button reverse adventure-more-button" type="button" onClick={()=>setArticleLimit(3)}>Show fewer articles ↑</button>:null}<h3>Watch our adventures</h3><div className="adventure-result-grid">{beyondVideos.slice(0,limit).map(e=>renderResult(e))}</div>{beyondVideos.length>limit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(n=>n+3)}>Show {Math.min(3,beyondVideos.length-limit)} more videos →</button>:limit>3?<button className="button reverse adventure-more-button" type="button" onClick={()=>setLimit(3)}>Show fewer videos ↑</button>:null}<Link className="text-link" href="/videos/beyond-florida">Explore our Beyond Florida video hub</Link></div>:results!==null?<div className="adventure-results" id="adventure-matches" aria-live="polite">
       <p className="eyebrow">{results.surprise?"A little adventure inspiration":results.externalExactCount+" sourced place"+(results.externalExactCount===1?"":"s")+" match your choices"}</p>
       <h3>{results.surprise?"Your surprise adventure!":results.suggestions.length?"Places to explore":"Explore other ideas in "+regionName}</h3>
