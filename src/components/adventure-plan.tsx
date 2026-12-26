@@ -16,7 +16,7 @@ import {ParkDayPlanner,type PlannerPark} from "@/components/park-day-planner";
 import {floridaPlannerCities,beyondPlannerCities,normalizeAdventureCities} from "@/lib/adventure-destinations";
 
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
-type Props={entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;initial:AdventureFilters;parks:PlannerPark[];cityDeals:CityDealGroup[]};
+type Props={entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;initial:AdventureFilters;parks:PlannerPark[];cityDeals:CityDealGroup[];initialParkSelection?:DisneyPlanSelection};
 function startingCities(region:Area,recs:ExternalRecommendation[]){
  if(region==="beyond-florida")return beyondPlannerCities;
  if(region==="disney-world")return ["Walt Disney World"];
@@ -25,13 +25,13 @@ function startingCities(region:Area,recs:ExternalRecommendation[]){
  const cities=normalizeAdventureCities(subset.map(r=>r.city)).slice(0,15);
  return cities.length?cities:floridaPlannerCities;
 }
-export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals}:Props){
+export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals,initialParkSelection}:Props){
  const [area,setArea]=useState<Area>(initial.region);
- const [disneySelection,setDisneySelection]=useState<DisneyPlanSelection|null>(null);
+ const [disneySelection,setDisneySelection]=useState<DisneyPlanSelection|null>(initialParkSelection??null);
  const [hasResults,setHasResults]=useState(Boolean(initial.run));
  const [tripInterest,setTripInterest]=useState<AdventureFilters["interest"]>(initial.interest);
- const [cities,setCities]=useState(()=>startingCities(initial.region,recommendations));
- const [selected,setSelected]=useState("");
+ const [cities,setCities]=useState(()=>normalizeAdventureCities([...(initialParkSelection?.destination?[initialParkSelection.destination]:[]),...startingCities(initial.region,recommendations)]));
+ const [selected,setSelected]=useState(initialParkSelection?.destination??"");
  const [searchedDestinations,setSearchedDestinations]=useState<string[]>([]);
  const worldwide=area==="beyond-florida";
  const featured=destinationsForStay("plan-your-adventure",cities,"floridaguides");
@@ -57,7 +57,9 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    setHasResults(true);setTripInterest(interest);
    const normal=normalizeAdventureCities(next);
    const nextCities=normal.length?normal:startingCities(region,recommendations);
-   setArea(region);setCities(nextCities);setSelected(nextCities[0]??"");
+   const destination=region===area?disneySelection?.destination:undefined;
+   const preferred=destination?normalizeAdventureCities([destination,...nextCities]):nextCities;
+   setArea(region);setCities(preferred);setSelected(preferred[0]??"");
  };
  const parkMode=area==="disney-world"||area==="theme-parks";
  const matchedPark=parkMode&&disneySelection?parks.find(p=>p.slug===disneySelection.slug):undefined;
@@ -84,7 +86,7 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    <div className="section-wrap planner-card-deck">
       <p className="planner-card-prompt">Your choices carry from one step to the next. Open the card you need whenever you're ready.</p>
       <div className="planner-card-grid">
-        <HomeDisclosure id="planner-discover" theme="articles" eyebrow="Step 1 · Discover" title="Find things to do" description={area==="disney-world"?"Find the right Disney park for your family, then explore our guides, videos and tips.":area==="theme-parks"?"Find the Florida theme park that best fits your family, then explore attractions and guides.":`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={area==="disney-world"?"Find my Disney park":area==="theme-parks"?"Find my Florida park":hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
+        <HomeDisclosure id="planner-discover" theme="articles" eyebrow="Step 1 · Discover" title="Find things to do" description={area==="disney-world"?"Find the right Disney park for your family, then explore our guides, videos and tips.":area==="theme-parks"?"Find the Florida theme park that best fits your family, then explore attractions and guides.":`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={area==="disney-world"?"Find my Disney park":area==="theme-parks"?"Find my Florida park":hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run&&!initialParkSelection)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
           <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity} disneyPicker={area==="disney-world"?<DisneyParkMatcher onPlanPark={setDisneySelection}/>:undefined} floridaPicker={area==="theme-parks"?<FloridaParkMatcher onPlanPark={selection=>{setDisneySelection(selection);if(selection.destination)chooseCity(selection.destination)}}/>:undefined}/>
         </HomeDisclosure>
         <HomeDisclosure id="planner-stays" theme="planner" eyebrow="Step 2 · Stay" title="Find your family's stay" description={worldwide?"Choose any destination worldwide and compare hotels and vacation rentals on the map.":`Compare hotel locations and prices near ${city||areaName}, or choose another destination from your plan.`} action="Find nearby hotels" media={<img src="/images/portfolio/staug-2023-local-pool-family.jpg" alt="" loading="lazy"/>}>
