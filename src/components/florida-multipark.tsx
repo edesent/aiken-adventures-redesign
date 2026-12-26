@@ -1,3 +1,4 @@
+import {PricingDisclosure} from "@/components/pricing-disclosure";
 import {PriceButton} from "@/components/price-button";
 import {priceForOffer} from "@/lib/ticket-prices";
 import type {ParkOffer} from "@/lib/park-guides";
@@ -87,20 +88,18 @@ function ParkOfferGroup({group,showTitle=true}:{group:(typeof groups)[number];sh
 }
 export function FloridaMultiParkSection({showWaterLink=true,parkAnnualOffers=[]}:{showWaterLink?:boolean;parkAnnualOffers?:{parkSlug:string;offer:ParkOffer}[]}){
  return <>
-  <section id="multi-park-tickets" aria-labelledby="multi-park-tickets-title" className="recent-preview-card" style={{padding:"clamp(16px,3vw,32px)",margin:"32px 0 20px",display:"block"}}>
-    <p className="eyebrow">More than one park?</p><h2 id="multi-park-tickets-title">Compare multi-park tickets</h2>
+  <div style={{margin:"20px 0"}}><PricingDisclosure id="multi-park-tickets" eyebrow="More than one park?" title="Compare multi-park tickets" hint="Two-park, three-park and unlimited four-park tickets, including dining options.">
     <p>Combine SeaWorld Orlando, Busch Gardens Tampa, Aquatica and Adventure Island for your vacation. Two- and three-visit tickets are not same-day park-hoppers; compare the unlimited option if you want flexibility. Water parks have seasonal hours. Discovery Cove requires separate admission; some packages include access to other parks.</p>
     {groups.slice(0,3).map(group=><ParkOfferGroup key={group.title} group={group}/>)}
     <p>Compare actual checkout totals, ages, dates, parking and meal inclusions. Some links are affiliate links.</p>
     {showWaterLink?<Link href="/parks/water-parks" className="text-link">Compare Florida water park prices</Link>:null}
-  </section>
-  <section id="annual-passes" aria-labelledby="annual-passes-title" className="recent-preview-card" style={{padding:"clamp(16px,3vw,32px)",margin:"20px 0 32px",display:"block",background:"#eaf6f7"}}>
-    <p className="eyebrow">Planning repeat visits?</p><h2 id="annual-passes-title">Compare annual passes</h2>
+  </PricingDisclosure></div>
+  <div style={{margin:"20px 0"}}><PricingDisclosure id="annual-passes" eyebrow="Planning repeat visits?" title="Compare annual passes" hint="Single-park and multi-park passes, parking benefits and blockout dates.">
     <p>If you plan to visit more than once, compare the cost and benefits of an annual pass with buying individual multi-park tickets.</p>
     {parkAnnualOffers.length?<div style={{display:"grid",gap:12,gridTemplateColumns:"repeat(auto-fit,minmax(min(220px,100%),1fr))",margin:"18px 0"}}>{parkAnnualOffers.map(({parkSlug,offer})=><article key={parkSlug+offer.label} style={{border:"1px solid #d1e0e8",borderRadius:12,padding:12,background:"#fff"}}><h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(parkSlug,offer)}/></article>)}</div>:null}
     <h3>Compare two-park and multi-park passes</h3>
     <ParkOfferGroup group={groups[3]} showTitle={false}/>
     <p>Check the specific parks included, blockout dates, parking benefits, total annual cost and renewal terms before buying. Some links are affiliate links.</p>
-  </section>
+  </PricingDisclosure></div>
  </>;
 }
