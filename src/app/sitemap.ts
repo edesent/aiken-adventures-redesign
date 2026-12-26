@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...site.channel.shows.map(show=>({url:url(`/videos/${show.slug}`),changeFrequency:"weekly" as const,priority:0.8})),
     { url: url("/videos/shorts"), changeFrequency: "weekly", priority: 0.7 },
     ...parkGuides.map(park => ({ url: url(`/parks/${park.slug}`), changeFrequency: "weekly" as const, priority: 0.9 })),
+    ...parkHubSlugs.flatMap(slug=>{const hub=getParkHub(slug);return [{url:url(`/explore-park/${slug}`),changeFrequency:"weekly" as const,priority:0.8},...(hub?.videos.length?[{url:url(`/explore-park/${slug}/videos`),changeFrequency:"weekly" as const,priority:0.7}]:[]),...(hub?.articles.length?[{url:url(`/explore-park/${slug}/articles`),changeFrequency:"weekly" as const,priority:0.7}]:[])];}),
     ...brandServices.map(service=>({url:url(serviceHref(service.slug)),changeFrequency:"monthly" as const,priority:0.7})),
     ...caseStudies.map(entry=>({url:url(`/work-with-us/case-studies/${entry.slug}`),changeFrequency:"monthly" as const,priority:0.6})),
     ...posts.map((post) => ({
