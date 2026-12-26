@@ -159,19 +159,19 @@ export const parkGuides: ParkGuide[] = [
       },
       {
         "label": "SeaWorld tickets and bundles",
-        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
+        "href": "https://www.kqzyfj.com/click-100656272-14533359",
         "note": "Compare single-day and multi-park tickets and dining bundles.",
         "affiliate": true
       },
       {
         "label": "SeaWorld annual passes",
-        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
+        "href": "https://www.tkqlhce.com/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
         "note": "Compare parking, guest tickets, park access and renewal terms.",
         "affiliate": true
       },
       {
         "label": "SeaWorld dining & encounters",
-        "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fupgrades%2F",
+        "href": "https://www.anrdoezrs.net/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fupgrades%2F",
         "note": "Compare optional All-Day Dining, animal encounters and other add-ons.",
         "affiliate": true
       }
