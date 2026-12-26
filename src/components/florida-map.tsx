@@ -118,6 +118,7 @@ export function FloridaMap({ places, initial = "Orlando", kind = "article" }: Fl
               </li>
             ))}
           </ul>
+          {kind==="video"?active.playlistIds?.map((pid,index)=><p key={pid}><a className="text-link" href={`https://www.youtube.com/playlist?list=${pid}`} target="_blank" rel="noopener noreferrer">Full original playlist{active.playlistIds!.length>1?` ${index+1}`:""} →</a></p>):null}
         </aside>
       </div>
 
