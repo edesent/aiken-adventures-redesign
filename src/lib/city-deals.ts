@@ -33,9 +33,7 @@ const extraCities=["Clearwater","Clearwater Beach","St. Petersburg","Cape Canave
 const normalizedName=(x:string)=>x==="St. Augustine"?"Saint Augustine":x==="Port St. Lucie"?"Port Saint Lucie":x;
 const cityKey=(x:string)=>x.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const cityBrowseSlug=(city:string)=>{
- if(city==="Freeport, Bahamas")return "";
- if(city==="Savannah, Georgia")return "savannah-ga";
- if(city==="Foley, Alabama")return "foley-al";
+ if(city.includes(",")){const [name,state]=city.split(",").map(s=>s.trim());const codes:Record<string,string>={"Alabama":"al","Georgia":"ga","North Carolina":"nc","South Carolina":"sc","Virginia":"va","Florida":"fl","Tennessee":"tn"};return codes[state]?cityKey(name)+"-"+codes[state]:"";}
  if(city==="Walt Disney World")return "orlando-fl";
  if(city==="Kennedy Space Center")return "titusville-fl";
  if(city==="Marathon & Islamorada")return "marathon-fl";
@@ -67,10 +65,13 @@ export function cityDealsForPost(post:Post):CityDealGroup[]{
  if(post.category!=="floridaguides"&&!post.categories?.includes("floridaguides"))return [];
  const allCities=new Set([...knownPlaces.map(p=>p.name),...extraCities]);
  const cities=[...new Set([...(cityAliases[post.slug]??[]),...knownPlaces.filter(p=>p.posts.includes(post.slug)).map(p=>p.name),...(post.placeNames??[]).map(normalizedName).filter(name=>allCities.has(name))])];
- return cities.map(city=>{
+ return cityDealsForCities(cities,post.slug);
+}
+export function cityDealsForCities(cities:string[],campaign:string):CityDealGroup[]{
+ return [...new Set(cities)].map(city=>{
   const key=cityBrowseSlug(city);
   const address=city.includes(",")?city:city+", Florida";
-  const activities="https://www.stay22.com/allez/getyourguide?"+new URLSearchParams({aid:"aikenadventures",address,campaign:post.slug});
+  const activities="https://www.stay22.com/allez/getyourguide?"+new URLSearchParams({aid:"aikenadventures",address,campaign});
   return {city,activities,attractions:[...parkRows(city),...localRows(city)],groupon:key?grouponAffiliate("https://www.groupon.com/local/"+key+"/things-to-do"):undefined,entertainment:key?entertainmentLink:undefined};
  });
 }
