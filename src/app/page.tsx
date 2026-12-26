@@ -4,6 +4,7 @@ import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
 import { CompactVideoArchive } from "@/components/compact-video-archive";
+import { ShowCards } from "@/components/show-cards";
 import { ArticleList, BlogTopicLinks } from "@/components/blog-article-list";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
@@ -84,12 +85,12 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
       <CompactVideoArchive videos={[...past.values()]} />
       <div className="homepage-video-navigation">
         <Link className="button" href="/videos#latest">Browse recent videos <span aria-hidden="true">→</span></Link>
-        <p className="eyebrow">Explore our videos by show</p>
-        <nav className="show-jump" aria-label="Jump to a video series">
-          <Link href="/videos#binge-by-shows-heading">Binge by shows</Link>
-          {shows.filter(show=>show.videos.length).map(show=><Link key={show.slug} href={`/videos#${show.slug}`}>{show.title}</Link>)}
-          {latest.some(entry=>entry.isShort)?<Link href="/videos#shorts">Shorts</Link>:null}
-        </nav>
+        <div className="section-heading homepage-show-heading">
+          <p className="eyebrow">Find your next adventure</p>
+          <h3>Binge by shows</h3>
+          <p>Choose a series and discover more of the adventures you love.</p>
+        </div>
+        <ShowCards shows={shows} shorts={latest.filter(entry=>entry.isShort)} homepage />
       </div>
       </div>
     </section>
