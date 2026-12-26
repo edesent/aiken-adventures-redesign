@@ -32,7 +32,7 @@ export default async function ParkGuidePage({params}:Props) {
   if(!park) notFound();
   if(park.slug==="universal-orlando") return <UniversalPricingPage/>;
   const waterPark=["aquatica-orlando","volcano-bay","legoland-water-park","typhoon-lagoon","blizzard-beach","adventure-island"].includes(park.slug);
-  const playlistVideos=park.playlist && park.slug!=="disney-world" && !waterPark ? await getParkPlaylistEntries(park.playlist.id) : [];
+  const playlistVideos=park.playlist && park.slug!=="disney-world" && park.slug!=="peppa-pig" && !waterPark ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const relatedVideos=related.filter(p=>p.featured).slice(0,3);
   const disneyHub=park.slug==="disney-world";
@@ -107,7 +107,8 @@ export default async function ParkGuidePage({params}:Props) {
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
-      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
+      {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
+      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : park.slug==="peppa-pig" ? <PeppaVideoInvite/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
@@ -257,5 +258,30 @@ function DisneyResortOptions(){
         <p className={styles.notice}>This is our CJ tracking link; we may earn a commission on qualifying purchases at no extra cost to you.</p>
       </article>:null}
     </div>
+  </section>;
+}
+
+function LegoResortOptions(){
+  return <section className={styles.block} id="resort-hotels">
+    <p className="eyebrow">Stay close to the fun</p>
+    <h2>Compare LEGOLAND resort hotels</h2>
+    <p>Groupon currently lists room-only stays at LEGOLAND Hotel, Pirate Island Hotel and LEGOLAND Beach Retreat. Compare the total cost with LEGOLAND's own hotel-plus-ticket packages; the Groupon room offer does not include admission, and parking and taxes may be extra.</p>
+    <div className={styles.universalTicketSources}>
+      <a className="button deal-primary" href="https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fga-bk-legoland-florida-resort-2" target="_blank" rel="sponsored noopener noreferrer">Check Groupon hotel deals</a>
+      <a className="button reverse" href="https://www.legoland.com/florida/places-to-stay/" target="_blank" rel="noopener noreferrer">Official LEGOLAND hotel offers</a>
+    </div>
+  </section>;
+}
+
+function PeppaVideoInvite(){
+  const href="/videos/theme-parks#video-park-legoland-peppa-pig";
+  return <section className={styles.block} id="playlist">
+    <Link href={href} className="park-pricing-hero" aria-label="Watch our Peppa Pig and LEGOLAND videos">
+      <Image src="https://i.ytimg.com/vi/m8oUiQRNaEk/hqdefault.jpg" alt="AikenAdventures' Perfect Day at Peppa Pig Theme Park video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
+    </Link>
+    <p className="eyebrow">See the park with us</p>
+    <h2>Explore our Peppa Pig videos</h2>
+    <p>Watch our family&rsquo;s firsthand Peppa Pig trips, tips and adventures at neighboring LEGOLAND.</p>
+    <Link className="button park-pricing-button" href={href}>Browse theme park videos →</Link>
   </section>;
 }
