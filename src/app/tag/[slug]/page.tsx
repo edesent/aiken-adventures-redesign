@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { TopicFooter } from "@/components/blog-article-list";
 import { getPostsByTag, getTag, site, tags } from "@/lib/content";
 
 type TagPageProps = {
@@ -35,12 +36,16 @@ export default async function TagPage({ params }: TagPageProps) {
   }
 
   return (
+    <>
     <Archive
       eyebrow="Tag"
       title={tag.title}
       description={tag.description}
-      trail={[{ label: tag.title }]}
+      trail={[{ label: "Travel blog", href: "/blog" }, { label: tag.title }]}
       posts={getPostsByTag(tag.slug)}
+      layout="list"
     />
+    <TopicFooter currentSlug="" />
+    </>
   );
 }
