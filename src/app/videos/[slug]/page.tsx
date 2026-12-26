@@ -52,6 +52,13 @@ const toddlerSpecs:TopicSpec[]=[
   {slug:"family-travel-prep",name:"Road Trips, Hotels, Beaches & Packing",includeIds:["aQA6JeEmQpk","QkXIN-oe2AA","WH-mFBivDl8","UuWR7z7zzSU","2BSnJRyN4j8","iaMGAg4lEKI"],feature:"aQA6JeEmQpk"},
   {slug:"cruising-with-toddlers",name:"Cruising with Toddlers",includeIds:["buln5cDQYko","fQ1ze--v2u0","LCfRRmc1jo0","e8DzlWu9nyo","M2WwEcxS-gE"],feature:"buln5cDQYko"},
 ];
+const beyondSpecs:TopicSpec[]=[
+  {slug:"bahamas",name:"The Bahamas",playlistIds:["PLEQb1SPMFOqx8f6UKnAAUDuXSx-WzHiRS"],feature:"wqaYgUP4as4"},
+  {slug:"savannah",name:"Savannah, Georgia",playlistIds:["PLEQb1SPMFOqz6wFCPoz22occH8ZmSsU7s"],includeIds:["jJSrd3cbguY"],feature:"jJSrd3cbguY"},
+  {slug:"carolinas",name:"The Carolinas",playlistIds:["PLEQb1SPMFOqzAWHoqRNwpg4vTNv9SyBkM"],feature:"ZMhW5GXkR6k"},
+  {slug:"caribbean",name:"Caribbean Port Adventures",includeIds:["YLjwnTF6gBI","Hi9JTT45huU","KQq_b586r6Q"],feature:"Hi9JTT45huU"},
+  {slug:"southern-road-trips",name:"More Southern Road Trips",includeIds:["FO8NBtyGZSw","sypQOHUZ7qo","dknNi2rEHzs"],feature:"FO8NBtyGZSw"},
+];
 async function topicCollections(specs:TopicSpec[],videos:HubVideo[],all:HubVideo[]){
   const known=new Map(unique([...all,...videos]).map(v=>[v.id,v]));
   const used=new Set<string>();
@@ -103,7 +110,7 @@ export default async function VideoHub({params}:Props){
   const isPerfect=slug==="perfect-family-days";
   const isPack=slug==="pack-and-prep";
   const isSimple=isPerfect||isPack;
-  const specs=slug==="cruises"?cruiseSpecs:slug==="toddler-travel-tips"?toddlerSpecs:null;
+  const specs=slug==="cruises"?cruiseSpecs:slug==="toddler-travel-tips"?toddlerSpecs:slug==="beyond-florida"?beyondSpecs:null;
   const groups=isPark?await Promise.all(resortGroups.map(async group=>({...group,videos:await resortVideos(group,videos)}))):specs?await topicCollections(specs,videos,[...shows.flatMap(s=>s.videos),...latest].map(fromVideo)):null;
   const other=isPark&&groups?unique([...videos.filter(video=>!groups.some(group=>group.videos.some(v=>v.id===video.id))),...parkGuides.filter(park=>["fun-spot","icon-park","kennedy-space-center","wild-florida","ripleys"].includes(park.slug)&&park.featured).map(park=>park.featured!)]):[];
   return <>
@@ -138,7 +145,7 @@ export default async function VideoHub({params}:Props){
       </div>
     </div></section>:null}
     {specs||isSimple?<section className="shows show-swipe-section park-article-swipe-section"><div className="section-wrap">
-      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":isPack?"Explore our packing and travel tips":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
+      <div className="section-heading"><p className="eyebrow">Prefer to read?</p><h2>{slug==="cruises"?"Explore our cruise articles":isPerfect?"Find your next perfect family day":isPack?"Explore our packing and travel tips":slug==="beyond-florida"?"Explore our articles beyond Florida":"Explore our toddler travel articles"}</h2><p>Swipe to find firsthand family travel guides and helpful tips.</p></div>
       <div className="show-grid show-swipe-grid" aria-label="Browse related article collections" tabIndex={0}>
         {slug==="cruises"?<>
           <PlaylistReadingCard title="Carnival Sunrise with Kids" tagSlugs={["playlist-carnival-sunrise-cruise-with-kids"]} href="/tag/playlist-carnival-sunrise-cruise-with-kids"/>
@@ -146,6 +153,10 @@ export default async function VideoHub({params}:Props){
           <PlaylistReadingCard title="Margaritaville at Sea & Bahamas" tagSlugs={["playlist-bahamas-vacation"]} href="/tag/playlist-bahamas-vacation"/>
           <PlaylistReadingCard title="Cruise guides & tips" categorySlug="cruises" href="/category/cruises"/>
           <PlaylistReadingCard title="Packing guides" categorySlug="packing-lists" href="/category/packing-lists"/>
+        </>:slug==="beyond-florida"?<>
+          <PlaylistReadingCard title="Bahamas Adventures" tagSlugs={["playlist-bahamas-vacation"]} href="/tag/playlist-bahamas-vacation"/>
+          <RelatedArticleStack topic="beyond-florida" carouselTitle="Beyond Florida Travel Guides"/>
+          <PlaylistReadingCard title="Cruise and Caribbean Guides" categorySlug="cruises" href="/category/cruises"/>
         </>:isPack?<>
           <PlaylistReadingCard title="Packing Guides" categorySlug="packing-lists" href="/category/packing-lists"/>
           <PlaylistReadingCard title="Baby & Toddler Travel Tips" categorySlug="toddlertravel" href="/category/toddlertravel"/>
