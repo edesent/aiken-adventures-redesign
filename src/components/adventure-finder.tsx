@@ -8,6 +8,8 @@ import {FLORIDA_PATH} from "@/lib/florida-shape";
 import type {AdventureItem,AdventureInterest} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
 import type {ExternalRecommendation} from "@/lib/external-adventures";
+import {comparableAdmission} from "@/lib/park-match-preferences";
+import {ticketPrices} from "@/lib/ticket-prices";
 import {recordAdventureSearch} from "@/lib/adventure-analytics";
 import "./adventure-journey.css";
 export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
@@ -41,14 +43,31 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const resource=beyond?{title:"Our adventures beyond Florida",url:"/beyond-florida"}:region==="disney-world"?{title:"Explore Walt Disney World",url:recommendations.find(e=>e.id==="disney")?.sourceUrl??"https://disneyworld.disney.go.com/"}:region==="theme-parks"?{title:"Explore more Florida attractions",url:resources.any.url}:resources[region];
  const guideHref=beyond?"/beyond-florida":region==="disney-world"?"/parks/disney-world":region==="theme-parks"?"/category/themeparkguides":region==="any"?"/florida":"/florida/"+region;
  const externalInterest=(e:ExternalRecommendation)=>interest==="any"||e.interests.includes(interest);
- const externalBudget=(e:ExternalRecommendation)=>budget==="any"||(budget==="value"?e.budget==="low"||!!e.fit?.affordable||!!e.admission&&e.admission.max<=40:e.budget===budget);
+ const budgetRanges:Record<string,[number,number]>={under25:[0,25],from25to50:[25,50],from50to100:[50,100],over100:[100,Infinity]};
+ const rangeLabels:Record<string,string>={under25:"Under $25 per person",from25to50:"$25–under $50 per person",from50to100:"$50–under $100 per person",over100:"$100+ per person"};
+ const selectedRange=budgetRanges[budget];
+ const pricingSlug=(href?:string)=>href?.match(/^\/parks\/([^#/?]+)/)?.[1];
+ const admissionStart=(slug?:string)=>{
+   if(!slug)return undefined;
+   const now=Date.now();
+   const standard=comparableAdmission(slug,now);
+   if(standard)return standard.amount;
+   // Specific general admission options which are not named “one day” by the seller.
+   if(slug==="lion-country-safari"||slug==="crayola-experience"){
+     return ticketPrices.filter(q=>q.park===slug&&q.unit==="per person"&&Date.parse(q.checkedAt)<=now&&now<Date.parse(q.expiresAt)&&(/regular admission age 10\+|general admission/i.test(q.description))).sort((x,y)=>x.amount-y.amount)[0]?.amount;
+   }
+   return undefined;
+ };
+ const inRange=(amount?:number)=>Boolean(selectedRange&&amount!==undefined&&amount>=selectedRange[0]&&amount<selectedRange[1]);
+ const externalStart=(e:ExternalRecommendation)=>admissionStart(e.guideSlug??pricingSlug(e.coverage.find(c=>c.kind==="pricing")?.href));
+ const externalBudget=(e:ExternalRecommendation)=>selectedRange?inRange(externalStart(e)):budget==="any"||(budget==="value"?e.budget==="low"||!!e.fit?.affordable||!!e.admission&&e.admission.max<=40:e.budget===budget);
  function familyFitScore(e:ExternalRecommendation){return age==="little"?(e.fit?.young==="excellent"?95:e.fit?.young==="good"?45:e.fit?.young==="conditional"?-25:0):age==="senior"&&e.relaxed?22:0;}
  function settingScore(e:ExternalRecommendation){return setting==="any"?0:e.fit?.setting===setting?85:e.fit?.setting==="mixed"?12:e.fit?.setting?-45:0;}
  function priceFitScore(e:ExternalRecommendation){return (budget==="value"||payingGuests>=5)?e.fit?.affordable?30:e.budget==="low"?35:e.admission&&e.admission.max>40?-12:0:0;}
  function externalRank(e:ExternalRecommendation){return (interest==="any"?0:e.interests[0]===interest?100:externalInterest(e)?65:0)+(budget==="any"?0:externalBudget(e)?35:0)+familyFitScore(e)+settingScore(e)+priceFitScore(e)+(budget==="ticketed"&&e.coverage.some(c=>c.kind==="pricing")?8:0)+(e.coverage.length?2:0)+(age==="little"&&e.coverage.some(c=>c.kind==="pricing")?3:0);}
  const namedFit=(e:AdventureItem)=>regionalSuggestions.find(s=>s.fit&&s.aliases.some(a=>e.title.toLowerCase().includes(a.toLowerCase())));
  const interestMatch=(e:AdventureItem)=>interest==="any"||e.interests.includes(interest);
- const budgetMatch=(e:AdventureItem)=>budget==="any"||(budget==="low"?e.lowCost:budget==="value"?e.lowCost||!!namedFit(e)?.fit?.affordable:e.ticketed);
+ const budgetMatch=(e:AdventureItem)=>selectedRange?inRange(admissionStart(pricingSlug(e.href))??externalStart(regionalSuggestions.find(s=>s.aliases.some(alias=>e.title.toLowerCase().includes(alias.toLowerCase())))??{coverage:[]} as ExternalRecommendation)):budget==="any"||(budget==="low"?e.lowCost:budget==="value"?e.lowCost||!!namedFit(e)?.fit?.affordable:e.ticketed);
  const ageMatch=(e:AdventureItem)=>age==="little"?e.little:age==="older"?e.older:age==="senior"?e.relaxed:true;
  const regionName=beyond?"Beyond Florida":region==="disney-world"?"Walt Disney World":region==="theme-parks"?"Florida Theme Parks & Attractions":regions.find(r=>r.key===region)?.label??"All of Florida";
  function score(e:AdventureItem){
@@ -148,7 +167,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    if(!related)return item.kind==="pricing"?"Compare current admission options and family ticket guidance.":age==="senior"&&ageMatch(item)?"Potential relaxed-paced outing; check accessibility and conditions.":age!=="any"&&ageMatch(item)?"Includes age-relevant ideas":undefined;
    const notes=[];
    if(!interestMatch(item))notes.push("Another activity in this area");
-   if(!budgetMatch(item))notes.push(budget==="low"&&item.budgetIdea?"Potential low-cost ideas; check fees":budget==="low"?"Free or low-cost admission not confirmed":"Ticket options not confirmed");
+   if(!budgetMatch(item))notes.push(budget==="low"&&item.budgetIdea?"Potential low-cost ideas; check fees":budget==="low"?"Free or low-cost admission not confirmed":selectedRange?"Starting admission not confirmed within selected range":"Ticket options not confirmed");
    return notes.join(" · ");
  }
  function renderResult(item:AdventureItem,related=false){
@@ -158,7 +177,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const beyondArticles=results?.best.filter(e=>e.kind==="article")??[];
  const beyondVideos=results?.best.filter(e=>e.kind==="video")??[];
  const transportLabel=transport==="car"?"Driving":transport==="plane"?"Flying":transport==="ship"?"Cruising":transport==="local"?"Local day trip":"";
- const choices=[regionName,...(transportLabel?[transportLabel]:[]),...(beyond?[]:[age==="little"?"Children under 7":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":budget==="value"?"Lower-cost paid options":"Any budget",...(setting!=="any"?[setting==="indoor"?"Prefer indoors":"Prefer outdoors"]:[]),...(payingGuests>0?[`${payingGuests} paying guests`]:[])])];
+ const choices=[regionName,...(transportLabel?[transportLabel]:[]),...(beyond?[]:[age==="little"?"Children under 7":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":budget==="value"?"Lower-cost paid options":rangeLabels[budget]??"Any budget",...(setting!=="any"?[setting==="indoor"?"Prefer indoors":"Prefer outdoors"]:[]),...(payingGuests>0?[`${payingGuests} paying guests`]:[])])];
  const showFilters=!planner||!results||editing;
  return <section className={`section-wrap home-adventure-section ${planner?"planner-discover":"homepage-adventure-finder"}`} id="adventure-finder" aria-labelledby="adventure-finder-title">
   <div className="adventure-finder">
@@ -171,7 +190,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
           <label>Where are you exploring?<select value={region} onChange={e=>chooseRegion(e.target.value as Area)}><option value="any">Anywhere in Florida</option><option value="disney-world">Walt Disney World</option><option value="theme-parks">Florida Theme Parks &amp; Attractions</option>{regions.map(r=><option key={r.key} value={r.key}>{r.label}</option>)}<option value="beyond-florida">Beyond Florida</option></select>{beyond?<small className="adventure-region-tip">Choose a Florida area for personalized age, activity and budget filters.</small>:null}</label>
           <label>Who’s coming along?<select disabled={beyond} value={age} onChange={e=>{setAge(e.target.value);setResults(null);}}><option value="any">Any ages</option><option value="little">Young children (under 7)</option><option value="older">School-age kids &amp; teens</option><option value="senior">Senior travelers / relaxed pace</option></select></label>
           <label>What sounds fun?<select disabled={beyond} value={interest} onChange={e=>{setInterest(e.target.value as "any"|AdventureInterest);setResults(null);}}>{interests.map(i=><option key={i.key} value={i.key}>{i.label}</option>)}</select></label>
-          <label>What’s your budget?<select disabled={beyond} value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget</option><option value="low">Free &amp; low-cost ideas</option><option value="value">Affordable paid attractions</option><option value="ticketed">Any ticketed attraction</option></select></label>
+          <label>What’s your budget?<select disabled={beyond} value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget / not sure</option><option value="low">Free &amp; low-cost ideas</option><option value="value">Affordable paid attractions</option><option value="ticketed">Any ticketed attraction</option><optgroup label="Verified starting ticket price per person"><option value="under25">Under $25</option><option value="from25to50">$25–under $50</option><option value="from50to100">$50–under $100</option><option value="over100">$100+</option></optgroup></select><small className="adventure-region-tip">Optional. Ranges use verified starting admission, not total trip costs; other ideas may need a price check.</small></label>
         </div>
         <details className="adventure-optional" open={setting!=="any"||payingGuests>0||transport!=="any"?true:undefined}><summary>More preferences (optional)</summary><div className="adventure-fields"><label>How are you getting there?<select value={transport} onChange={e=>{setTransport(e.target.value as Transport);setResults(null);}}><option value="any">Not sure yet</option><option value="car">Car / road trip</option><option value="plane">Flying</option><option value="ship">Cruise ship</option><option value="local">Local day trip</option></select></label>{!beyond?<><label>Indoor or outdoor?<select value={setting} onChange={e=>{setSetting(e.target.value as "any"|"indoor"|"outdoor");setResults(null);}}><option value="any">Either is fine</option><option value="indoor">Prefer indoors</option><option value="outdoor">Prefer outdoors</option></select></label><label>How many paying guests?<select value={payingGuests} onChange={e=>{setPayingGuests(Number(e.target.value));setResults(null);}}><option value={0}>Not sure yet</option>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select><small className="adventure-region-tip">Exclude children who qualify for free admission. Estimates appear where prices are verified.</small></label></>:null}</div></details>
         <p className="adventure-finder-small">{beyond?"Beyond Florida shows all our own stories and videos.":"Choose the preferences that matter to you; leave the others at any. Always confirm attraction fees and age or accessibility requirements."}</p>
