@@ -159,7 +159,8 @@
 .home-expand[open] .home-expand-summary{
  grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:14px 18px;align-items:center;
 }
-.home-expand[open] .home-expand-image,.home-expand[open] .home-expand-description{display:none}
+.home-expand[open] .home-expand-image{display:block;grid-column:1/-1}
+.home-expand[open] .home-expand-description{display:none}
 .home-expand[open] .home-expand-copy{padding:2px 0;gap:4px}
 .home-expand[open] .home-expand-title{font-size:clamp(22px,2.4vw,31px)}
 .home-expand[open] .home-expand-action{margin:0;min-height:44px;gap:10px;box-shadow:none;padding:6px 10px}
