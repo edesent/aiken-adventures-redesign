@@ -17,19 +17,71 @@
   },
   "navigation": [
     {
-      "label": "Park Tickets",
-      "href": "/best-deals-attraction-tickets"
+      "label": "Pricing Guides",
+      "href": "/best-deals-attraction-tickets",
+      "children": [
+        {
+          "label": "Walt Disney World",
+          "href": "/best-deals-attraction-tickets#group-walt-disney-world"
+        },
+        {
+          "label": "Universal Orlando",
+          "href": "/best-deals-attraction-tickets#group-universal-orlando"
+        },
+        {
+          "label": "LEGOLAND & Peppa Pig",
+          "href": "/best-deals-attraction-tickets#group-winter-haven"
+        },
+        {
+          "label": "SeaWorld & Busch Gardens",
+          "href": "/best-deals-attraction-tickets#group-united-parks"
+        },
+        {
+          "label": "Other Florida Attractions",
+          "href": "/best-deals-attraction-tickets#group-other-florida-attractions"
+        }
+      ]
     },
     {
-      "label": "Watch",
-      "href": "/videos"
+      "label": "Videos",
+      "href": "/videos",
+      "children": [
+        {
+          "label": "Explore Florida by Region",
+          "href": "/videos/florida-city-tours"
+        },
+        {
+          "label": "Florida Theme Parks and Disney World",
+          "href": "/videos/theme-parks"
+        },
+        {
+          "label": "AikenAdventures Cruises",
+          "href": "/videos/cruises"
+        },
+        {
+          "label": "Toddler Travel Tips",
+          "href": "/videos/toddler-travel-tips"
+        },
+        {
+          "label": "Pack & Prep Videos",
+          "href": "/videos/pack-and-prep"
+        },
+        {
+          "label": "Perfect Family Days",
+          "href": "/videos/perfect-family-days"
+        },
+        {
+          "label": "Beyond Florida",
+          "href": "/videos/beyond-florida"
+        },
+        {
+          "label": "Shorts",
+          "href": "/videos/shorts"
+        }
+      ]
     },
     {
-      "label": "Florida Map",
-      "href": "/florida#map"
-    },
-    {
-      "label": "Guides",
+      "label": "Articles",
       "href": "/blog",
       "children": [
         {
@@ -59,24 +111,48 @@
         {
           "label": "YouTube & Vlogging",
           "href": "/category/content-creation"
-        },
-        {
-          "label": "Pricing Guides",
-          "href": "/best-deals-attraction-tickets"
-        },
-        {
-          "label": "All guides",
-          "href": "/blog"
         }
       ]
     },
     {
       "label": "About",
-      "href": "/about-us"
+      "href": "/about-us",
+      "children": [
+        {
+          "label": "About Us",
+          "href": "/about-us"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contact"
+        },
+        {
+          "label": "Discover Jesus",
+          "href": "/discover-jesus"
+        }
+      ]
     },
     {
       "label": "Work With Us",
-      "href": "/work-with-us"
+      "href": "/work-with-us",
+      "children": [
+        {
+          "label": "Destinations & Tourism Boards",
+          "href": "/work-with-us#partnership-destinations"
+        },
+        {
+          "label": "Theme Parks & Attractions",
+          "href": "/work-with-us#partnership-attractions"
+        },
+        {
+          "label": "Accommodations & Travel Services",
+          "href": "/work-with-us#partnership-travel"
+        },
+        {
+          "label": "Consumer Products & Lifestyle",
+          "href": "/work-with-us#partnership-products"
+        }
+      ]
     }
   ],
   "featuredTiles": [
