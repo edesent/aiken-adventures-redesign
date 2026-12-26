@@ -25,7 +25,7 @@ export default function FloridaHub() {
       <div className="section-wrap archive-header-inner">
         <Breadcrumbs trail={[{label:"Travel blog",href:"/blog"},{label:"Florida travel hub"}]} />
         <p className="eyebrow">Our home state, explored with kids</p>
-        <h1 className="sticker sticker-md">Explore Florida</h1>
+        <h1 className="sticker sticker-md">Florida Destination Guides</h1>
         <p className="archive-description">Plan a family vacation, discover a new city or find an adventure on our Florida map.</p>
         <p className="archive-count">{guides.length} Florida travel guides</p>
         <nav className="show-jump" aria-label="Explore Florida">
