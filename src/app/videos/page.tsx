@@ -47,13 +47,14 @@ export default async function VideosPage() {
             />
             <p>{feature.description}</p>
           </div>
-          <div className="video-grid">
+          <div className="latest-video-list">
             {rest.map((video) => (
               <VideoCard
                 key={video.id}
                 id={video.id}
                 title={video.title}
                 meta={`${timeAgo(video.published)} · ${formatViews(video.views)}`}
+                variant="list"
               />
             ))}
           </div>
