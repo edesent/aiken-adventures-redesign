@@ -101,7 +101,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "seaworld-orlando",
     "offerLabel": "SeaWorld annual passes",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "amount": 183,
     "unit": "per year",
     "description": "Bronze annual pass, annual payment; blockout and renewal terms apply",
@@ -461,7 +461,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "Official two-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "amount": 104,
     "unit": "per person",
     "description": "2 visits / 2 days, any combination of the four Florida parks",
@@ -497,7 +497,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "Official three-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "amount": 129,
     "unit": "per person",
     "description": "3 visits / 3 days, any combination of the four Florida parks",
@@ -533,7 +533,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "Official unlimited four-park ticket",
-    "href": "https://seaworld.com/orlando/tickets/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Ftickets%2F",
     "amount": 209,
     "unit": "per person",
     "description": "Unlimited four-park access for 14 consecutive days; general parking included",
@@ -557,7 +557,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "SeaWorld + Aquatica Bronze pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "amount": 222,
     "unit": "per person per year",
     "description": "Bronze two-park annual pass; 12-month total ($18.50/month)",
@@ -581,7 +581,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "Four Florida parks Bronze pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "amount": 276,
     "unit": "per person per year",
     "description": "Bronze four-park annual pass; 12-month total ($23/month)",
@@ -593,7 +593,7 @@ export const ticketPrices: TicketPrice[] = [
   {
     "park": "florida-multi-park",
     "offerLabel": "Platinum pass",
-    "href": "https://seaworld.com/orlando/annual-pass/",
+    "href": "https://www.anrdoezrs.net/click-100656272-13031468?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
     "amount": 348,
     "unit": "per person per year",
     "description": "Platinum annual pass covering 11 parks; Discovery Cove excluded",
