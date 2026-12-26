@@ -7,6 +7,7 @@ import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { PriceButton } from "@/components/price-button";
+import { FloridaMultiParkSection } from "@/components/florida-multipark";
 import { priceForOffer } from "@/lib/ticket-prices";
 import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
@@ -69,6 +70,7 @@ export default async function ParkGuidePage({params}:Props) {
         {universalHub ? <p>Compare Universal Studios Florida, Islands of Adventure and Epic Universe. The displayed one-day base quote for Universal Studios Florida or Islands of Adventure does not represent the price of an Epic Universe ticket; select the parks you want and compare ticket inclusions. For Volcano Bay, see the water park options below.</p>:null}
         {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
       </section>
+      {park.group==="United Parks" ? <FloridaMultiParkSection /> : null}
       {disneyHub && disneyWaterGuide ? <section className={styles.block} id="water-parks">
         <p className="eyebrow">Separate admission or eligible add-on</p>
         <h2>Disney water park tickets & pricing</h2>
