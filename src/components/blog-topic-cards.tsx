@@ -13,7 +13,9 @@ export function BlogTopicCards({anchorIds=false,carousel=false,excludeHref,railI
     return selected;
   };
   const mapPosts = newestFirst(getPostsByCategory("floridaguides")).filter(post=>post.placeNames?.length || /best-things-to-do-in-/.test(post.slug));
-  const floridaImages=pick(mapPosts);
+  // The lead photo should instantly communicate Florida destinations, not an incidental dining or park article.
+  const floridaLead = getPost("best-things-to-do-in-mount-dora-florida");
+  const floridaImages=pick(floridaLead ? [floridaLead,...mapPosts.filter(post=>post.slug!==floridaLead.slug)] : mapPosts);
   const cards = blogTopicSlugs.filter(slug=>slug!=="floridaguides").flatMap(slug=>{
     const category=getCategory(slug);
     if(!category) return [];
