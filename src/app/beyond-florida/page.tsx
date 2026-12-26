@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archive } from "@/components/archive";
+import { HubVideoCollections } from "@/components/hub-video-collections";
 import { TopicFooter } from "@/components/blog-article-list";
 import { getPost, posts, type Post } from "@/lib/content";
 
