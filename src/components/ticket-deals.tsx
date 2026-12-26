@@ -30,7 +30,6 @@ const homeParkPhotos:Record<string,string>={
   "peppa-pig":"/images/portfolio/peppa-rainbow-entrance.jpg",
   "seaworld-orlando":"/images/portfolio/seaworld-festival-orca.jpg",
   "busch-gardens-tampa":"/images/portfolio/busch-gardens-colorful-tower.webp",
-  "kennedy-space-center":"/images/ksc-family-2021.jpg",
   "ripleys":"/images/portfolio/pcb-ripleys.webp"
 };
 
