@@ -22,7 +22,7 @@
 .stay22-recommendations summary span{font-weight:400;color:#526776}
 .stay22-card .stay22-recommendations ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
 .stay22-card .stay22-recommendations li{padding:0;margin:0;border-top:1px solid #dce6e8}
-.stay22-card .stay22-recommendations li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;text-decoration:none;color:#153f55;line-height:1.35}
+.stay22-card .stay22-recommendations li a{align-items:center;text-decoration:none;color:#153f55;line-height:1.35}
 .stay22-card .stay22-recommendations li a small{display:block;color:#596b77;font-size:.82rem;margin-top:3px}
 .stay22-card .stay22-recommendations li a b{color:#28678c;font-size:.82rem;text-align:right;flex-shrink:0}
 .stay22-card .stay22-recommendations p,.stay22-card .stay22-disclosure{font-size:.78rem;line-height:1.5;color:#516472;margin:12px 0 0}
