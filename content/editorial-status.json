@@ -2477,6 +2477,28 @@
         "https://disneyworld.disney.go.com/entertainment/magic-kingdom/happily-ever-after-fireworks/",
         "https://disneyworld.disney.go.com/guest-services/mobile-apps/"
       ]
+    },
+    {
+      "videoId": "FInY2KO5ogE",
+      "slug": "do-you-need-a-stroller-at-disney-world-for-a-4-year-old",
+      "additionalSlugs": [
+        "what-rides-can-a-1-year-old-go-on-at-magic-kingdom",
+        "is-lightning-lane-worth-it-with-toddlers-at-disney-world"
+      ],
+      "status": "published",
+      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified.",
+      "sources": [
+        "https://www.youtube.com/watch?v=FInY2KO5ogE",
+        "https://disneyworld.disney.go.com/guest-services/stroller-rentals/",
+        "https://disneyworld.disney.go.com/faq/parks/strollers/",
+        "https://www.kingdomstrollers.com/DisneyStrollerRentals.aspx",
+        "https://disneyworld.disney.go.com/faq/parks/height-requirements/",
+        "https://disneyworld.disney.go.com/guest-services/rider-switch/",
+        "https://disneyworld.disney.go.com/guest-services/baby-care-centers/",
+        "https://disneyworld.disney.go.com/admission/tickets/theme-parks/",
+        "https://disneyworld.disney.go.com/lightning-lane-passes/",
+        "https://plandisney.disney.go.com/question/need-buy-ticket-kid-635285/"
+      ]
     }
   ],
   "unavailableCaptions": [],
@@ -2538,5 +2560,62 @@
         "https://disneyworld.disney.go.com/lightning-lane-passes/"
       ]
     }
-  ]
+  ],
+  "livestreamQuestions": {
+    "inventoryChecked": "2026-12-26",
+    "publicReplays": [
+      {
+        "videoId": "wY8Rpq-rW4w",
+        "title": "Discussing Legoland Florida Best Tips and Tricks"
+      },
+      {
+        "videoId": "CYxsRRUKxHM",
+        "title": "An Honest Conversation About SeaWorld Orlando!"
+      },
+      {
+        "videoId": "dcW8U5bhyG8",
+        "title": "An Honest Conversation about Margaritaville at Sea Paradise with Children"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "title": "Disney with Toddlers Q&A"
+      },
+      {
+        "videoId": "H3rh6mgj-oY",
+        "title": "What’s Changing in 2025?"
+      },
+      {
+        "videoId": "fJL9XzOkYXU",
+        "title": "Life Updates, Content Updates, & More! | AikenAdventures"
+      },
+      {
+        "videoId": "-fkteMAVR5w",
+        "title": "Pregnancy Update & Q/A with Aiken Adventures"
+      },
+      {
+        "videoId": "okTFOpaby20",
+        "title": "First Ever Ask Us Anything Q&A | Live with AikenAdventures"
+      }
+    ],
+    "questions": [
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "32:10",
+        "question": "Should we take a stroller for a four-year-old?",
+        "slug": "do-you-need-a-stroller-at-disney-world-for-a-4-year-old"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "40:26",
+        "question": "What rides can a one-year-old go on at Magic Kingdom?",
+        "slug": "what-rides-can-a-1-year-old-go-on-at-magic-kingdom"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "44:00, 53:31",
+        "question": "Do we need a paid Lightning Lane pass for toddler rides?",
+        "slug": "is-lightning-lane-worth-it-with-toddlers-at-disney-world"
+      }
+    ]
+  }
 }
