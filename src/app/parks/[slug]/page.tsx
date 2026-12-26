@@ -30,7 +30,8 @@ export default async function ParkGuidePage({params}:Props) {
   const {slug}=await params;
   const park=getParkGuide(slug);
   if(!park) notFound();
-  const playlistVideos=park.playlist && park.slug!=="disney-world" ? await getParkPlaylistEntries(park.playlist.id) : [];
+  const waterPark=["aquatica-orlando","volcano-bay","legoland-water-park","typhoon-lagoon","blizzard-beach","adventure-island"].includes(park.slug);
+  const playlistVideos=park.playlist && park.slug!=="disney-world" && !waterPark ? await getParkPlaylistEntries(park.playlist.id) : [];
   const related=parkGuides.filter(p => p.group===park.group && p.slug!==park.slug);
   const relatedVideos=related.filter(p=>p.featured).slice(0,3);
   const disneyHub=park.slug==="disney-world";
@@ -105,7 +106,7 @@ export default async function ParkGuidePage({params}:Props) {
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
-      {disneyHub ? <DisneyDiscovery/> : <section className={styles.block} id="playlist">
+      {disneyHub ? <DisneyDiscovery/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
@@ -114,7 +115,7 @@ export default async function ParkGuidePage({params}:Props) {
       </section>}
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
-    {!disneyHub?<DiscoveryCarousels first="videos"/>:null}
+    {!disneyHub&&!waterPark?<DiscoveryCarousels first="videos"/>:null}
     </>
   );
 }
@@ -142,5 +143,32 @@ function DisneyDiscovery() {
       <p>Read our firsthand park guides, travel tips, accessibility advice and practical ideas for making memories with your family.</p>
       <Link className="button park-pricing-button" href={articleHref}>Browse Disney articles →</Link>
     </section>
+  </>;
+}
+
+function WaterParkDiscovery({parkSlug}:{parkSlug:string}) {
+  const videoHref="/videos/florida-water-parks";
+  const articleHref="/tag/playlist-florida-water-parks";
+  const article=getPost("visiting-disney-worlds-typhoon-lagoon-with-a-small-child");
+  const heroId=parkSlug==="typhoon-lagoon"?"vF4VdR3eSRc":parkSlug==="legoland-water-park"?"e83dBQK4fGE":parkSlug==="aquatica-orlando"?"eO4aLZF-ZZM":"vF4VdR3eSRc";
+  return <>
+    <section className={styles.block} id="playlist">
+      <Link href={videoHref} className="park-pricing-hero" aria-label="Explore our Florida Water Parks videos">
+        <Image src={`https://i.ytimg.com/vi/${heroId}/hqdefault.jpg`} alt="AikenAdventures Florida water park video thumbnail" fill sizes="(max-width:800px) 90vw, 760px"/>
+      </Link>
+      <p className="eyebrow">Make a splash with our family</p>
+      <h2>Explore our Florida Water Parks videos</h2>
+      <p>Watch family experiences at water parks and splash-filled resorts across Florida.</p>
+      <Link className="button park-pricing-button" href={videoHref}>Browse water park videos →</Link>
+    </section>
+    {article?<section className={styles.block} id="water-park-articles">
+      <Link href={articleHref} className="park-pricing-hero" aria-label="Explore our Florida water park articles">
+        <Image src={article.image} alt="AikenAdventures Florida water park article" fill sizes="(max-width:800px) 90vw, 760px"/>
+      </Link>
+      <p className="eyebrow">Prefer to read?</p>
+      <h2>Discover our water park articles</h2>
+      <p>Find firsthand water park experiences and family travel advice.</p>
+      <Link className="button park-pricing-button" href={articleHref}>Browse water park articles →</Link>
+    </section>:null}
   </>;
 }
