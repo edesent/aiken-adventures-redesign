@@ -94,7 +94,7 @@ export function FloridaMultiParkSection({showWaterLink=true,parkAnnualOffers=[]}
     <p>Compare actual checkout totals, ages, dates, parking and meal inclusions. Some links are affiliate links.</p>
     {showWaterLink?<Link href="/parks/water-parks" className="text-link">Compare Florida water park prices</Link>:null}
   </PricingDisclosure></div>
-  <div style={{margin:"20px 0"}}><PricingDisclosure id="annual-passes" eyebrow="Planning repeat visits?" title="Compare annual passes" hint="Single-park and multi-park passes, parking benefits and blockout dates.">
+  <div style={{margin:"20px 0"}}><PricingDisclosure id="annual-passes" photo="/images/portfolio/busch-gardens-family-entrance.webp" photoPosition="center 35%" eyebrow="Planning repeat visits?" title="Compare annual passes" hint="Single-park and multi-park passes, parking benefits and blockout dates.">
     <p>If you plan to visit more than once, compare the cost and benefits of an annual pass with buying individual multi-park tickets.</p>
     {parkAnnualOffers.length?<div style={{display:"grid",gap:12,gridTemplateColumns:"repeat(auto-fit,minmax(min(220px,100%),1fr))",margin:"18px 0"}}>{parkAnnualOffers.map(({parkSlug,offer})=><article key={parkSlug+offer.label} style={{border:"1px solid #d1e0e8",borderRadius:12,padding:12,background:"#fff"}}><h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(parkSlug,offer)}/></article>)}</div>:null}
     <h3>Compare two-park and multi-park passes</h3>
