@@ -19,7 +19,7 @@ function MoreFromUs({park}:{park:DisneyMatchPark}) {
   </div>
  </details>
 }
-export type DisneyPlanSelection={slug:string;childAges:number[]};
+export type DisneyPlanSelection={slug:string;childAges:number[];parkLabel?:string;destination?:string};
 export function DisneyParkMatcher({onPlanPark}:{onPlanPark?:(selection:DisneyPlanSelection)=>void}={}){
  const uid=useId(), resultsRef=useRef<HTMLDivElement>(null);
  const [children,setChildren]=useState<{age:string;height:string}[]>([{age:"",height:""}]);
