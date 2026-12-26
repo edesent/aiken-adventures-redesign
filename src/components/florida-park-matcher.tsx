@@ -1,7 +1,7 @@
 "use client";
 import {useId,useState,useRef} from "react";
 import Link from "next/link";
-import {floridaInterests,floridaMatchParks,scoreFloridaParks,floridaPricingHref,type FloridaInterest,type FloridaMatchPark,type ParkType} from "@/lib/florida-park-match";
+import {floridaInterests,parksForScope,scoreFloridaParks,floridaPricingHref,type FloridaInterest,type FloridaMatchPark,type ParkType} from "@/lib/florida-park-match";
 import type {DisneyPlanSelection} from "@/components/disney-park-matcher";
 import styles from "./disney-park-matcher.module.css";
 
@@ -23,7 +23,7 @@ export function FloridaParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}
  const [result,setResult]=useState<ReturnType<typeof scoreFloridaParks>|null>(null);
  const [active,setActive]=useState("");
  const [showAll,setShowAll]=useState(false),[error,setError]=useState("");
- const filterCount=floridaMatchParks.filter(p=>scope==="all"||p.kind===scope).length;
+ const filterCount=parksForScope(scope).length;
  const reset=()=>{setResult(null);setError("")};
  function compare(){
    if(children.some(c=>c.age==="")){setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
@@ -39,8 +39,8 @@ export function FloridaParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}
  return <section className={styles.widget} aria-labelledby={uid+"-title"}>
   <div className={styles.banner}><div><p className={styles.kicker}>✦ Find your perfect Florida park day</p><h2 id={uid+"-title"}>Which Florida theme park is right for your family?</h2><p>Match your crew with the parks that have the rides, characters, animals, shows and play areas you love.</p></div><div className={styles.badge} aria-hidden="true">{filterCount}<br/><small>PARKS</small></div></div>
   <div className={styles.form}>
-   <div className={styles.step}><b>1</b><div><h3>What kind of park?</h3><p>Compare Florida’s theme parks, or include water parks and Discovery Cove.</p></div></div>
-   <div className={styles.interests}>{([["theme","Theme parks"],["water","Water & animal-day parks"],["all","All parks"]] as const).map(([key,label])=><button type="button" className={styles.interest} key={key} aria-pressed={scope===key} onClick={()=>{setScope(key);reset()}}>{label}<span className={styles.check}>{scope===key?"✓":"＋"}</span></button>)}</div>
+   <div className={styles.step}><b>1</b><div><h3>What kind of park?</h3><p>Compare theme parks, water parks, or animal-focused parks. Choose All parks to compare everything.</p></div></div>
+   <div className={styles.interests}>{([["theme","Theme parks"],["water","Water parks"],["animal","Animal-focused parks"],["all","All parks"]] as const).map(([key,label])=><button type="button" className={styles.interest} key={key} aria-pressed={scope===key} onClick={()=>{setScope(key);reset()}}>{label}<span className={styles.check}>{scope===key?"✓":"＋"}</span></button>)}</div>
    <div className={styles.step}><b>2</b><div><h3>Who’s coming along?</h3><p>Little ones get extra consideration for free play and gentle rides. Traveling without kids? Remove the child.</p></div></div>
    <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n===1?"1 year":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(old=>old.filter((_,j)=>j!==i));reset()}}>×</button></div>)}</div>
    {children.length<8?<button type="button" className={styles.add} onClick={()=>{setChildren(old=>[...old,{age:"",height:""}]);reset()}}>＋ Add a child</button>:null}
@@ -51,7 +51,7 @@ export function FloridaParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}
   </div>
   {result&&chosen?<div ref={resultRef} className={styles.results} aria-live="polite">
    <div className={styles.resultHeading}><p className="eyebrow">Your personalized park match</p><h3>{result[0].total===0?"No documented matches for those interests":tied.length>1?"It’s a tie! Explore your top matches.":"Meet your best match!"}</h3>{result[0].total===0?<p>Try different interests or a different type of park. Below are the options you can explore.</p>:null}</div>
-   <div className={styles.hero}>{chosen.park.hero?<img src={chosen.park.hero} alt="" loading="lazy"/>:null}<div><p className="eyebrow" style={{color:"#ffda78"}}>{chosen.park.region} · {chosen.park.kind==="water"?"Water or animal-day park":"Theme park"}</p><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p></div></div>
+   <div className={styles.hero}>{chosen.park.hero?<img src={chosen.park.hero} alt="" loading="lazy"/>:null}<div><p className="eyebrow" style={{color:"#ffda78"}}>{chosen.park.region} · {chosen.park.kind==="water"?"Water park":chosen.park.kind==="animal"?"Animal experience":"Theme park"}</p><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p></div></div>
    <div className={styles.price}><p className="eyebrow">Ready to make memories?</p><h4>Compare {chosen.park.name} ticket prices</h4><p>See current admission options for your dates and family, including eligible affiliate deals. Confirm park access, operating dates and the final price.</p>{onPlanPark?<><a className="button" href={pricingTarget} onClick={()=>onPlanPark({slug:chosen.park.pricingSlug,childAges:children.map(c=>Number(c.age)),parkLabel:chosen.park.name,destination:chosen.park.region==="Lake Buena Vista"?"Walt Disney World":chosen.park.region})}>Compare {chosen.park.name} tickets →</a><p className={styles.caption}>Your chosen park and children’s ages carry into the ticket calculator.</p><Link className="text-link" href={floridaPricingHref(chosen.park)}>Open the full pricing guide</Link></>:<Link className="button" href={floridaPricingHref(chosen.park)}>See {chosen.park.name} tickets →</Link>}</div>
    <FloridaGuides key={chosen.park.slug} park={chosen.park}/>
    <h4 className={styles.rankTitle}>How the parks scored</h4><p className={styles.caption}>Tap any park to see its pricing, videos and guides.</p>
