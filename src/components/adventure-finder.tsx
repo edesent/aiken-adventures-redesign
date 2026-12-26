@@ -14,7 +14,7 @@ export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
 export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
-export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string)=>void}){
+export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area,interest:"any"|AdventureInterest)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string)=>void}){
  const router=useRouter();
  const [region,setRegion]=useState<Area>(initial?.region??"beyond-florida");
  const [interest,setInterest]=useState<"any"|AdventureInterest>(initial?.interest??"any");
@@ -70,7 +70,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    if(beyond){
      const own=regional;
      setLimit(3);setArticleLimit(3);setResults({best:own,related:[],suggestions:[],otherSuggestions:[],externalExactCount:0,surprise:false});
-     onDestinationsChange?.([...new Set(own.map(e=>e.city))].filter(c=>c.includes(",")&&!/Labadee|Haiti/i.test(c)),region);
+     onDestinationsChange?.([...new Set(own.map(e=>e.city))].filter(c=>c.includes(",")&&!/Labadee|Haiti/i.test(c)),region,"any");
      recordAdventureSearch({region,interest:"any",party:"any",budget:"any",surprise:false,externalMatches:0,ownMatches:own.length,uncoveredCount:0,missingArticles:0,missingVideos:0,missingPricing:0,displayedUncovered:[]});
      return;
    }
@@ -87,8 +87,8 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    const displayed=surprise?chosen:(suggestions.length?suggestions:alternatives).slice(0,3);
    recordAdventureSearch({region,interest,party:age,budget,surprise,externalMatches:suggestions.length,ownMatches:best.length,uncoveredCount:suggestions.filter(e=>!e.coverage.length).length,missingArticles:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="article")).length,missingVideos:suggestions.filter(e=>!e.coverage.some(c=>c.kind==="video")).length,missingPricing:suggestions.filter(e=>e.budget==="ticketed"&&!e.coverage.some(c=>c.kind==="pricing")).length,displayedUncovered:displayed.filter(e=>!e.coverage.length).map(e=>({id:e.id,title:e.title}))});
    const lodgingCities=[...new Set((surprise?chosen:displayed.concat(suggestions.slice(0,12))).map(e=>e.city).concat(best.slice(0,8).map(e=>e.city)))].filter(city=>city&&!/^(?:all of florida|florida|statewide|florida theme parks & attractions)$/i.test(city));
-   if(region==="disney-world")onDestinationsChange?.(["Walt Disney World"],region);
-   else onDestinationsChange?.(lodgingCities.slice(0,15),region);
+   if(region==="disney-world")onDestinationsChange?.(["Walt Disney World"],region,interest);
+   else onDestinationsChange?.(lodgingCities.slice(0,15),region,interest);
    if(surprise&&chosen.length){
      const links=new Set(chosen[0].coverage.map(c=>c.href));
      setResults({suggestions:suggestions.length?chosen:[],otherSuggestions:suggestions.length?[]:chosen,externalExactCount:suggestions.length,best:best.filter(e=>links.has(e.href)),related:[],surprise:true});
