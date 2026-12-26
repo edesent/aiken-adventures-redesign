@@ -91,7 +91,7 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
     <div className="section-heading"><p className="eyebrow">{videos.length} {videos.length===1?"video":"videos"}</p><h2>{title}</h2></div>
     <VideoFeature video={group?{...feature,description:undefined}:feature}/>
     {!group?<RelatedArticleStack topic={topic}/>:null}
-    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${group||"collection"}-${video.id}`}))} previewCount={group?3:4}/></>:null}
+    {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
   </section>;
 }
 
