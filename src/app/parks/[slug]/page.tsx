@@ -8,7 +8,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { PriceButton } from "@/components/price-button";
 import { FloridaMultiParkSection } from "@/components/florida-multipark";
-import { priceForOffer } from "@/lib/ticket-prices";
+import { priceForOffer, ticketPrices } from "@/lib/ticket-prices";
+import { WildFloridaPackages } from "@/components/wild-florida-packages";
 import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
