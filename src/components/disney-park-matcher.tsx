@@ -1,0 +1,71 @@
+"use client";
+import {useId,useState,useRef} from "react";
+import Link from "next/link";
+import {disneyInterests,scoreDisneyParks,type DisneyInterest,type DisneyMatchPark,type DisneyChild} from "@/lib/disney-park-match";
+import styles from "./disney-park-matcher.module.css";
+
+const thumb=(id:string)=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+function MoreFromUs({park}:{park:DisneyMatchPark}) {
+ const [videos,setVideos]=useState(false),[articles,setArticles]=useState(false);
+ return <details className={styles.explore}>
+  <summary>Explore {park.name} with the Aikens <span aria-hidden="true">＋</span></summary>
+  <div className={styles.exploreBody}>
+   <h4>Watch before you go</h4><div className={styles.mediaGrid}>{park.videos.slice(0,videos?undefined:2).map(v=><a className={styles.media} target="_blank" rel="noopener noreferrer" key={v.id} href={"https://www.youtube.com/watch?v="+v.id}><div className={styles.mediaImage}><img src={thumb(v.id)} alt="" loading="lazy"/><span className={styles.play}>▶</span></div><strong>{v.title}</strong></a>)}</div>
+   <button type="button" className={styles.more} onClick={()=>setVideos(v=>!v)}>{videos?"Show fewer videos":"Watch more "+park.name+" videos"} {videos?"−":"＋"}</button>
+   <h4>Read our family guides</h4>{park.slug==="hollywood-studios"?<p className={styles.caption}>Our Disney planning articles include Hollywood Studios advice.</p>:null}
+   <div className={styles.mediaGrid}>{park.articles.slice(0,articles?undefined:2).map(a=><Link className={styles.media} key={a.slug} href={"/"+a.slug}><div className={styles.mediaImage}><img src={a.image||thumb(park.hero)} alt="" loading="lazy"/></div><strong>{a.title}</strong></Link>)}</div>
+   <button type="button" className={styles.more} onClick={()=>setArticles(v=>!v)}>{articles?"Show fewer articles":"Read more Disney articles"} {articles?"−":"＋"}</button>
+   <Link className="button reverse" href={"/parks/"+park.slug}>Learn more about {park.name}</Link>
+  </div>
+ </details>
+}
+export function DisneyParkMatcher(){
+ const uid=useId(), resultsRef=useRef<HTMLDivElement>(null);
+ const [children,setChildren]=useState<{age:string;height:string}[]>([{age:"",height:""}]);
+ const [selected,setSelected]=useState<DisneyInterest[]>([]);
+ const [result,setResult]=useState<ReturnType<typeof scoreDisneyParks>|null>(null);
+ const [active,setActive]=useState("");
+ const [error,setError]=useState("");
+ function compare(){
+  if(children.some(c=>c.age==="")){setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
+  if(children.some(c=>c.height!==""&&(!Number.isFinite(Number(c.height))||Number(c.height)<12||Number(c.height)>90))){setError("Enter a height between 12 and 90 inches, or leave it blank.");return}
+  if(!children.length&&!selected.length){setError("Choose at least one interest to find your match.");return}
+  const kids:DisneyChild[]=children.map(c=>({age:Number(c.age),height:c.height?Number(c.height):undefined}));
+  const scores=scoreDisneyParks(selected,kids);setResult(scores);setActive(scores[0].park.slug);setError("");
+  setTimeout(()=>resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),80);
+ }
+ const change=(i:number,field:"age"|"height",value:string)=>{setChildren(prev=>prev.map((c,j)=>j===i?{...c,[field]:value}:c));setResult(null);setError("")};
+ const chosen=result?.find(r=>r.park.slug===active);
+ const tied=result?.filter(r=>r.total===result[0].total)??[];
+ return <section className={styles.widget} aria-labelledby={uid+"-title"}>
+  <div className={styles.banner}>
+   <div><p className={styles.kicker}>✦ Your Disney adventure starts here</p><h2 id={uid+"-title"}>Which Disney park is right for your family?</h2><p>Four magical parks. One perfect fit for your crew. Find your match based on what you love and your kids’ ages.</p></div>
+   <div className={styles.badge} aria-hidden="true">4<br/><small>PARKS</small></div>
+  </div>
+  <div className={styles.form}>
+   <div className={styles.step}><b>1</b><div><h3>Who’s coming along?</h3><p>Tell us your children’s ages. Traveling without kids? Remove them.</p></div></div>
+   <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(prev=>prev.filter((_,j)=>j!==i));setResult(null);setError("")}}>×</button></div>)}</div>
+   {children.length<8?<button type="button" className={styles.add} onClick={()=>{setChildren(c=>[...c,{age:"",height:""}]);setResult(null)}}>＋ Add a child</button>:null}
+   <div className={styles.step}><b>2</b><div><h3>What does your family love?</h3><p>Choose as many interests as you like.</p></div></div>
+   <div className={styles.interests}>{disneyInterests.map(([key,icon,label])=><button className={styles.interest} key={key} type="button" aria-pressed={selected.includes(key)} onClick={()=>{setSelected(old=>old.includes(key)?old.filter(x=>x!==key):[...old,key]);setResult(null);setError("")}}><span aria-hidden="true">{icon}</span>{label}<span className={styles.check} aria-hidden="true">{selected.includes(key)?"✓":"＋"}</span></button>)}</div>
+   {error?<p role="alert" className={styles.error}>{error}</p>:null}
+   <button type="button" className={styles.submit} onClick={compare}>Find my Disney park <span aria-hidden="true">→</span></button>
+   <p className={styles.caption}>Inspired by <Link href="/which-is-the-best-disney-world-park">our family's park comparison</Link> and Disney’s attraction, dining and shopping directories. Your choices stay in this browser session.</p>
+  </div>
+  {result&&chosen?<div ref={resultsRef} className={styles.results} aria-live="polite">
+   <div className={styles.resultHeading}><p className="eyebrow">Your personalized park match</p><h3>{tied.length>1?"It’s a tie! Explore your top matches.":"Meet your best match!"}</h3></div>
+   <div className={styles.hero}><img src={thumb(chosen.park.hero)} alt="" loading="lazy"/><div><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p></div></div>
+   <div className={styles.price}><p className="eyebrow">Ready to make memories?</p><h4>Compare {chosen.park.name} ticket prices</h4><p>See current admission options for your dates and family. Prices vary by park and date.</p><Link className="button" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>See {chosen.park.name} tickets →</Link></div>
+   <MoreFromUs key={chosen.park.slug} park={chosen.park}/>
+   <h4 className={styles.rankTitle}>How all four parks scored</h4><p className={styles.caption}>Tap another park to explore its pricing and guides.</p>
+   <div className={styles.ranks}>{result.map((s,i)=><button type="button" className={styles.rank} key={s.park.slug} aria-pressed={active===s.park.slug} onClick={()=>setActive(s.park.slug)}><span>{i+1}. {s.park.name}</span><span>{s.total} pts</span><i aria-hidden="true" style={{width:(s.total/Math.max(1,result[0].total)*100)+"%"}}/></button>)}</div>
+   <details className={styles.method}><summary>See the scoring breakdown</summary>
+    <div className={styles.tableWrap}><table><thead><tr><th scope="col">Points earned</th>{result.map(r=><th key={r.park.slug} scope="col">{r.park.name}</th>)}</tr></thead><tbody>{selected.map(k=><tr key={k}><th scope="row">{disneyInterests.find(i=>i[0]===k)?.[2]}</th>{result.map(r=><td key={r.park.slug}>{r.counts.find(c=>c.key===k)?.points??0}</td>)}</tr>)}<tr><th scope="row">Age fit (average)</th>{result.map(r=><td key={r.park.slug}>{r.agePoints}</td>)}</tr><tr><th scope="row">Total</th>{result.map(r=><td key={r.park.slug}><strong>{r.total}</strong></td>)}</tr></tbody></table></div>
+    <p>One point per listed experience in each selected interest. Dining counts include snack stands and quick service; shopping counts listed stores. Shows count major named stage shows, films, parades and nighttime spectacles, not every roaming performer. Experiences can count in more than one interest.</p>
+    <p>Age fit adds the rounded average of each child’s suitable options: gentle rides and play for ages 0–5; gentle rides, play and potential thrills for ages 6–12; potential thrills for ages 13–17. Optional height filters the age-fit thrill count, not the overall thrill interest, since adults may ride too. Height, temperament and schedules vary.</p>
+    <p>Planning snapshot checked December 26, 2026. Confirm hours, opening dates, character appearances and <a href="https://disneyworld.disney.go.com/faq/parks/height-requirements/" target="_blank" rel="noopener noreferrer">height requirements</a> before visiting.</p>
+    <div className={styles.sources}>{result.map(({park})=><div key={park.slug}><strong>{park.name}</strong> · <a href={"https://disneyworld.disney.go.com/attractions/"+park.slug+"/"} target="_blank" rel="noopener noreferrer">Attractions</a> · <a href={"https://disneyworld.disney.go.com/dining/"+park.slug+"/"} target="_blank" rel="noopener noreferrer">Dining</a> · <a href={"https://disneyworld.disney.go.com/shops/"+park.slug+"/"} target="_blank" rel="noopener noreferrer">Shops</a></div>)}</div>
+   </details>
+  </div>:null}
+ </section>
+}
