@@ -3764,3 +3764,14 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .florida-guide-outline-groups details[open] .florida-outline-chevron {transform:rotate(225deg);}
 .florida-outline-contents {margin:7px clamp(12px,2.5vw,24px) 13px clamp(26px,5vw,58px);padding-left:12px;border-left:2px solid var(--line);}
 @media(max-width:480px){.florida-outline-contents .editorial-article-list-compact .editorial-article-row {grid-template-columns:72px minmax(0,1fr) auto;gap:8px;}}
+.video-collection-expand {margin:8px 0 0;}
+.video-collection-expand > summary {display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-radius:10px;border:1px solid var(--line);color:var(--blue-dark);font:800 17px/1.2 var(--condensed);background:#fff;cursor:pointer;list-style:none;}
+.video-collection-expand > summary::-webkit-details-marker {display:none;}
+.video-collection-expand > summary:hover {border-color:var(--blue);}
+.video-expand-chevron {display:inline-block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);}
+.video-collection-expand[open] > summary .video-expand-chevron {transform:rotate(225deg);}
+.video-expand-open,.video-collection-expand[open] > summary .video-expand-closed {display:none;}
+.video-collection-expand[open] > summary .video-expand-open {display:inline;}
+.florida-guide-outline-groups .video-collection-expand > summary {display:flex;background:#fff;}
+.florida-guide-outline-groups .video-collection-expand[open] > summary {background:var(--sand);}
+
