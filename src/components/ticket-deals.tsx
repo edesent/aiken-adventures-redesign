@@ -28,7 +28,7 @@ export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: numbe
 const homeParkPhotos:Record<string,string>={
   "disney-world":"/images/portfolio/magic-moment-disney-castle.webp",
   "peppa-pig":"/images/portfolio/peppa-family.webp",
-  "seaworld-orlando":"/images/portfolio/seaworld-festival-family.webp",
+  "seaworld-orlando":"/images/portfolio/seaworld-festival-orca.jpg",
   "busch-gardens-tampa":"/images/portfolio/busch-gardens-family-entrance.webp",
   "kennedy-space-center":"/images/ksc-family-2021.jpg",
   "ripleys":"/images/portfolio/pcb-ripleys.webp"
