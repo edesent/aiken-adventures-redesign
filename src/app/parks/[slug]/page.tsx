@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
 import { PlaylistGallery } from "@/components/playlist-gallery";
@@ -39,6 +40,7 @@ export default async function ParkGuidePage({params}:Props) {
   const legolandWaterIndividual=park.slug==="legoland-water-park";
   const resortWaterGuide=getParkGuide(universalHub?"volcano-bay":"legoland-water-park");
   return (
+    <>
     <div className={styles.shell}>
       <Breadcrumbs trail={[{label:"Ticket Deals",href:"/best-deals-attraction-tickets"},{label:park.name}]} />
       <header className={styles.header}>
@@ -116,5 +118,7 @@ export default async function ParkGuidePage({params}:Props) {
       </section>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
+    <DiscoveryCarousels first="videos"/>
+    </>
   );
 }
