@@ -4,6 +4,8 @@ import { DEALS_PATH, deals, type ParkDeal } from "@/lib/deals";
 import { parkGuides, pricingGuides, parkPath } from "@/lib/park-guides";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
+import { ParkDayPlanner } from "@/components/park-day-planner";
+import { plannerParks } from "@/lib/park-planner";
 
 /** Buttons that go straight to the ticket seller through the family's own links. */
 export function DealButtons({ park, limit = 3 }: { park: ParkDeal; limit?: number }) {
@@ -54,13 +56,13 @@ export function TicketStrip({ variant = "home" }: { variant?: "home" | "article"
           <div>
             <p className="eyebrow">Before you pay gate price</p>
             <h2 id={headingId}>{onArticle ? "Save on Florida theme park tickets" : "Theme park & attraction pricing guides"}</h2>
-            <p>Swipe to compare attraction tickets, passes and packages.</p>
+            <p>{onArticle?"Swipe to compare attraction tickets, passes and packages.":"Choose your park and tell us who’s coming along to compare current ticket options."}</p>
           </div>
           <Link className={onArticle ? "button" : "button large"} href={DEALS_PATH}>
             All {pricingGuides.length+1} pricing guides
           </Link>
         </div>
-        <div id={onArticle ? "article-pricing-rail" : "home-pricing-rail"} className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
+        {!onArticle?<div className="home-pricing-planner" style={{marginTop:"1.2rem"}}><ParkDayPlanner parks={plannerParks()}/></div>:<div id="article-pricing-rail" className="ticket-grid homepage-ticket-swipe" aria-label="Swipe horizontally to compare attraction pricing guides" tabIndex={0}>
           {featured.map((park) => (
             <article key={park.id} className="ticket-card">
               <Link href={parkPath(park.id)} className={`ticket-card-image${park.id==="water-parks"?" home-waterpark-crop":""}`} tabIndex={-1} aria-hidden="true">
@@ -73,7 +75,7 @@ export function TicketStrip({ variant = "home" }: { variant?: "home" | "article"
               </div>
             </article>
           ))}
-        </div>
+        </div>}
         <p className="ticket-note">
           Some of these are affiliate links. If you buy through one we may earn a commission, at no extra cost to you.
         </p>
