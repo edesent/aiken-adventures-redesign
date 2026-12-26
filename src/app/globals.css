@@ -3862,3 +3862,12 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 
 
 
+
+/* Homepage: retain a featured item, then browse each guide and collection sideways. */
+.ticket-grid.homepage-ticket-swipe,.homepage-showcase .show-grid.show-swipe-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:8px;overscroll-behavior-inline:contain;padding:12px 8px 20px;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;}
+.homepage-ticket-swipe>.ticket-card,.homepage-showcase .show-swipe-grid>.show-card{min-width:0;scroll-snap-align:start;}
+.homepage-ticket-swipe .ticket-card-body{flex:1;align-content:space-between;}
+.homepage-video-panel,.homepage-article-panel,.homepage-showcase,.homepage-video-navigation,.homepage-article-navigation{min-width:0;}
+.homepage-showcase .show-swipe-grid .show-stack{margin-bottom:15px;}
+@media(max-width:1000px){.ticket-grid.homepage-ticket-swipe,.homepage-showcase .show-grid.show-swipe-grid{grid-auto-columns:calc((100% - 18px)/2);}}
+@media(max-width:680px){.ticket-grid.homepage-ticket-swipe,.homepage-showcase .show-grid.show-swipe-grid{grid-template-columns:none;grid-auto-columns:88%;gap:16px;padding-inline:8px;scroll-padding-inline:8px;}.homepage-showcase .show-swipe-grid .show-card h3{font-size:24px;}.homepage-ticket-swipe .ticket-card h3{font-size:23px;}.homepage-ticket-swipe .ticket-card-body{padding:16px;}}
