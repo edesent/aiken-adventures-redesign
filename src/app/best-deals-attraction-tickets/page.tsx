@@ -18,7 +18,7 @@ export default function DealsPage() {
       <p className="eyebrow">Theme parks and attractions</p>
       <h1 className="sticker sticker-md">Theme park pricing guides</h1>
       <p className="archive-description">Choose a park for a family travel video guide, admission options, passes and current pricing links. Compare the complete cost for the dates you plan to visit.</p>
-      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}</nav>
+      <nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}<Link href="/parks/water-parks">Water park comparison</Link></nav>
       <p className="disclosure">Some ticket links are affiliate links. We may earn a commission at no extra cost to you.</p>
     </div></header>
     <div className="section-wrap">
@@ -43,6 +43,7 @@ export default function DealsPage() {
             </article>;
           })}
         </div>
+        {group==="United Parks" ? <div style={{marginTop:24}}><article className="ticket-card" style={{maxWidth:600}}><Link href="/parks/water-parks" className="ticket-card-image" tabIndex={-1} aria-hidden="true"><Image src="/images/parks/aquatica-waterpark.webp" alt="" fill sizes="(max-width:700px) 100vw, 600px"/></Link><div className="ticket-card-body"><h3><Link href="/parks/water-parks">Florida Water Parks Pricing Comparison</Link></h3><p>Compare Disney, Aquatica, Adventure Island, Volcano Bay, LEGOLAND and regional water parks in one place.</p><Link className="button reverse" href="/parks/water-parks">Compare water park prices →</Link></div></article></div>:null}
       </section>)}
     </div>
     <DiscoveryCarousels first="videos"/>
