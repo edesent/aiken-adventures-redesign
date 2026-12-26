@@ -132,7 +132,7 @@ function PostArticle({ post }: { post: Post }) {
             deliberately not repeated here as a lead. */}
         <div className="post-body">
           {post.slug==="which-is-the-best-disney-world-park"?<DisneyParkMatcher/>:null}
-          <ArticleBody html={post.contentHtml} />
+          <ArticleBody html={post.contentHtml} compact={{slug:post.slug,excerpt:post.excerpt}} />
           {cityDealGroups.length ? <CityDealWidget groups={cityDealGroups}/> : null}
           {stayDestinations.length ? <Stay22HotelMap key={post.slug} destinations={stayDestinations} campaign={post.slug} hotels={stay22HotelRecommendations[post.slug]}/> : null}
 
