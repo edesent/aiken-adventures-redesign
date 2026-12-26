@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
-import { HubVideoCollections } from "@/components/hub-video-collections";
+import { ArticleHubFooter } from "@/components/article-hub-footer";
 import { ThemeParkArticleHub } from "@/components/theme-park-article-hub";
-import { TopicFooter } from "@/components/blog-article-list";
 import { categories, getCategory, getPostsByCategory, site } from "@/lib/content";
 
 type CategoryPageProps = {
@@ -50,9 +49,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         posts={getPostsByCategory(category.slug)}
         categorySlug={category.slug}
         layout="hub"
-        videoCollection={<HubVideoCollections topic={category.slug} />}
       />
-      <TopicFooter currentSlug={category.slug} />
+      <ArticleHubFooter currentSlug={category.slug} />
     </>
   );
 }
