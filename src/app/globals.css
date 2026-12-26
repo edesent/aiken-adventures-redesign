@@ -3871,3 +3871,14 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .homepage-showcase .show-swipe-grid .show-stack{margin-bottom:15px;}
 @media(max-width:1000px){.ticket-grid.homepage-ticket-swipe,.homepage-showcase .show-grid.show-swipe-grid{grid-auto-columns:calc((100% - 18px)/2);}}
 @media(max-width:680px){.ticket-grid.homepage-ticket-swipe,.homepage-showcase .show-grid.show-swipe-grid{grid-template-columns:none;grid-auto-columns:88%;gap:16px;padding-inline:8px;scroll-padding-inline:8px;}.homepage-showcase .show-swipe-grid .show-card h3{font-size:24px;}.homepage-ticket-swipe .ticket-card h3{font-size:23px;}.homepage-ticket-swipe .ticket-card-body{padding:16px;}}
+
+/* Consistent compact homepage pricing cards: same media, title, note and CTA. */
+.homepage-ticket-swipe>.ticket-card{align-self:start;display:flex;flex-direction:column;min-width:0;}
+.homepage-ticket-swipe .ticket-card-image{aspect-ratio:16/9;flex:none;width:100%;}
+.homepage-ticket-swipe .ticket-card-body{display:grid;grid-template-rows:auto minmax(2.32em,auto) auto;gap:8px;align-content:start;flex:none;padding:16px 18px 19px;}
+.homepage-ticket-swipe .homepage-pricing-kind{font-size:12px;line-height:1.2;margin:0;letter-spacing:.12em;}
+.homepage-ticket-swipe .ticket-card h3{font-size:clamp(20px,2.3vw,24px);line-height:1.16;min-height:2.32em;margin:0;}
+.homepage-price-link{display:grid;grid-template-rows:2.7em auto;gap:10px;min-width:0;}
+.homepage-price-caption{font-size:13px;line-height:1.35;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin:0;color:var(--muted);}
+.homepage-price-link .button{width:100%;white-space:nowrap;justify-content:center;min-height:44px;font-size:clamp(12px,1.25vw,15px);letter-spacing:.04em;padding:10px 12px;margin:0;}
+@media(max-width:680px){.homepage-ticket-swipe .ticket-card-body{padding:14px 16px 18px;}.homepage-ticket-swipe .ticket-card h3{font-size:21px;}.homepage-price-link .button{font-size:14px;}}
