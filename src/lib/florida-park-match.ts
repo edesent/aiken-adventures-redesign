@@ -2405,9 +2405,10 @@ export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChil
  const average=(f:(c:DisneyChild)=>number)=>children.length?Math.round(children.reduce((s,c)=>s+f(c),0)/children.length):0;
  return parks.map(park=>{
  const counts=selected.map(key=>{const count=countFor(park,key),best=key==="walking"?4:categoryBest.get(key)??1,price=quotes.get(park.slug)?.amount;return {key,count,points:key==="budget"?affordabilityPoints(price,lowest,key===priority):normalizedInterestPoints(count,best,key===priority),detail:key==="budget"?price?estimateLabel(price):"No current comparable price":key==="walking"?walkingLabel(park.slug):count+" listed"};});
- const agePoints=average(c=>6*ageFit(park,c)/Math.max(1,...parks.map(p=>ageFit(p,c))));
- const playPoints=average(c=>playWeight(c.age)*park.play.length/maxPlay);
- const walkPoints=average(child=>walkingAgePoints(park.slug,child.age));
+ const ageEligible=selected.length===0||counts.some(c=>c.points>0);
+  const agePoints=ageEligible?average(c=>6*ageFit(park,c)/Math.max(1,...parks.map(p=>ageFit(p,c)))):0;
+ const playPoints=ageEligible?average(c=>playWeight(c.age)*park.play.length/maxPlay):0;
+ const walkPoints=ageEligible?average(child=>walkingAgePoints(park.slug,child.age)):0;
  return {park,counts,agePoints,playPoints,walkPoints,price:quotes.get(park.slug),total:counts.reduce((s,c)=>s+c.points,0)+agePoints+playPoints+walkPoints};
  }).sort((a,b)=>b.total-a.total);
 }
