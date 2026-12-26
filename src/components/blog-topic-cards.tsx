@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCategory, getPost, getPostsByCategory, type Post } from "@/lib/content";
+import { getCategory, getPost, getPostsByCategory, site, type Post } from "@/lib/content";
 import { blogTopicSlugs, newestFirst, topicSectionId } from "@/components/blog-article-list";
 
 /** Real article hero images, fanned like the video playlist posters. */
@@ -26,8 +26,10 @@ export function BlogTopicCards({anchorIds=false,carousel=false,excludeHref}:{anc
   const beyond = ["best-things-to-do-in-savannah-georgia","best-things-to-do-in-foley-alabama","cruise-reviews-dining-on-carnivals-mardi-gras"].map(getPost).filter((post):post is Post=>Boolean(post));
   if(beyond.length) cards.unshift({title:"Beyond Florida",href:"/beyond-florida",anchor:"beyond-florida-heading",images:pick(beyond),label:"Explore articles",blurb:"Southern cities, Caribbean adventures and family road trips beyond Florida."});
   if(floridaImages.length) cards.unshift({title:"Florida Destination Guides",href:"/florida",anchor:"topic-floridaguides",images:floridaImages,label:"Plan your Florida adventure",blurb:"Find hidden gems, beach towns, theme parks and family day trips. Explore our interactive map and planning guides."});
+  const menu=site.navigation.find(group=>group.label==="Articles")?.children??[];
+  const ordered=menu.flatMap(item=>cards.filter(card=>card.href===item.href).map(card=>({...card,title:item.label})));
   return <div className={`show-grid blog-show-grid${carousel?" show-swipe-grid":""}`} aria-label={carousel?"Swipe horizontally to explore article topics":undefined} tabIndex={carousel?0:undefined}>
-    {cards.filter(card=>card.href!==excludeHref).map(card=><Link key={card.href} href={card.href} id={anchorIds?card.anchor:undefined} className="show-card">
+    {ordered.filter(card=>card.href!==excludeHref).map(card=><Link key={card.href} href={card.href} id={anchorIds?card.anchor:undefined} className="show-card">
       <span className="show-stack" aria-hidden="true">
         {card.images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async" />)}
       </span>
