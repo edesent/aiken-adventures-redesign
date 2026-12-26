@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
+import { ParkVideoStack } from "@/components/hub-video-collections";
 import { ArticleList, TopicFooter, newestFirst } from "@/components/blog-article-list";
 import type { Category, Post } from "@/lib/content";
 
