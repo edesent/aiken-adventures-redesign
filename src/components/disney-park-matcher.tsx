@@ -19,7 +19,8 @@ function MoreFromUs({park}:{park:DisneyMatchPark}) {
   </div>
  </details>
 }
-export function DisneyParkMatcher(){
+export type DisneyPlanSelection={slug:string;childAges:number[]};
+export function DisneyParkMatcher({onPlanPark}:{onPlanPark?:(selection:DisneyPlanSelection)=>void}={}){
  const uid=useId(), resultsRef=useRef<HTMLDivElement>(null);
  const [children,setChildren]=useState<{age:string;height:string}[]>([{age:"",height:""}]);
  const [selected,setSelected]=useState<DisneyInterest[]>([]);
@@ -44,7 +45,7 @@ export function DisneyParkMatcher(){
   </div>
   <div className={styles.form}>
    <div className={styles.step}><b>1</b><div><h3>Who’s coming along?</h3><p>Little ones get extra consideration for free play and gentle rides. Traveling without kids? Remove the child.</p></div></div>
-   <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(prev=>prev.filter((_,j)=>j!==i));setResult(null);setError("")}}>×</button></div>)}</div>
+   <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n===1?"1 year":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(prev=>prev.filter((_,j)=>j!==i));setResult(null);setError("")}}>×</button></div>)}</div>
    {children.length<8?<button type="button" className={styles.add} onClick={()=>{setChildren(c=>[...c,{age:"",height:""}]);setResult(null)}}>＋ Add a child</button>:null}
    <div className={styles.step}><b>2</b><div><h3>What does your family love?</h3><p>Choose as many interests as you like.</p></div></div>
    <div className={styles.interests}>{disneyInterests.map(([key,icon,label])=><button className={styles.interest} key={key} type="button" aria-pressed={selected.includes(key)} onClick={()=>{setSelected(old=>old.includes(key)?old.filter(x=>x!==key):[...old,key]);setResult(null);setError("")}}><span aria-hidden="true">{icon}</span>{label}<span className={styles.check} aria-hidden="true">{selected.includes(key)?"✓":"＋"}</span></button>)}</div>
@@ -55,7 +56,7 @@ export function DisneyParkMatcher(){
   {result&&chosen?<div ref={resultsRef} className={styles.results} aria-live="polite">
    <div className={styles.resultHeading}><p className="eyebrow">Your personalized park match</p><h3>{tied.length>1?"It’s a tie! Explore your top matches.":"Meet your best match!"}</h3></div>
    <div className={styles.hero}><img src={thumb(chosen.park.hero)} alt="" loading="lazy"/><div><span className={styles.score}>{chosen.total} points</span><h3>{chosen.park.name}</h3><p>{chosen.park.blurb}</p></div></div>
-   <div className={styles.price}><p className="eyebrow">Ready to make memories?</p><h4>Compare {chosen.park.name} ticket prices</h4><p>See current admission options for your dates and family. Prices vary by park and date.</p><Link className="button" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>See {chosen.park.name} tickets →</Link></div>
+   <div className={styles.price}><p className="eyebrow">Ready to make memories?</p><h4>Compare {chosen.park.name} ticket prices</h4><p>See current admission options for your dates and family. Prices vary by park and date.</p>{onPlanPark?<><a className="button" href="#planner-tickets" onClick={()=>onPlanPark({slug:chosen.park.slug,childAges:children.map(c=>Number(c.age))})}>Compare {chosen.park.name} tickets in my plan →</a><p className={styles.caption}>Your park and children’s ages carry into Step 3. You can adjust your party there.</p><Link className="text-link" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>Open the full {chosen.park.name} pricing guide</Link></>:<Link className="button" href={"/parks/disney-world?park="+chosen.park.slug+"#tickets"}>See {chosen.park.name} tickets →</Link>}</div>
    <MoreFromUs key={chosen.park.slug} park={chosen.park}/>
    <h4 className={styles.rankTitle}>How all four parks scored</h4><p className={styles.caption}>Tap another park to explore its pricing and guides.</p>
    <div className={styles.ranks}>{result.map((s,i)=><button type="button" className={styles.rank} key={s.park.slug} aria-pressed={active===s.park.slug} onClick={()=>setActive(s.park.slug)}><span>{i+1}. {s.park.name}</span><span>{s.total} pts</span><i aria-hidden="true" style={{width:(s.total/Math.max(1,result[0].total)*100)+"%"}}/></button>)}</div>
