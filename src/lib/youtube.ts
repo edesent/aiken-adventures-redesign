@@ -92,10 +92,13 @@ export async function getLatestVideos(): Promise<Video[]> {
 
 export async function getShows(): Promise<Show[]> {
   return Promise.all(
-    site.channel.shows.map(async (show) => ({
-      ...show,
-      videos: (await readFeed(`playlist_id=${show.playlistId}`)) ?? saved.shows[show.slug] ?? [],
-    })),
+    site.channel.shows.map(async show=>{
+      const prior=saved.shows[show.slug]??[];
+      const recent=await getOwnedPlaylistFeed(show.playlistId);
+      const updated=new Map(recent.map(video=>[video.id,video]));
+      const priorIds=new Set(prior.map(video=>video.id));
+      return {...show,videos:[...recent.filter(video=>!priorIds.has(video.id)),...prior.map(video=>updated.get(video.id)??video)]};
+    }),
   );
 }
 
