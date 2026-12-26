@@ -2389,9 +2389,8 @@ export const floridaMatchParks:FloridaMatchPark[]=[
     "relatedMedia": true
   }
 ];
-export type ParkType="theme"|"water"|"animal"|"all";
-const animalFocused=new Set(["animal-kingdom","seaworld-orlando","busch-gardens-tampa","discovery-cove"]);
-export function parksForScope(scope:ParkType){return floridaMatchParks.filter(p=>scope==="all"||scope==="animal"&&animalFocused.has(p.slug)||p.kind===scope);}
+export type ParkType="theme"|"water";
+export function parksForScope(scope:ParkType){return floridaMatchParks.filter(p=>scope==="theme"?p.kind==="theme"||p.kind==="animal":p.kind==="water");}
 export function scoreFloridaParks(selected:FloridaInterest[],children:DisneyChild[],scope:ParkType){
  const parks=parksForScope(scope);
  const ageFit=(p:FloridaMatchPark,c:DisneyChild)=>c.age<6?p.gentle.length:c.age<13?p.gentle.length+p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length:p.thrills.filter(r=>!c.height||r.height!==null&&c.height>=r.height).length;
