@@ -3,7 +3,6 @@ import Link from "next/link";
 import { TicketStrip } from "@/components/ticket-deals";
 import { ArticleCover } from "@/components/article-cover";
 import { ShowCards } from "@/components/show-cards";
-import { ArticleList } from "@/components/blog-article-list";
 import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
@@ -95,9 +94,9 @@ function FreshVideos({ video, latest, shows }: { video?: Video; latest: Video[];
 }
 
 function BlogPreview() {
-  const [latest, ...others] = [...posts]
+  const [latest] = [...posts]
     .sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id)
-    .slice(0,3);
+    .slice(0,1);
   if (!latest) return null;
 
   return (
@@ -110,9 +109,8 @@ function BlogPreview() {
         </Link>
         <div className="recent-preview-copy">
           <p className="eyebrow">The AikenAdventures travel blog · {posts.length} guides</p>
-          <h2 id="blog-preview-heading">Latest articles</h2>
+          <h2 id="blog-preview-heading">Latest article</h2>
           <p className="recent-preview-meta">Just published: <Link href={`/${latest.slug}`}><strong>{latest.title}</strong></Link></p>
-          <ArticleList posts={others} compact />
 
         </div>
       </div>
