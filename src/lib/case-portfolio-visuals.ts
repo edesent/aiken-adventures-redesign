@@ -2,8 +2,12 @@ export type CampaignVisual={src:string;alt:string;caption:string;width?:number;h
 // Carefully selected imagery from the original campaign archives. Video frames are labeled as stills, not photographs.
 export const caseVisuals: Record<string,CampaignVisual[]> = {
   "western-rise": [
-    {src:"/images/portfolio/western-rise-apparel.webp",width:900,height:1200,alt:"Anthony wearing light Western Rise trousers and a blue shirt among the outdoor wedding venue seating",caption:"Original September 6, 2024 gifted-apparel photo shoot in Virginia."},
-    {src:"/images/portfolio/western-rise-family.webp",width:900,height:1200,alt:"Anthony wearing the trousers while crouching beside Pierce on the lawn",caption:"Original lifestyle photograph showing the gifted apparel in a family setting."}
+    {src:"/images/portfolio/western-rise-apparel.webp",width:780,height:1040,alt:"Anthony wearing light Western Rise trousers and a blue shirt among the outdoor wedding venue seating",caption:"Original lifestyle apparel photography, September 6, 2024."},
+    {src:"/images/portfolio/western-rise-bench.webp",width:780,height:1040,alt:"Anthony demonstrating the fit of the trousers with one foot on a wooden bench",caption:"An alternate fashion pose showing the trousers in a dressed-up outdoor setting."},
+    {src:"/images/portfolio/western-rise-stretch.jpg",width:720,height:1280,alt:"Close-up of Anthony demonstrating the stretch of the Western Rise trousers",caption:"Still from the original product demonstration footage."},
+    {src:"/images/portfolio/western-rise-swing.jpg",width:720,height:1280,alt:"Anthony swinging Pierce around on the lawn while wearing Western Rise trousers",caption:"Still from the original Reel footage showing comfortable movement in a family setting."},
+    {src:"/images/portfolio/western-rise-family.webp",width:780,height:1040,alt:"Anthony and Pierce smiling together on the lawn",caption:"Original lifestyle portrait from the Virginia apparel shoot."},
+    {src:"/images/portfolio/western-rise-family-portrait.webp",width:780,height:1040,alt:"Anthony wearing Western Rise trousers alongside Alaina, Vivian and Pierce at the rehearsal venue",caption:"Original family lifestyle portrait, September 6, 2024."}
   ],
   "daytona-beach": [
     {
