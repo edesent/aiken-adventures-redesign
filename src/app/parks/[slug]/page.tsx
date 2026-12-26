@@ -261,7 +261,7 @@ function DisneyResortOptions(){
       <article className={styles.offer}>
         <h3>Undercover Tourist hotel &amp; ticket bundles</h3>
         <p>Compare room-only and hotel-plus-ticket packages using the same dates and ticket inclusions. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Compare the final price with separate hotel and ticket bookings, and with Disney’s own special offers.</p>
-        <a className="button reverse" href={hotelHref} target="_blank" rel="sponsored noopener noreferrer">Compare Disney hotel deals →</a>
+        <VisualResourceLink href={hotelHref} affiliate kind="hotel" title="Compare Undercover Tourist hotel deals" description="Find current options for lodging or eligible ticket packages." label="Booking partner"/>
         <p className={styles.notice}>We may earn a commission on qualifying purchases at no extra cost to you.</p>
       </article>
     </div>
