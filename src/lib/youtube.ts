@@ -109,6 +109,15 @@ export async function getShows(): Promise<Show[]> {
   );
 }
 
+/** Water parks remain a first-class verified playlist inside the Theme Parks hub. */
+export async function getWaterParkVideos():Promise<Video[]> {
+  const prior=saved.shows["florida-water-parks"]??[];
+  const recent=await getOwnedPlaylistFeed("PLEQb1SPMFOqwDiNqd2VgWL2owZUYxT9Jl");
+  const updated=new Map(recent.map(video=>[video.id,video]));
+  const ids=new Set(prior.map(video=>video.id));
+  return [...recent.filter(video=>!ids.has(video.id)),...prior.map(video=>updated.get(video.id)??video)];
+}
+
 export function thumbnail(id: string, size: "sd" | "max" = "sd") {
   return `https://i.ytimg.com/vi/${id}/${size === "max" ? "maxresdefault" : "sddefault"}.jpg`;
 }
