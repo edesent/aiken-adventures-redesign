@@ -14,3 +14,5 @@
 .article strong{padding:12px;font-size:1.11rem;line-height:1.24}
 .action{margin-top:10px;display:inline-block}
 @media(max-width:480px){.panel{padding:15px}.rail>*{flex-basis:86%}}
+
+.controls button:disabled{opacity:.35;cursor:default}
