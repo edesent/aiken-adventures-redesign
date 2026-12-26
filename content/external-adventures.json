@@ -325,7 +325,7 @@
     "id": "ichetucknee",
     "title": "Ichetucknee Springs State Park",
     "city": "Fort White",
-    "region": "northeast",
+    "region": "central",
     "interests": [
       "springs",
       "water",
@@ -604,7 +604,7 @@
     "budget": "ticketed",
     "relaxed": true,
     "summary": "Space exploration exhibits and NASA history; explore current visitor ticket options.",
-    "sourceUrl": "https://www.kennedyspacecenter.com/info/tickets",
+    "sourceUrl": "https://tickets.kennedyspacecenter.com/webstore/shop/viewitems.aspx?c=admission&cg=consumer",
     "aliases": [
       "kennedy space center",
       "visitor complex"
@@ -1233,7 +1233,7 @@
     "budget": "ticketed",
     "relaxed": true,
     "summary": "Learn about sea turtle rehabilitation; scheduled visit availability varies.",
-    "sourceUrl": "https://www.turtlehospital.org/visit-us/",
+    "sourceUrl": "https://visitfloridakeys.com/business-directory/the-turtle-hospital",
     "aliases": [
       "turtle hospital"
     ],
@@ -1252,7 +1252,7 @@
     "budget": "ticketed",
     "relaxed": true,
     "summary": "Observe marine animals and educational programming; review admission options.",
-    "sourceUrl": "https://dolphins.org/visit",
+    "sourceUrl": "https://dolphins.org/plan-your-day/hours-and-pricing/",
     "aliases": [
       "dolphin research center"
     ],
@@ -1308,7 +1308,7 @@
     "budget": "unknown",
     "relaxed": true,
     "summary": "Explore waterfront dining and local seafood choices in the Keys.",
-    "sourceUrl": "https://fla-keys.com/marathon/",
+    "sourceUrl": "https://visitfloridakeys.com/experiences/what-were-famous-for/food-drink/marathon-restaurants",
     "aliases": [
       "marathon",
       "florida keys"
