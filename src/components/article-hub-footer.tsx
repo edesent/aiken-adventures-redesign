@@ -1,0 +1,30 @@
+import Image from "next/image";
+import Link from "next/link";
+import { BlogTopicCards } from "@/components/blog-topic-cards";
+import { ShowCards } from "@/components/show-cards";
+import { getLatestVideos, getShows } from "@/lib/youtube";
+
+/** The article-first counterpart to the video hub's discovery sections. */
+export async function ArticleHubFooter({currentSlug}:{currentSlug:string}) {
+  const [shows,latest]=await Promise.all([getShows(),getLatestVideos()]);
+  const currentHref=currentSlug==="florida"||currentSlug==="floridaguides"?"/florida":currentSlug==="beyond-florida"?"/beyond-florida":"/category/"+currentSlug;
+  return <>
+    <section className="section-wrap park-pricing-invite" aria-labelledby="article-hub-pricing-heading"><div className="topic-footer">
+      <Link className="park-pricing-hero" href="/best-deals-attraction-tickets" aria-label="Compare Florida theme park ticket prices"><Image src="/images/hero-plate.webp" alt="The castle at Walt Disney World" fill sizes="(max-width: 800px) 90vw, 760px"/></Link>
+      <p className="eyebrow">Ready to plan your park day?</p>
+      <h2 id="article-hub-pricing-heading">Compare Florida theme park ticket prices</h2>
+      <p>Explore pricing guides, ticket options and planning advice for choosing the right parks for your family.</p>
+      <Link className="button park-pricing-button" href="/best-deals-attraction-tickets">Compare park tickets <span aria-hidden="true">→</span></Link>
+    </div></section>
+    <section className="shows show-swipe-section video-show-swipe-section article-topic-swipe-section" aria-labelledby="more-article-topics-heading"><div className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">Keep exploring</p><h2 id="more-article-topics-heading">More article topics</h2><p>Swipe to discover another collection of family-tested guides and stories.</p></div>
+      <BlogTopicCards carousel excludeHref={currentHref}/>
+      <div className="center-row"><Link className="button" href="/blog">Return to the travel blog →</Link></div>
+    </div></section>
+    <section className="shows show-swipe-section park-article-swipe-section article-video-swipe-section" aria-labelledby="article-hub-video-heading"><div className="section-wrap">
+      <div className="section-heading"><p className="eyebrow">Prefer to watch?</p><h2 id="article-hub-video-heading">Explore our video series</h2><p>Swipe to find more adventures, tips and family memories on camera.</p></div>
+      <ShowCards shows={shows} shorts={latest.filter(video=>video.isShort)} homepage carousel/>
+      <div className="center-row"><Link className="button" href="/videos">Explore the video library →</Link></div>
+    </div></section>
+  </>;
+}
