@@ -107,7 +107,7 @@ export default async function ParkGuidePage({params}:Props) {
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </section>
       {!disneyHub && !universalHub && related.length ? <section className={styles.block}><h2>Plan another nearby adventure</h2><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></section>:null}
-      {disneyHub ? <DisneyDiscovery/> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
+      {disneyHub ? <><DisneyResortOptions/><DisneyDiscovery/></> : waterPark ? <WaterParkDiscovery parkSlug={park.slug}/> : <section className={styles.block} id="playlist">
         <p className="eyebrow">More adventures with the Aikens</p>
         <h2>{park.playlist ? park.playlist.title : "Related AikenAdventures videos"}</h2>
         {park.playlist ? <>
@@ -232,4 +232,30 @@ function UniversalPricingPage() {
     </div>
     <DiscoveryCarousels first="videos"/>
   </>;
+}
+
+/** Real partner link from both hosted DVC Rental Store videos, alongside our
+ * established website-specific Undercover Tourist CJ tracking destination. */
+function DisneyResortOptions(){
+  const ut=getParkGuide("disney-world")?.offers.find(offer=>offer.href.includes("undercovertourist"));
+  const dvcHref="https://dvcrentalstore.com/?utm_source=partner&utm_campaign=aikenadventures";
+  return <section className={styles.block} id="resort-hotels">
+    <p className="eyebrow">Don't forget your accommodations</p>
+    <h2>Save on your Disney resort stay</h2>
+    <p>Compare the total cost of your resort and tickets for the same dates. Lodging and park admission are usually separate unless a package explicitly includes both.</p>
+    <div className={styles.offers}>
+      <article className={styles.offer}>
+        <h3>DVC Rental Store</h3>
+        <p>Rent Disney Vacation Club points without buying a membership. DVC Rental Store hosted our family at Animal Kingdom Lodge in October 2024. At the time, we compared $760 through DVC Rental Store with $1,620 direct through Disney for the same two-night villa stay. Rates and availability vary; this is a historical comparison, not a current quote.</p>
+        <a className="button deal-primary" href={dvcHref} target="_blank" rel="sponsored noopener noreferrer">Explore DVC rentals →</a>
+        <p className={styles.notice}>Please mention AikenAdventures when you inquire. <Link href="/work-with-us/case-studies/dvc-rental-store">See our hosted stay.</Link></p>
+      </article>
+      {ut?<article className={styles.offer}>
+        <h3>Undercover Tourist</h3>
+        <p>Compare Disney resort hotel stays and hotel-plus-ticket packages. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on room availability, dates and package conditions; compare the exact final cost.</p>
+        <a className="button reverse" href={ut.href} target="_blank" rel="sponsored noopener noreferrer">Compare Disney resort deals →</a>
+        <p className={styles.notice}>This is our CJ tracking link; we may earn a commission on qualifying purchases at no extra cost to you.</p>
+      </article>:null}
+    </div>
+  </section>;
 }
