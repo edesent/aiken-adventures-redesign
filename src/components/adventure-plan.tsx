@@ -23,6 +23,7 @@ function startingCities(region:Area,recs:ExternalRecommendation[]){
 }
 export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals}:Props){
  const [area,setArea]=useState<Area>(initial.region);
+ const [tripInterest,setTripInterest]=useState<AdventureFilters["interest"]>(initial.interest);
  const [cities,setCities]=useState(()=>startingCities(initial.region,recommendations));
  const [selected,setSelected]=useState("");
  const [searchedDestinations,setSearchedDestinations]=useState<string[]>([]);
@@ -46,12 +47,14 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
    const nextCities=startingCities(next,recommendations);
    setCities(nextCities);setSelected(nextCities[0]??"");
  };
- const updateCities=(next:string[],region:Area)=>{
+ const updateCities=(next:string[],region:Area,interest:AdventureFilters["interest"])=>{
+   setTripInterest(interest);
    const normal=normalizeAdventureCities(next);
    const nextCities=normal.length?normal:startingCities(region,recommendations);
    setArea(region);setCities(nextCities);setSelected(nextCities[0]??"");
  };
  const parkMode=area==="disney-world"||area==="theme-parks";
+ const showStroller=!worldwide&&(parkMode||tripInterest==="theme"||tripInterest==="waterpark");
  const areaName=area==="beyond-florida"?"Beyond Florida":area==="any"?"Anywhere in Florida":area==="disney-world"?"Walt Disney World":area==="theme-parks"?"Florida theme parks & attractions":regions.find(r=>r.key===area)?.label??"Florida";
  const chooseCity=(next:string)=>{
    const names=normalizeAdventureCities([next]);if(!names.length)return;
@@ -76,11 +79,26 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
       <div className="planner-step-heading"><span className="planner-step-number" aria-hidden="true">2</span><div><p className="eyebrow">Step 2 · Stay</p><h2 id="planner-stays-title">Find a place to stay</h2><p>{worldwide?"Search any city worldwide, or choose a destination from our travels, to explore hotels and vacation rentals.":"Choose a destination from your adventure, then open the hotel map to compare prices and locations."}</p></div></div>
       <div className="planner-city-status" aria-live="polite"><strong>{city}</strong><span>{parkMode?"Choose where to stay, then select a park in the ticket calculator below.":"Change the destination here, and the attraction deals below will update too."}</span></div>
       <Stay22HotelMap destinations={locations} campaign="plan-your-adventure" selectedCity={city} onCityChange={setSelected} onDestinationSearch={worldwide?searchDestination:undefined}/>
+      {area==="disney-world"?<DisneyStayExtras/>:null}
    </section>
    <section className="section-wrap planner-stage" id="planner-tickets" aria-labelledby="planner-tickets-title">
      <div className="planner-step-heading tickets"><span className="planner-step-number" aria-hidden="true">3</span><div><p className="eyebrow">Step 3 · Explore</p><h2 id="planner-tickets-title">{worldwide?"Find activities & experiences":"Compare attraction prices"}</h2><p>{parkMode?"Choose a park and enter your family’s ages to estimate admission and compare ticket sources.":worldwide?"Browse tours, attractions and experiences around the world using our booking partners.":"Find checked starting prices and browse current ticket offers for the same city shown on your hotel map."}</p></div></div>
      {parkMode?<ParkDayPlanner key={area} parks={area==="disney-world"?parks.filter(p=>p.group==="Walt Disney World"):parks}/>:<CityDealWidget groups={localGroups} selectedCity={city} onCityChange={setSelected} browseOnly={worldwide}/>}
+     {showStroller?<div className="planner-stroller-offer"><div><p className="eyebrow">Traveling with little ones?</p><h3>Leave the stroller at home</h3><p>Staying in the Orlando area? Compare stroller rentals from Kingdom Strollers, with delivery to eligible hotels and resorts. Check delivery locations and rental terms for your trip.</p></div><a className="button" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Compare stroller rentals →</a><small>Affiliate link: we may earn a commission at no extra cost to you.</small></div>:null}
      <div className="planner-finish"><span>Planning somewhere else? Change your choices to explore more destinations.</span><a href="#adventure-finder">Back to step 1 ↑</a></div>
    </section>
  </div>;
+}
+
+
+function DisneyStayExtras(){
+ const dvcHref="https://dvcrentalstore.com/?utm_source=partner&utm_campaign=aikenadventures";
+ const hotelHref="https://www.anrdoezrs.net/click-100656272-11556282?url="+encodeURIComponent("https://www.undercovertourist.com/orlando/hotels/");
+ return <section className="planner-disney-stays" aria-label="More ways to save on Disney resorts">
+   <p className="eyebrow">Insider ways to stay for less</p><h3>Dreaming of a Disney resort?</h3><p>Compare these two ways to stay on Disney property before you book. Look at the same dates, room types, taxes and cancellation rules.</p>
+   <div className="planner-disney-grid">
+     <article><img src="/images/portfolio/dvc-rental-lodge-family.webp" alt="Our family during our Animal Kingdom Lodge stay" loading="lazy"/><div><p className="eyebrow">Our family tried it</p><h4>Disney Deluxe Resorts for less</h4><p>Rent Disney Vacation Club points through DVC Rental Store without a membership. For our hosted Animal Kingdom Lodge stay in 2024, we compared $760 for two nights with $1,620 direct through Disney. Rates and room availability vary.</p><a className="button" href={dvcHref} target="_blank" rel="sponsored noopener noreferrer">Compare DVC rentals →</a><p className="planner-partner-note">Our partner link. Mention AikenAdventures when you inquire.</p></div></article>
+     <article><div className="planner-resort-icon" aria-hidden="true">✦</div><div><p className="eyebrow">Hotels &amp; tickets</p><h4>Compare Disney resort packages</h4><p>Undercover Tourist lets you compare Disney hotel stays and qualifying hotel-plus-ticket packages. Explore Value, Moderate and Deluxe resort options for your dates.</p><a className="button" href={hotelHref} target="_blank" rel="sponsored noopener noreferrer">Compare resort deals →</a><p className="planner-partner-note">Affiliate link: we may earn a commission at no added cost.</p></div></article>
+   </div>
+ </section>;
 }
