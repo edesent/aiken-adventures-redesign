@@ -26,8 +26,13 @@ export function AdventureFinder({entries,regions}:{entries:AdventureItem[];regio
   let ordered=[...exact];
   if(surprise){for(let i=ordered.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordered[i],ordered[j]]=[ordered[j],ordered[i]];}}
   const first=ordered[0];
-  const diverse=[first,...ordered.filter(e=>e.key!==first.key&&e.kind!==first.kind),...ordered.filter(e=>e.key!==first.key&&e.kind===first.kind)];
-  const selected=[...new Map(diverse.map(e=>[e.key,e])).values()].slice(0,surprise?1:3);
+  const selected=[first];
+  if(!surprise){
+    const second=ordered.find(e=>e.key!==first.key&&e.kind!==first.kind&&e.city!==first.city)??ordered.find(e=>e.key!==first.key&&e.kind!==first.kind)??ordered.find(e=>e.key!==first.key&&e.city!==first.city)??ordered.find(e=>e.key!==first.key);
+    if(second)selected.push(second);
+    const third=ordered.find(e=>!selected.some(p=>p.key===e.key||p.city===e.city))??ordered.find(e=>!selected.some(p=>p.key===e.key));
+    if(third)selected.push(third);
+  }
   setResults(selected);
   setMessage(!matching.length&&age!=="any"?"No age-specific match yet; these are broader adventures matching your region, interest and budget.":surprise?"Your surprise adventure!":"Here are a few matches from our family’s adventures.");
  }
@@ -46,16 +51,16 @@ export function AdventureFinder({entries,regions}:{entries:AdventureItem[];regio
         <div className="adventure-actions"><button className="button" type="submit">Find my adventure <span aria-hidden="true">→</span></button><button className="button reverse" type="button" onClick={()=>discover(true)}>✦ Surprise me</button></div>
       </form>
       <div className="adventure-map-card">
-        <svg viewBox="0 0 692 671" role="img" aria-label="Florida map with selectable regions" className="adventure-mini-map">
+        <svg viewBox="0 0 692 671" role="group" aria-label="Florida map with selectable regions" className="adventure-mini-map">
           <defs><linearGradient id="adventure-land" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stopColor="#d4eadc"/><stop offset="100%" stopColor="#9dd0c6"/></linearGradient></defs>
           <path d={FLORIDA_PATH} fill="url(#adventure-land)" stroke="#fff3dd" strokeWidth="5" strokeLinejoin="round"/>
           {regions.filter(r=>r.x!==undefined&&r.y!==undefined).map(r=><g key={r.key} className={region===r.key?"adventure-pin active":"adventure-pin"} tabIndex={0} role="button" aria-label={"Choose "+r.label} aria-pressed={region===r.key} onClick={()=>{setRegion(r.key);setResults(null);}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setRegion(r.key);setResults(null)}}}><title>{r.label}</title><circle cx={r.x} cy={r.y} r="27" fill="#123e5520"/><circle cx={r.x} cy={r.y} r="17" fill={region===r.key?"#ef7f5f":"#f9cd79"} stroke="#fff" strokeWidth="5"/></g>)}
         </svg>
-        <div className="adventure-map-caption"><small>Explore the Sunshine State</small><strong>{regionName}</strong><span>{region==="any"?entries.length:regions.find(r=>r.key===region)?.count} adventures to explore</span></div>
+        <div className="adventure-map-caption"><small>Explore the Sunshine State</small><strong>{regionName}</strong><span>{region==="any"?entries.length:regions.find(r=>r.key===region)?.count} guides &amp; videos</span></div>
         <Link href="/florida#map" className="adventure-map-link">Open the full interactive map →</Link>
       </div>
     </div>
-    {results!==null?<div className="adventure-results" aria-live="polite"><p className="eyebrow">{matching.length>0?matchCount+" matching adventures":"Explore more"}</p><h3>{message}</h3>{results.length?<div className="adventure-result-grid">{results.map(item=>item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/></div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">Read article</span></Link><h4><Link href={item.href}>{item.title}</Link></h4><Link className="text-link" href={item.href}>Explore this guide</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>)}</div>:null}<Link className="text-link" href={region==="any"?"/florida":"/florida/"+region}>Explore {regionName} destination guides</Link></div>:null}
+    {results!==null?<div className="adventure-results" aria-live="polite"><p className="eyebrow">{matching.length>0?matchCount+" matching guides & videos":"Explore more"}</p><h3>{message}</h3>{results.length?<div className="adventure-result-grid">{results.map(item=>item.kind==="video"&&item.videoId?<div className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><VideoCard id={item.videoId} title={item.title}/></div>:<article className="adventure-result" key={item.key}><p className="adventure-result-city">{item.city}</p><Link href={item.href} className="adventure-result-image"><img src={item.image} alt="" loading="lazy" decoding="async"/><span className="content-kind content-kind-article">Read article</span></Link><h4><Link href={item.href}>{item.title}</Link></h4><Link className="text-link" href={item.href}>Explore this guide</Link>{item.videoId?<a href={"https://www.youtube.com/watch?v="+item.videoId} target="_blank" rel="noopener noreferrer" className="text-link">Watch the video</a>:null}</article>)}</div>:null}<Link className="text-link" href={region==="any"?"/florida":"/florida/"+region}>Explore {regionName} destination guides</Link></div>:null}
   </div>
  </section>;
 }
