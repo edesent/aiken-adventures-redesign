@@ -217,7 +217,7 @@ function StartHere() {
   const [first, ...others] = steps;
 
   return (
-    <section className="section-wrap start-here">
+    <section className="section-wrap start-here" id="planning-guides">
       <div className="section-heading">
         <p className="eyebrow">First Florida trip?</p>
         <h2>Read these before you book anything</h2>
