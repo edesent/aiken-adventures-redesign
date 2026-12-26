@@ -1393,6 +1393,51 @@
           "https://www.sjcfl.us/beach-services/beach-rules/"
         ],
         "notes": "Corrected trolley vs Red Train and accessibility/pet rules, fort century, Flagler College 1968, Otto Lightner, alligator farm experiences and beaches; updated Ripley’s affiliate from existing verified pricing registry. Full hosted 2023 transcript adds hotel, actual meals, Fountain of Youth, wax museum, churches, Villa Zorayda, Old Jail and Store. Six photos, two video embeds and RVshare banner retained."
+      },
+      {
+        "slug": "best-things-to-do-in-jacksonville-florida",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.jacksonvillezoo.org/plan-your-visit",
+          "https://www.jacksonvillezoo.org/guidelines",
+          "https://www.visitjacksonville.com/blog/first-time-visiting-jacksonville/",
+          "https://www.themosh.org/about",
+          "https://www.themosh.org/2026-12-10/1-million-sponsorship-to-advance-new-museum-and-science-education",
+          "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/jacksonville-arboretum-and-gardens",
+          "https://www.cummermuseum.org/visit/",
+          "https://www.cummermuseum.org/admission-membership/",
+          "https://www.handsonchildrensmuseumjax.com/",
+          "https://www.visitjacksonville.com/directory/hands-on-childrens-museum/",
+          "https://www.simon.com/mall/the-avenues/stores/play-area",
+          "https://www.simon.com/mall/st-johns-town-center/stores/play-area",
+          "https://mocajacksonville.unf.edu/visit/",
+          "https://www.visitjacksonville.com/things-to-do/arts-culture/museums-history/?page=1",
+          "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/castaway-island-preserve"
+        ],
+        "notes": "Updated old MOSH closure, Cummer paid parking and free days, museum exhibits and zoo ticket inclusions; preserved original three videos, RVshare and photo cover. Removed unverified generic Groupon text in favor of active pricing hub."
+      },
+      {
+        "slug": "best-things-to-do-in-titusville-florida",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.kennedyspacecenter.com/info/plan-your-visit/faqs/",
+          "https://www.titusville.com/646/Space-View-Park",
+          "https://americanspacemuseum.org/visit",
+          "https://www.valiantaircommand.com/about",
+          "https://www.valiantaircommand.com/tickets",
+          "https://aphf.org/",
+          "https://www.brevardfl.gov/EELProgram/Sanctuaries/EnchantedForestSanctuary",
+          "https://www.visitspacecoast.com/explore/communities/titusville/",
+          "https://titusville.com/649/Pritchard-House",
+          "https://www.visitspacecoast.com/profile/titusville/arts-culture/the-pritchard-house-museum/",
+          "https://titusville.com/645/Sand-Point-Park",
+          "https://www.nps.gov/places/playalinda-beach.htm",
+          "https://www.nps.gov/cana/planyourvisit/fees.htm",
+          "https://www.nps.gov/cana/planyourvisit/conditions.htm",
+          "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge",
+          "https://dixiecrossroads.com/about"
+        ],
+        "notes": "Corrected indefinite museum closure March 21 2026, conservation sanctuary (not rescue), American Space Museum fake restaurant and rocket garden, proper 1891 James Pritchard home, Playalinda closures, pricing and old package claims. Preserved seven photographs, three videos, RVshare."
       }
     ],
     "pending": "32 of 103 original posts remain to be fact-checked."
@@ -2105,6 +2150,55 @@
         "https://www.sjcfl.us/parks_trails/crescent-beach-park/",
         "https://www.staugustinelighthouse.org/visit/",
         "https://www.sjcfl.us/beach-services/beach-rules/"
+      ]
+    },
+    {
+      "slug": "best-things-to-do-in-jacksonville-florida",
+      "videoId": "JZ_vIxfwRJk",
+      "status": "merged",
+      "source": "Full English auto-caption export of Apr 26 2024, 6:29, owner description verified. Actual beach impressions, zoo 4D, historic MOSH electricity and animal exhibits, Cummer children's art gallery, pretend groceries/diner/theater/radio and first responders, rainy mall arcade, St Johns Town Center.",
+      "sources": [
+        "https://www.youtube.com/watch?v=JZ_vIxfwRJk",
+        "https://www.jacksonvillezoo.org/plan-your-visit",
+        "https://www.jacksonvillezoo.org/guidelines",
+        "https://www.visitjacksonville.com/blog/first-time-visiting-jacksonville/",
+        "https://www.themosh.org/about",
+        "https://www.themosh.org/2026-12-10/1-million-sponsorship-to-advance-new-museum-and-science-education",
+        "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/jacksonville-arboretum-and-gardens",
+        "https://www.cummermuseum.org/visit/",
+        "https://www.cummermuseum.org/admission-membership/",
+        "https://www.handsonchildrensmuseumjax.com/",
+        "https://www.visitjacksonville.com/directory/hands-on-childrens-museum/",
+        "https://www.simon.com/mall/the-avenues/stores/play-area",
+        "https://www.simon.com/mall/st-johns-town-center/stores/play-area",
+        "https://mocajacksonville.unf.edu/visit/",
+        "https://www.visitjacksonville.com/things-to-do/arts-culture/museums-history/?page=1",
+        "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/castaway-island-preserve"
+      ]
+    },
+    {
+      "slug": "best-things-to-do-in-titusville-florida",
+      "videoId": "X_30ZVU4MsM",
+      "status": "merged",
+      "source": "Full English auto-caption export Aug 13 2021, 17:01, owner description verified. Actual Warbird Museum, historical police museum, Coquina Trail, rock shrimp and fritters, Playalinda, Merritt Island NWR boardwalk, American Space Museum, Pritchard exterior, Neil Armstrong handprint and river.",
+      "sources": [
+        "https://www.youtube.com/watch?v=X_30ZVU4MsM",
+        "https://www.kennedyspacecenter.com/info/plan-your-visit/faqs/",
+        "https://www.titusville.com/646/Space-View-Park",
+        "https://americanspacemuseum.org/visit",
+        "https://www.valiantaircommand.com/about",
+        "https://www.valiantaircommand.com/tickets",
+        "https://aphf.org/",
+        "https://www.brevardfl.gov/EELProgram/Sanctuaries/EnchantedForestSanctuary",
+        "https://www.visitspacecoast.com/explore/communities/titusville/",
+        "https://titusville.com/649/Pritchard-House",
+        "https://www.visitspacecoast.com/profile/titusville/arts-culture/the-pritchard-house-museum/",
+        "https://titusville.com/645/Sand-Point-Park",
+        "https://www.nps.gov/places/playalinda-beach.htm",
+        "https://www.nps.gov/cana/planyourvisit/fees.htm",
+        "https://www.nps.gov/cana/planyourvisit/conditions.htm",
+        "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge",
+        "https://dixiecrossroads.com/about"
       ]
     }
   ],
