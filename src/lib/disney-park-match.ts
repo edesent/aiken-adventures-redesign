@@ -30,10 +30,6 @@ export const disneyMatchParks = [
       {
         "name": "TRON Lightcycle / Run",
         "height": 48
-      },
-      {
-        "name": "The Barnstormer",
-        "height": 35
       }
     ],
     "shows": [
@@ -499,19 +495,25 @@ export const disneyMatchParks = [
 export const disneyInterests = [
  ["animals","🐾","Animals & wildlife"],["thrills","🎢","Thrill rides"],["shows","🎭","Shows, parades & films"],
  ["characters","✨","Character meet & greets"],["dining","🍽️","Food & dining"],["shopping","🛍️","Shopping"],
- ["gentle","🎠","Gentle rides"],["play","🧩","Hands-on play & exploration"],["princess","👑","Princesses"],
+ ["gentle","🎠","Gentle rides"],["play","🧩","Free play & hands-on fun"],["princess","👑","Princesses"],
  ["pixar","🧸","Toy Story & Pixar"],["starwars","🌌","Star Wars"],["culture","🌍","World cultures"]
 ] as const;
 export type DisneyInterest=typeof disneyInterests[number][0];
 export type DisneyChild={age:number;height?:number};
 export type DisneyMatchPark=typeof disneyMatchParks[number];
+// Use the same activity-count rule for every interest. Age fit is a modest
+// bonus so adults' selected interests still matter. Free play is a separate
+// bonus, greatest for toddlers and preschoolers, decreasing as children age.
 export function scoreDisneyParks(selected:DisneyInterest[], children:DisneyChild[]) {
+ const eligible=(park:DisneyMatchPark,child:DisneyChild)=>park.thrills.filter(ride=>!child.height||child.height>=ride.height).length;
+ const ageFit=(park:DisneyMatchPark,child:DisneyChild)=>child.age<6?park.gentle.length:child.age<13?park.gentle.length+eligible(park,child):eligible(park,child);
+ const playWeight=(age:number)=>age<6?5:age<10?3:age<13?1:0;
+ const maxPlay=Math.max(1,...disneyMatchParks.map(p=>p.play.length));
+ const average=(f:(child:DisneyChild)=>number)=>children.length?Math.round(children.reduce((sum,child)=>sum+f(child),0)/children.length):0;
  return disneyMatchParks.map(park=>{
   const counts=selected.map(key=>({key,points:key==="dining"||key==="shopping"?park[key]:park[key].length}));
-  const agePoints=children.length?Math.round(children.reduce((sum,child)=>{
-    const thrill=park.thrills.filter(ride=>!child.height||child.height>=ride.height).length;
-    return sum+(child.age<6?park.gentle.length+park.play.length:child.age<13?park.gentle.length+park.play.length+thrill:thrill);
-  },0)/children.length):0;
-  return {park,counts,agePoints,total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints};
+  const agePoints=average(child=>5*ageFit(park,child)/Math.max(1,...disneyMatchParks.map(p=>ageFit(p,child))));
+  const playPoints=average(child=>playWeight(child.age)*park.play.length/maxPlay);
+  return {park,counts,agePoints,playPoints,total:counts.reduce((sum,c)=>sum+c.points,0)+agePoints+playPoints};
  }).sort((a,b)=>b.total-a.total);
 }
