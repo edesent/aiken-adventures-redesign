@@ -27,3 +27,13 @@ export function ParkMediaCarousel({slug}:{slug:string}){
  {(!videos.length||!articles.length)&&<p className={styles.related}><Link href={root}>Explore {hub.name} with the Aikens →</Link></p>}
  </>;
 }
+
+export function WaterParkMediaCarousel(){
+ const hubs=["aquatica-orlando","adventure-island","typhoon-lagoon","blizzard-beach","volcano-bay","legoland-water-park"].map(getParkHub).filter(h=>h!==null);
+ const videos=[...new Map(hubs.flatMap(h=>h.videos).map(v=>[v.id,v])).values()].slice(0,8);
+ const articles=[...new Map(hubs.flatMap(h=>h.articles).map(a=>[a.slug,a])).values()].slice(0,8);
+ return <>
+ {videos.length>0&&<section className={styles.panel} id="playlist"><p className="eyebrow">Make a splash with us</p><h2>Our Florida water park videos</h2><ParkMediaRail label="Florida water park videos">{videos.map(v=><VideoCard key={v.id} id={v.id} title={v.title}/>)}</ParkMediaRail><Link className={"button reverse "+styles.action} href="/videos/theme-parks#video-park-water-parks">Browse water park videos →</Link></section>}
+ {articles.length>0&&<section className={styles.panel} id="park-articles"><p className="eyebrow">Prefer to read?</p><h2>Water park travel advice</h2><ParkMediaRail label="Florida water park articles">{articles.map(a=><Link key={a.slug} className={styles.article} href={"/"+a.slug}><div className={styles.photo}>{a.image?<img src={a.image} alt="" loading="lazy"/>:<span>Family guide</span>}</div><strong>{a.title}</strong></Link>)}</ParkMediaRail><Link className={"button reverse "+styles.action} href="/tag/playlist-florida-water-parks">Browse water park articles →</Link></section>}
+ </>;
+}
