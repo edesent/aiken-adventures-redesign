@@ -5,7 +5,8 @@ import { ArticleCover } from "@/components/article-cover";
 import { CompactArchiveRoll } from "@/components/rolling-articles";
 import { CompactVideoArchive } from "@/components/compact-video-archive";
 import { ShowCards } from "@/components/show-cards";
-import { ArticleList, BlogTopicLinks } from "@/components/blog-article-list";
+import { ArticleList } from "@/components/blog-article-list";
+import { BlogTopicCards } from "@/components/blog-topic-cards";
 import { posts, site } from "@/lib/content";
 import { getLatestVideos, getShows, thumbnail, type Video, type Show } from "@/lib/youtube";
 
@@ -124,8 +125,12 @@ function BlogPreview() {
       <CompactArchiveRoll candidates={older} showLink={false} />
       <div className="homepage-article-navigation" id="map">
         <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
-        <p className="eyebrow">Explore by type of article</p>
-        <BlogTopicLinks />
+        <div className="section-heading homepage-show-heading">
+          <p className="eyebrow">Find your next adventure</p>
+          <h3>Explore by type of article</h3>
+          <p>Choose a topic and discover more family-tested guides and stories.</p>
+        </div>
+        <BlogTopicCards />
       </div>
       </div>
     </section>
