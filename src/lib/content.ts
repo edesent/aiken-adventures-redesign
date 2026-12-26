@@ -226,6 +226,7 @@ export const internalPaths: ReadonlySet<string> = new Set([
   "/",
   "/blog",
   "/florida",
+  "/beyond-florida",
   "/search",
   "/videos",
   ...parkGuides.map(park=>`/parks/${park.slug}`),
