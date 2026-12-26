@@ -3720,3 +3720,12 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .hub-park-video .show-card h3 {font-size:clamp(20px,2vw,25px);}
 .hub-video-stack {max-width:520px;}
 @media(max-width:680px){.hub-video-collections .show-grid{grid-template-columns:minmax(0,1fr);}.hub-video-collections {padding:16px;}}
+/* Reciprocal video hubs: video hero, article collection, then video list. */
+.video-hub-groups {display:grid;gap:clamp(24px,4vw,44px);}
+.video-hub-collection {scroll-margin-top:calc(var(--header-h) + 18px);}
+.video-hub-collection .videos-lead {margin-bottom:20px;}
+.video-hub-collection .videos-lead:has(>article:only-child){grid-template-columns:minmax(0,1fr);max-width:760px;}
+.video-article-bundle {padding:clamp(20px,3vw,32px);background:var(--sand);border-radius:var(--radius);margin:clamp(24px,4vw,40px) 0;}
+.video-article-bundle .show-card {max-width:600px;}
+.video-article-bundle>.eyebrow {margin-bottom:14px;}
+.video-article-bundle .text-link {display:inline-block;margin-top:12px;}
