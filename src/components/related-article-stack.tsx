@@ -30,14 +30,14 @@ export function RelatedArticleStack({topic,parkGroup}:{topic:string;parkGroup?:s
   else bundle={title:"Explore the travel blog",href:"/blog",articles:newestFirst(posts)};
   const images=[...new Map(bundle.articles.filter(p=>p.image).map(p=>[p.image,p])).values()].slice(0,3);
   if(!images.length)return null;
-  return <div className="video-article-bundle">
-    <p className="eyebrow">Prefer to read? Explore the related articles</p>
+  return <div className={`video-article-bundle${parkGroup?" video-article-bundle-compact":""}`}>
+    {!parkGroup?<p className="eyebrow">Prefer to read? Explore the related articles</p>:null}
     <Link href={bundle.href} className="show-card">
       <span className="show-stack" aria-hidden="true">{images.map(post=><img key={post.slug} src={post.image} alt="" loading="lazy" decoding="async"/>)}</span>
-      <small className="blog-show-kind">Read articles</small>
+      <span className="video-article-copy"><small className="blog-show-kind">Read articles</small>
       <h3>{bundle.title}</h3>
-      <p>Practical advice and firsthand stories from our family adventures.</p>
+      <p>{parkGroup?"Explore family-tested tips and travel guides.":"Practical advice and firsthand stories from our family adventures."}</p></span>
     </Link>
-    {bundle.extra?<Link className="text-link" href={bundle.extra.href}>{bundle.extra.title} →</Link>:null}
+    {bundle.extra&&!parkGroup?<Link className="text-link" href={bundle.extra.href}>{bundle.extra.title} →</Link>:null}
   </div>;
 }
