@@ -43,17 +43,6 @@ function VideoFeature({video}:{video:HubVideo}) {
     {video.description?<p>{video.description}</p>:null}
   </div>;
 }
-const ticketGroups:Record<string,{slug:string;label:string}[]>={
-  "disney-world":[{slug:"disney-world",label:"Disney World tickets"}],
-  "seaworld-busch-gardens":[{slug:"seaworld-orlando",label:"SeaWorld"},{slug:"busch-gardens-tampa",label:"Busch Gardens"},{slug:"aquatica-orlando",label:"Aquatica"},{slug:"adventure-island",label:"Adventure Island"},{slug:"discovery-cove",label:"Discovery Cove"}],
-  "legoland-peppa-pig":[{slug:"legoland",label:"LEGOLAND"},{slug:"peppa-pig",label:"Peppa Pig"}],
-  "universal-orlando":[{slug:"universal-orlando",label:"Universal Orlando tickets"}],
-};
-function ParkTicketLinks({group}:{group:string}) {
-  const links=(ticketGroups[group]||[]).filter(link=>parkGuides.some(park=>park.slug===link.slug));
-  if(!links.length)return null;
-  return <div className="park-video-ticket-links"><p className="eyebrow">Plan your visit · pricing &amp; tickets</p><nav aria-label="Park pricing guides">{links.map(link=><Link key={link.slug} className="button" href={`/parks/${link.slug}`}>{link.label} →</Link>)}</nav></div>;
-}
 function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVideo[];topic:string;group?:string}){
   const [feature,...more]=videos;
   if(!feature)return null;
@@ -62,7 +51,6 @@ function VideoCollection({title,videos,topic,group}: {title:string;videos:HubVid
     <VideoFeature video={group?{...feature,description:undefined}:feature}/>
     {!group?<RelatedArticleStack topic={topic}/>:null}
     {more.length?<><p className="eyebrow topic-feature-label">More videos in this collection</p><ExpandableVideoList videos={more.map(video=>({...video,anchorId:`${topic}-${video.id}`}))} previewCount={group?3:4}/></>:null}
-    {group?<ParkTicketLinks group={group}/>:null}
   </section>;
 }
 
