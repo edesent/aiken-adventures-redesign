@@ -106,7 +106,7 @@ function BlogPreview() {
 
         </div>
       </div>
-      <div className="homepage-blog-topics">
+      <div className="homepage-blog-topics" id="map">
         <div className="section-heading split">
           <div><p className="eyebrow">Find your next family adventure</p><h3>Explore by type of article</h3></div>
           <Link className="button" href="/blog">Browse the travel blog <span aria-hidden="true">→</span></Link>
