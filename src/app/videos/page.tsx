@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { VideoCard } from "@/components/video-card";
+import { ExpandableVideoList } from "@/components/expandable-video-list";
 import { ShowCards } from "@/components/show-cards";
 import { site } from "@/lib/content";
 import { formatViews, getLatestVideos, getShows, timeAgo } from "@/lib/youtube";
@@ -48,17 +49,7 @@ export default async function VideosPage() {
             />
             <p>{feature.description}</p>
           </div>
-          <div className="latest-video-list">
-            {rest.map((video) => (
-              <VideoCard
-                key={video.id}
-                id={video.id}
-                title={video.title}
-                meta={`${timeAgo(video.published)} · ${formatViews(video.views)}`}
-                variant="list"
-              />
-            ))}
-          </div>
+          <ExpandableVideoList videos={rest.map(video=>({...video,meta:`${timeAgo(video.published)} · ${formatViews(video.views)}`}))}/>
         </section>
       ) : null}
 
