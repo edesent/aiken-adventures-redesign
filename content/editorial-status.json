@@ -1525,6 +1525,64 @@
           "https://www.palatka-fl.gov/193/Attractions"
         ],
         "notes": "Corrected park acreage/fees/current vehicle closure, Feb 27–28 2027 festival, real 1854 house history, inaccurate courthouse and water trail claims. Added actual family eating and stroller choices. Preserved 2 original video embeds, 3 images and RVshare banner."
+      },
+      {
+        "slug": "best-zoos-in-florida",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.zoomiami.org/zoo-rentals",
+          "https://www.zoomiami.org/",
+          "https://zootampa.org/visit/admissions/",
+          "https://www.centralfloridazoo.org/about-zoo/",
+          "https://www.centralfloridazoo.org/",
+          "https://www.jacksonvillezoo.org/plan-your-visit",
+          "https://www.jacksonvillezoo.org/offers",
+          "https://brevardzoo.org/visit/",
+          "https://brevardzoo.org/adventures/",
+          "https://www.napleszoo.org/plan-your-visit",
+          "https://www.napleszoo.org/primate-expedition-cruise"
+        ],
+        "notes": "Removed invented pandas, false counts, free Jacksonville resident admission and Naples train. Updated official attractions and tickets; retained five video embeds and verified CJ CityPASS link."
+      },
+      {
+        "slug": "best-florida-springs",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://floridadep.gov/fgs/fgs/content/springs",
+          "https://www.floridastateparks.org/parks-and-trails/ellie-schiller-homosassa-springs-wildlife-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/ellie-schiller-homosassa-springs-wildlife-state-park/hours-and-fees",
+          "https://ginniespringsoutdoors.com/plan-your-visit/admission-pricing/",
+          "https://www.floridastateparks.org/WeekiWachee",
+          "https://www.floridastateparks.org/frequently-asked-questions",
+          "https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/rainbow-springs-state-park/hours-fees",
+          "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park/glass-bottom-boat-tours",
+          "https://silversprings.com/Park-Rules/",
+          "https://myfwc.com/education/wildlife/manatee/viewing-guidelines/",
+          "https://www.floridastateparks.org/learn/day-use-entry-reservation-information"
+        ],
+        "notes": "Corrected groundwater geology, duplicate Ginnie (seven springs), Homosassa no swimming, Blue and Rainbow reservations, seasonal restrictions, Weeki Wachee cruises and Silver no swimming."
+      },
+      {
+        "slug": "floridas-top-4-natural-springs",
+        "reviewed": "2026-12-26",
+        "sources": [
+          "https://www.floridastateparks.org/WakullaSprings",
+          "https://www.floridastateparks.org/parks-and-trails/edward-ball-wakulla-springs-state-park/hours-fees",
+          "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park/hours-fees",
+          "https://www.floridastateparks.org/parks-and-trails/manatee-springs-state-park/experiences-amenities",
+          "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park/hours-fees",
+          "https://www.floridastateparks.org/parks-and-trails/silver-springs-state-park/entrances",
+          "https://silversprings.com/frequently-asked-questions/",
+          "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park",
+          "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park/tubing-information",
+          "https://www.floridastateparks.org/parks-and-trails/ichetucknee-springs-state-park/accessible-features-0",
+          "https://myfwc.com/education/wildlife/manatee/viewing-guidelines/",
+          "https://www.floridastateparks.org/learn/day-use-entry-reservation-information"
+        ],
+        "notes": "Corrected Wakulla diving and reservation, Manatee construction and pets, Silver swim prohibition, Ichetucknee north tubing and launch closure. Preserved RVshare banner and existing author."
       }
     ],
     "pending": "32 of 103 original posts remain to be fact-checked."
