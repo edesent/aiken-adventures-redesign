@@ -12,6 +12,7 @@ import { partnershipGroups } from "@/lib/partnership-groups";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
+import { RotatingCardPhoto } from "@/components/rotating-card-photo";
 import partnershipStyles from "./partnership-disclosures.module.css";
 
 const categoryPhotos: Record<string,string> = {
@@ -201,15 +202,14 @@ export default function WorkWithUsPage() {
         </div>
       </section>
 
-      <section className="section-wrap" id="photography-portfolio">
-        <div className="section-heading">
-          <p className="eyebrow">Creative portfolio</p><h2>Photography and on-camera talent</h2>
-          <p>See our original photography and our family’s work in front of the camera. Swipe or use the arrows to explore each gallery.</p>
-        </div>
+      <section className="section-wrap">
+        <PricingDisclosure id="photography-portfolio" className={partnershipStyles.creativeCard} eyebrow="Creative portfolio" title="Photography and on-camera talent" hint="See our original photography and our family’s work in front of the camera. Tap to explore both galleries." media={<RotatingCardPhoto card="creative-portfolio" photos={photographyPortfolio.slice(0,7).filter(photo=>photo.width>=photo.height).map(photo=>photo.src)} rememberAcrossVisits/>}>
+        <p>Swipe or use the arrows to explore each gallery.</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,370px),1fr))",gap:24}}>
           <div><h3>Behind our lens</h3><PortfolioSlider photos={photographyPortfolio.slice(0,7)} label="Selected original AikenAdventures photography"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("photography")}>Explore photography services</a></p></div>
           <div><h3>In front of the camera</h3><PortfolioSlider photos={talentPortfolio} label="Aiken family on-camera talent portfolio"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("talent")}>Explore talent services</a></p></div>
         </div>
+        </PricingDisclosure>
       </section>
 
       {quoted.length ? (
@@ -219,14 +219,7 @@ export default function WorkWithUsPage() {
               <p className="eyebrow">In their words</p>
               <h2>What partners said afterwards</h2>
             </div>
-            <div className="quote-grid">
-              {quoted.map((partner) => (
-                <figure key={partner.name}>
-                  <blockquote>{partner.quote}</blockquote>
-                  <figcaption>{partner.quoteBy}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <ViewerTestimonials variant="partner" quotes={quoted.map(partner=>({quote:partner.quote!,by:partner.quoteBy}))}/>
           </div>
         </section>
       ) : null}
@@ -252,16 +245,13 @@ export default function WorkWithUsPage() {
 
       <section className="shows">
         <div className="section-wrap">
-          <div className="section-heading">
-            <p className="eyebrow">What our audience watches most</p>
-            <h2>Our most-watched videos</h2>
-            <p>Parks, resorts and towns, toured with small children. That is what people come to us for.</p>
-          </div>
-          <div className="video-grid">
-            {mostWatched.map((video) => (
-              <VideoCard key={video.id} id={video.id} title={video.title} />
-            ))}
-          </div>
+          <PricingDisclosure id="most-watched-videos" eyebrow="What our audience watches most" title="Our most-watched videos" hint="Parks, resorts and towns, toured with small children. Tap to watch our audience favorites.">
+            <div className="video-grid">
+              {mostWatched.map((video) => (
+                <VideoCard key={video.id} id={video.id} title={video.title} />
+              ))}
+            </div>
+          </PricingDisclosure>
         </div>
       </section>
 
