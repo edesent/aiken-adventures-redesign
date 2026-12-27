@@ -2,6 +2,8 @@ import Link from "next/link";
 import { VideoCard } from "@/components/video-card";
 import { CampaignCover } from "@/components/campaign-cover";
 import { caseStudies } from "@/lib/case-studies";
+import { PricingDisclosure } from "@/components/pricing-disclosure";
+import styles from "@/app/work-with-us/partnership-disclosures.module.css";
 
 const groups = [
   {id:"integration",title:"YouTube brand integrations",description:"Build your service naturally into a story viewers already want to watch.",examples:[
@@ -189,20 +191,44 @@ const metrics: Record<string,[string,string]> = {
 };
 function AchievementBadge({slug}:{slug:string}){
   const metric=metrics[slug]; if(!metric)return null;
-  return <div style={{position:"absolute",top:10,right:10,maxWidth:"76%",padding:"9px 13px",borderRadius:11,background:"linear-gradient(135deg,#fff4d1,#ffcb75)",color:"#10384d",border:"1px solid #f9e6ae",boxShadow:"0 4px 18px rgba(10,40,54,.28)",pointerEvents:"none",zIndex:2,textAlign:"right"}}><div style={{fontSize:"clamp(1.15rem,3.4vw,1.75rem)",fontWeight:900,lineHeight:1.05,letterSpacing:"-.02em"}}>{metric[0]}</div><div style={{fontSize:".68rem",fontWeight:750,lineHeight:1.15,marginTop:4}}>{metric[1]}</div></div>;
+  return <div style={{borderRadius:8,padding:"7px 9px",background:"linear-gradient(135deg,#fff4d1,#ffdf9e)",color:"#10384d",border:"1px solid #f9e6ae"}}><div style={{fontSize:"clamp(.95rem,2.8vw,1.35rem)",fontWeight:900,lineHeight:1.12}}>{metric[0]}</div><div style={{fontSize:".68rem",fontWeight:700,lineHeight:1.25,marginTop:3}}>{metric[1]}</div></div>;
 }
+
+type Sample = (typeof groups)[number]["examples"][number];
+function CreativeSample({sample}:{sample:Sample}){
+  const entry=caseStudies.find(c=>c.slug===sample.slug);if(!entry)return null;
+  const href="/work-with-us/case-studies/"+sample.slug;
+  const image=("image" in sample?sample.image:undefined)??entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
+  return <div className={styles.caseGalleryCard}>
+    {"videoId" in sample ? <VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/> : <Link href={href} className={styles.caseGalleryThumb} aria-label={`View ${entry.partner.name} case study`}>{sample.slug==="groupon"?<CampaignCover slug="groupon"/>:image?<img src={image} alt="" width={640} height={360} loading="lazy"/>:<span>Case study</span>}</Link>}
+    <strong className={styles.caseGalleryName}>{entry.partner.name}</strong>
+    <AchievementBadge slug={sample.slug}/>
+    <p style={{margin:"1px 4px",fontSize:".82rem",lineHeight:1.45}}>{sample.summary}</p>
+    <Link className={styles.caseGalleryAction} href={href}>View case study →</Link>
+  </div>;
+}
+
 export function SponsoredPortfolio(){
- return <>
-   <section className="section-wrap" id="examples"><div className="section-heading"><p className="eyebrow">Advertising & brand storytelling</p><h2>YouTube commercial placements</h2><p>Original scripted and edited mid-roll advertisements, placed within relevant family travel videos. See exactly what a custom commercial can look like. View counts are dated campaign or video totals rather than unique reach or ad-specific views; see each case study for the measurement details.</p></div>
-   <nav aria-label="Advertising formats" style={{display:"flex",flexWrap:"wrap",gap:10,marginBottom:24}}><a href="#examples" className="button">Commercial placements</a>{groups.map(g=><a key={g.id} href={"#"+g.id} className="button">{g.title}</a>)}</nav>
-   <div className="video-grid">
-   <div><div style={{position:"relative"}}><VideoCard id="zCC5cnTvR4U" title="This Magic Moment Travel Planners" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={55} end={114} posterSrc="/images/portfolio/magic-moment-sponsor-opening.webp"/><AchievementBadge slug="this-magic-moment-travel-planners"/></div><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/this-magic-moment-travel-planners#original-advertisement">View case study →</Link></p></div>
-   <div><div style={{position:"relative"}}><VideoCard id="HYxZsuz5OKA" title="DVCReservations.com" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={98} end={130} posterSrc="/images/portfolio/dvc-original-ad.jpg"/><AchievementBadge slug="dvc-reservations"/></div><p style={{marginTop:12}}><Link className="button" href="/work-with-us/case-studies/dvc-reservations#original-advertisement">View case study →</Link></p></div>
-   </div></section>
-   {groups.map(group=><section className="section-wrap" key={group.id} id={group.id} style={{scrollMarginTop:110}}><div className="section-heading"><p className="eyebrow">Creative examples</p><h2>{group.title}</h2><p>{group.description}</p></div><div className="video-grid">{group.examples.map(sample=>{
-       const entry=caseStudies.find(c=>c.slug===sample.slug);if(!entry)return null;
-       const image=("image" in sample?sample.image:undefined)??entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
-       return <article className="vcard" key={sample.slug}><div style={{position:"relative"}}>{"videoId" in sample?<VideoCard id={sample.videoId} title="Animal Kingdom Lodge: DVC Rental Store integration" meta="Example of a brand integrated into a helpful resort video"/>:<Link href={"/work-with-us/case-studies/"+sample.slug} style={{display:"block"}}>{sample.slug==="groupon"?<CampaignCover slug="groupon"/>:image?<img src={image} alt={entry.partner.name+" original portfolio imagery"} width={640} height={360} loading="lazy" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16/9",objectFit:"contain",background:"#e4eef2",borderRadius:12}}/>:null}</Link>}<AchievementBadge slug={sample.slug}/></div><div className="vcard-body"><h3>{entry.partner.name}</h3><p>{sample.summary}</p><Link className="button" href={"/work-with-us/case-studies/"+sample.slug}>View case study →</Link></div></article>
-   })}</div></section>)}
- </>;
+ return <section className="section-wrap">
+   <div className="section-heading"><p className="eyebrow">Advertising &amp; brand storytelling</p><h2>Explore our sponsored content</h2><p>Choose the kind of creative work you would like to see. View counts are dated campaign or video totals rather than unique reach or ad-specific views; see each case study for the measurement details.</p></div>
+   <div className={styles.cards}>
+     <PricingDisclosure className={styles.card} id="examples" level={3} title="YouTube commercial placements" hint="2 examples · Tap to explore" photo="/images/portfolio/magic-moment-sponsor-opening.webp">
+       <p>Original scripted and edited mid-roll advertisements, placed within relevant family travel videos. See exactly what a custom commercial can look like.</p>
+       <div className={styles.caseGallery}>
+         <div className={styles.caseGalleryCard}><VideoCard id="zCC5cnTvR4U" title="This Magic Moment Travel Planners" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={55} end={114} posterSrc="/images/portfolio/magic-moment-sponsor-opening.webp"/><AchievementBadge slug="this-magic-moment-travel-planners"/><Link className={styles.caseGalleryAction} href="/work-with-us/case-studies/this-magic-moment-travel-planners#original-advertisement">View case study →</Link></div>
+         <div className={styles.caseGalleryCard}><VideoCard id="HYxZsuz5OKA" title="DVCReservations.com" meta="Original YouTube mid-roll · Written and edited by Anthony Aiken" start={98} end={130} posterSrc="/images/portfolio/dvc-original-ad.jpg"/><AchievementBadge slug="dvc-reservations"/><Link className={styles.caseGalleryAction} href="/work-with-us/case-studies/dvc-reservations#original-advertisement">View case study →</Link></div>
+       </div>
+     </PricingDisclosure>
+     {groups.map(group=>{
+       const first=group.examples[0];const entry=caseStudies.find(c=>c.slug===first.slug);
+       const photo=("image" in first?first.image:undefined)??entry?.campaignPhoto?.src??(entry?.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
+       const count=group.examples.length;
+       return <PricingDisclosure key={group.id} id={group.id} level={3} className={styles.card} title={group.title} hint={`${count} ${count===1?"example":"examples"} · Tap to explore`} photo={photo}>
+         <p>{group.description}</p>
+         <div className={styles.caseGallery}>{group.examples.slice(0,4).map(sample=><CreativeSample key={sample.slug} sample={sample}/>)}</div>
+         {count>4?<details className={styles.caseMore}><summary><span className={styles.seeMore}>See {count-4} more examples +</span><span className={styles.seeLess}>Show fewer examples −</span></summary><div className={styles.caseGallery}>{group.examples.slice(4).map(sample=><CreativeSample key={sample.slug} sample={sample}/>)}</div></details>:null}
+       </PricingDisclosure>;
+     })}
+   </div>
+ </section>;
 }
