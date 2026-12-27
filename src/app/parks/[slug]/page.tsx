@@ -53,7 +53,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
   const resortWaterGuide=getParkGuide(universalHub?"volcano-bay":"legoland-water-park");
   return (
     <>
-    <div className={styles.shell}>
+    <div className={styles.shell} style={{paddingBottom:24}}>
       <Breadcrumbs trail={[{label:"Ticket Deals",href:"/best-deals-attraction-tickets"},{label:park.name}]} />
       <header className={styles.header}>
         <div className={styles.headingArt}><ParkResultArtwork slug={park.slug} name={park.name} fallbackSrc={park.featured?`https://i.ytimg.com/vi/${park.featured.id}/hqdefault.jpg`:undefined}/></div>
@@ -121,7 +121,9 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       {!disneyHub && !universalHub && related.length ? <PricingDisclosure className={styles.block} title={park.group==="Other Florida attractions"?"Explore more Florida attractions":"Plan another nearby adventure"} hint="More park and attraction pricing guides."><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></PricingDisclosure>:null}
       {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
       {disneyHub?<DisneyResortOptions/>:null}
-      <ParkMediaCarousel slug={park.slug}/>
+    </div>
+    <ParkMediaCarousel slug={park.slug}/>
+    <div className={styles.shell} style={{paddingTop:8}}>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park ticket guides</Link><Link href="/work-with-us">Work with us</Link></div>
     </div>
     </>
@@ -146,7 +148,7 @@ function UniversalPricingPage() {
   const hotelOffer=getParkGuide("universal-orlando")?.offers.find(offer=>offer.href.includes("undercovertourist"));
   const merchant=(href:string)=>href.includes("groupon.com")||href.includes("groupon.com%")?"Groupon":href.includes("undercovertourist")?"Undercover Tourist":"Universal official tickets";
   return <>
-    <div className={styles.shell}>
+    <div className={styles.shell} style={{paddingBottom:24}}>
       <Breadcrumbs trail={[{label:"Pricing Guides",href:"/best-deals-attraction-tickets"},{label:"Universal Orlando Resort"}]}/>
       <header className={styles.header}>
         <div className={styles.headingArt}><ParkResultArtwork slug="universal-orlando" name="Universal Orlando Resort"/></div>
@@ -189,7 +191,9 @@ function UniversalPricingPage() {
         </div>
       </PricingDisclosure>
       <ParkBookingAdvice slug="universal-orlando"/>
-      <ParkMediaCarousel slug="universal-orlando"/>
+    </div>
+    <ParkMediaCarousel slug="universal-orlando"/>
+    <div className={styles.shell} style={{paddingTop:8}}>
       <div className={styles.related}><Link href="/best-deals-attraction-tickets">All park pricing guides</Link></div>
     </div>
   </>;
