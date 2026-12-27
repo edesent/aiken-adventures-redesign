@@ -205,7 +205,7 @@ function DisneyResortOptions(){
     <div className={styles.offers}>
       <article className={styles.offer}>
         <h3>Undercover Tourist hotel &amp; ticket bundles</h3>
-        <p>Undercover Tourist is our favorite source for discounted Disney World tickets, and it’s worth checking their hotel deals as well. Some of the greatest savings can come when you bundle your park and attraction tickets with your hotel stay and a rental car, if your family actually needs one. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Before you book, compare the cost of your whole vacation with buying everything separately and with Disney’s own special offers.</p>
+        <p>Undercover Tourist is usually where we look first when planning a Disney vacation because, in our experience, we often find the best deals there. Some of the greatest savings can come when you bundle your park and attraction tickets with your hotel stay and a rental car, if your family actually needs one. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Before you book, compare the cost of your whole vacation with buying everything separately and with Disney’s own special offers.</p>
         <VisualResourceLink href={hotelHref} affiliate kind="hotel" title="Compare Undercover Tourist hotel deals" description="Find current options for lodging or eligible ticket packages." label="Booking partner"/>
         <p className={styles.notice}>We may earn a commission on qualifying purchases at no extra cost to you.</p>
       </article>
