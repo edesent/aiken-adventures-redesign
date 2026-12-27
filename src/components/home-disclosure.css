@@ -202,3 +202,23 @@
  .home-expand-bottom-close{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.home-expand-summary,.home-expand:not([open]) > .home-expand-summary .home-expand-image>img{transition:none}}
+
+/* One calm visual system for the homepage cards and all nested planning choices.
+   Keep the photography colorful, but make the interface itself consistent. */
+.home-discovery-deck{background:#f2f8fa;border-top:1px solid #d3e5ea;border-bottom:1px solid #d3e5ea}
+.home-discovery-intro .eyebrow{background:#e1eef2;color:#18516a}
+.home-discovery-deck .home-expand,.adventure-plan-page .home-expand{
+ --card-accent:#18516a;--card-wash:#e9f4f6;--card-button:#246582;
+ --card-ink:#fff;--card-edge:#8cb6c4;--card-shadow:#17475f;
+ border-color:#bed5dc;box-shadow:0 7px 20px #153f550e
+}
+.home-discovery-deck .home-expand-summary,.home-discovery-deck .home-expand[open]>.home-expand-summary,
+.adventure-plan-page .home-expand-summary,.adventure-plan-page .home-expand[open]>.home-expand-summary{
+ background:linear-gradient(155deg,#fff 10%,#edf6f8 100%);border-top-width:4px
+}
+.home-discovery-deck .home-expand-action,.adventure-plan-page .home-expand-action{
+ box-shadow:0 3px 0 var(--card-shadow)
+}
+.home-discovery-deck .home-expand[open]>.home-expand-summary .home-expand-action,
+.adventure-plan-page .home-expand[open]>.home-expand-summary .home-expand-action{box-shadow:none}
+.home-discovery-deck .home-expand-image>img,.adventure-plan-page .home-expand-image>img{filter:brightness(1.04) contrast(1.025) saturate(1.10)}
