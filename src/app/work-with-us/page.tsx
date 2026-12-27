@@ -230,18 +230,6 @@ export default function WorkWithUsPage() {
         </div>
       </section>
 
-      {quoted.length ? (
-        <section className="brand-quotes">
-          <div className="section-wrap">
-            <div className="section-heading on-dark">
-              <p className="eyebrow">In their words</p>
-              <h2>What partners said afterwards</h2>
-            </div>
-            <ViewerTestimonials variant="partner" quotes={quoted.map(partner=>({quote:partner.quote!,by:partner.quoteBy}))}/>
-          </div>
-        </section>
-      ) : null}
-
       <section className="section-wrap" id="partnerships">
         <div className="section-heading">
           <p className="eyebrow">Past partnership projects</p>
@@ -260,6 +248,18 @@ export default function WorkWithUsPage() {
         </div></PricingDisclosure>)}
         </div>
       </section>
+
+      {quoted.length ? (
+        <section className="brand-quotes">
+          <div className="section-wrap">
+            <div className="section-heading on-dark">
+              <p className="eyebrow">In their words</p>
+              <h2>What partners said afterwards</h2>
+            </div>
+            <ViewerTestimonials variant="partner" quotes={quoted.map(partner=>({quote:partner.quote!,by:partner.quoteBy}))}/>
+          </div>
+        </section>
+      ) : null}
 
       <section className="shows">
         <div className="section-wrap">
