@@ -2808,10 +2808,11 @@
         "is-lightning-lane-worth-it-with-toddlers-at-disney-world",
         "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks",
         "should-you-plan-a-rest-day-at-disney-world-with-toddlers",
-        "free-things-to-do-at-disney-world-without-park-tickets"
+        "free-things-to-do-at-disney-world-without-park-tickets",
+        "how-does-rider-switch-work-at-disney-world-with-a-baby"
       ],
       "status": "published",
-      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified. Further real question at 44:30–47:50 on arrival time for fireworks with preschoolers, supported by 18:43 and final rest-day discussion; current schedule and transport verified. Further actual viewer question at 35:37–38:45 about rest days versus three Magic Kingdom days; Alaina's shorter park day plan and Anthony's resort-day alternative preserved, with the family's actual Tomorrowland memories at 14:52–15:40. Further genuine Q&A at 20:52, 24:37–26:20 and 43:09–43:59 on free Disney activities: firsthand BoardWalk evening performers and resort hopping, Electrical Water Pageant not personally viewed, current transportation and parking access clarified.",
+      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified. Further real question at 44:30–47:50 on arrival time for fireworks with preschoolers, supported by 18:43 and final rest-day discussion; current schedule and transport verified. Further actual viewer question at 35:37–38:45 about rest days versus three Magic Kingdom days; Alaina's shorter park day plan and Anthony's resort-day alternative preserved, with the family's actual Tomorrowland memories at 14:52–15:40. Further genuine Q&A at 20:52, 24:37–26:20 and 43:09–43:59 on free Disney activities: firsthand BoardWalk evening performers and resort hopping, Electrical Water Pageant not personally viewed, current transportation and parking access clarified. Further actual question at 48:20–50:45 on adults taking turns when an infant cannot ride, Rider Switch, and Anthony's real Tomorrowland Speedway purple-flag experience; current official policies and planDisney evidence verified, no guaranteed purple-flag availability.",
       "sources": [
         "https://www.youtube.com/watch?v=FInY2KO5ogE",
         "https://disneyworld.disney.go.com/guest-services/stroller-rentals/",
@@ -2837,7 +2838,11 @@
         "https://disneyworld.disney.go.com/entertainment/magic-kingdom/electrical-water-pageant/",
         "https://www.disneysprings.com/attractions-and-entertainment/",
         "https://disneyworld.disney.go.com/faq/disney-springs/disney-springs-parking/",
-        "https://www.disneysprings.com/plan-your-visit/"
+        "https://www.disneysprings.com/plan-your-visit/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/tomorrowland-speedway/",
+        "https://plandisney.disney.go.com/question/question-ride-together-rides-two-kids-one-adult-612152/",
+        "https://plandisney.disney.go.com/question/coming-parks-year-old-planning-rider-switch-atracctions-640866/",
+        "https://disneyworld.disney.go.com/en_CA/guest-services/single-rider-line/"
       ]
     }
   ],
@@ -2883,6 +2888,24 @@
       "title": "What’s New At Hollywood Studios?",
       "checkedDate": "2026-12-26",
       "status": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
+    },
+    {
+      "videoId": "sumc0PPscoY",
+      "title": "Hollywood Studios with a Toddler | Best and Worst Rides & Attractions",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video, captions unavailable in public export. Retry only if captions are available or owner supplies text. Do not fabricate."
+    },
+    {
+      "videoId": "mRU3fD9ubjw",
+      "title": "Best Things to do with a Toddler | Legoland Florida",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video, captions unavailable in public export. Retry only if captions are available or owner supplies text. Do not fabricate."
+    },
+    {
+      "videoId": "tV1dRojQC5U",
+      "title": "Free Things You Can Do at Disney",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video, captions unavailable in public export. Retry only if captions are available or owner supplies text. Do not fabricate."
     }
   ],
   "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims.",
@@ -3016,6 +3039,12 @@
         "time": "20:52, 24:37–26:20, 43:09–43:59",
         "question": "What free things can a family do at Disney World besides Disney Springs and the monorail?",
         "slug": "free-things-to-do-at-disney-world-without-park-tickets"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "48:20–50:45",
+        "question": "Did your infant go on the top rides or did both parents take turns?",
+        "slug": "how-does-rider-switch-work-at-disney-world-with-a-baby"
       }
     ]
   }
