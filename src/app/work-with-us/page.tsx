@@ -163,9 +163,6 @@ export default function WorkWithUsPage() {
               <EmailButton {...EMAIL} subject="Partnership with AikenAdventures">
                 Email Anthony
               </EmailButton>
-              <a className="button large light" href="#media-kit">
-                View our media kit
-              </a>
             </div>
             <p style={{ marginTop: 18, color: "inherit" }}>Business inquiries: <a href="mailto:anthony@aikenadventures.com" style={{ textDecoration: "underline", overflowWrap: "anywhere" }}>anthony@aikenadventures.com</a></p>
           </div>
@@ -307,9 +304,6 @@ export default function WorkWithUsPage() {
             <EmailButton {...EMAIL} subject="Partnership with AikenAdventures">
               Email Anthony
             </EmailButton>
-            <a className="button large light" href="#media-kit">
-              View our media kit
-            </a>
           </div>
         </div>
       </section>
