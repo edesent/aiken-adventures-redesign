@@ -261,18 +261,6 @@ export default function WorkWithUsPage() {
         </section>
       ) : null}
 
-      <section className="shows">
-        <div className="section-wrap">
-          <PricingDisclosure id="most-watched-videos" eyebrow="What our audience watches most" title="Our most-watched videos" hint="Parks, resorts and towns, toured with small children. Tap to watch our audience favorites.">
-            <div className="video-grid">
-              {mostWatched.map((video) => (
-                <VideoCard key={video.id} id={video.id} title={video.title} />
-              ))}
-            </div>
-          </PricingDisclosure>
-        </div>
-      </section>
-
       {viewerQuotes.length || recentViewerQuotes.length ? (
         <section className="section-wrap">
           <div className="section-heading">
@@ -283,6 +271,18 @@ export default function WorkWithUsPage() {
           <ViewerTestimonials quotes={[...recentViewerQuotes, ...viewerQuotes.filter(entry => !recentViewerQuotes.some(recent => recent.quote === entry.quote))]} />
         </section>
       ) : null}
+
+      <section className="shows">
+        <div className="section-wrap">
+          <PricingDisclosure id="most-watched-videos" className={partnershipStyles.creativeCard} photo={mostWatched[0]?`https://i.ytimg.com/vi/${mostWatched[0].id}/hqdefault.jpg`:undefined} eyebrow="What our audience watches most" title="Our most-watched videos" hint="Parks, resorts and towns, toured with small children. Tap to watch our audience favorites.">
+            <div className="video-grid">
+              {mostWatched.map((video) => (
+                <VideoCard key={video.id} id={video.id} title={video.title} />
+              ))}
+            </div>
+          </PricingDisclosure>
+        </div>
+      </section>
 
       <section className="section-wrap">
         <div className="brand-cta">
