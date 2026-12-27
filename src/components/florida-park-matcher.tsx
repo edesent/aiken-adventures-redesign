@@ -1,4 +1,5 @@
 "use client";
+import {ToolSection,revealToolSection} from "@/components/tool-section";
 import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {ParkRankDetails} from "@/components/park-rank-details";
 import {ParkPrepLinks} from "@/components/journey-prep";
@@ -22,9 +23,9 @@ export function FloridaParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}
  const filterCount=parksForScope(scope).length;
  const reset=()=>{setResult(null);setError("")};
  function compare(){
-   if(children.some(c=>c.age==="")){setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
-   if(children.some(c=>c.height!==""&&(!Number.isFinite(Number(c.height))||Number(c.height)<12||Number(c.height)>90))){setError("Enter a height between 12 and 90 inches, or leave it blank.");return}
-   if(!children.length&&!interests.length){setError("Choose at least one interest to find your park.");return}
+   if(children.some(c=>c.age==="")){revealToolSection(uid+"-party");setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
+   if(children.some(c=>c.height!==""&&(!Number.isFinite(Number(c.height))||Number(c.height)<12||Number(c.height)>90))){revealToolSection(uid+"-party");setError("Enter a height between 12 and 90 inches, or leave it blank.");return}
+   if(!children.length&&!interests.length){revealToolSection(uid+"-interests");setError("Choose at least one interest to find your park.");return}
    const scores=scoreFloridaParks(interests,children.map(c=>({age:Number(c.age),height:c.height?Number(c.height):undefined})),scope,interests.includes(priority as FloridaInterest)?priority:"");setResult(scores);setExpandedRank("");setActive(scores[0]?.park.slug??"");setShowAll(false);setError("");
    setTimeout(()=>resultRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),80);
  }
@@ -35,14 +36,17 @@ export function FloridaParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}
  return <section className={styles.widget} aria-labelledby={uid+"-title"}>
   <div className={styles.banner}><div><p className={styles.kicker}>✦ Find your perfect Florida park day</p><h2 id={uid+"-title"}>Which Florida theme park is right for your family?</h2><p>Match your crew with the parks that have the rides, characters, animals, shows and play areas you love.</p></div><div className={styles.badge} aria-hidden="true">{filterCount}<br/><small>PARKS</small></div></div>
   <div className={styles.form}>
-   <div className={styles.step}><b>1</b><div><h3>What kind of park?</h3><p>Choose a theme park day or a water park day, or compare all parks together.</p></div></div>
+   <ToolSection id={uid+"-scope"} number={1} title="What kind of park?" hint={scope==="theme"?"Theme parks":scope==="water"?"Water parks":"All parks"} initialOpen nextId={uid+"-party"} nextLabel="Tell us who’s coming"><p className={styles.caption}>Choose a theme park day or a water park day, or compare all parks together.</p>
    <div className={styles.interests} style={{gridTemplateColumns:"repeat(2,minmax(0,1fr))"}}>{([["theme","Theme Parks"],["water","Water Parks"],["all","All Parks"]] as const).map(([key,label])=><button type="button" className={styles.interest} key={key} style={key==="all"?{gridColumn:"1 / -1",justifyContent:"center"}:undefined} aria-pressed={scope===key} onClick={()=>{setScope(key);reset()}}>{label}<span className={styles.check}>{scope===key?"✓":"＋"}</span></button>)}</div>
-   <div className={styles.step}><b>2</b><div><h3>Who’s coming along?</h3><p>Little ones get extra consideration for free play, gentle rides and smaller parks. Traveling without kids? Remove the child.</p></div></div>
+   </ToolSection>
+   <ToolSection id={uid+"-party"} title="Who’s coming along?" number={2} hint={children.length?children.every(c=>c.age!=="")?children.map(c=>c.age==="0"?"Under 1":c.age+" yr").join(" · "):"Choose children’s ages; heights are optional":"Traveling without children"}  nextId={uid+"-interests"} nextLabel="Choose interests"><p className={styles.caption}>Little ones get extra consideration for free play, gentle rides and smaller parks. Traveling without kids? Remove the child.</p>
    <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n===1?"1 year":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(old=>old.filter((_,j)=>j!==i));reset()}}>×</button></div>)}</div>
    {children.length<8?<button type="button" className={styles.add} onClick={()=>{setChildren(old=>[...old,{age:"",height:""}]);reset()}}>＋ Add a child</button>:null}
-   <div className={styles.step}><b>3</b><div><h3>What does your family love?</h3><p>Choose as many interests as you like. Each interest receives equal weight unless you choose a favorite.</p></div></div>
+   </ToolSection>
+   <ToolSection id={uid+"-interests"} title="What does your family love?" number={3} hint={interests.length?interests.length+" selected":"Choose favorite rides, shows, animals and more"}><p className={styles.caption}>Choose as many interests as you like. Each interest receives equal weight unless you choose a favorite.</p>
    <div className={styles.interests}>{floridaInterests.map(([key,icon,label])=><button className={styles.interest} key={key} type="button" aria-pressed={interests.includes(key)} onClick={()=>choose(key)}><span aria-hidden="true">{icon}</span>{label}<span className={styles.check} aria-hidden="true">{interests.includes(key)?"✓":"＋"}</span></button>)}</div>
    {interests.length>1?<label className={styles.priority}>What matters most? <small>Optional: give one interest extra weight.</small><select value={interests.includes(priority as FloridaInterest)?priority:""} onChange={e=>{setPriority(e.target.value as FloridaInterest|"");reset()}}><option value="">All selected interests are equally important</option>{floridaInterests.filter(([key])=>interests.includes(key)).map(([key,,label])=><option key={key} value={key}>{label}</option>)}</select></label>:null}
+   </ToolSection>
    {error?<p className={styles.error} role="alert">{error}</p>:null}<button type="button" className={styles.submit} onClick={compare}>Find my Florida park <span aria-hidden="true">→</span></button>
    <p className={styles.caption}>Scores count documented experiences from operator directories and maps, plus age-fit and free-play bonuses. Seasonality, height, changes and ticket inclusions matter. No names or ages are sent to us.</p>
   </div>
