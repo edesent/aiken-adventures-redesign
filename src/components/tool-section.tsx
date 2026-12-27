@@ -1,6 +1,7 @@
 "use client";
 import type {ReactNode} from "react";
 import styles from "./tool-section.module.css";
+import "./planner-flat.css";
 
 /** Open a hidden step without remounting its form or discarding prior answers. */
 export function revealToolSection(id:string,closeId?:string){
