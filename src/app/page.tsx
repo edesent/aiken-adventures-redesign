@@ -195,11 +195,9 @@ function WorkWithUs() {
 
   return (
     <section className="section-wrap home-partner-section">
-      <PricingDisclosure id="home-partners" className="home-partner-disclosure" eyebrow="For brands and destinations" title="Work with the Aikens" hint="Explore our partnerships and how we can help families discover your brand.">
+      <PricingDisclosure id="home-partners" className="home-partner-disclosure" eyebrow="For brands and destinations" title="Work with the Aikens" hint="Explore our partnerships and how we can help families discover your brand." photo="/images/palm-beach-family-ocean.webp" photoPosition="center 60%">
       <div className="partner-band">
         <div className="home-partner-main">
-          <Image src="/images/palm-beach-family-ocean.webp" alt="The Aiken family looking out over the ocean together in Palm Beach, Florida" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 610px" className="home-partner-photo" />
-          <p className="eyebrow">For brands and destinations</p>
           <h2>{workWithUs.heading}</h2>
           <p>{workWithUs.body}</p>
           <dl className="partner-stats">
