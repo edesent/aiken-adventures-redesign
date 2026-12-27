@@ -176,16 +176,16 @@ function UniversalPricingPage() {
           <PricingDisclosure level={3} title="Entertainment.com member offers" hint="Compare potential membership savings.">
             <p>Entertainment lists an exclusive Universal Orlando Resort offer, with estimated savings of $40. Membership is required; exact ticket prices, eligible parks and dates are shown through the member offer, not publicly confirmed.</p>
             <div className={styles.universalTicketSources}>
-              <a className="button deal-primary" href="https://www.anrdoezrs.net/click-100656272-15482517" target="_blank" rel="sponsored noopener noreferrer">Entertainment membership</a><p className={styles.finePrint}>We may earn a commission if you join through this link, at no extra cost to you.</p>
+              <a className="button deal-primary" href="https://www.anrdoezrs.net/click-100656272-15482517" target="_blank" rel="sponsored noopener noreferrer">Entertainment membership</a>
               <a className="button reverse" href="https://member.entertainment.com/offers/50362539" target="_blank" rel="noopener noreferrer">Existing member offer</a>
-            </div>
+            </div><p className={styles.finePrint}>We may earn a commission if you join Entertainment.com through our link, at no extra cost to you.</p>
           </PricingDisclosure>
           <PricingDisclosure level={3} id="hotels" title="Universal hotels & vacation packages" hint="Compare lodging plus park tickets.">
             <p>One of the reasons we like Undercover Tourist is that you can often find extra savings when you book your hotel and theme park tickets together. Undercover Tourist currently advertises an extra $10 per qualifying ticket with a two-night resort stay, and selected five-night packages also offer savings. Take a look at Universal’s own seasonal hotel offers, too, so you can compare the whole cost of your vacation. Restrictions and availability vary.</p>
             <div className={styles.universalTicketSources}>
-              {hotelOffer?<a className="button deal-primary" href={hotelOffer.href} target="_blank" rel="sponsored noopener noreferrer">Undercover Tourist packages</a>:null}{hotelOffer?<p className={styles.finePrint}>We may earn a commission if you book through this link, at no extra cost to you.</p>:null}
+              {hotelOffer?<a className="button deal-primary" href={hotelOffer.href} target="_blank" rel="sponsored noopener noreferrer">Undercover Tourist packages</a>:null}
               <a className="button reverse" href="https://www.universalorlando.com/web/en/us/places-to-stay/hotels/special-offers" target="_blank" rel="noopener noreferrer">Universal hotel offers</a>
-            </div>
+            </div>{hotelOffer?<p className={styles.finePrint}>We may earn a commission if you book through our Undercover Tourist link, at no extra cost to you.</p>:null}
           </PricingDisclosure>
         </div>
       </PricingDisclosure>
