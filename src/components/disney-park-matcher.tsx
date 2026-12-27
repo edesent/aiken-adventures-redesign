@@ -9,7 +9,7 @@ import {disneyInterests,scoreDisneyParks,type DisneyInterest,type DisneyChild} f
 import styles from "./disney-park-matcher.module.css";
 
 export type DisneyPlanSelection={slug:string;childAges:number[];parkLabel?:string;destination?:string};
-export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}:{onPlanPark?:(selection:DisneyPlanSelection)=>void;pricingTarget?:string}={}){
+export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets",collapsible=false}:{onPlanPark?:(selection:DisneyPlanSelection)=>void;pricingTarget?:string;collapsible?:boolean}={}){
  const uid=useId(), resultsRef=useRef<HTMLDivElement>(null);
  const [children,setChildren]=useState<{age:string;height:string}[]>([{age:"",height:""}]);
  const [selected,setSelected]=useState<DisneyInterest[]>([]);
@@ -29,11 +29,13 @@ export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}:
  const change=(i:number,field:"age"|"height",value:string)=>{setChildren(prev=>prev.map((c,j)=>j===i?{...c,[field]:value}:c));setResult(null);setError("")};
  const chosen=result?.find(r=>r.park.slug===active);
  const tied=result?.filter(r=>r.total===result[0].total)??[];
- return <section className={styles.widget} aria-labelledby={uid+"-title"}>
-  <div className={styles.banner}>
+ const Wrapper=collapsible?"details":"section";
+ const Banner=collapsible?"summary":"div";
+ return <Wrapper className={styles.widget+(collapsible?" "+styles.collapsible:"")} aria-labelledby={uid+"-title"}>
+  <Banner className={styles.banner}>
    <div><p className={styles.kicker}>✦ Your Disney adventure starts here</p><h2 id={uid+"-title"}>Which Disney park is right for your family?</h2><p>Four magical parks. One perfect fit for your crew. Find your match based on what you love and your kids’ ages.</p></div>
-   <div className={styles.badge} aria-hidden="true">4<br/><small>PARKS</small></div>
-  </div>
+   {collapsible?<span className={styles.bannerToggle} aria-hidden="true"/>:<div className={styles.badge} aria-hidden="true">4<br/><small>PARKS</small></div>}
+  </Banner>
   <div className={styles.form}>
    <div className={styles.step}><b>1</b><div><h3>Who’s coming along?</h3><p>Little ones get extra consideration for free play, gentle rides and smaller parks. Traveling without kids? Remove the child.</p></div></div>
    <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n===1?"1 year":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(prev=>prev.filter((_,j)=>j!==i));setResult(null);setError("")}}>×</button></div>)}</div>
@@ -65,5 +67,5 @@ export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets"}:
    <ParkPrepLinks park={chosen.park.slug} childAges={children.map(c=>Number(c.age))}/>
    </div></details>
   </div>:null}
- </section>
+ </Wrapper>
 }
