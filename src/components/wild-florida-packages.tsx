@@ -24,7 +24,7 @@ export function WildFloridaPackages({quotes}:{quotes:TicketPrice[]}){
         <div style={{textAlign:"right",whiteSpace:"nowrap"}}>{fresh?<><strong style={{fontSize:"1.25rem",color:"#ac421c"}}>{money(q.amount)}</strong><br/><small>{q.unit}</small></>:<small>Check seller</small>}</div>
       </div>;
     })}</div>
-    <a href={rows[0].href} className="button deal-primary" target="_blank" rel={g.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>{g.cta}</a>
+    <a href={rows[0].href} className="button deal-primary" target="_blank" rel={g.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>{g.cta}</a>{g.affiliate?<p style={{fontSize:13,lineHeight:1.45,color:"#536675",margin:"7px 0 0"}}>We may earn a commission if you book through this link, at no extra cost to you.</p>:null}
    </PricingDisclosure>;
  })}<p style={{fontSize:".9rem",color:"var(--muted)"}}>Prices shown are the latest verified public listings, before optional coupons. Taxes, fees, age restrictions and booking availability may vary. No current Groupon airboat package was confirmed; compare official tours above. An Entertainment.com Wild Florida deal was not found when checked.</p></div>
 }
