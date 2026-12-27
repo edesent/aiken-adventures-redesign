@@ -474,5 +474,14 @@
     "posts": [
       "best-things-to-do-in-naples-florida"
     ]
+  },
+  {
+    "name": "Pompano Beach",
+    "lat": 26.23,
+    "lng": -80.12,
+    "region": "south",
+    "posts": [
+      "best-things-to-do-in-pompano-beach-florida"
+    ]
   }
 ]
