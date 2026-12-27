@@ -15,7 +15,7 @@ import { priceForOffer, ticketPrices } from "@/lib/ticket-prices";
 import { WildFloridaPackages } from "@/components/wild-florida-packages";
 import { parkBookingAdvice } from "@/lib/park-booking-advice";
 import { seaWorldAffiliateHref } from "@/lib/seaworld-affiliate";
-import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark } from "@/lib/park-guides";
+import { getParkGuide, parkGuides, disneyThemeParkSlugs, disneyWaterParkSlugs, isDisneyThemePark, universalThemeParkSlugs, isUniversalThemePark, type ParkGuide } from "@/lib/park-guides";
 import styles from "./park-guide.module.css";
 
 type Props = { params: Promise<{slug:string}>; searchParams?: Promise<{park?:string|string[]}> };
@@ -66,7 +66,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       <PricingDisclosure className={styles.block} id="tickets" eyebrow="Compare before you book" title={disneyHub?"Disney World theme park tickets & pricing":park.name+" admission & ticket prices"} hint="Compare available admission, ticket sellers and verified starting prices.">
         <p className={styles.finePrint}>Affiliate links may earn us a commission at no extra cost to you.</p>
         {disneyHub && selectedDisneyPark ? <div className={styles.offer}><p className="eyebrow">Your selected Disney park</p><h3>{selectedDisneyPark.name} ticket options</h3><p>For a one-day ticket, select {selectedDisneyPark.name} and your visit date with the seller. Shared multi-day and Park Hopper offers may cover multiple parks; verify inclusions.</p><div className={styles.offers}>{selectedDisneyPark.offers.map((offer,index)=><article key={offer.label} className={styles.offer}><h4>{offer.label}</h4><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(selectedDisneyPark.slug,offer)} primary={index===0}/></article>)}</div><Link className="text-link" href={"/parks/"+selectedDisneyPark.slug}>Explore {selectedDisneyPark.name} →</Link></div>:null}
-        {disneyHub && selectedDisneyPark ? null : disneyIndividual ? <div className={styles.offer}><h3>Compare all Walt Disney World tickets</h3><p>For {park.name}, use our shared Disney World pricing guide to select dates, the park, single-park or Park Hopper tickets. Individual park admission prices vary by date and selection.</p><Link className="button large" href={"/parks/disney-world?park="+park.slug+"#tickets"}>Find Disney World tickets & pricing</Link></div>:universalIndividual ? <div className={styles.offer}><h3>Compare all Universal Orlando theme park tickets</h3><p>Choose a ticket that specifically includes {park.name}, and compare the same dates and number of parks. Some ticket types exclude Epic Universe.</p><Link className="button large" href="/parks/universal-orlando#tickets">Find Universal Orlando tickets &amp; pricing</Link></div>:legolandWaterIndividual ? <div className={styles.offer}><h3>Compare LEGOLAND Water Park admission</h3><p>Use our shared resort guide to select a package explicitly including the water park.</p><Link className="button large" href="/parks/legoland#water-parks">Find LEGOLAND water park tickets</Link></div>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
+        {disneyHub && selectedDisneyPark ? null : disneyIndividual || universalIndividual || legolandWaterIndividual ? <><ParkSpecificOffers park={park}/><div style={{marginTop:20}}><Link className="button reverse" href={disneyIndividual?"/parks/disney-world#tickets":universalIndividual?"/parks/universal-orlando#tickets":"/parks/legoland#tickets"}>{disneyIndividual?"Compare pricing for all Disney World parks →":universalIndividual?"Compare pricing for all Universal Orlando parks →":"Compare pricing for all LEGOLAND resort parks →"}</Link><p className={styles.finePrint}>Opens the full resort pricing guide on a separate page.</p></div></>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
           {dayOffers.slice(0,2).map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
             <h3>{offer.label}</h3><p>{offer.note}</p>
             <PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} />
@@ -74,7 +74,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         </div>
         {dayOffers.length>2?<PricingDisclosure level={3} className={styles.ticketMore} title={`Compare ${dayOffers.length-2} more ticket option${dayOffers.length===3?"":"s"}`} hint="See additional sellers, admission types and packages."><div className={styles.offers}>{dayOffers.slice(2).map(offer=><article key={offer.href+offer.label} className={styles.offer}><h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)}/></article>)}</div></PricingDisclosure>:null}
         <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p></>}
-        {disneyHub ? <p>Compare tickets for all four theme parks, Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom. One-day prices can vary by both date and park; multi-day tickets and Park Hopper add-ons work differently.</p>:null}
+        {disneyHub ? <><p>Compare tickets for all four theme parks. One-day prices can vary by both date and park; multi-day tickets and Park Hopper add-ons work differently.</p><div className={styles.universalTicketList}>{disneyThemeParkSlugs.map(parkSlug=>{const guide=getParkGuide(parkSlug);if(!guide)return null;return <PricingDisclosure key={parkSlug} level={3} id={"ticket-"+parkSlug} title={guide.name+" ticket options"} hint="Compare the current park-specific admission options."><ParkSpecificOffers park={guide}/><Link className="text-link" href={"/parks/"+guide.slug}>Full {guide.name} pricing & planning guide →</Link></PricingDisclosure>})}</div></>:null}
         {universalHub ? <p>Compare Universal Studios Florida, Islands of Adventure and Epic Universe. The displayed one-day base quote for Universal Studios Florida or Islands of Adventure does not represent the price of an Epic Universe ticket; select the parks you want and compare ticket inclusions. For Volcano Bay, see the water park options below.</p>:null}
         {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
         <p className={styles.finePrint}>Prices vary by date, ages, residency and package. Verified starting prices show the last check time; if a price is unavailable or outdated, use the seller link. Compare the same dates and inclusions.</p>
@@ -121,6 +121,18 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
 }
 
 /** A ticket-first resort page: select a park, then compare the actual sellers. */
+function ParkSpecificOffers({park}:{park:ParkGuide}){
+ const disney=isDisneyThemePark(park.slug);
+ const universal=isUniversalThemePark(park.slug);
+ return <>
+ <p>{disney?<>Select <strong>{park.name}</strong> and your visit date with the seller. One-day admission varies by park and date. Multi-day tickets and Park Hopper are separate options, so confirm which admission you select.</>:universal?<>Choose a ticket that specifically includes <strong>{park.name}</strong>. A ticket to another Universal park does not automatically include this one. Check the included parks and the number of days.</>:<>Choose a LEGOLAND resort ticket that specifically includes the water park. Theme Park admission alone does not include it.</>}</p>
+ <div className={styles.offers}>{park.offers.map((offer,index)=>{
+  const merchant=offer.href.includes("11556282")?"Undercover Tourist":offer.href.includes("15736243")?"Groupon":disney?"Disney official tickets":universal?"Universal official tickets":"LEGOLAND official tickets";
+  return <article key={offer.label+offer.href} className={styles.offer}><h3>{disney?park.name+" · "+merchant:offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} merchantLabel={merchant}/></article>
+ })}</div>
+ </>;
+}
+
 function UniversalPricingPage() {
   const groups=["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"];
   const hotelOffer=getParkGuide("universal-orlando")?.offers.find(offer=>offer.href.includes("undercovertourist"));
