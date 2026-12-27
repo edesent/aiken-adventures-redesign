@@ -51,7 +51,17 @@ export async function generateMetadata({ params }: EntryPageProps): Promise<Meta
   }
 
   const description = entry.excerpt || site.tagline;
-  const originalAuthor = getPost(slug)?.originalAuthor;
+  const post = getPost(slug);
+  const originalAuthor = post?.originalAuthor;
+  // Use a versioned, purpose-built 1200×630 JPEG on all article share cards.
+  // Changing the featured image or modifying the article refreshes its card URL.
+  const coverVersion = Array.from(entry.image ?? "").reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 0) >>> 0;
+  const imageUrl = post
+    ? new URL(`/share-image/${slug}?v=${encodeURIComponent(entry.modified)}-${coverVersion.toString(36)}`, site.url).href
+    : new URL(entry.image || "/og.png", site.url).href;
+  const images = post
+    ? [{ url: imageUrl, width: 1200, height: 630, type: "image/jpeg", alt: entry.title }]
+    : [{ url: imageUrl, alt: entry.title }];
 
   return {
     title: entry.title,
@@ -61,9 +71,17 @@ export async function generateMetadata({ params }: EntryPageProps): Promise<Meta
     openGraph: {
       type: "article",
       authors: originalAuthor ? [originalAuthor] : undefined,
-      title: `${entry.title} | ${site.name}`,
+      title: entry.title,
+      siteName: site.name,
+      url: new URL(`/${slug}`, site.url).href,
       description,
-      images: [{ url: entry.image }],
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.title,
+      description,
+      images: [{ url: imageUrl, alt: entry.title }],
     },
   };
 }
