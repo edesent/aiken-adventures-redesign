@@ -1,4 +1,5 @@
 "use client";
+import {ToolSection,revealToolSection} from "@/components/tool-section";
 import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {ParkRankDetails} from "@/components/park-rank-details";
 import {ParkPrepLinks} from "@/components/journey-prep";
@@ -19,9 +20,9 @@ export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets",c
  const [expandedRank,setExpandedRank]=useState("");
  const [error,setError]=useState("");
  function compare(){
-  if(children.some(c=>c.age==="")){setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
-  if(children.some(c=>c.height!==""&&(!Number.isFinite(Number(c.height))||Number(c.height)<12||Number(c.height)>90))){setError("Enter a height between 12 and 90 inches, or leave it blank.");return}
-  if(!children.length&&!selected.length){setError("Choose at least one interest to find your match.");return}
+  if(children.some(c=>c.age==="")){revealToolSection(uid+"-party");setError("Choose each child’s age, or remove the child if you’re traveling without kids.");return}
+  if(children.some(c=>c.height!==""&&(!Number.isFinite(Number(c.height))||Number(c.height)<12||Number(c.height)>90))){revealToolSection(uid+"-party");setError("Enter a height between 12 and 90 inches, or leave it blank.");return}
+  if(!children.length&&!selected.length){revealToolSection(uid+"-interests");setError("Choose at least one interest to find your match.");return}
   const kids:DisneyChild[]=children.map(c=>({age:Number(c.age),height:c.height?Number(c.height):undefined}));
   const scores=scoreDisneyParks(selected,kids,selected.includes(priority as DisneyInterest)?priority:"");setResult(scores);setExpandedRank("");setActive(scores[0].park.slug);setError("");
   setTimeout(()=>resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),80);
@@ -37,12 +38,14 @@ export function DisneyParkMatcher({onPlanPark,pricingTarget="#planner-tickets",c
    {collapsible?<span className={styles.bannerToggle} aria-hidden="true"/>:<div className={styles.badge} aria-hidden="true">4<br/><small>PARKS</small></div>}
   </Banner>
   <div className={styles.form}>
-   <div className={styles.step}><b>1</b><div><h3>Who’s coming along?</h3><p>Little ones get extra consideration for free play, gentle rides and smaller parks. Traveling without kids? Remove the child.</p></div></div>
+   <ToolSection id={uid+"-party"} title="Who’s coming along?" number={1} hint={children.length?children.every(c=>c.age!=="")?children.map(c=>c.age==="0"?"Under 1":c.age+" yr").join(" · "):"Choose children’s ages; heights are optional":"Traveling without children"} initialOpen nextId={uid+"-interests"} nextLabel="Choose interests"><p className={styles.caption}>Little ones get extra consideration for free play, gentle rides and smaller parks. Traveling without kids? Remove the child.</p>
    <div className={styles.kids}>{children.map((child,i)=><div className={styles.kid} key={i}><label>Child {i+1} age<select value={child.age} onChange={e=>change(i,"age",e.target.value)}><option value="">Select age</option>{Array.from({length:18},(_,n)=><option key={n} value={n}>{n===0?"Under 1":n===1?"1 year":n+" years"}</option>)}</select></label><label>Height (in., optional)<input type="number" inputMode="numeric" min="12" max="90" placeholder="e.g. 42" value={child.height} onChange={e=>change(i,"height",e.target.value)}/></label><button className={styles.remove} type="button" aria-label={"Remove child "+(i+1)} onClick={()=>{setChildren(prev=>prev.filter((_,j)=>j!==i));setResult(null);setError("")}}>×</button></div>)}</div>
    {children.length<8?<button type="button" className={styles.add} onClick={()=>{setChildren(c=>[...c,{age:"",height:""}]);setResult(null)}}>＋ Add a child</button>:null}
-   <div className={styles.step}><b>2</b><div><h3>What does your family love?</h3><p>Choose as many interests as you like. Each interest receives equal weight unless you choose a favorite.</p></div></div>
+   </ToolSection>
+   <ToolSection id={uid+"-interests"} title="What does your family love?" number={2} hint={selected.length?selected.length+" selected":"Choose favorite rides, shows, animals and more"}><p className={styles.caption}>Choose as many interests as you like. Each interest receives equal weight unless you choose a favorite.</p>
    <div className={styles.interests}>{disneyInterests.map(([key,icon,label])=><button className={styles.interest} key={key} type="button" aria-pressed={selected.includes(key)} onClick={()=>{setSelected(old=>old.includes(key)?old.filter(x=>x!==key):[...old,key]);if(priority===key)setPriority("");setResult(null);setError("")}}><span aria-hidden="true">{icon}</span>{label}<span className={styles.check} aria-hidden="true">{selected.includes(key)?"✓":"＋"}</span></button>)}</div>
    {selected.length>1?<label className={styles.priority}>What matters most? <small>Optional: give one interest extra weight.</small><select value={selected.includes(priority as DisneyInterest)?priority:""} onChange={e=>{setPriority(e.target.value as DisneyInterest|"");setResult(null)}}><option value="">All selected interests are equally important</option>{disneyInterests.filter(([key])=>selected.includes(key)).map(([key,,label])=><option key={key} value={key}>{label}</option>)}</select></label>:null}
+   </ToolSection>
    {error?<p role="alert" className={styles.error}>{error}</p>:null}
    <button type="button" className={styles.submit} onClick={compare}>Find my Disney park <span aria-hidden="true">→</span></button>
    <p className={styles.caption}>Inspired by <Link href="/which-is-the-best-disney-world-park">our family's park comparison</Link> and Disney’s attraction, dining and shopping directories. Your choices stay in this browser session.</p>
