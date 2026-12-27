@@ -126,3 +126,14 @@
 .adventure-pass-grid .button{display:flex;justify-content:center;text-align:center;white-space:normal;min-height:44px;width:100%;font-size:14px;padding:10px 12px;letter-spacing:.04em}
 .adventure-pass-body .adventure-pass-fine{font-size:12.5px;line-height:1.45;color:#526474}
 @media(max-width:600px){.adventure-pass-box summary{grid-template-columns:70px minmax(0,1fr) 30px;gap:10px;padding:12px}.adventure-pass-box summary img{width:70px;height:70px}.adventure-pass-toggle{width:30px;height:30px}.adventure-pass-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Clear shortcuts before questions, then one final action after the map. */
+.adventure-surprise-shortcut{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid #d6e5e8}
+.adventure-surprise-shortcut .button{margin:0;min-height:44px;white-space:normal}
+.adventure-surprise-shortcut>span{font-size:.85rem;color:#526c7c;line-height:1.35}
+.adventure-final-actions{display:grid;gap:7px;justify-items:start;margin:18px 0 0}
+.adventure-final-actions>.button{width:100%;justify-content:center;text-align:center;white-space:normal}
+.adventure-final-actions .adventure-next-hint{margin:0}
+#adventure-matches{scroll-margin-top:clamp(120px,15vw,175px)}
+#adventure-matches:focus{outline:none}
+@media(max-width:750px){.adventure-surprise-shortcut{display:grid;gap:6px;text-align:center}.adventure-surprise-shortcut>.button{width:100%;justify-content:center}.adventure-final-actions{margin-top:14px}}
