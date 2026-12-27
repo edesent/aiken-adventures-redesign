@@ -20,9 +20,7 @@
 .collapsible>.banner::-webkit-details-marker{display:none}
 .collapsible>.banner::marker{content:""}
 .collapsible>.banner:focus-visible{outline:3px solid #ffda78;outline-offset:-5px}
-.collapsible:not([open])>.banner{padding:clamp(16px,3.5vw,26px)}
-.collapsible:not([open])>.banner h2{margin:0;font-size:clamp(1.35rem,3.8vw,2rem)}
-.collapsible:not([open])>.banner p{display:none}
+/* The full original banner stays visible; only the questions are collapsed. */
 .bannerToggle{display:grid;place-items:center;flex:none;border:1px solid #a6d0d6;border-radius:50%;width:44px;height:44px;background:#ffffff20;color:#fff;font:700 28px/1 var(--condensed)}
 .bannerToggle::after{content:"+"}
 .collapsible[open]>.banner .bannerToggle::after{content:"−"}
