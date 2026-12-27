@@ -483,5 +483,14 @@
     "posts": [
       "best-things-to-do-in-pompano-beach-florida"
     ]
+  },
+  {
+    "name": "Davie",
+    "lat": 26.0789444,
+    "lng": -80.2869669,
+    "region": "south",
+    "posts": [
+      "flamingo-gardens-davie-florida-with-kids"
+    ]
   }
 ]
