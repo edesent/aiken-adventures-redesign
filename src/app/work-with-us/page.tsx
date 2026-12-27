@@ -133,7 +133,7 @@ export default function WorkWithUsPage() {
           <div>
             <Breadcrumbs trail={[{ label: "Work With Us" }]} />
             <p className="hero-eyebrow">Brand partnerships</p>
-            <h1 className="sticker sticker-md">Put your place in front of families planning a trip</h1>
+            <h1 className="sticker sticker-md">Put your place or products in front of families planning a trip</h1>
             <p className="brand-lead">
               Are you a destination, accommodation, attraction, product, or service that loves to make it easier for
               families to enjoy making meaningful memories together? Then let&rsquo;s do this!
