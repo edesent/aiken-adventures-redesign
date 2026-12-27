@@ -117,6 +117,10 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         </ul></>:<ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>}
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </PricingDisclosure>
+      {disneyHub||disneyIndividual?<PricingDisclosure className={styles.block} title="Surviving Disney: our essentials kit" hint="A few supplies that can make your Disney park day easier and more enjoyable.">
+        <p>After many visits to Disney World with our children, we’ve learned that a little preparation can make all the difference. We’ve put together a list of our favorite park-day essentials, from comfortable walking shoes and ponchos to portable phone chargers, water bottles and supplies for those traveling with little ones. These are the things we recommend packing so you can spend less time worrying and more time making memories together.</p>
+        <Link className="button reverse" href="/surviving-disney-essentials-kit">Explore our Surviving Disney essentials →</Link>
+      </PricingDisclosure>:null}
       {!disneyHub && !universalHub && related.length ? <PricingDisclosure className={styles.block} title={park.group==="Other Florida attractions"?"Explore more Florida attractions":"Plan another nearby adventure"} hint="More park and attraction pricing guides."><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></PricingDisclosure>:null}
       {park.slug==="peppa-pig"||legolandHub?<LegoResortOptions/>:null}
       {disneyHub?<DisneyResortOptions/>:null}
