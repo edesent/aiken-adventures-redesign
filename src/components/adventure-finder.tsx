@@ -4,6 +4,7 @@ import {useEffect,useRef,useState,type ReactNode} from "react";
 import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {VideoCard} from "@/components/video-card";
+import {AttractionPassRecommendations} from "@/components/attraction-pass-recommendations";
 import {FLORIDA_PATH} from "@/lib/florida-shape";
 import type {AdventureItem,AdventureInterest} from "@/lib/adventure-index";
 import type {RegionKey} from "@/lib/places";
@@ -14,7 +15,7 @@ import {recordAdventureSearch} from "@/lib/adventure-analytics";
 import "./adventure-journey.css";
 export type Area="beyond-florida"|"any"|RegionKey|"disney-world"|"theme-parks";
 export type Transport="any"|"car"|"plane"|"ship"|"local";
-export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;setting?:"any"|"indoor"|"outdoor";payingGuests?:number;transport?:Transport;run?:boolean;surprise?:boolean};
+export type AdventureFilters={region:Area;interest:"any"|AdventureInterest;age:string;budget:string;setting?:"any"|"indoor"|"outdoor";payingGuests?:number;transport?:Transport;activityDays?:number;run?:boolean;surprise?:boolean};
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 const interests:{key:"any"|AdventureInterest;label:string}[]=[{key:"any",label:"Anything fun"},{key:"city",label:"Cities & day trips"},{key:"theme",label:"Theme parks & attractions"},{key:"beach",label:"Beaches"},{key:"waterpark",label:"Water parks"},{key:"springs",label:"Florida springs"},{key:"water",label:"Beaches & water adventures"},{key:"gardens",label:"Botanical gardens"},{key:"zoos",label:"Zoos & aquariums"},{key:"nature",label:"Nature & wildlife"},{key:"history",label:"Museums & history"},{key:"food",label:"Food & restaurants"}];
 export function AdventureFinder({entries,regions,recommendations,resources,variant="home",initial,onDestinationsChange,onRegionChange,onCityPick,onPlanPreferences,disneyPicker,floridaPicker}:{entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;variant?:"home"|"planner";initial?:AdventureFilters;onDestinationsChange?:(cities:string[],area:Area,interest:"any"|AdventureInterest)=>void;onRegionChange?:(area:Area)=>void;onCityPick?:(city:string,attraction?:string)=>void;onPlanPreferences?:(filters:AdventureFilters)=>void;disneyPicker?:ReactNode;floridaPicker?:ReactNode}){
@@ -26,6 +27,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const [setting,setSetting]=useState<"any"|"indoor"|"outdoor">(initial?.setting??"any");
  const [payingGuests,setPayingGuests]=useState(initial?.payingGuests??0);
  const [transport,setTransport]=useState<Transport>(initial?.transport??"any");
+ const [activityDays,setActivityDays]=useState(initial?.activityDays??0);
  const started=useRef(false);
  const [editing,setEditing]=useState(false);
  const planner=variant==="planner";
@@ -95,7 +97,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    return output;
  }
  function discover(surprise=false){
-   onPlanPreferences?.({region,interest:beyond?"any":interest,age:beyond?"any":age,budget:beyond?"any":budget,setting:beyond?"any":setting,payingGuests:beyond?0:payingGuests,transport,run:true,surprise});
+   onPlanPreferences?.({region,interest:beyond?"any":interest,age:beyond?"any":age,budget:beyond?"any":budget,setting:beyond?"any":setting,payingGuests:beyond?0:payingGuests,transport,activityDays,run:true,surprise});
    if(beyond){
      const own=regional;
      setLimit(3);setArticleLimit(3);setResults({best:own,related:[],suggestions:[],otherSuggestions:[],externalExactCount:0,surprise:false});
@@ -131,6 +133,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
    if(!beyond&&setting!=="any")params.set("setting",setting);
    if(!beyond&&payingGuests>0)params.set("guests",String(payingGuests));
    if(transport!=="any")params.set("transport",transport);
+   if(activityDays>0)params.set("days",String(activityDays));
    if(surprise)params.set("surprise","1");
    const href="/plan-your-adventure?"+params.toString();
    if(variant==="home"){router.push(href);return;}
@@ -177,7 +180,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
  const beyondArticles=results?.best.filter(e=>e.kind==="article")??[];
  const beyondVideos=results?.best.filter(e=>e.kind==="video")??[];
  const transportLabel=transport==="car"?"Driving":transport==="plane"?"Flying":transport==="ship"?"Cruising":transport==="local"?"Local day trip":"";
- const choices=[regionName,...(transportLabel?[transportLabel]:[]),...(beyond?[]:[age==="little"?"Children under 7":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":budget==="value"?"Lower-cost paid options":rangeLabels[budget]??"Any budget",...(setting!=="any"?[setting==="indoor"?"Prefer indoors":"Prefer outdoors"]:[]),...(payingGuests>0?[`${payingGuests} paying guests`]:[])])];
+ const choices=[regionName,...(transportLabel?[transportLabel]:[]),...(activityDays>0?[activityDays===8?"8+ activity days":activityDays===1?"1 activity day":activityDays+" activity days"]:[]),...(beyond?[]:[age==="little"?"Children under 7":age==="older"?"School-age kids & teens":age==="senior"?"Relaxed pace":"Any ages",interests.find(i=>i.key===interest)?.label??"Anything fun",budget==="low"?"Free & low-cost":budget==="ticketed"?"Ticketed attractions":budget==="value"?"Lower-cost paid options":rangeLabels[budget]??"Any budget",...(setting!=="any"?[setting==="indoor"?"Prefer indoors":"Prefer outdoors"]:[]),...(payingGuests>0?[`${payingGuests} paying guests`]:[])])];
  const showFilters=!planner||!results||editing;
  return <section className={`section-wrap home-adventure-section ${planner?"planner-discover":"homepage-adventure-finder"}`} id="adventure-finder" aria-labelledby="adventure-finder-title">
   <div className="adventure-finder">
@@ -192,7 +195,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
           <label>What sounds fun?<select disabled={beyond} value={interest} onChange={e=>{setInterest(e.target.value as "any"|AdventureInterest);setResults(null);}}>{interests.map(i=><option key={i.key} value={i.key}>{i.label}</option>)}</select></label>
           <label>What’s your budget?<select disabled={beyond} value={budget} onChange={e=>{setBudget(e.target.value);setResults(null);}}><option value="any">Any budget / not sure</option><option value="low">Free &amp; low-cost ideas</option><option value="value">Affordable paid attractions</option><option value="ticketed">Any ticketed attraction</option><optgroup label="Verified starting ticket price per person"><option value="under25">Under $25</option><option value="from25to50">$25–under $50</option><option value="from50to100">$50–under $100</option><option value="over100">$100+</option></optgroup></select><small className="adventure-region-tip">Optional. Ranges use verified starting admission, not total trip costs; other ideas may need a price check.</small></label>
         </div>
-        <details className="adventure-optional" open={setting!=="any"||payingGuests>0||transport!=="any"?true:undefined}><summary>More preferences (optional)</summary><div className="adventure-fields"><label>How are you getting there?<select value={transport} onChange={e=>{setTransport(e.target.value as Transport);setResults(null);}}><option value="any">Not sure yet</option><option value="car">Car / road trip</option><option value="plane">Flying</option><option value="ship">Cruise ship</option><option value="local">Local day trip</option></select></label>{!beyond?<><label>Indoor or outdoor?<select value={setting} onChange={e=>{setSetting(e.target.value as "any"|"indoor"|"outdoor");setResults(null);}}><option value="any">Either is fine</option><option value="indoor">Prefer indoors</option><option value="outdoor">Prefer outdoors</option></select></label><label>How many paying guests?<select value={payingGuests} onChange={e=>{setPayingGuests(Number(e.target.value));setResults(null);}}><option value={0}>Not sure yet</option>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select><small className="adventure-region-tip">Exclude children who qualify for free admission. Estimates appear where prices are verified.</small></label></>:null}</div></details>
+        <details className="adventure-optional" open={setting!=="any"||payingGuests>0||transport!=="any"||activityDays>0?true:undefined}><summary>More preferences (optional)</summary><div className="adventure-fields"><label>How many days do you want to plan activities?<select value={activityDays} onChange={e=>{setActivityDays(Number(e.target.value));setResults(null);}}><option value={0}>Not sure yet</option>{Array.from({length:7},(_,i)=>i+1).map(n=><option key={n} value={n}>{n===1?"1 day":n+" days"}</option>)}<option value={8}>8 or more days</option></select><small className="adventure-region-tip">Count the days you’d like to do things, not just the nights you’re away.</small></label><label>How are you getting there?<select value={transport} onChange={e=>{setTransport(e.target.value as Transport);setResults(null);}}><option value="any">Not sure yet</option><option value="car">Car / road trip</option><option value="plane">Flying</option><option value="ship">Cruise ship</option><option value="local">Local day trip</option></select></label>{!beyond?<><label>Indoor or outdoor?<select value={setting} onChange={e=>{setSetting(e.target.value as "any"|"indoor"|"outdoor");setResults(null);}}><option value="any">Either is fine</option><option value="indoor">Prefer indoors</option><option value="outdoor">Prefer outdoors</option></select></label><label>How many paying guests?<select value={payingGuests} onChange={e=>{setPayingGuests(Number(e.target.value));setResults(null);}}><option value={0}>Not sure yet</option>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select><small className="adventure-region-tip">Exclude children who qualify for free admission. Estimates appear where prices are verified.</small></label></>:null}</div></details>
         <p className="adventure-finder-small">{beyond?"Beyond Florida shows all our own stories and videos.":"Choose the preferences that matter to you; leave the others at any. Always confirm attraction fees and age or accessibility requirements."}</p>
         <div className="adventure-actions"><button className="button" type="submit">{beyond?"Explore beyond Florida":planner?"See my matches":"Build my adventure plan"} <span aria-hidden="true">→</span></button>{!beyond?<button className="button reverse" type="button" onClick={()=>submitAdventure(true)}>✦ Surprise me</button>:null}</div>
         {!planner?<p className="adventure-next-hint">Next: your personalized ideas, hotel map, ticket prices and packing tips.</p>:null}
@@ -218,6 +221,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
       {!results.surprise&&results.suggestions.length>suggestionLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setSuggestionLimit(n=>n+5)}>Show {Math.min(5,results.suggestions.length-suggestionLimit)} more suggested places →</button>:null}
       {!results.suggestions.length&&results.otherSuggestions.length?<div className="external-adventure-list">{results.otherSuggestions.slice(0,suggestionLimit).map(item=>renderSuggestion(item,true))}</div>:null}
       {!results.surprise&&!results.suggestions.length&&results.otherSuggestions.length>suggestionLimit?<button className="button reverse adventure-more-button" type="button" onClick={()=>setSuggestionLimit(n=>n+5)}>Show more regional places →</button>:null}
+      {planner&&!results.surprise?<AttractionPassRecommendations region={region} interest={interest} age={age} budget={budget} setting={setting} activityDays={activityDays}/>:null}
       <p className="external-region-link"><a className="text-link" href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title} for even more ideas</a></p>
       {results.best.length||results.related.length?<div className="adventure-own-results-heading"><p className="eyebrow">From our family’s adventures</p><h3>{results.best.length?results.best.length+" published guides, videos & ticket resources":"Other guides from this region"}</h3></div>:null}
       {!results.surprise&&age!=="any"&&results.best.length?<p className="adventure-result-intro">We prioritize content for your selected ages and travel preferences, without excluding other relevant outings.</p>:null}
