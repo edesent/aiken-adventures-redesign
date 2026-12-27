@@ -45,7 +45,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Undercover Tourist tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
-        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. With Undercover Tourist, you can often save the most when you bundle your park and attraction tickets with hotel stays, car rentals, and other eligible travel expenses.",
         "affiliate": true
       },
       {
@@ -79,7 +79,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Undercover Tourist tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
-        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. With Undercover Tourist, you can often save the most when you bundle your park and attraction tickets with hotel stays, car rentals, and other eligible travel expenses.",
         "affiliate": true
       },
       {
@@ -200,7 +200,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Undercover Tourist tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
-        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. With Undercover Tourist, you can often save the most when you bundle your park and attraction tickets with hotel stays, car rentals, and other eligible travel expenses.",
         "affiliate": true
       },
       {
@@ -235,7 +235,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Undercover Tourist tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
-        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. With Undercover Tourist, you can often save the most when you bundle your park and attraction tickets with hotel stays, car rentals, and other eligible travel expenses.",
         "affiliate": true
       },
       {
@@ -270,7 +270,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Undercover Tourist tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fwalt-disney-world-resort%2F",
-        "note": "Compare Walt Disney World admission, Park Hopper and water park add-ons for your dates.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. With Undercover Tourist, you can often save the most when you bundle your park and attraction tickets with hotel stays, car rentals, and other eligible travel expenses.",
         "affiliate": true
       },
       {
