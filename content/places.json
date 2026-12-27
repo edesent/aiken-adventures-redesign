@@ -337,6 +337,15 @@
     ]
   },
   {
+    "name": "Boynton Beach",
+    "lat": 26.53,
+    "lng": -80.06,
+    "region": "south",
+    "posts": [
+      "best-things-to-do-in-boynton-beach-florida"
+    ]
+  },
+  {
     "name": "Delray Beach",
     "lat": 26.46,
     "lng": -80.07,
