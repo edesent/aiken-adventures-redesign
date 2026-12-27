@@ -32,3 +32,11 @@
 @media(hover:hover){.rail>*:hover{box-shadow:0 13px 28px #17384e20;border-color:#94b4c2}.article:hover .readMore{color:var(--coral-ink)}}
 @media(max-width:480px){.panel{padding:15px}.rail{gap:13px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail>*{flex-basis:84%;padding:9px}.controls{gap:8px}.progress{gap:7px;font-size:11px}.track{width:min(76px,18vw)}.arrows{gap:5px}.action{width:100%;padding-inline:12px}.rail :global(.vcard-body h3),.articleBody h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.track>span{transition:none}}
+
+.collection{color:#123c52;text-decoration:none;background:linear-gradient(145deg,#fffefa,#f2fbfb)}
+.articlePanel .collection{background:linear-gradient(145deg,#fffefa,#fff7e9)}
+.collectionStack{aspect-ratio:16/9;margin:0;flex:none}
+.collectionStack img{border-width:4px;border-radius:10px;box-shadow:0 8px 16px #203c4f30;top:3%;left:8%;width:84%}
+.collectionKind{align-self:flex-start;margin:0 0 6px;padding:4px 7px;border-radius:6px;background:#e6f3f4;color:#15546a;font:800 11px/1.2 var(--condensed);letter-spacing:.04em;text-transform:uppercase}
+.articlePanel .collectionKind{background:#fff0da;color:#964329}
+.collection:hover .readMore{color:var(--coral-ink)}
