@@ -24,3 +24,8 @@
 .bannerToggle{display:grid;place-items:center;flex:none;border:1px solid #a6d0d6;border-radius:50%;width:44px;height:44px;background:#ffffff20;color:#fff;font:700 28px/1 var(--condensed)}
 .bannerToggle::after{content:"+"}
 .collapsible[open]>.banner .bannerToggle::after{content:"−"}
+
+/* A surrounding discovery card already supplies the frame. */
+:global(.home-expand-body) .widget{border:0;border-radius:0;background:transparent;box-shadow:none;margin:0;overflow:visible}
+:global(.home-expand-body) .widget .banner{border-radius:14px}
+:global(.home-expand-body) .widget .form,:global(.home-expand-body) .widget .results{padding-inline:0}
