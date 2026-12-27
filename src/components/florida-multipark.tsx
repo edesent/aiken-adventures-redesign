@@ -82,7 +82,7 @@ function ParkOfferGroup({group,showTitle=true}:{group:(typeof groups)[number];sh
  return <div style={{borderTop:"1px solid #d1e0e8",padding:"18px 0"}}>
    {showTitle?<h3>{group.title}</h3>:null}<p>{group.description}</p>
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(220px,100%),1fr))",gap:12}}>
-     {group.indices.map(i=>{const offer=offers[i];return <div key={offer.label} style={{border:"1px solid #d1e0e8",borderRadius:12,padding:12,background:"#fff"}}><h4>{offer.label}</h4><PriceButton offer={offer} quote={priceForOffer("florida-multi-park",offer)} merchantLabel={i===1||i===4?"Groupon":i===2||i===5||i===7?"Undercover Tourist":"Official pricing"}/></div>})}
+     {group.indices.map(i=>{const offer=offers[i];return <div key={offer.label} style={{border:"1px solid #d1e0e8",borderRadius:12,padding:12,background:"#fff"}}><h4>{offer.label}</h4>{i===2||i===5?<p>Undercover Tourist is worth a look if you plan to spend several days at the parks and want meals included. Compare the full package with the cost of buying tickets and meals separately.</p>:i===7?<p>If your family wants the freedom to visit all four parks, compare this Undercover Tourist package with the official unlimited ticket.</p>:null}<PriceButton offer={offer} quote={priceForOffer("florida-multi-park",offer)} merchantLabel={i===1||i===4?"Groupon":i===2||i===5||i===7?"Undercover Tourist":"Official pricing"}/></div>})}
    </div>
  </div>;
 }
