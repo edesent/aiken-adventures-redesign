@@ -27,8 +27,8 @@ const blogExamples=["best-things-to-do-in-daytona-beach-florida","peppa-pig-them
 
 function ServiceCaseGallery({entries}:{entries:typeof caseStudies}){
  function tile(entry:(typeof caseStudies)[number]){
-   const src=entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
-   return <Link key={entry.slug} className={portfolioStyles.caseGalleryCard} href={"/work-with-us/case-studies/"+entry.slug}><div className={portfolioStyles.caseGalleryThumb}>{src?<img src={src} alt="" loading="lazy" width={480} height={270}/>:hasCampaignCollage(entry.slug)?<CampaignCover slug={entry.slug}/>:<span className="eyebrow">Case study</span>}</div><strong className={portfolioStyles.caseGalleryName}>{entry.partner.name}</strong><span className={portfolioStyles.caseGalleryAction}>View case study →</span></Link>;
+   const src=entry.slug==="tozo"?"/images/portfolio/tozo-reel-poster.jpg":entry.campaignPhoto?.src??(entry.partner.videos.length?`https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg`:undefined);
+   return <Link key={entry.slug} className={portfolioStyles.caseGalleryCard} href={"/work-with-us/case-studies/"+entry.slug}><div className={portfolioStyles.caseGalleryThumb}>{src?<img src={src} alt="" loading="lazy" width={480} height={270} style={entry.slug==="tozo"?{objectPosition:"50% 48%"}:undefined}/>:hasCampaignCollage(entry.slug)?<CampaignCover slug={entry.slug}/>:<span className="eyebrow">Case study</span>}</div><strong className={portfolioStyles.caseGalleryName}>{entry.partner.name}</strong><span className={portfolioStyles.caseGalleryAction}>View case study →</span></Link>;
  }
  return <><div className={portfolioStyles.caseGallery}>{entries.slice(0,4).map(tile)}</div>{entries.length>4?<details className={portfolioStyles.caseMore}><summary><span className={portfolioStyles.seeMore}>See {entries.length-4} more case studies +</span><span className={portfolioStyles.seeLess}>Show fewer case studies −</span></summary><div className={portfolioStyles.caseGallery}>{entries.slice(4).map(tile)}</div></details>:null}</>;
 }
