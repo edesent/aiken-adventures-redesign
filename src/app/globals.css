@@ -4251,3 +4251,21 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .nav-recent .recent-heading{padding:9px 12px;font-size:.78rem;font-weight:700;color:var(--blue-dark);}
 @media(min-width:1241px){.nav-recent .recent-parent{padding:9px 7px;}.nav-recent .recent-parent span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.nav-recent .recent-parent::after{display:none;}}
 @media(max-width:1240px){.nav-recent .recent-parent{justify-content:flex-start;}.nav-recent .recent-heading{display:none;}}
+
+/* A compact footer with the very same sections and destinations as the header. */
+.site-footer .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:clamp(22px,4vw,48px)}
+.site-footer .footer-brand{grid-column:auto}
+.footer-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px 18px;min-width:0}
+.footer-menu-group,.footer-menu-direct{min-width:0;border:1px solid #ffffff25;border-radius:12px;background:#ffffff08}
+.footer-menu-group summary,.footer-menu-direct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:49px;list-style:none;color:var(--sun);font:800 clamp(16px,2vw,19px)/1.2 var(--condensed);letter-spacing:.055em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.footer-menu-group summary::-webkit-details-marker{display:none}
+.footer-menu-group summary span,.footer-menu-direct span{font-size:22px;line-height:1;color:#cfe3ef;flex:none}
+.footer-menu-group[open] summary{border-bottom:1px solid #ffffff20}
+.footer-menu-group[open] summary span{font-size:0}
+.footer-menu-group[open] summary span::after{content:"−";font-size:22px}
+.footer-menu-links{display:grid;gap:5px;padding:9px 16px 14px}
+.footer-menu-links a{display:block;color:#e3eff6;padding:8px 0;font:600 17px/1.25 var(--condensed);overflow-wrap:anywhere}
+.footer-menu-links a:hover,.footer-menu-direct:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:4px}
+.footer-menu-links .footer-menu-overview{color:var(--sun);font-weight:800}
+.footer-menu-group summary:focus-visible,.footer-menu a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@media(max-width:680px){.site-footer .footer-grid{grid-template-columns:minmax(0,1fr);gap:23px;padding-block:30px}.footer-menu{grid-template-columns:minmax(0,1fr);gap:8px}.footer-menu-group summary,.footer-menu-direct{padding:13px 15px}.footer-menu-links{padding-inline:15px}}
