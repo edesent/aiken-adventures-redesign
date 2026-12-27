@@ -358,30 +358,34 @@
     },
     {
       "query": "TGI Fridays cheddar bacon potato skins snack crisps",
-      "link": "https://www.amazon.com/s/?field-keywords=TGI+Fridays+cheddar+bacon+potato+skins+snack+crisps&search-alias=aps&tag=aikenadventur-20",
-      "linkType": "category-search",
+      "link": "https://www.amazon.com/dp/B00OWG23QM/ref=nosim?tag=aikenadventur-20",
+      "linkType": "user-supplied-product",
       "legacyAsin": "B07CTZF67N",
-      "asin": null,
+      "asin": "B00OWG23QM",
       "manufacturerReference": "https://www.utzsnacks.com/products/tgi-fridays-cheddar-bacon-potato-skins",
-      "availability": "not verified on Amazon",
+      "availability": "Reported available in Amazon shopping results supplied by Anthony, Dec 27; not independently verified",
       "imageStatus": "obsolete Amazon widget removed",
       "articles": [
         "best-american-style-restaurants-on-international-drive"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "productName": "TGI Fridays cheddar & bacon potato skins chips, 4 oz three bags"
     },
     {
       "query": "YouTube Secrets audiobook",
-      "link": "https://www.amazon.com/dp/B07Q5278CH/ref=nosim?tag=aikenadventur-20",
-      "linkType": "original-listing",
-      "asin": "B07Q5278CH",
+      "link": "https://www.amazon.com/dp/B09ZHHXX6P/ref=nosim?tag=aikenadventur-20",
+      "linkType": "user-supplied-product",
+      "asin": "B09ZHHXX6P",
       "manufacturerReference": "https://courses.seancannell.com/YouTube-Secrets-2nd-Edition",
-      "availability": "original listing, current availability and edition unverified",
+      "availability": "Reported available in Amazon shopping results supplied by Anthony, Dec 27; not independently verified",
       "imageStatus": "no product image",
       "articles": [
         "best-online-courses-for-travel-content-creation"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "productName": "YouTube Secrets second-edition Kindle ebook (not audiobook)",
+      "legacyAsin": "B07Q5278CH",
+      "note": "Audiobook unavailable in user-supplied results; use clearly labeled Kindle alternative and author page."
     }
   ]
 }
