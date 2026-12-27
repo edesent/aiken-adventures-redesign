@@ -22,6 +22,6 @@ export function PriceButton({offer, quote, primary=false, merchantLabel}: {offer
       <strong>{quote.description}</strong><br/>{quote.unit}. {quote.tax}
     </div>:null}
     <a className={`button ${primary?"deal-primary":"reverse"}`} href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"} aria-label={`${label}: ${offer.label}${price&&quote?", "+quote.description+" "+quote.unit:""}`} style={{width:"100%"}}>{label}</a>
-    {price&&quote?<div style={{fontSize:12,lineHeight:1.4,color:"var(--muted)",marginTop:7}}>Checked {checked}. Price may change; confirm at checkout.</div>:null}
+    {(price&&quote)||offer.affiliate?<div style={{fontSize:13,lineHeight:1.45,color:"#536675",marginTop:7}}>{price&&quote?<span>Checked {checked}. Price may change; confirm at checkout.</span>:null}{offer.affiliate?<span style={{display:"block",marginTop:price?3:0}}>We may earn a commission if you book through this link, at no extra cost to you.</span>:null}</div>:null}
   </div>;
 }
