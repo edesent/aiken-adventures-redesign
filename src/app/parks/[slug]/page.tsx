@@ -63,9 +63,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       </header>
       {disneyHub ? <DisneyParkMatcher/> : null}
       <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{(disneyHub || universalHub || legolandHub) ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}{disneyHub?<a className="button reverse" href="#resort-hotels" style={{marginLeft:8}}>Compare lodging</a>:null}</div>
-      <p className={styles.finePrint}>Some booking links are affiliate links. We may earn a commission at no extra cost to you.</p>
       <PricingDisclosure className={styles.block} id="tickets" eyebrow="Compare before you book" title={disneyHub?"Disney World theme park tickets & pricing":park.name+" admission & ticket prices"} hint="Compare available admission, ticket sellers and verified starting prices.">
-        <p className={styles.finePrint}>Affiliate links may earn us a commission at no extra cost to you.</p>
         {disneyHub && selectedDisneyPark ? <div className={styles.offer}><p className="eyebrow">Your selected Disney park</p><h3>{selectedDisneyPark.name} ticket options</h3><p>If you plan to spend the whole day at {selectedDisneyPark.name}, select a one-day ticket for this park and your visit date. If you're visiting several Disney parks, compare multi-day tickets or a Park Hopper ticket, which lets you visit more than one theme park on the same day.</p><div className={styles.offers}>{selectedDisneyPark.offers.map((offer,index)=><article key={offer.label} className={styles.offer}><h4>{offer.label}</h4><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(selectedDisneyPark.slug,offer)} primary={index===0}/></article>)}</div><Link className="text-link" href={"/parks/"+selectedDisneyPark.slug}>Explore {selectedDisneyPark.name} →</Link></div>:null}
         {disneyHub && selectedDisneyPark ? null : disneyIndividual || universalIndividual || legolandWaterIndividual ? <><ParkSpecificOffers park={park}/><div style={{marginTop:20}}><Link className="button reverse" href={disneyIndividual?"/parks/disney-world#tickets":universalIndividual?"/parks/universal-orlando#tickets":"/parks/legoland#tickets"}>{disneyIndividual?"Compare pricing for all Disney World parks →":universalIndividual?"Compare pricing for all Universal Orlando parks →":"Compare pricing for all LEGOLAND resort parks →"}</Link><p className={styles.finePrint}>Opens the full resort pricing guide on a separate page.</p></div></>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
           {dayOffers.slice(0,2).map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
@@ -115,7 +113,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
           <li>Always check ride height limits so that you know how many rides your children can enjoy within any given park.</li>
           <li>Finally, review show times and character meet-and-greet times and make dining reservations to plan your day efficiently and reduce walking.</li>
         </ul></>:<ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>}
-        {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
+        {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a><p className={styles.finePrint}>We may earn a commission if you book through this link, at no extra cost to you.</p></>:null}
       </PricingDisclosure>
       {disneyHub||disneyIndividual?<PricingDisclosure className={styles.block} title="Surviving Disney: our essentials kit" hint="A few supplies that can make your Disney park day easier and more enjoyable.">
         <p>After many visits to Disney World with our children, we’ve learned that a little preparation can make all the difference. We’ve put together a list of our favorite park-day essentials, from comfortable walking shoes and ponchos to portable phone chargers, water bottles and supplies for those traveling with little ones. These are the things we recommend packing so you can spend less time worrying and more time making memories together.</p>
@@ -164,7 +162,7 @@ function UniversalPricingPage() {
         <p className={styles.notice}>Some ticket links are affiliate links. We may earn a commission at no extra cost to you. Confirm all prices, inclusions and restrictions before booking.</p>
       </PricingDisclosure>
       <ResidentPassOptions group="Universal Orlando"/>
-      <PricingDisclosure className={styles.block} id="tickets" eyebrow="Choose your park" title="Compare Universal Orlando tickets" hint="Select the park and compare available ticket sellers."><p className={styles.finePrint}>Affiliate links may earn us a commission at no extra cost to you.</p><p className={styles.finePrint}>Confirm Volcano Bay’s reopening calendar before purchasing.</p>
+      <PricingDisclosure className={styles.block} id="tickets" eyebrow="Choose your park" title="Compare Universal Orlando tickets" hint="Select the park and compare available ticket sellers."><p className={styles.finePrint}>Confirm Volcano Bay’s reopening calendar before purchasing.</p>
         <div className={styles.universalTicketList}>
           {groups.map(slug=>{
             const guide=getParkGuide(slug);
@@ -178,14 +176,14 @@ function UniversalPricingPage() {
           <PricingDisclosure level={3} title="Entertainment.com member offers" hint="Compare potential membership savings.">
             <p>Entertainment lists an exclusive Universal Orlando Resort offer, with estimated savings of $40. Membership is required; exact ticket prices, eligible parks and dates are shown through the member offer, not publicly confirmed.</p>
             <div className={styles.universalTicketSources}>
-              <a className="button deal-primary" href="https://www.anrdoezrs.net/click-100656272-15482517" target="_blank" rel="sponsored noopener noreferrer">Entertainment membership</a>
+              <a className="button deal-primary" href="https://www.anrdoezrs.net/click-100656272-15482517" target="_blank" rel="sponsored noopener noreferrer">Entertainment membership</a><p className={styles.finePrint}>We may earn a commission if you join through this link, at no extra cost to you.</p>
               <a className="button reverse" href="https://member.entertainment.com/offers/50362539" target="_blank" rel="noopener noreferrer">Existing member offer</a>
             </div>
           </PricingDisclosure>
           <PricingDisclosure level={3} id="hotels" title="Universal hotels & vacation packages" hint="Compare lodging plus park tickets.">
             <p>One of the reasons we like Undercover Tourist is that you can often find extra savings when you book your hotel and theme park tickets together. Undercover Tourist currently advertises an extra $10 per qualifying ticket with a two-night resort stay, and selected five-night packages also offer savings. Take a look at Universal’s own seasonal hotel offers, too, so you can compare the whole cost of your vacation. Restrictions and availability vary.</p>
             <div className={styles.universalTicketSources}>
-              {hotelOffer?<a className="button deal-primary" href={hotelOffer.href} target="_blank" rel="sponsored noopener noreferrer">Undercover Tourist packages</a>:null}
+              {hotelOffer?<a className="button deal-primary" href={hotelOffer.href} target="_blank" rel="sponsored noopener noreferrer">Undercover Tourist packages</a>:null}{hotelOffer?<p className={styles.finePrint}>We may earn a commission if you book through this link, at no extra cost to you.</p>:null}
               <a className="button reverse" href="https://www.universalorlando.com/web/en/us/places-to-stay/hotels/special-offers" target="_blank" rel="noopener noreferrer">Universal hotel offers</a>
             </div>
           </PricingDisclosure>
@@ -241,7 +239,7 @@ function LegoResortOptions(){
   return <PricingDisclosure className={styles.block} id="resort-hotels" eyebrow="Stay close to the fun" title="Compare LEGOLAND resort hotels" hint="Compare room-only deals with hotel-and-ticket packages.">
     <p>Groupon currently lists room-only stays at LEGOLAND Hotel, Pirate Island Hotel and LEGOLAND Beach Retreat. Compare the total cost with LEGOLAND's own hotel-plus-ticket packages; the Groupon room offer does not include admission, and parking and taxes may be extra.</p>
     <div className={styles.universalTicketSources}>
-      <a className="button deal-primary" href="https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fga-bk-legoland-florida-resort-2" target="_blank" rel="sponsored noopener noreferrer">Check Groupon hotel deals</a>
+      <a className="button deal-primary" href="https://www.kqzyfj.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fga-bk-legoland-florida-resort-2" target="_blank" rel="sponsored noopener noreferrer">Check Groupon hotel deals</a><p className={styles.finePrint}>We may earn a commission if you book through this link, at no extra cost to you.</p>
       <a className="button reverse" href="https://www.legoland.com/florida/places-to-stay/" target="_blank" rel="noopener noreferrer">Official LEGOLAND hotel offers</a>
     </div>
   </PricingDisclosure>;
