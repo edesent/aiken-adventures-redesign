@@ -67,3 +67,21 @@
 .caseMore>summary:focus-visible{outline:3px solid #287b89}
 .caseMore:not([open]) .seeLess,.caseMore[open] .seeMore{display:none}
 @media(max-width:600px){.caseGallery{gap:9px}.caseGalleryCard{padding:6px;gap:6px;border-radius:12px}.caseGalleryThumb{aspect-ratio:4/3;border-radius:8px}.caseGalleryName{font-size:clamp(17px,4.1vw,20px);padding:1px 2px}.caseGalleryAction{font-size:.76rem;padding:0 2px 4px}}
+
+/* Signature cinematography: full-bleed, silent motion hero; mobile preserves the whole frame. */
+.videoHero{position:relative;isolation:isolate;overflow:hidden;background:#0d2f45;color:#fff}
+.videoHeroMedia{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0d2f45}
+.videoHeroMedia video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.videoHeroMedia::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,33,49,.94) 0%,rgba(8,33,49,.82) 37%,rgba(8,33,49,.48) 66%,rgba(8,33,49,.16) 100%);pointer-events:none}
+.videoHeroInner{position:relative;z-index:1;width:100%;display:block!important;pointer-events:none;min-height:clamp(520px,47vw,720px);padding-bottom:100px!important}
+.videoHeroInner>div{max-width:680px;pointer-events:auto}
+.videoHeroCaption{position:absolute;z-index:3;bottom:20px;right:clamp(18px,4vw,48px);display:flex;align-items:center;gap:12px;color:white;font-size:14px;padding:7px 10px 7px 14px;background:rgba(8,33,49,.86);border-radius:99px}
+.videoHeroCaption button{background:#fff;color:#123e55;border:0;padding:8px 12px;border-radius:99px;font-weight:700;cursor:pointer;min-height:40px}
+@media(max-width:680px){
+ .videoHeroMedia{position:relative;inset:auto;width:100%;aspect-ratio:16/9}
+ .videoHeroMedia video{object-fit:contain}
+ .videoHeroMedia::after{background:linear-gradient(transparent 60%,rgba(8,33,49,.45) 100%)}
+ .videoHeroCaption{bottom:8px;right:8px;font-size:11px;gap:7px;padding:4px 5px 4px 9px}
+ .videoHeroCaption button{min-height:34px;padding:6px 10px;font-size:12px}
+ .videoHeroInner{min-height:0;padding-top:28px!important;padding-bottom:52px!important}
+}
