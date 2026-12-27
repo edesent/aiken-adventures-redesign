@@ -17,7 +17,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare LEGOLAND resort tickets",
         "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
-        "note": "Select a ticket expressly including the park you want.",
+        "note": "Undercover Tourist is one of our go-to places to look for discounted attraction tickets. If you're visiting LEGOLAND, Peppa Pig or the water park, make sure the ticket you choose includes the places your family wants to visit. It's also worth comparing eligible hotel and ticket bundles for your trip.",
         "affiliate": true
       }
     ],
@@ -120,7 +120,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare LEGOLAND resort tickets",
         "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
-        "note": "Select a ticket expressly including the park you want.",
+        "note": "Undercover Tourist is one of our go-to places to look for discounted attraction tickets. If you're visiting LEGOLAND, Peppa Pig or the water park, make sure the ticket you choose includes the places your family wants to visit. It's also worth comparing eligible hotel and ticket bundles for your trip.",
         "affiliate": true
       },
       {
@@ -357,7 +357,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Universal tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
-        "note": "Select a ticket explicitly including your chosen parks.",
+        "note": "Undercover Tourist is a great place to start comparing discounted Universal tickets and vacation packages. If you want to visit more than one Universal park, choose a ticket that includes each park on your list. You may also find better value by bundling your tickets with your hotel stay.",
         "affiliate": true
       },
       {
@@ -434,7 +434,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Universal tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
-        "note": "Select a ticket explicitly including your chosen parks.",
+        "note": "Undercover Tourist is a great place to start comparing discounted Universal tickets and vacation packages. If you want to visit more than one Universal park, choose a ticket that includes each park on your list. You may also find better value by bundling your tickets with your hotel stay.",
         "affiliate": true
       },
       {
@@ -471,7 +471,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Universal tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
-        "note": "Select a ticket explicitly including your chosen parks.",
+        "note": "Undercover Tourist is a great place to start comparing discounted Universal tickets and vacation packages. If you want to visit more than one Universal park, choose a ticket that includes each park on your list. You may also find better value by bundling your tickets with your hotel stay.",
         "affiliate": true
       },
       {
@@ -499,7 +499,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Universal tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
-        "note": "Select a ticket explicitly including your chosen parks.",
+        "note": "Undercover Tourist is a great place to start comparing discounted Universal tickets and vacation packages. If you want to visit more than one Universal park, choose a ticket that includes each park on your list. You may also find better value by bundling your tickets with your hotel stay.",
         "affiliate": true
       },
       {
@@ -533,7 +533,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare Universal tickets",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Funiversal-orlando-resort%2F",
-        "note": "Select a ticket explicitly including your chosen parks.",
+        "note": "Undercover Tourist is a great place to start comparing discounted Universal tickets and vacation packages. If you want to visit more than one Universal park, choose a ticket that includes each park on your list. You may also find better value by bundling your tickets with your hotel stay.",
         "affiliate": true
       },
       {
@@ -568,7 +568,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Compare LEGOLAND resort tickets",
         "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
-        "note": "Select a ticket expressly including the park you want.",
+        "note": "Undercover Tourist is one of our go-to places to look for discounted attraction tickets. If you're visiting LEGOLAND, Peppa Pig or the water park, make sure the ticket you choose includes the places your family wants to visit. It's also worth comparing eligible hotel and ticket bundles for your trip.",
         "affiliate": true
       },
       {
@@ -609,13 +609,13 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Undercover Tourist – 1-day water park (blockout dates)",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
-        "note": "Valid at either Blizzard Beach or Typhoon Lagoon, whichever is open. One park per day; 2027 summer blockout dates apply.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets, including water park tickets. This option lets you visit one Disney water park (whichever is open), but some summer dates in 2027 are excluded. If you're planning a summer vacation, check your dates before you buy.",
         "affiliate": true
       },
       {
         "label": "Undercover Tourist – 1-day water park (no blockout dates)",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
-        "note": "Valid at whichever Disney water park is open; no park hopping. Confirm hours and closures before visiting.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. This water park option has no blockout dates and gives you admission to one open Disney water park for the day, not both. Check the park's opening calendar before planning your visit.",
         "affiliate": true
       }
     ],
@@ -649,13 +649,13 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Undercover Tourist – 1-day water park (blockout dates)",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-with-blockout-dates-ticket%2F",
-        "note": "Valid at either Blizzard Beach or Typhoon Lagoon, whichever is open. One park per day; 2027 summer blockout dates apply.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets, including water park tickets. This option lets you visit one Disney water park (whichever is open), but some summer dates in 2027 are excluded. If you're planning a summer vacation, check your dates before you buy.",
         "affiliate": true
       },
       {
         "label": "Undercover Tourist – 1-day water park (no blockout dates)",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2F1-day-disney-water-park-ticket%2F",
-        "note": "Valid at whichever Disney water park is open; no park hopping. Confirm hours and closures before visiting.",
+        "note": "Undercover Tourist is our favorite source for discounted Disney World tickets. This water park option has no blockout dates and gives you admission to one open Disney water park for the day, not both. Check the park's opening calendar before planning your visit.",
         "affiliate": true
       }
     ],
@@ -925,7 +925,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Undercover Tourist – one-day admission",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fcrayola-experience%2F",
-        "note": "General admission ages 3+; non-refundable, expires three months after purchase. Compare selected date and checkout total.",
+        "note": "Undercover Tourist is another place to look for a deal on a fun, indoor family adventure at Crayola Experience. This is a general admission ticket for ages 3 and up; it's non-refundable and expires three months after purchase, so check your visit date and the final price before booking.",
         "affiliate": true
       },
       {
@@ -986,7 +986,7 @@ export const parkGuides: ParkGuide[] = [
       {
         "label": "Undercover Tourist – check ticket availability",
         "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Fmiami%2Flion-country-safari%2F",
-        "note": "Retailer lists this attraction, but no current purchasable price was verified; check availability before booking.",
+        "note": "Undercover Tourist lists Lion Country Safari, so it's worth checking when you're planning a trip. We haven't been able to confirm a ticket available for purchase at the moment, so compare availability and the current price directly before you book.",
         "affiliate": true
       }
     ],
