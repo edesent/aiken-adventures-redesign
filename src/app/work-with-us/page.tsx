@@ -6,7 +6,7 @@ import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
 import { partnerData, viewerQuotes } from "@/lib/partners";
-import { brandServices, serviceHref } from "@/lib/brand-services";
+import { BrandServiceMenu } from "@/components/brand-service-menu";
 import { audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 import { partnershipGroups } from "@/lib/partnership-groups";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
@@ -199,14 +199,7 @@ export default function WorkWithUsPage() {
       </section>
 
       <section className="section-wrap">
-        <div className="service-list">
-          <h3>What we can make for you</h3>
-          <ul>
-            {brandServices.map((service) => (
-              <li key={service.slug}><a href={serviceHref(service.slug)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,textDecoration:"none"}}><span>{service.title}</span><span aria-hidden="true">→</span></a></li>
-            ))}
-          </ul>
-        </div>
+        <BrandServiceMenu/>
       </section>
 
       <section className="section-wrap" id="partnerships">
