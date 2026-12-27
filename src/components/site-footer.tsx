@@ -25,7 +25,6 @@ export function SiteFooter() {
           </Link>
           <p>{site.tagline}</p>
           <SocialIcons />
-          <Link className="text-link" href="/plan-your-adventure">Plan your next adventure →</Link>
         </div>
 
         <nav className="footer-menu" aria-label="Footer navigation">
