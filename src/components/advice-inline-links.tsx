@@ -37,7 +37,7 @@ export function parkAdviceLinks(slug:string):InlineLink[]{
    add("Undercover Tourist can offer extra savings",hotels);
  }
  if(slug==="legoland"||slug==="peppa-pig"||slug==="legoland-water-park"){
-   if(slug==="peppa-pig")add("Peppa Pig's own tickets",exact("Compare LEGOLAND resort tickets"));
+   if(slug==="peppa-pig"){add("Peppa Pig's own tickets",park.offers.find(o=>!o.affiliate)?.href,false);add("LEGOLAND resort bundles",exact("Compare LEGOLAND resort tickets"));}
  }
  if(slug==="seaworld-orlando"){
    official("the park's official promotions","https://seaworld.com/orlando/tickets/");
@@ -66,7 +66,7 @@ export function parkAdviceLinks(slug:string):InlineLink[]{
  }
  if(slug==="ripleys"){
    // Location anchors are limited to the explicit location comparison sentence.
-   add("Orlando, St. Augustine, or Panama City Beach","/parks/ripleys#tickets",false);
+   add("Orlando, St. Augustine, or Panama City Beach","#tickets",false);
  }
  return result;
 }
@@ -86,7 +86,7 @@ export function AdviceInlineText({text,links}:{text:string;links:InlineLink[]}){
   if(pos>offset)nodes.push(text.slice(offset,pos));
   const {href,phrase,affiliate}=chosen;
   const inlineStyle={color:"#216684",fontWeight:600,textDecoration:"underline",textUnderlineOffset:"3px",overflowWrap:"anywhere" as const};
-  nodes.push(href.startsWith("/")?<Link key={pos} href={href} style={inlineStyle}>{phrase}</Link>:<a key={pos} href={href} style={inlineStyle} target="_blank" rel={affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>{phrase}</a>);
+  nodes.push((href.startsWith("/")||href.startsWith("#"))?<Link key={pos} href={href} style={inlineStyle}>{phrase}</Link>:<a key={pos} href={href} style={inlineStyle} target="_blank" rel={affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>{phrase}</a>);
   used.add(href);offset=pos+phrase.length;
  }
  return <>{nodes}</>;
