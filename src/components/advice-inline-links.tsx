@@ -45,6 +45,7 @@ export function parkAdviceLinks(slug:string):InlineLink[]{
    official("All-Day Dining","https://seaworld.com/orlando/dining/all-day-dining-deal/");
    official("SeaWorld's vacation packages","https://seaworld.com/orlando/vacation-packages/");
    official("hotel partners","https://seaworld.com/orlando/vacation-packages/hotel-partners/");
+   official("eligible teachers","https://seaworld.com/orlando/tickets/free-florida-teacher-card/");
    official("teacher","https://seaworld.com/orlando/tickets/free-florida-teacher-card/");
    official("military discounts","https://seaworld.com/orlando/tickets/military-discount/");
  }
