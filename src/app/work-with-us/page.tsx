@@ -38,6 +38,7 @@ const categoryPhotos: Record<string,string> = {
 // Destination-first covers selected from original campaign photos or authentic video frames.
 // These are specific to the Work With Us portfolio, preserving each case study's gallery.
 const portfolioCoverOverrides: Record<string, {src:string;alt:string;position?:string}> = {
+  "tozo": {src:"/images/portfolio/tozo-reel-poster.jpg",alt:"Original TOZO campaign closeup of earbuds in their charging case",position:"50% 48%"},
   "floridas-historic-coast": {src:"/images/portfolio/historic-coast-vivian-castillo.jpg",alt:"Vivian at the Castillo de San Marcos ramparts overlooking the water during the May 17, 2023 Historic Coast campaign"},
   "panama-city-beach": {src:"/images/portfolio/pcb-skywheel-ig.webp",alt:"The SkyWheel Panama City Beach entrance beneath a dramatic Florida sky from the March 10, 2025 hosted campaign",position:"50% 25%"},
   "peppa-pig-legoland": {src:"/images/portfolio/peppa-rainbow-entrance.jpg",alt:"Anthony walking beneath the colorful Peppa Pig Theme Park rainbow entrance with a stroller during the March 11, 2022 hosted visit"},
