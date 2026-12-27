@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Quote = { quote: string; by?: string; sourceUrl?: string };
 
-export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
+export function ViewerTestimonials({ quotes, variant="viewer" }: { quotes: Quote[]; variant?:"viewer"|"partner" }) {
+  const partner=variant==="partner";
+  const label=partner?"Partner testimonials":"Viewer testimonials";
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -24,7 +26,7 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || paused || interacting || count < 2) return;
+    if (partner || reduced.matches || paused || interacting || count < 2) return;
     const interval = window.setInterval(() => {
       const el = track.current;
       if (!el || document.hidden) return;
@@ -34,7 +36,7 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
       el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
     }, 8000);
     return () => window.clearInterval(interval);
-  }, [paused, interacting, count]);
+  }, [partner, paused, interacting, count]);
 
   useEffect(() => {
     const el = track.current;
@@ -49,12 +51,12 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
 
   if (!count) return null;
   return (
-    <div role="region" aria-roledescription="carousel" aria-label="Viewer testimonials"
+    <div role="region" aria-roledescription="carousel" aria-label={label}
       onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
       onFocusCapture={() => setInteracting(true)} onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setInteracting(false);
-      }} style={{ borderRadius: 22, background: "#fff5e4", border: "1px solid #f3dfcf", overflow: "hidden" }}>
-      <div ref={track} tabIndex={0} aria-label="Swipe through viewer testimonials"
+      }} style={{ borderRadius: 22, background: partner?"#fff":"#fff5e4", border: partner?"1px solid #e4ecef":"1px solid #f3dfcf", overflow: "hidden" }}>
+      <div ref={track} tabIndex={0} aria-label={"Swipe through "+label.toLowerCase()}
         onScroll={() => {
           const el = track.current;
           if (el && el.clientWidth > 0) {
@@ -77,8 +79,8 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
             style={{ flex:"0 0 100%", minWidth:0, margin:0, boxSizing:"border-box", scrollSnapAlign:"start",
               display:"flex",flexDirection:"column",justifyContent:"center", minHeight:230, padding:"clamp(24px,5vw,54px)", color:"#153f55" }}>
             <span aria-hidden="true" style={{ color:"#d66545", fontSize:"3.75rem",lineHeight:".75",fontFamily:"Georgia,serif" }}>“</span>
-            <blockquote style={{ margin:"14px 0 18px",fontSize:"clamp(1.1rem,2.5vw,1.8rem)",fontWeight:650,lineHeight:1.45,overflowWrap:"anywhere" }}>{entry.quote}</blockquote>
-            {entry.by ? <figcaption style={{ fontSize:".93rem",color:"#4b6271",fontWeight:600 }}>{entry.by}</figcaption> : null}
+            <blockquote style={{ margin:"14px 0 18px",fontSize:"clamp(1.1rem,2.5vw,1.8rem)",fontWeight:partner?400:650,lineHeight:1.45,overflowWrap:"anywhere" }}>{entry.quote}</blockquote>
+            {entry.by ? <figcaption style={{ fontSize:partner?"1rem":".93rem",color:partner?"#a84429":"#4b6271",fontWeight:partner?800:600,fontFamily:partner?"var(--condensed)":undefined }}>{entry.by}</figcaption> : null}
             {entry.sourceUrl ? <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link" style={{alignSelf:"flex-start",marginTop:16,fontSize:".93rem"}}>Read full comment on YouTube</a> : null}
           </figure>
         ))}
@@ -87,7 +89,7 @@ export function ViewerTestimonials({ quotes }: { quotes: Quote[] }) {
         <button type="button" aria-label="Previous testimonial" className="button light" onClick={() => {setPaused(true);move(current.current-1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>←</button>
         <span style={{ fontSize:".88rem",fontWeight:700,color:"#153f55" }}>{active+1} / {count}</span>
         <button type="button" aria-label="Next testimonial" className="button light" onClick={() => {setPaused(true);move(current.current+1,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);}}>→</button>
-        <button type="button" aria-label={paused ? "Resume automatic rotation" : "Pause automatic rotation"} className="button light" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
+        {!partner?<button type="button" aria-label={paused ? "Resume automatic rotation" : "Pause automatic rotation"} className="button light" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>:<span style={{fontSize:".82rem",color:"#456576",fontWeight:700}}>Swipe to see more</span>}
       </div>:null}
     </div>
   );
