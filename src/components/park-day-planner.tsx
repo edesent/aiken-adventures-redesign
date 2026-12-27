@@ -1,4 +1,5 @@
 "use client";
+import {ToolSection} from "@/components/tool-section";
 import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {useEffect,useState} from "react";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
  return <section className="section-wrap park-day-planner-section" id="park-day-planner" aria-labelledby="park-day-planner-title">
   <div className="park-day-planner">
    <div className="park-planner-header"><div><p className="eyebrow">Plan smarter before you book</p><h2 id="park-day-planner-title">Build your perfect Florida park day</h2><p>Pick your park and family size to compare verified ticket options and find the guides that help make the most of your visit.</p></div><span className="planner-stamp" aria-hidden="true">FAMILY<br/>DAY OUT</span></div>
-   <div className="park-planner-grid">
+   <ToolSection number={1} title="Choose your park & family" hint={park.name+" · "+(adults+children.length)+" guests"} initialOpen><div className="park-planner-grid">
     <div className="park-planner-fields">
      {disneySelection?<p className="planner-note"><strong>From your park quiz:</strong> We’ve carried over {disneySelection.parkLabel||"your selected park"} and children’s ages. We assumed two adults; guests age 10 and up use adult ticket pricing. Adjust your party below.</p>:null}
      <label>Where are you headed?<select value={park.slug} onChange={e=>setSlug(e.target.value)}>{groups.map(group=><optgroup label={group} key={group}>{parks.filter(p=>p.group===group).map(p=><option key={p.slug} value={p.slug}>{p.name}</option>)}</optgroup>)}</select></label>
@@ -61,22 +62,22 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
       {known?<><p className="planner-total-label">Verified starting ticket estimate</p><strong className="planner-total">{dollars(known.total!)}</strong><p className="planner-detail">{known.q.description}. {known.q.tax} This is the selected ticket offer only, not your complete trip cost. Dates, availability and fees can change.</p><p className="planner-checked">Checked {new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(known.q.checkedAt))}</p></>:quotes.length?<><p className="planner-total-label">Verified ticket option from</p><strong className="planner-total">{dollars(quotes[0].amount)}</strong><p className="planner-detail">{quotes[0].description}. {quotes[0].tax} A full family estimate requires confirmed rates for every selected age; use the seller links below. Plan other expenses separately.</p></>:<p className="planner-detail">{now?"No current price is verified for this exact attraction. Check the seller for your selected dates, ages and ticket type.":"Checking current ticket options…"}</p>}
      </div>
     </div>
-   </div>
-   <div className="park-planner-options">
+   </div></ToolSection>
+   <ToolSection number={2} title="Compare ticket options" hint={quotes.length?quotes.length+" currently verified quotes":"See current prices from ticket sellers"}><div className="park-planner-options">
      <h3>Compare ticket options</h3><p>Offers may include different parks or visit lengths. Compare like-for-like and the checkout total.</p>
      <div className="planner-option-grid">{(quotes.length?quotes.slice(0,3).map(q=>({q,offer:park.offers.find(o=>o.label===q.offerLabel&&o.href===q.href)})).filter(x=>!!x.offer):park.offers.slice(0,3).map(offer=>({offer,q:undefined}))).map(({q,offer})=>offer?<article key={offer.label} className="planner-option"><h4>{offer.label}</h4><PriceButton offer={offer} quote={q} merchantLabel={merchant(offer)}/></article>:null)}</div>
-   </div>
-   <aside aria-label="Complete your park-day budget" style={{border:"1px solid #e8d4ad",borderRadius:16,padding:"15px 17px",background:"#fff6e3",margin:"18px 0",color:"#153f55"}}>
+   </div></ToolSection>
+   <ToolSection number={3} title="Budget for the whole park day" hint="Parking, dining, lockers and ticket-bundle advice"><aside aria-label="Complete your park-day budget" style={{border:"1px solid #e8d4ad",borderRadius:16,padding:"15px 17px",background:"#fff6e3",margin:"18px 0",color:"#153f55"}}>
      <p className="eyebrow" style={{margin:"0 0 5px"}}>Before you book</p><h3 style={{margin:"0 0 7px"}}>Budget for the whole park day</h3>
      {park.slug==="discovery-cove"?<p>Discovery Cove includes meals, drinks, lockers and its own parking in day-resort admission. Check the terms for add-on experiences or other parks.</p>:<p>In addition to the tickets, price the meals and drinks your family will need, parking per vehicle and locker rentals (especially for rides or water parks). Check whether your ticket, package or pass already includes any of these costs.</p>}
      {park.offers.some(o=>merchant(o)==="Undercover Tourist")?<p>{park.group==="Walt Disney World"?"Undercover Tourist is our favorite source for discounted Disney World tickets.":"Undercover Tourist is one of our go-to places to look for discounted attraction tickets."} If you&rsquo;re planning a vacation, you can often save even more by bundling your tickets with your hotel stay and a rental car if you need one. Compare the total with booking each part of your trip separately.</p>:null}
      <Link className="text-link" href={"/parks/"+park.slug+"#booking-advice"}>See our park-specific buying advice</Link>
-   </aside>
-   <div className="planner-related">
+   </aside></ToolSection>
+   <ToolSection title="Make the most of your park day" hint="Our videos, guides and packing advice"><div className="planner-related">
      <div><p className="eyebrow">Watch &amp; read before you go</p><h3>Make the most of your park day</h3></div>
      <div>{park.featured?<a className="text-link" href={"https://www.youtube.com/watch?v="+park.featured.id} target="_blank" rel="noopener noreferrer">Watch our park video</a>:<Link className="text-link" href={park.videoHub}>Explore related videos</Link>}<Link className="text-link" href={park.article?"/"+park.article.slug:park.articleHub}>{park.article?"Read our related guide":"Explore related articles"}</Link></div>
    </div>
-   <ParkPrepLinks park={park.slug} childAges={children}/>
+   <ParkPrepLinks park={park.slug} childAges={children}/></ToolSection>
    <p className="planner-note">Ticket prices are refreshed regularly; expired or unverified quotes are hidden automatically. Some links are affiliate links.</p>
   </div>
  </section>;
