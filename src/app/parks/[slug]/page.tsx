@@ -107,8 +107,14 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         <p>Choose the park you want to visit, explore our available family videos and return to the shared ticket comparison to select the correct admission.</p>
         <div className={styles.offers}>{universalThemeParkSlugs.map(universalSlug=>{const guide=getParkGuide(universalSlug);return guide?<article key={universalSlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
       </section>:null}
-      <PricingDisclosure className={styles.block} title="What to budget for" hint="Plan for the whole day: parking, food, lockers and family extras.">
-        <ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
+      <PricingDisclosure className={styles.block} title="What to budget for" hint={disneyHub||disneyIndividual?"Tickets, parking, food and planning your day.":"Plan for the whole day: parking, food, lockers and family extras."}>
+        {disneyHub||disneyIndividual?<><p>Don’t forget to also consider the following when pricing your theme park vacation:</p><ul className={styles.tips}>
+          <li>Compare date-based one-park-per-day tickets versus Park Hopper tickets to make sure that you are getting the best value for what you want to accomplish each day.</li>
+          <li>It’s helpful to know that children under 3 do not need theme park admission, but be sure to also check age-based rates for older children.</li>
+          <li>Don’t forget to budget separately for parking, food, optional Lightning Lane and stroller rental.</li>
+          <li>Always check ride height limits so that you know how many rides your children can enjoy within any given park.</li>
+          <li>Finally, review show times and character meet-and-greet times and make dining reservations to plan your day efficiently and reduce walking.</li>
+        </ul></>:<ul className={styles.tips}>{park.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>}
         {park.stroller ? <><h3>Traveling with little ones?</h3><p>Staying in the Orlando area or flying into Orlando International Airport? Compare stroller rentals through Kingdom Strollers. Confirm delivery or pickup eligibility for your location.</p><a className="button reverse" href="https://www.kingdomstrollers.com/?ref=mwuynmf" target="_blank" rel="sponsored noopener noreferrer">Check stroller rentals</a></>:null}
       </PricingDisclosure>
       {!disneyHub && !universalHub && related.length ? <PricingDisclosure className={styles.block} title={park.group==="Other Florida attractions"?"Explore more Florida attractions":"Plan another nearby adventure"} hint="More park and attraction pricing guides."><div className={styles.related}>{related.map(p=><Link key={p.slug} href={"/parks/"+p.slug}>{p.name}</Link>)}</div></PricingDisclosure>:null}
