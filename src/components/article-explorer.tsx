@@ -13,7 +13,7 @@ export function ArticleExplorer({sections,excerpt}:{sections:ExplorerSection[];e
  return <div className={styles.explorer} ref={root}>
   <div className={styles.intro}><p className={styles.kicker}>YOUR ADVENTURE, YOUR WAY</p><h2>Explore what interests you</h2>{excerpt?<p>{excerpt}</p>:null}<p className={styles.hint}>Tap a photo or heading for the full story, tips and videos.</p><div className={styles.controls}><button type="button" onClick={()=>setAll(true)}>Expand all</button><button type="button" onClick={()=>setAll(false)}>Collapse all</button></div></div>
   <div className={styles.cards}>{sections.map(s=><details className={styles.card} data-article-section key={s.id} id={s.id}><summary className={styles.summary}>
-   {s.image?<img src={s.image} alt="" className={styles.image} loading="lazy" decoding="async"/>:<span className={styles.noImage} aria-hidden="true">✦</span>}
+   {s.image?<img src={s.image} alt="" className={styles.image} loading="lazy" decoding="async" onError={event=>{event.currentTarget.style.display="none"}}/>:null}
    <div className={styles.heading}><h2>{s.title}</h2>{s.preview?<p>{s.preview}</p>:null}<span className={styles.openHint}>Explore details</span></div><span className={styles.toggle} aria-hidden="true"></span>
   </summary><div className={styles.body}>{s.body}</div></details>)}</div>
  </div>
