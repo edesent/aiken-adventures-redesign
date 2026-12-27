@@ -77,6 +77,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
         <p className={styles.finePrint}>Prices vary by date, ages, residency and package. Verified starting prices show the last check time; if a price is unavailable or outdated, use the seller link. Compare the same dates and inclusions.</p>
       </PricingDisclosure>
+      {park.slug==="peppa-pig"?<p className={styles.notice}><strong>Taking a preschooler?</strong> <Link className="text-link" href="/peppa-pig-theme-park-with-a-preschooler">Read what our first Peppa Pig visit taught us about the rides, play areas and how much time to plan →</Link></p>:null}
       <ParkBookingAdvice slug={park.slug}/>
       {isUnited ? <FloridaMultiParkSection parkAnnualOffers={parkAnnualOffers}/> : null}
       {park.slug!=="discovery-cove"?<ResidentPassOptions group={park.group}/>:null}
