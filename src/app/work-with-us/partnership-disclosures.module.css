@@ -15,3 +15,9 @@
  .cards .card>summary>span:last-child::before,.cards .card>summary>span:last-child::after{top:14px;left:8px;right:8px}
  .cards .card>div:last-child{padding:12px}
 }
+
+/* Featured portfolio cover: generous hero on phones, alongside the label on desktop. */
+.creativeCard>summary{grid-template-columns:minmax(250px,37%) minmax(0,1fr) 40px;gap:24px;padding:16px 18px}
+.creativeCard>summary>div:first-child{aspect-ratio:16/9}
+.creativeCard>summary>div:first-child img{object-fit:cover;object-position:center}
+@media(max-width:600px){.creativeCard>summary{grid-template-columns:minmax(0,1fr) 38px;gap:12px;padding:12px}.creativeCard>summary>div:first-child{grid-column:1/-1}}
