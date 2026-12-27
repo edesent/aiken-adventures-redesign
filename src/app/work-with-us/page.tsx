@@ -11,6 +11,15 @@ import { audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 import { partnershipGroups } from "@/lib/partnership-groups";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
+import { PricingDisclosure } from "@/components/pricing-disclosure";
+import partnershipStyles from "./partnership-disclosures.module.css";
+
+const categoryPhotos: Record<string,string> = {
+  destinations:"/images/portfolio/pcb-skywheel-ig.webp",
+  attractions:"/images/portfolio/seaworld-orca-ig.webp",
+  travel:"/images/case-study-glamper-exterior-bright.jpg",
+  products:"/images/portfolio/shibumi-beach-shade.webp",
+};
 
 
 // Destination-first covers selected from original campaign photos or authentic video frames.
@@ -228,8 +237,8 @@ export default function WorkWithUsPage() {
           <h2>Explore our work by partnership type</h2>
           <p>From tourism and attractions to vacation stays and consumer products, see how we help families discover experiences and useful products. Featured video lifetime views are verified as of {campaignViewsAsOf}; historical campaign results and social post data are labeled separately.</p>
         </div>
-        <nav aria-label="Partnership categories" style={{display:"flex",flexWrap:"wrap",gap:12,margin:"0 0 32px"}}>{partnershipGroups.filter(group=>group.entries.length).map(group=><a key={group.id} className="button" href={`#partnership-${group.id}`}>{group.label} ({group.entries.length})</a>)}</nav>
-        {partnershipGroups.filter(group=>group.entries.length).map(group=><section key={group.id} id={`partnership-${group.id}`} style={{margin:"0 0 48px",scrollMarginTop:100}}><div className="section-heading"><h3 style={{fontSize:"clamp(1.5rem,3vw,2rem)",marginBottom:8}}>{group.label}</h3><p>{group.description}</p></div><div className="video-grid">
+        <div className={partnershipStyles.cards} aria-label="Partnership categories">
+          {partnershipGroups.filter(group=>group.entries.length).map(group=><PricingDisclosure key={group.id} id={`partnership-${group.id}`} level={3} className={partnershipStyles.card} photo={categoryPhotos[group.id]} title={group.label} hint={`${group.entries.length} case studies · Tap to explore`}><p>{group.description}</p><div className="video-grid">
           {group.entries.map(entry=>(
             <article key={entry.slug} className="vcard">
               <a href={`/work-with-us/case-studies/${entry.slug}`} style={{display:"block"}}>{!portfolioCoverOverrides[entry.slug] && hasCampaignCollage(entry.slug) ? <CampaignCover slug={entry.slug} /> : <PortfolioPhotoCover src={portfolioCoverOverrides[entry.slug]?.src ?? entry.campaignPhoto?.src ?? (entry.partner.videos.length ? `https://i.ytimg.com/vi/${entry.partner.videos[0].id}/hqdefault.jpg` : undefined)} alt={portfolioCoverOverrides[entry.slug]?.alt ?? entry.campaignPhoto?.alt ?? `Original campaign imagery: ${entry.partner.name}`} title={portfolioCoverLabels[entry.slug]?.title ?? entry.partner.name} subtitle={portfolioCoverLabels[entry.slug]?.subtitle ?? entry.type} position={portfolioCoverOverrides[entry.slug]?.position}/>} </a>
@@ -237,7 +246,8 @@ export default function WorkWithUsPage() {
             </article>
 
           ))}
-        </div></section>)}
+        </div></PricingDisclosure>)}
+        </div>
       </section>
 
       <section className="shows">
