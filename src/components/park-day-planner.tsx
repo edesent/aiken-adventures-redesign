@@ -1,5 +1,4 @@
 "use client";
-import "./planner-flat.css";
 import {ToolSection} from "@/components/tool-section";
 import {ParkResultArtwork} from "@/components/park-result-artwork";
 import {useEffect,useState} from "react";
