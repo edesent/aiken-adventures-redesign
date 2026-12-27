@@ -204,6 +204,12 @@ function DisneyResortOptions(){
     <p>Start with your travel dates, room needs, number of guests and the parks you want to visit. The cheapest nightly rate is not always the cheapest vacation. Compare the complete cost of lodging, taxes, resort fees, parking, transportation, breakfast and admission for the same dates.</p>
     <div className={styles.offers}>
       <article className={styles.offer}>
+        <h3>Undercover Tourist hotel &amp; ticket bundles</h3>
+        <p>Undercover Tourist is our favorite source for discounted Disney World tickets, and it’s worth checking their hotel deals as well. Some of the greatest savings can come when you bundle your park and attraction tickets with your hotel stay and a rental car, if your family actually needs one. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Before you book, compare the cost of your whole vacation with buying everything separately and with Disney’s own special offers.</p>
+        <VisualResourceLink href={hotelHref} affiliate kind="hotel" title="Compare Undercover Tourist hotel deals" description="Find current options for lodging or eligible ticket packages." label="Booking partner"/>
+        <p className={styles.notice}>We may earn a commission on qualifying purchases at no extra cost to you.</p>
+      </article>
+      <article className={styles.offer}>
         <h3>DVC Rental Store</h3>
         <p>Rent Disney Vacation Club points without buying a membership. DVC Rental Store hosted our family at Animal Kingdom Lodge in October 2024. At the time, we compared $760 through DVC Rental Store with $1,620 direct through Disney for the same two-night villa stay. Rates and availability vary; this is a historical comparison, not a current quote. Compare room type, cancellation terms and payment deadlines carefully.</p>
         <VisualResourceLink href={dvcHref} affiliate title="Explore DVC Rental Store" description="Compare Disney Vacation Club point rentals for your dates." label="Our hosted stay" photo="/images/portfolio/dvc-reservations-animal-kingdom-pool.webp"/>
@@ -216,12 +222,6 @@ function DisneyResortOptions(){
         <VisualResourceLink href="/disney-world-good-neighbor-hotels-guide" title="Explore all 42 Good Neighbor hotels" description="Browse the verified hotel list and compare rates for individual properties." label="AikenAdventures lodging guide" photo="/images/portfolio/magic-moment-disney-castle.webp"/>
         <p><a className="text-link" href="https://disneyworld.disney.go.com/resorts/good-neighbor-hotels/" target="_blank" rel="noopener noreferrer">Disney’s official overview ↗</a></p>
         <p><a className="text-link" href="https://disneyworld.disney.go.com/guest-services/early-entry/" target="_blank" rel="noopener noreferrer">Check Early Entry eligibility</a></p>
-      </article>
-      <article className={styles.offer}>
-        <h3>Undercover Tourist hotel &amp; ticket bundles</h3>
-        <p>Undercover Tourist is our favorite source for discounted Disney World tickets, and it’s worth checking their hotel deals as well. Some of the greatest savings can come when you bundle your park and attraction tickets with your hotel stay and a rental car, if your family actually needs one. In December 2026, Undercover Tourist listed savings up to 30% on selected resort stays from January 3 through April 29, 2027. Offers depend on availability and conditions. Before you book, compare the cost of your whole vacation with buying everything separately and with Disney’s own special offers.</p>
-        <VisualResourceLink href={hotelHref} affiliate kind="hotel" title="Compare Undercover Tourist hotel deals" description="Find current options for lodging or eligible ticket packages." label="Booking partner"/>
-        <p className={styles.notice}>We may earn a commission on qualifying purchases at no extra cost to you.</p>
       </article>
       <article className={styles.offer}>
         <h3>Stay at a Disney Resort hotel</h3>
