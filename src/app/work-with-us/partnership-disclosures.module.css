@@ -52,3 +52,13 @@
 .demographics>div:nth-child(2) .barTrack>span{background:linear-gradient(90deg,#df7556,#f0ae78)}
 .kitNote{color:#526b78;font-size:.83rem;line-height:1.5;margin:10px 0}
 @media(max-width:750px){.intro{grid-template-columns:1fr;gap:18px}.socialGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.socialCard{padding:14px}.demographics{grid-template-columns:1fr}.metricGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cases{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.caseRow{display:grid;grid-template-columns:clamp(110px,20%,180px) minmax(0,1fr) 24px;gap:15px;align-items:center;padding:10px;border:1px solid #d1e1e6;border-radius:13px;background:#fffefa;color:#153f55;text-decoration:none;min-width:0}
+.caseRow:hover{border-color:#27798a;background:#f0f9f9}
+.caseRow:focus-visible{outline:3px solid #287b89;outline-offset:2px}
+.caseThumb{width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#e7f2f3;display:grid;place-items:center}
+.caseThumb img{width:100%;height:100%;object-fit:cover;display:block}
+.caseName{font:800 clamp(19px,2.4vw,25px)/1.15 var(--condensed);overflow-wrap:anywhere}
+.caseArrow{font-size:20px;font-weight:800;color:#216684;text-align:center}
+@media(max-width:600px){.cases{gap:8px}.caseRow{grid-template-columns:88px minmax(0,1fr) 17px;gap:10px;padding:8px}.caseName{font-size:19px}.caseThumb{aspect-ratio:4/3}.caseArrow{font-size:18px}}
