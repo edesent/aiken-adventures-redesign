@@ -47,3 +47,10 @@
 }
 
 .planner-card-grid #planner-prep > .home-expand-summary .home-expand-image::after{content:"Pack & prepare"}
+
+/* Match the four planner steps to the calm discovery deck palette. */
+.adventure-plan-page{background:#f2f8fa}
+.adventure-plan-page .planner-journey-nav{background:#fff;border-color:#d1e5ea}
+.adventure-plan-page .planner-journey-nav a b{background:#246582;box-shadow:0 3px #17475f}
+.adventure-plan-page .planner-stage .city-deals,.adventure-plan-page .planner-stage .stay22-card{background:#fff;border-color:#c7dce0}
+.adventure-plan-page .planner-stroller-offer{border-color:#c7dce0;background:#edf6f8}
