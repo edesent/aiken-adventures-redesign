@@ -5,6 +5,7 @@ import { getAdventureIndex } from "@/lib/adventure-index";
 import { getExternalRecommendations,regionResources } from "@/lib/external-adventures";
 import { TicketStrip } from "@/components/ticket-deals";
 import { HomeDisclosure } from "@/components/home-disclosure";
+import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { RotatingCardPhoto } from "@/components/rotating-card-photo";
 import { VideoCard } from "@/components/video-card";
 import { ArticleCover } from "@/components/article-cover";
@@ -194,6 +195,7 @@ function WorkWithUs() {
 
   return (
     <section className="section-wrap home-partner-section">
+      <PricingDisclosure id="home-partners" className="home-partner-disclosure" eyebrow="For brands and destinations" title="Work with the Aikens" hint="Explore our partnerships and how we can help families discover your brand.">
       <div className="partner-band">
         <div className="home-partner-main">
           <Image src="/images/palm-beach-family-ocean.webp" alt="The Aiken family looking out over the ocean together in Palm Beach, Florida" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 610px" className="home-partner-photo" />
@@ -239,6 +241,7 @@ function WorkWithUs() {
           <Link className="text-link partner-all" href="/work-with-us">Explore all partnerships</Link>
         </div>
       </div>
+      </PricingDisclosure>
     </section>
   );
 }
