@@ -14,6 +14,18 @@ import { ViewerTestimonials } from "@/components/viewer-testimonials";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { SocialIcon } from "@/components/social-icons";
 import partnershipStyles from "./partnership-disclosures.module.css";
+import videoCatalog from "../../../content/videos.json";
+
+// Reuse the channel catalog refreshed by the existing YouTube sync.
+const viewCounts = new Map<string, number>();
+for (const video of [...Object.values(videoCatalog.shows).flat(), ...videoCatalog.latest]) {
+  if (typeof video.views === "number") viewCounts.set(video.id, Math.max(viewCounts.get(video.id) ?? 0, video.views));
+}
+function viewLabel(id: string) {
+  const views = viewCounts.get(id);
+  return views === undefined ? undefined : `${views.toLocaleString("en-US")} views`;
+}
+
 
 const categoryPhotos: Record<string,string> = {
   destinations:"/images/portfolio/pcb-skywheel-ig.webp",
@@ -245,7 +257,7 @@ export default function WorkWithUsPage() {
           <PricingDisclosure id="most-watched-videos" className={partnershipStyles.creativeCard} photo={mostWatched[0]?`https://i.ytimg.com/vi/${mostWatched[0].id}/hqdefault.jpg`:undefined} eyebrow="What our audience watches most" title="Our most-watched videos" hint="Parks, resorts and towns, toured with small children. Tap to watch our audience favorites.">
             <div className="video-grid">
               {mostWatched.map((video) => (
-                <VideoCard key={video.id} id={video.id} title={video.title} />
+                <VideoCard key={video.id} id={video.id} title={video.title} meta={viewLabel(video.id)} />
               ))}
             </div>
           </PricingDisclosure>
