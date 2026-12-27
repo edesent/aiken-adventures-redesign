@@ -1,0 +1,25 @@
+/* Planning tools are already inside a disclosure card. Keep the content
+   continuous rather than adding multiple nested frames and phone gutters. */
+.home-expand-body #park-day-planner,
+.planner-stage #park-day-planner{width:100%;max-width:none;margin:0;padding:0!important}
+#park-day-planner .park-day-planner{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;overflow:visible}
+#park-day-planner .park-planner-fields{border:0;border-radius:0;background:transparent;padding:0}
+#park-day-planner .park-planner-grid{gap:14px}
+#park-day-planner .park-pricing-guide-cta{grid-column:1/-1;width:100%;white-space:normal;text-align:center;justify-content:center;padding:13px 18px;min-height:48px}
+#park-day-planner .park-planner-options{margin:0;padding:0;border:0}
+#park-day-planner .planner-option-grid{gap:0;margin:8px 0 0}
+#park-day-planner .planner-option{border:0;border-radius:0;background:transparent;box-shadow:none;padding:12px;gap:8px;border-left:1px solid #dce6e9}
+#park-day-planner .planner-option:first-child{border-left:0}
+#park-day-planner .planner-related{border-radius:0;background:transparent;padding:0}
+#park-day-planner .park-planner-summary{padding:16px}
+.home-expand-body .planner-ticket-disclosure{border-radius:0;border:0;border-top:1px solid #bbd6dc;background:transparent}
+.home-expand-body .planner-ticket-disclosure>summary{padding-inline:0}
+.home-expand-body .planner-ticket-disclosure>div{padding:8px 0;background:transparent}
+.home-expand-body .adventure-finder{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
+.home-expand-body .adventure-form{border:0;border-radius:0;background:transparent;padding:0}
+@media(max-width:750px){
+ #park-day-planner .planner-option{padding:15px 0;border-left:0;border-top:1px solid #dce6e9}
+ #park-day-planner .planner-option:first-child{border-top:0;padding-top:8px}
+ .home-expand-body .park-day-planner-section,.planner-stage .park-day-planner-section{padding-inline:0}
+ .home-expand-body #park-day-planner .park-pricing-guide-cta{font-size:15px}
+}
