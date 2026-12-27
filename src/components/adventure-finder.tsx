@@ -229,7 +229,7 @@ export function AdventureFinder({entries,regions,recommendations,resources,varia
       </ToolSection>
       {planner&&!results.surprise?<AttractionPassRecommendations region={region} interest={interest} age={age} budget={budget} setting={setting} activityDays={activityDays}/>:null}
       <p className="external-region-link"><a className="text-link" href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title} for even more ideas</a></p>
-      {results.best.length||results.related.length?<ToolSection title="From our family’s adventures" hint={results.best.length?results.best.length+" guides, videos & ticket resources":"Other guides from this region"}>
+      {results.best.length||results.related.length?<ToolSection title="From our family’s adventures" hint={results.best.length?results.best.length+" guides, videos & ticket resources":"Other guides from this region"} initialOpen={results.surprise||!results.suggestions.length&&!results.otherSuggestions.length}>
       {!results.surprise&&age!=="any"&&results.best.length?<p className="adventure-result-intro">We prioritize content for your selected ages and travel preferences, without excluding other relevant outings.</p>:null}
       {results.best.length?<div className="adventure-result-grid">{results.best.slice(0,limit).map(item=>renderResult(item))}</div>:null}
       {!results.surprise&&results.best.length>limit?<button type="button" className="button reverse adventure-more-button" onClick={()=>setLimit(n=>n+3)}>Show {Math.min(3,results.best.length-limit)} more matches ({results.best.length-limit} remaining) →</button>:null}
