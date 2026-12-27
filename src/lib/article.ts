@@ -192,6 +192,11 @@ export function readingMinutes(contentHtml: string) {
 /** Split at safe, top-level headings so original section markup/media and anchor IDs are preserved. */
 export type CompactArticleSection={id:string;title:string;preview:string;image?:string;html:string};
 const sectionPhotographs:Record<string,Record<string,string>>={
+ "free-things-to-do-at-disney-world-without-park-tickets":{
+  "1. Enjoy Disney’s BoardWalk in the evening":"/images/portfolio/dvc-reservations-boardwalk-entrance.webp",
+  "3. Make Disney transportation part of the adventure":"https://i.ytimg.com/vi/tV1dRojQC5U/hqdefault.jpg",
+  "4. Spend some time at Disney Springs":"https://i.ytimg.com/vi/EmnsvW_x0qI/hqdefault.jpg"
+ },
  "best-things-to-do-in-gainesville-florida":{
   "Carson Springs Wildlife Conservation Foundation":"/images/portfolio/carson-rhino.webp",
   "Kanapaha Botanical Gardens":"/images/portfolio/kanapaha-gazebo-ig.webp"
