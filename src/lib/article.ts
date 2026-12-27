@@ -195,6 +195,14 @@ const sectionPhotographs:Record<string,Record<string,string>>={
  "best-things-to-do-in-gainesville-florida":{
   "Carson Springs Wildlife Conservation Foundation":"/images/portfolio/carson-rhino.webp",
   "Kanapaha Botanical Gardens":"/images/portfolio/kanapaha-gazebo-ig.webp"
+ },
+ "best-deals-for-florida-family-travel":{
+  "1. Go City Orlando Explorer Pass":"/images/posts/2020-11-12-14.09.16-1.webp",
+  "2. Go City Orlando All-Inclusive Pass":"/images/portfolio/seaworld-festival-orca.jpg",
+  "3. Tampa Bay CityPASS and Tampa Bay C3":"/images/posts/2021-07-05-10.15.18.webp",
+  "4. Go City Miami Explorer Pass":"/images/article-sections/miami-bayside-family.webp",
+  "5. Go City Miami All-Inclusive Pass":"/images/article-sections/miami-frost-aquarium.webp",
+  "How to tell if a Florida attraction pass is worth buying":"/images/portfolio/busch-gardens-colorful-tower.webp"
  }
 };
 function compactPreview(html:string){
@@ -214,7 +222,7 @@ export function compactArticleSections(contentHtml:string,slug:string):CompactAr
  const sections:CompactArticleSection[]=[];
  function add(id:string,title:string,html:string){
   if(!html.trim())return;
-  const photo=sectionPhotographs[slug]?.[title];
+  const photo=sectionPhotographs[slug]?.[title]??(title==="Need a stroller for your Orlando vacation?"?"/images/article-sections/florida-family-stroller.webp":undefined);
   const local=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>({src:attribute(m[0],"src"),alt:attribute(m[0],"alt")})).find(x=>/^\/images\//.test(x.src)&&!/logo|advertis|affiliate|banner|pixel/i.test(x.src+" "+x.alt))?.src;
   const vid=toArticleBlocks(html).find((block):block is Extract<ArticleBlock,{kind:"video"}>=>block.kind==="video");
   sections.push({id,title,preview:compactPreview(html),image:photo||local||(vid?"https://i.ytimg.com/vi/"+vid.videoId+"/hqdefault.jpg":undefined),html});
