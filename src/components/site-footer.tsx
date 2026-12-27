@@ -28,14 +28,17 @@ export function SiteFooter() {
           <Link className="text-link" href="/plan-your-adventure">Plan your next adventure →</Link>
         </div>
 
-        {site.navigation.filter(group=>group.children?.length).map(group => (
-          <nav key={group.label} className="footer-column" aria-label={group.label}>
-            <h2><Link href={group.href}>{group.label}</Link></h2>
-            {group.children?.map(child => (
-              <Link key={child.label} href={child.href}>{child.label}</Link>
-            ))}
-          </nav>
-        ))}
+        <nav className="footer-menu" aria-label="Footer navigation">
+          {site.navigation.map(group => group.children?.length ? (
+            <details key={group.label} name="footer-navigation" className="footer-menu-group">
+              <summary>{group.label}<span aria-hidden="true">+</span></summary>
+              <div className="footer-menu-links">
+                {group.label !== "About" ? <Link href={group.href} className="footer-menu-overview">{group.label === "Work With Us" ? "Partnership overview" : group.label === "Pricing Guides" ? "All pricing guides" : `All ${group.label.toLowerCase()}`}</Link> : null}
+                {group.children.map(child => <Link key={child.label} href={child.href}>{child.label}</Link>)}
+              </div>
+            </details>
+          ) : <Link key={group.label} className="footer-menu-direct" href={group.href}>{group.label}<span aria-hidden="true">→</span></Link>)}
+        </nav>
       </div>
 
       <div className="footer-legal">
