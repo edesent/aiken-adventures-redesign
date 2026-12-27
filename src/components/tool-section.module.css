@@ -1,13 +1,13 @@
 /* Compact disclosure used inside the planning tools. */
-.panel{min-width:0;margin:10px 0;border:1px solid #bdd6dc;border-radius:14px;background:#f7fbfb;overflow:hidden;scroll-margin-top:115px}
-.summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;color:#123e55;min-height:54px}
+.panel{min-width:0;margin:0;border:0;border-top:1px solid #c4dbe0;border-radius:0;background:transparent;overflow:visible;scroll-margin-top:115px}
+.summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 2px;cursor:pointer;color:#123e55;min-height:54px}
 .summary::-webkit-details-marker{display:none}.summary::marker{content:""}
 .summary:focus-visible{outline:3px solid #22718a;outline-offset:-3px}
 .number{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#205f76;color:white;font-weight:800;font-size:.85rem}
 .copy{flex:1;min-width:0;display:grid;gap:3px}.title{font-family:var(--condensed,inherit);font-weight:850;font-size:1.05rem;line-height:1.2}.hint{font-size:.79rem;line-height:1.35;color:#506c7a;overflow-wrap:anywhere}
 .icon{flex:0 0 30px;height:30px;display:grid;place-items:center;background:#e1f0f0;color:#205c71;border:1px solid #a5c6cf;border-radius:50%;font-size:1.25rem;font-weight:700}.icon::before{content:"+"}.panel[open]>.summary .icon::before{content:"−"}
-.panel[open]>.summary{border-bottom:1px solid #c8dfe3}
-.body{padding:13px 14px;background:#fff;min-width:0}
+.panel[open]>.summary{background:#edf6f7}
+.body{padding:12px 2px;background:transparent;min-width:0}
 .continue{display:block;width:100%;margin:12px 0 0;padding:11px 13px;border:1px solid #27718a;background:#f2f8f9;color:#1a586e;border-radius:25px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}
 .continue:hover{background:#deeff1}
-@media(max-width:600px){.summary{padding:11px 10px;gap:8px}.body{padding:11px 10px}.title{font-size:1rem}.hint{font-size:.75rem}.number{flex-basis:25px;height:25px}}
+@media(max-width:600px){.summary{padding:12px 2px;gap:8px}.body{padding:11px 2px}.title{font-size:1rem}.hint{font-size:.75rem}.number{flex-basis:25px;height:25px}}
