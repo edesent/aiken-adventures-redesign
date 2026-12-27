@@ -5,14 +5,12 @@ import { EmailButton } from "@/components/email-button";
 import { VideoCard } from "@/components/video-card";
 import { posts, site } from "@/lib/content";
 import { partnerData, viewerQuotes } from "@/lib/partners";
-import { brandServices, photographyPortfolio, talentPortfolio, serviceHref } from "@/lib/brand-services";
-import { PortfolioSlider } from "@/components/portfolio-slider";
+import { brandServices, serviceHref } from "@/lib/brand-services";
 import { audienceSnapshot, campaignViewsAsOf } from "@/lib/case-studies";
 import { partnershipGroups } from "@/lib/partnership-groups";
 import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
-import { RotatingCardPhoto } from "@/components/rotating-card-photo";
 import { SocialIcon } from "@/components/social-icons";
 import partnershipStyles from "./partnership-disclosures.module.css";
 
@@ -230,16 +228,6 @@ export default function WorkWithUsPage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="section-wrap">
-        <PricingDisclosure id="photography-portfolio" className={partnershipStyles.creativeCard} eyebrow="Creative portfolio" title="Photography and on-camera talent" hint="See our original photography and our family’s work in front of the camera. Tap to explore both galleries." media={<RotatingCardPhoto card="creative-portfolio" photos={photographyPortfolio.slice(0,7).filter(photo=>photo.width>=photo.height).map(photo=>photo.src)} rememberAcrossVisits/>}>
-        <p>Swipe or use the arrows to explore each gallery.</p>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,370px),1fr))",gap:24}}>
-          <div><h3>Behind our lens</h3><PortfolioSlider photos={photographyPortfolio.slice(0,7)} label="Selected original AikenAdventures photography"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("photography")}>Explore photography services</a></p></div>
-          <div><h3>In front of the camera</h3><PortfolioSlider photos={talentPortfolio} label="Aiken family on-camera talent portfolio"/><p style={{marginTop:18}}><a className="text-link" href={serviceHref("talent")}>Explore talent services</a></p></div>
-        </div>
-        </PricingDisclosure>
       </section>
 
       {quoted.length ? (
