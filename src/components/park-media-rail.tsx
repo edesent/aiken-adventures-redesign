@@ -6,10 +6,29 @@ export function ParkMediaRail({children,label}:{children:ReactNode;label:string}
  const rail=useRef<HTMLDivElement>(null);
  const [overflow,setOverflow]=useState(Children.count(children)>1);
  const [edges,setEdges]=useState({first:true,last:false});
- useEffect(()=>{const el=rail.current;if(!el)return;const sync=()=>{setOverflow(el.scrollWidth>el.clientWidth+3);setEdges({first:el.scrollLeft<3,last:el.scrollLeft+el.clientWidth>=el.scrollWidth-3});};sync();el.addEventListener("scroll",sync,{passive:true});const resize=new ResizeObserver(sync);resize.observe(el);return()=>{el.removeEventListener("scroll",sync);resize.disconnect()};},[children]);
- function move(direction:number){const el=rail.current;if(!el)return;const first=el.firstElementChild;const step=first?first.getBoundingClientRect().width+16:el.clientWidth;el.scrollBy({left:direction*step,behavior:"smooth"});}
+ const [progress,setProgress]=useState(0);
+ useEffect(()=>{
+  const el=rail.current;if(!el)return;
+  const sync=()=>{
+   const max=Math.max(0,el.scrollWidth-el.clientWidth);
+   setOverflow(max>3);
+   setEdges({first:el.scrollLeft<3,last:el.scrollLeft>=max-3});
+   setProgress(el.scrollWidth?Math.min(100,Math.max(0,(el.scrollLeft+el.clientWidth)/el.scrollWidth*100)):100);
+  };
+  sync();el.addEventListener("scroll",sync,{passive:true});const resize=new ResizeObserver(sync);resize.observe(el);
+  return()=>{el.removeEventListener("scroll",sync);resize.disconnect()};
+ },[children]);
+ function move(direction:number){
+  const el=rail.current;if(!el)return;
+  const first=el.firstElementChild,second=el.children[1];
+  const step=first&&second?Math.abs(second.getBoundingClientRect().left-first.getBoundingClientRect().left):el.clientWidth;
+  el.scrollBy({left:direction*step,behavior:"smooth"});
+ }
  return <div className={styles.railWrap}>
- {overflow&&<div className={styles.controls}><span>Swipe to see more</span><div><button type="button" disabled={edges.first} onClick={()=>move(-1)} aria-label={"Previous "+label}>‹</button><button type="button" disabled={edges.last} onClick={()=>move(1)} aria-label={"Next "+label}>›</button></div></div>}
  <div className={styles.rail} ref={rail} tabIndex={0} aria-label={label}>{children}</div>
+ {overflow&&<div className={styles.controls}>
+   <div className={styles.progress}><span>Swipe to see more</span><span className={styles.track} aria-hidden="true"><span style={{width:progress+"%"}}/></span></div>
+   <div className={styles.arrows}><button type="button" disabled={edges.first} onClick={()=>move(-1)} aria-label={"Previous "+label}>‹</button><button type="button" disabled={edges.last} onClick={()=>move(1)} aria-label={"Next "+label}>›</button></div>
+ </div>}
  </div>;
 }
