@@ -36,7 +36,6 @@ export default function BlogPage() {
           <BlogTopicCards anchorIds />
         </div>
       </section>
-      <FloridaHubPreview />
       <section className="section-wrap" aria-labelledby="focused-topics-heading">
         <div className="topic-footer">
           <h2 id="focused-topics-heading">Explore even more articles</h2>
@@ -56,7 +55,8 @@ function BlogArticles() {
   const newest=newestFirst(posts).slice(0,5);
   const [feature,...more]=newest;
   if(!feature)return null;
-  return <section className="section-wrap blog-topic-preview" aria-labelledby="latest-articles-heading">
+  return <>
+  <section className="section-wrap blog-topic-preview" aria-labelledby="latest-articles-heading">
     <div className="section-heading split">
       <div><p className="eyebrow">Just published</p><h2 id="latest-articles-heading">Latest articles</h2><p>Our newest written guides, real family experiences and travel discoveries.</p></div>
       <Link className="text-link" href="/search">Search articles</Link>
@@ -73,9 +73,13 @@ function BlogArticles() {
         <Link className="text-link" href={`/${feature.slug}`}>Read the article →</Link>
       </div>
     </div>
-    <p className="eyebrow topic-feature-label">More recent articles</p>
+  </section>
+  <FloridaHubPreview />
+  <section className="section-wrap blog-topic-preview" aria-labelledby="more-recent-articles-heading">
+    <p className="eyebrow topic-feature-label" id="more-recent-articles-heading">More recent articles</p>
     <ArticleList posts={more} compact />
-  </section>;
+  </section>
+  </>;
 }
 
 function FloridaHubPreview() {
