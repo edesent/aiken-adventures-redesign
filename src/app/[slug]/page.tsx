@@ -201,7 +201,6 @@ function PostArticle({ post }: { post: Post }) {
       </div>
 
       <div className="article-discovery-footer" aria-label="Plan and discover more adventures">
-        <TicketStrip variant="article" />
         {related.length ? (
           <section className="article-recommendations-section" aria-labelledby="related-articles-heading">
             <div className="section-wrap related">
@@ -218,6 +217,7 @@ function PostArticle({ post }: { post: Post }) {
             </div>
           </section>
         ) : null}
+        <TicketStrip variant="article" />
         <DiscoveryCarousels first="articles" context="post" />
       </div>
     </article>
