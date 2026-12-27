@@ -13,6 +13,7 @@ import { CampaignCover, hasCampaignCollage } from "@/components/campaign-cover";
 import { ViewerTestimonials } from "@/components/viewer-testimonials";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { RotatingCardPhoto } from "@/components/rotating-card-photo";
+import { SocialIcon } from "@/components/social-icons";
 import partnershipStyles from "./partnership-disclosures.module.css";
 
 const categoryPhotos: Record<string,string> = {
@@ -115,6 +116,26 @@ export const metadata: Metadata = {
 
 const EMAIL = { user: "anthony", domain: "aikenadventures.com" };
 
+
+const metricPaths:Record<string,string>={
+  play:"M3 6h18v12H3z M10 9l5 3-5 3z",
+  people:"M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2 M17 8a3 3 0 1 0 0-6 M18 14a4 4 0 0 1 4 4v3",
+  film:"M3 4h18v16H3z M7 4v16 M17 4v16 M3 9h4 M3 15h4 M17 9h4 M17 15h4",
+  book:"M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1z M12 5v15",
+  clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2",
+  search:"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6",
+  globe:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20z M5 6h14 M5 18h14"
+};
+function MediaIcon({name}:{name:string}){
+ return <span className={partnershipStyles.metricIcon}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={metricPaths[name]??metricPaths.play}/></svg></span>;
+}
+function MediaMetrics({values}:{values:{value:string;label:string;icon:string}[]}){
+ return <dl className={partnershipStyles.metricGrid}>{values.map(stat=><div key={stat.label}><MediaIcon name={stat.icon}/><dd>{stat.value}</dd><dt>{stat.label}</dt></div>)}</dl>;
+}
+function AudienceBars({title,icon,rows}:{title:string;icon:string;rows:{value:string;label:string}[]}){
+ return <div><h4><MediaIcon name={icon}/>{title}</h4><dl>{rows.map(stat=><div className={partnershipStyles.barRow} key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd><span className={partnershipStyles.barTrack} aria-hidden="true"><span style={{width:stat.value}}/></span></div>)}</dl></div>;
+}
+
 export default function WorkWithUsPage() {
   const { channel } = site;
   const { partners, mostWatched } = partnerData;
@@ -133,7 +154,7 @@ export default function WorkWithUsPage() {
           <div>
             <Breadcrumbs trail={[{ label: "Work With Us" }]} />
             <p className="hero-eyebrow">Brand partnerships</p>
-            <h1 className="sticker sticker-md">Put your place or products in front of families planning a trip</h1>
+            <h1 className="sticker sticker-md">Put your place or products in front of families</h1>
             <p className="brand-lead">
               Are you a destination, accommodation, attraction, product, or service that loves to make it easier for
               families to enjoy making meaningful memories together? Then let&rsquo;s do this!
@@ -154,34 +175,7 @@ export default function WorkWithUsPage() {
         </div>
       </header>
 
-      <section className="stats brand-stats" aria-label="AikenAdventures in numbers">
-        <dl className="section-wrap stats-inner">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="stats-source">Lifetime channel figures: {channel.statsAsOf}. Subscriber count verified {audienceSnapshot.asOf}.</p>
-      </section>
-
-      <section className="section-wrap" id="media-kit">
-        <div className="section-heading"><p className="eyebrow">Media kit · YouTube Studio</p><h2>Reach families while they plan their next adventure</h2><p>Our audience comes for practical first-hand travel advice, inspiring adventures and recommendations that help families decide where to go.</p></div>
-        <dl className="stats-inner" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:20,textAlign:"center"}}>
-          {[{value:audienceSnapshot.views,label:"Views in 28 days"},{value:audienceSnapshot.monthlyAudience,label:"Monthly audience"},{value:audienceSnapshot.watchHours,label:"Watch hours in 28 days"},{value:audienceSnapshot.search,label:"Views from YouTube search"},{value:audienceSnapshot.age25to44,label:"Ages 25–44"}].map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"2rem",fontWeight:800}}>{stat.value}</dd></div>)}
-        </dl>
-        <div style={{margin:"28px 0"}}>
-          <h3>Connect with our community</h3>
-          <p>We create long-form YouTube videos, Instagram Reels and Stories, Facebook posts and short-form TikTok content. Explore our profiles to see our latest family adventures and brand collaborations.</p>
-          <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:14}}>
-            {[{name:"YouTube",url:"https://www.youtube.com/@AikenAdventures"},{name:"Instagram",url:"https://www.instagram.com/aikenadventures/"},{name:"Facebook",url:"https://www.facebook.com/AikenAdventures"},{name:"TikTok",url:"https://www.tiktok.com/@aikenadventures"}].map(profile=><a key={profile.name} className="button" href={profile.url} target="_blank" rel="noopener noreferrer">{profile.name} · @AikenAdventures</a>)}
-          </div>
-        </div>
-        <p>Audience demographics (share of YouTube views):</p><dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(125px,1fr))",gap:16,textAlign:"center"}}>{audienceSnapshot.demographics.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd style={{fontSize:"1.6rem",fontWeight:700}}>{stat.value}</dd></div>)}</dl>
-        <p className="stats-source">Source: AikenAdventures YouTube Studio, rolling 28-day report accessed {audienceSnapshot.asOf}. Demographics are based on available viewer data.</p>
-      </section>
-      <section className="section-wrap brand-split">
+      <section className={"section-wrap "+partnershipStyles.intro}>
         <div>
           <p className="eyebrow">Who you&rsquo;d be working with</p>
           <h2>A Florida family other families plan their trips around</h2>
@@ -190,8 +184,47 @@ export default function WorkWithUsPage() {
             families to make meaningful memories together through experiences. We do this by educating, equipping, and
             inspiring families to navigate new places with their young children.
           </p>
-          <Image src="/images/media-kit-family-walk.jpg" alt="The Aiken family making memories together" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 650px" style={{width:"100%",height:"auto",borderRadius:18,marginTop:20}} />
         </div>
+          <Image src="/images/media-kit-family-walk.jpg" alt="The Aiken family making memories together" width={1500} height={1000} sizes="(max-width: 900px) 90vw, 650px" style={{width:"100%",height:"auto",borderRadius:18,marginTop:0}} />
+      </section>
+
+      <section className={"section-wrap "+partnershipStyles.socialSection} aria-label="Social media">
+        <div className="section-heading"><p className="eyebrow">Connect with our community</p><h2>Follow the adventures</h2><p>Explore our videos, Reels, Stories and posts on the platforms where we share our family adventures and brand collaborations.</p></div>
+        <div className={partnershipStyles.socialGrid}>
+          {[
+            {name:"YouTube",url:"https://www.youtube.com/@AikenAdventures",description:"Long-form videos & Shorts",handle:"@AikenAdventures"},
+            {name:"Instagram",url:"https://www.instagram.com/aikenadventures/",description:"Reels, Stories & photography",handle:"@aikenadventures"},
+            {name:"Facebook",url:"https://www.facebook.com/AikenAdventures",description:"Family adventures & posts",handle:"@AikenAdventures"},
+            {name:"TikTok",url:"https://www.tiktok.com/@aikenadventures",description:"Short-form videos",handle:"@aikenadventures"}
+          ].map(profile=><a key={profile.name} className={partnershipStyles.socialCard} href={profile.url} target="_blank" rel="noopener noreferrer"><span className={partnershipStyles.socialIcon+" "+partnershipStyles["socialIcon"+profile.name]}><SocialIcon name={profile.name} size={27}/></span><strong>{profile.name}</strong><small>{profile.description}</small><small>{profile.handle}</small><span>Explore profile ↗</span></a>)}
+        </div>
+      </section>
+
+      <section className="section-wrap">
+        <PricingDisclosure id="media-kit" className={partnershipStyles.kit} eyebrow="Media kit · YouTube Studio" title="Reach families while they plan their next adventure" hint="Tap to see our lifetime reach, recent audience figures and viewer demographics.">
+          <p>Our audience comes for practical first-hand travel advice, inspiring adventures and recommendations that help families decide where to go.</p>
+          <h3>Our lifetime reach</h3>
+          <MediaMetrics values={stats.map((stat,index)=>({...stat,icon:["play","people","film","book"][index]}))}/>
+          <p className={partnershipStyles.kitNote}>Lifetime channel figures: {channel.statsAsOf}. Subscriber count verified {audienceSnapshot.asOf}.</p>
+          <h3>Our audience right now</h3>
+          <MediaMetrics values={[
+            {value:audienceSnapshot.views,label:"Views in 28 days",icon:"play"},
+            {value:audienceSnapshot.monthlyAudience,label:"Monthly audience",icon:"people"},
+            {value:audienceSnapshot.watchHours,label:"Watch hours in 28 days",icon:"clock"},
+            {value:audienceSnapshot.search,label:"Views from YouTube search",icon:"search"},
+            {value:audienceSnapshot.age25to44,label:"Ages 25–44",icon:"people"}
+          ]}/>
+          <h3>Who watches our videos</h3>
+          <div className={partnershipStyles.demographics}>
+            <AudienceBars title="Where our viewers watch" icon="globe" rows={audienceSnapshot.demographics.filter(stat=>["United States","Canada","United Kingdom"].includes(stat.label))}/>
+            <AudienceBars title="Age groups" icon="people" rows={audienceSnapshot.demographics.filter(stat=>stat.label.startsWith("Age "))}/>
+            <AudienceBars title="Viewer gender" icon="people" rows={audienceSnapshot.demographics.filter(stat=>["Female","Male"].includes(stat.label))}/>
+          </div>
+          <p className={partnershipStyles.kitNote}>Source: AikenAdventures YouTube Studio, rolling 28-day report accessed {audienceSnapshot.asOf}. Demographics are shares of YouTube views based on available viewer data. The displayed geographic and age groups are selected reported categories, not all viewers.</p>
+        </PricingDisclosure>
+      </section>
+
+      <section className="section-wrap">
         <div className="service-list">
           <h3>What we can make for you</h3>
           <ul>
