@@ -1902,7 +1902,7 @@
         "notes": "Checked all named restaurant listings, official menu/contact sources and tourism listings or state record for Casa Azteca; corrected Vero Casa Amigos location, removed irrelevant banners, added direct restaurant links. Preserved original food recommendations and Kyle G’s anecdote."
       }
     ],
-    "pending": "4 of 103 original posts remain to be fact-checked."
+    "pending": "All 103 original posts have been fact-checked; transcript enrichment continues."
   },
   "videoPosts": [
     {
@@ -2032,7 +2032,12 @@
       "videoId": "bT1gyw07k0w",
       "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
       "status": "published",
-      "source": "Complete English transcript of original AikenAdventures 2022 EPCOT toddler video. Original family advice and sponsor disclosure retained; current rides, height rules, aquarium, characters, dining and nighttime show verified using official Disney sources."
+      "source": "Complete English transcript of original AikenAdventures 2022 EPCOT toddler video. Original family advice and sponsor disclosure retained; current rides, height rules, aquarium, characters, dining and nighttime show verified using official Disney sources. Updated with genuine family Q&A observations at FInY2KO5ogE 21:29–23:04: Nemo favorite, Frozen drop and Spaceship Earth's backward darkness, Mission: SPACE play area, verified current Disney attraction pages.",
+      "sources": [
+        "https://www.youtube.com/watch?v=FInY2KO5ogE",
+        "https://disneyworld.disney.go.com/attractions/epcot/mission-space-advanced-training-lab/",
+        "https://disneyworld.disney.go.com/o/kid-friendly-rides-at-epcot.html"
+      ]
     },
     {
       "videoId": "eZtr1CoOxOI",
@@ -2802,10 +2807,11 @@
         "what-rides-can-a-1-year-old-go-on-at-magic-kingdom",
         "is-lightning-lane-worth-it-with-toddlers-at-disney-world",
         "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks",
-        "should-you-plan-a-rest-day-at-disney-world-with-toddlers"
+        "should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "free-things-to-do-at-disney-world-without-park-tickets"
       ],
       "status": "published",
-      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified. Further real question at 44:30–47:50 on arrival time for fireworks with preschoolers, supported by 18:43 and final rest-day discussion; current schedule and transport verified. Further actual viewer question at 35:37–38:45 about rest days versus three Magic Kingdom days; Alaina's shorter park day plan and Anthony's resort-day alternative preserved, with the family's actual Tomorrowland memories at 14:52–15:40.",
+      "source": "Full 59:35 English auto-caption export of owner public livestream Disney with Toddlers Q&A, Jan 9 2025; question paraphrases spoken by owners, identifiable viewer details omitted. Actual replies at 32:10 stroller for four-year-old, 40:26 infant rides, 44:00 and 53:31 Lightning Lane. No claim of using Kingdom Strollers personally or current Lightning Lane product; current official park policies, rentals and pass rules verified. Further real question at 44:30–47:50 on arrival time for fireworks with preschoolers, supported by 18:43 and final rest-day discussion; current schedule and transport verified. Further actual viewer question at 35:37–38:45 about rest days versus three Magic Kingdom days; Alaina's shorter park day plan and Anthony's resort-day alternative preserved, with the family's actual Tomorrowland memories at 14:52–15:40. Further genuine Q&A at 20:52, 24:37–26:20 and 43:09–43:59 on free Disney activities: firsthand BoardWalk evening performers and resort hopping, Electrical Water Pageant not personally viewed, current transportation and parking access clarified.",
       "sources": [
         "https://www.youtube.com/watch?v=FInY2KO5ogE",
         "https://disneyworld.disney.go.com/guest-services/stroller-rentals/",
@@ -2825,7 +2831,13 @@
         "https://disneyworld.disney.go.com/recreation/animal-kingdom-lodge/pools-animal-kingdom-lodge/",
         "https://disneyworld.disney.go.com/recreation/playgrounds/",
         "https://disneyworld.disney.go.com/resorts/animal-kingdom-villas-kidani/recreation/",
-        "https://disneyworld.disney.go.com/guest-services/bus-transportation/"
+        "https://disneyworld.disney.go.com/guest-services/bus-transportation/",
+        "https://disneyworld.disney.go.com/destinations/boardwalk/",
+        "https://disneyworld.disney.go.com/guest-services/parking/",
+        "https://disneyworld.disney.go.com/entertainment/magic-kingdom/electrical-water-pageant/",
+        "https://www.disneysprings.com/attractions-and-entertainment/",
+        "https://disneyworld.disney.go.com/faq/disney-springs/disney-springs-parking/",
+        "https://www.disneysprings.com/plan-your-visit/"
       ]
     }
   ],
@@ -2853,6 +2865,24 @@
       "title": "An Honest Conversation about Margaritaville at Sea Paradise with Children",
       "checkedDate": "2026-12-26",
       "status": "No transcript available in public YouTube export; retry when captions are available or use owner-provided text."
+    },
+    {
+      "videoId": "PlkDJnW0ryY",
+      "title": "A Typical Day at Magic Kingdom with a Toddler",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
+    },
+    {
+      "videoId": "zDpaIHoejTA",
+      "title": "Best Things to do in Cocoa Beach, Florida & Port Canaveral",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
+    },
+    {
+      "videoId": "3y6YK1qBO9M",
+      "title": "What’s New At Hollywood Studios?",
+      "checkedDate": "2026-12-26",
+      "status": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
     }
   ],
   "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims.",
@@ -2980,6 +3010,12 @@
         "time": "35:37–38:45",
         "question": "Should we do three Magic Kingdom days with toddlers or plan a resort rest day and another park?",
         "slug": "should-you-plan-a-rest-day-at-disney-world-with-toddlers"
+      },
+      {
+        "videoId": "FInY2KO5ogE",
+        "time": "20:52, 24:37–26:20, 43:09–43:59",
+        "question": "What free things can a family do at Disney World besides Disney Springs and the monorail?",
+        "slug": "free-things-to-do-at-disney-world-without-park-tickets"
       }
     ]
   }
