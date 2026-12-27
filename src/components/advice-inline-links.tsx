@@ -29,6 +29,7 @@ export function parkAdviceLinks(slug:string):InlineLink[]{
  if(park.stroller)add("stroller rentals",stroller);
  if(slug==="disney-world"){
    add("bundle your Orlando theme park tickets with your hotel or resort stay",hotels);
+   add("DVC Rental Store","https://dvcrentalstore.com/?utm_source=partner&utm_campaign=aikenadventures");
    add("DVCReservations.com","https://dvcreservations.com/",false);
    add("Disney's own packages","https://disneyworld.disney.go.com/special-offers/",false);
    add("eligible discounted Disney gift cards","/how-to-afford-disney-world",false);
