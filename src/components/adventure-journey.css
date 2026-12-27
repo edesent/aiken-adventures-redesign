@@ -103,3 +103,26 @@
 .adventure-optional{border:1px solid #b9d7dc;border-radius:14px;padding:12px 14px;margin:10px 0;background:#f5fafb}.adventure-optional summary{font-weight:800;cursor:pointer;color:#143f54;min-height:30px;display:list-item}.adventure-optional[open] summary{margin-bottom:10px}.adventure-fit-note{border-left:3px solid #2e9899;padding-left:10px;color:#174859;font-size:.95rem}.adventure-fit-note strong{color:#154653}
 
 .planner-journey-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.planner-journey-nav a:nth-child(4) b{background:#c39725;box-shadow:0 3px #896814;color:#153f55}.adventure-benefits{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:450px){.adventure-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* One personalized, compact pass recommendation inside Discover. */
+.adventure-pass-box{border:1px solid #d7c7a7;background:linear-gradient(130deg,#fffaf1,#fff0da);border-radius:18px;margin:20px 0;overflow:hidden}
+.adventure-pass-box summary{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;gap:14px;align-items:center;cursor:pointer;list-style:none;padding:14px}
+.adventure-pass-box summary::-webkit-details-marker{display:none}
+.adventure-pass-box summary img{width:88px;height:88px;object-fit:cover;border-radius:11px}
+.adventure-pass-box summary h3{font-size:clamp(19px,2.1vw,24px);line-height:1.15;margin:3px 0;color:#123c52}
+.adventure-pass-box summary p{margin:4px 0 0;font-size:14px;line-height:1.35;color:#456576}
+.adventure-pass-box summary .eyebrow{font-size:11px;color:#a8472b;margin:0}
+.adventure-pass-toggle{display:grid;place-items:center;border:1px solid #9fb8be;border-radius:50%;background:white;color:#14546e;width:34px;height:34px;font:700 24px/1 var(--condensed)}
+.adventure-pass-box[open] .adventure-pass-toggle{font-size:0}
+.adventure-pass-box[open] .adventure-pass-toggle::before{content:"−";font-size:24px}
+.adventure-pass-box summary:focus-visible{outline:2px solid #245d73;outline-offset:-3px}
+.adventure-pass-body{border-top:1px solid #e4d5b8;padding:14px}
+.adventure-pass-body>p{font-size:15px;line-height:1.55}
+.adventure-pass-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.adventure-pass-grid article{border:1px solid #e4d5b8;border-radius:13px;padding:14px;background:#fffefa;min-width:0}
+.adventure-pass-grid article h4{font-size:20px;color:#123c52;line-height:1.2;margin:4px 0 7px}
+.adventure-pass-grid article p{font-size:14px;line-height:1.48;margin:7px 0 11px}
+.adventure-pass-grid .text-link{display:block;margin-bottom:10px}
+.adventure-pass-grid .button{display:flex;justify-content:center;text-align:center;white-space:normal;min-height:44px;width:100%;font-size:14px;padding:10px 12px;letter-spacing:.04em}
+.adventure-pass-body .adventure-pass-fine{font-size:12.5px;line-height:1.45;color:#526474}
+@media(max-width:600px){.adventure-pass-box summary{grid-template-columns:70px minmax(0,1fr) 30px;gap:10px;padding:12px}.adventure-pass-box summary img{width:70px;height:70px}.adventure-pass-toggle{width:30px;height:30px}.adventure-pass-grid{grid-template-columns:minmax(0,1fr)}}
