@@ -48,9 +48,9 @@
 
 .planner-card-grid #planner-prep > .home-expand-summary .home-expand-image::after{content:"Pack & prepare"}
 
-/* Match the four planner steps to the calm discovery deck palette. */
-.home-editorial.adventure-plan-page{background:#f2f8fa}
-.adventure-plan-page .planner-journey-nav{background:#fff;border-color:#d1e5ea}
-.adventure-plan-page .planner-journey-nav a:nth-child(n) b{background:#246582;box-shadow:0 3px #17475f}
-.adventure-plan-page .planner-stage .city-deals,.adventure-plan-page .planner-stage .stay22-card{background:#fff;border-color:#c7dce0}
-.adventure-plan-page .planner-stroller-offer{border-color:#c7dce0;background:#edf6f8}
+/* The trip planning section has one teal visual identity at every step. */
+.home-editorial.adventure-plan-page{background:#f1f8f6}
+.adventure-plan-page .planner-journey-nav{background:#fff;border-color:#cde4de}
+.adventure-plan-page .planner-journey-nav a:nth-child(n) b{background:#147d80;box-shadow:0 3px #075961}
+.adventure-plan-page .planner-stage .city-deals,.adventure-plan-page .planner-stage .stay22-card{background:#fff;border-color:#c7dfdc}
+.adventure-plan-page .planner-stroller-offer{border-color:#c7dfdc;background:#e6f5f1}
