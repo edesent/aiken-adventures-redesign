@@ -27,8 +27,6 @@ export function GoodNeighborHotelDirectory(){
    <p className="eyebrow">Find the best fit for your family's stay</p>
    <h2 id="good-neighbor-heading">All {catalog.hotels.length} Disney Good Neighbor hotels</h2>
    <p>Source: <a className="text-link" href={catalog.source} target="_blank" rel="noopener noreferrer">Disney’s official Good Neighbor hotel directory</a>, checked Dec. 26, 2026. The property classifications below are the directory’s categories, not independent price ratings. Confirm hotel status, rates and amenities for your dates.</p>
-   <div ref={mapRef} id="good-neighbor-map"><Stay22HotelMap destinations={destinations} campaign={campaign} selectedCity={mapArea} onCityChange={setMapArea}/></div>
-   <div className={styles.tip}><strong>Compare your nightly budget on the live map.</strong><p>Try a target of under $125, $125–$199, or $200+ per night, then compare the total with fees and parking included. These are planning ranges, not quoted hotel rates. The map also includes other nearby hotels, so verify the property name against the directory.</p></div>
    <div className={styles.filters}>
      <label>Search hotel name<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. Fairfield, Rosen, Hilton"/></label>
      <label>Hotel category<select value={category} onChange={e=>setCategory(e.target.value)}>{["All","Standard","Suites","Premium","Resort"].map(x=><option key={x}>{x}</option>)}</select></label>
@@ -49,6 +47,8 @@ export function GoodNeighborHotelDirectory(){
    })}</div>
    {hotels.length===0?<p>No hotels match those filters. Try another area, category or name.</p>:null}
    <p className={styles.note}>Rate links use our Stay22 booking partner and may earn us a commission at no extra cost to you. A provider may show nearby alternatives when the exact property is unavailable. Always confirm the hotel name, check-in dates, occupancy, fees and final total before booking.</p>
+   <div className={styles.tip}><h3>Want to compare other hotels near Disney World?</h3><p>The map below shows available nearby hotels and vacation rentals, including properties that are not Disney Good Neighbor hotels. Use the verified directory above if Good Neighbor status is important to you.</p><p>Try a nightly budget of under $125, $125–$199, or $200+ and compare the total including fees and parking. These are planning ranges, not hotel rate quotes.</p></div>
+   <div ref={mapRef} id="good-neighbor-map"><Stay22HotelMap destinations={destinations} campaign={campaign} selectedCity={mapArea} onCityChange={setMapArea}/></div>
    <Link className="button reverse" href="/parks/disney-world#resort-hotels">Back to all Disney lodging options</Link>
  </section>;
 }
