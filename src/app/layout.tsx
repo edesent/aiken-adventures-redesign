@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import { SiteHeader } from "@/components/site-header";
+import { OffsiteLinkPolicy } from "@/components/offsite-link-policy";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <OffsiteLinkPolicy />
         <SiteAnalytics measurementId="G-XPCYNWMSRJ" privacyHref="/privacy-policy" />
       </body>
     </html>
