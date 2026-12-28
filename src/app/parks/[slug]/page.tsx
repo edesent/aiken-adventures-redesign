@@ -8,6 +8,7 @@ import { VideoCard } from "@/components/video-card";
 import { ParkResultArtwork } from "@/components/park-result-artwork";
 import { PriceButton } from "@/components/price-button";
 import { ParkTicketQuickLook } from "@/components/park-ticket-quick-look";
+import { ParkAccessibilityGuide } from "@/components/park-accessibility-guide";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { ResidentPassOptions } from "@/components/resident-pass-options";
 import { VisualResourceLink } from "@/components/visual-resource-link";
@@ -108,6 +109,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         <p>Choose the park you want to visit, explore our available family videos and return to the shared ticket comparison to select the correct admission.</p>
         <div className={styles.offers}>{universalThemeParkSlugs.map(universalSlug=>{const guide=getParkGuide(universalSlug);return guide?<article key={universalSlug} className={styles.offer}>{guide.featured?<VideoCard id={guide.featured.id} title={guide.featured.title}/>:null}<h3>{guide.name}</h3><Link className="button reverse" href={"/parks/"+guide.slug}>Explore {guide.name}</Link></article>:null})}</div>
       </section>:null}
+      <ParkAccessibilityGuide slug={park.slug}/>
       <PricingDisclosure className={styles.block} title="What to budget for" hint={disneyHub||disneyIndividual?"Tickets, parking, food and planning your day.":"Plan for the whole day: parking, food, lockers and family extras."}>
         {disneyHub||disneyIndividual?<><p>Don’t forget to also consider the following when pricing your theme park vacation:</p><ul className={styles.tips}>
           <li>Compare date-based one-park-per-day tickets versus Park Hopper tickets to make sure that you are getting the best value for what you want to accomplish each day.</li>
@@ -209,6 +211,7 @@ function UniversalPricingPage() {
           </PricingDisclosure>
         </div>
       </PricingDisclosure>
+      <ParkAccessibilityGuide slug="universal-orlando"/>
       <ParkBookingAdvice slug="universal-orlando"/>
     </div>
     <ParkMediaCarousel slug="universal-orlando"/>
