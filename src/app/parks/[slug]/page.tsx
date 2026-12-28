@@ -7,6 +7,7 @@ import { DisneyParkMatcher } from "@/components/disney-park-matcher";
 import { VideoCard } from "@/components/video-card";
 import { ParkResultArtwork } from "@/components/park-result-artwork";
 import { PriceButton } from "@/components/price-button";
+import { ParkTicketQuickLook } from "@/components/park-ticket-quick-look";
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { ResidentPassOptions } from "@/components/resident-pass-options";
 import { VisualResourceLink } from "@/components/visual-resource-link";
@@ -61,8 +62,9 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         <h1 className="sticker sticker-md">{park.name}</h1>
         <p>Find the right admission for your family, compare actual ticket options and plan your next adventure.</p>
       </header>
+      <ParkTicketQuickLook slug={park.slug} rows={park.offers.map(offer=>({offer,quote:priceForOffer(park.slug,offer)}))}/>
       {disneyHub ? <DisneyParkMatcher collapsible/> : null}
-      <div className={styles.jump}><a className="button large" href="#tickets">Compare ticket prices</a>{(disneyHub || universalHub || legolandHub) ? <a className="button reverse" href="#water-parks" style={{marginLeft:8}}>Water park tickets</a>:null}{disneyHub?<a className="button reverse" href="#resort-hotels" style={{marginLeft:8}}>Compare lodging</a>:null}</div>
+      {(disneyHub||legolandHub)?<nav aria-label="Other planning options" style={{display:"flex",justifyContent:"center",gap:"10px 20px",flexWrap:"wrap",margin:"12px 0 18px"}}><a className="text-link" href="#water-parks">Water park tickets →</a>{disneyHub?<a className="text-link" href="#resort-hotels">Compare lodging →</a>:null}</nav>:null}
       <PricingDisclosure className={styles.block} id="tickets" initialOpen={Boolean(disneyHub&&selectedDisneyPark)} eyebrow="Compare before you book" title={disneyHub?"Disney World theme park tickets & pricing":park.name+" admission & ticket prices"} hint="Compare available admission, ticket sellers and verified starting prices.">
         {disneyHub ? null : disneyIndividual || universalIndividual || legolandWaterIndividual ? <><ParkSpecificOffers park={park}/><div style={{marginTop:20}}><Link className="button reverse" href={disneyIndividual?"/parks/disney-world#tickets":universalIndividual?"/parks/universal-orlando#tickets":"/parks/legoland#tickets"}>{disneyIndividual?"Compare pricing for all Disney World parks →":universalIndividual?"Compare pricing for all Universal Orlando parks →":"Compare pricing for all LEGOLAND resort parks →"}</Link><p className={styles.finePrint}>Opens the full resort pricing guide on a separate page.</p></div></>:park.slug==="wild-florida" ? <WildFloridaPackages quotes={ticketPrices.filter(q=>q.park==="wild-florida")}/> : <><div className={styles.offers}>
           {dayOffers.slice(0,2).map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
@@ -160,7 +162,8 @@ function LegoWaterParkPlanning(){
 
 function UniversalPricingPage() {
   const groups=["universal-studios-florida","islands-of-adventure","epic-universe","volcano-bay"];
-  const hotelOffer=getParkGuide("universal-orlando")?.offers.find(offer=>offer.href.includes("undercovertourist"));
+  const resortGuide=getParkGuide("universal-orlando");
+  const hotelOffer=resortGuide?.offers.find(offer=>offer.href.includes("undercovertourist"));
   const merchant=(href:string)=>href.includes("groupon.com")||href.includes("groupon.com%")?"Groupon":href.includes("undercovertourist")?"Undercover Tourist":"Universal official tickets";
   return <>
     <div className={styles.shell} style={{paddingBottom:24}}>
@@ -171,6 +174,7 @@ function UniversalPricingPage() {
         <h1 className="sticker sticker-md">Universal Orlando Resort</h1>
         <p>Choose the parks your family wants to visit and compare ticket sources for the same dates.</p>
       </header>
+      {resortGuide?<ParkTicketQuickLook slug={resortGuide.slug} rows={resortGuide.offers.map(offer=>({offer,quote:priceForOffer(resortGuide.slug,offer)}))}/>:null}
       <PricingDisclosure className={styles.block} eyebrow="Important details for your visit" title="Before you purchase Universal tickets" hint="Check opening dates, ticket inclusions and the cost of extras.">
         <p>Epic Universe and Volcano Bay require tickets that specifically include them. As of December 25, 2026, <a href="https://www.universalorlando.com/web/en/us/theme-parks/volcano-bay" target="_blank" rel="noopener noreferrer">Universal lists Volcano Bay as temporarily closed for maintenance</a>, with reopening planned by April 1, 2027. Check current park hours before buying. Budget for ride restrictions, parking, lockers and optional Express upgrades.</p>
         <p>Compare final prices including taxes and fees. A verified one-day base price for Universal Studios Florida or Islands of Adventure does not represent the price of Epic Universe or Volcano Bay admission.</p>
