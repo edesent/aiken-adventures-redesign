@@ -997,6 +997,66 @@ export const ticketPrices: TicketPrice[] = [
     "source": "https://www.lioncountrysafari.com/ticket-page",
     "checkedAt": "2026-12-28T14:11:08.449Z",
     "expiresAt": "2026-12-29T16:11:08.449Z"
+  },
+  {
+    "park": "seaworld-orlando",
+    "offerLabel": "Undercover Tourist — single-day + meal",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+    "amount": 74.54,
+    "unit": "per person",
+    "description": "SeaWorld one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
+    "checkedAt": "2026-12-28T22:32:04.000Z",
+    "expiresAt": "2026-12-29T02:15:00.000Z"
+  },
+  {
+    "park": "aquatica-orlando",
+    "offerLabel": "Undercover Tourist — single-day + meal",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+    "amount": 53.24,
+    "unit": "per person",
+    "description": "Aquatica Orlando one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
+    "checkedAt": "2026-12-28T22:32:04.000Z",
+    "expiresAt": "2026-12-29T02:15:00.000Z"
+  },
+  {
+    "park": "busch-gardens-tampa",
+    "offerLabel": "Undercover Tourist — single-day + meal",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+    "amount": 85.99,
+    "unit": "per person",
+    "description": "Busch Gardens Tampa Bay one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
+    "checkedAt": "2026-12-28T22:32:04.000Z",
+    "expiresAt": "2026-12-29T02:15:00.000Z"
+  },
+  {
+    "park": "adventure-island",
+    "offerLabel": "Undercover Tourist — single-day admission",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+    "amount": 55.89,
+    "unit": "per person",
+    "description": "Adventure Island Tampa one-day date-selected admission (ages 3+); limited-time offer",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
+    "checkedAt": "2026-12-28T22:32:04.000Z",
+    "expiresAt": "2026-12-29T02:15:00.000Z"
+  },
+  {
+    "park": "discovery-cove",
+    "offerLabel": "Undercover Tourist — Day Resort + 2 parks",
+    "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+    "amount": 170.19,
+    "unit": "per person",
+    "description": "Discovery Cove Day Resort (ages 3+, no dolphin swim) plus 14 consecutive days of SeaWorld and Aquatica access around reservation; limited-time offer",
+    "tax": "Tax included in listed final price.",
+    "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
+    "checkedAt": "2026-12-28T22:32:04.000Z",
+    "expiresAt": "2026-12-29T02:15:00.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
