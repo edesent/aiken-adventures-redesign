@@ -63,18 +63,6 @@ export const ticketPrices: TicketPrice[] = [
     "expiresAt": "2026-12-29T16:11:08.449Z"
   },
   {
-    "park": "legoland-water-park",
-    "offerLabel": "Compare LEGOLAND resort tickets",
-    "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
-    "amount": 121.98,
-    "unit": "per person",
-    "description": "Seven-attraction Merlin pass including LEGOLAND Water Park; valid through Dec. 31, 2026",
-    "tax": "Tax included in listed final price.",
-    "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T16:11:08.449Z"
-  },
-  {
     "park": "seaworld-orlando",
     "offerLabel": "Compare Groupon tickets",
     "href": "https://www.tkqlhce.com/click-100656272-15736243?url=https%3A%2F%2Fwww.groupon.com%2Fdeals%2Fgl-seaworld-orlando-54",
