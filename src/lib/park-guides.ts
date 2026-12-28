@@ -164,6 +164,12 @@ export const parkGuides: ParkGuide[] = [
         "affiliate": true
       },
       {
+        "label": "Undercover Tourist — single-day + meal",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+        "note": "Compare the date-selected ticket and included meal voucher with ordinary admission. Restrictions and availability vary.",
+        "affiliate": true
+      },
+      {
         "label": "SeaWorld annual passes",
         "href": "https://www.tkqlhce.com/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fannual-pass%2F",
         "note": "Compare parking, guest tickets, park access and renewal terms.",
@@ -315,6 +321,12 @@ export const parkGuides: ParkGuide[] = [
         "affiliate": true
       },
       {
+        "label": "Undercover Tourist — single-day + meal",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+        "note": "Compare the date-selected ticket and included meal voucher with ordinary admission. Restrictions and availability vary.",
+        "affiliate": true
+      },
+      {
         "label": "Busch Gardens annual passes",
         "href": "https://buschgardens.com/tampa/annual-pass/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
@@ -396,6 +408,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://aquatica.com/orlando/tickets/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "Undercover Tourist — single-day + meal",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+        "note": "Compare the date-selected ticket and included meal voucher with ordinary admission. Restrictions and availability vary.",
+        "affiliate": true
       },
       {
         "label": "Aquatica annual passes",
@@ -684,6 +702,12 @@ export const parkGuides: ParkGuide[] = [
         "affiliate": true
       },
       {
+        "label": "Undercover Tourist — Day Resort + 2 parks",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+        "note": "This option includes two additional parks; compare it with Discovery Cove-only admission and confirm your dates.",
+        "affiliate": true
+      },
+      {
         "label": "Discovery Cove upgrades",
         "href": "https://discoverycove.com/orlando/pricing/upgrades/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
@@ -710,6 +734,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://adventureisland.com/tickets/water-park-tickets/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "Undercover Tourist — single-day admission",
+        "href": "https://www.anrdoezrs.net/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Fseaworld-orlando%2F",
+        "note": "Compare the date-selected ticket with the official park price and confirm checkout total.",
+        "affiliate": true
       },
       {
         "label": "Busch Gardens annual passes",
