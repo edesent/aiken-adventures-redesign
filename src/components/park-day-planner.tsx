@@ -10,11 +10,11 @@ import {PriceButton} from "@/components/price-button";
 import {ParkPrepLinks} from "@/components/journey-prep";
 export type PlannerPark={slug:string;name:string;group:string;image?:string;offers:ParkOffer[];quotes:TicketPrice[];featured?:{id:string;title:string}|null;article?:{slug:string;title:string};articleHub:string;videoHub:string;};
 const dollars=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
-const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone/i;
+const excludes=/annual pass|seasonal pass|all-day dining|park admission not included|merlin pass|per pass|upgrade alone|residency proof required|Florida ID required|Florida resident|membership required/i;
 const freeUnder:Record<string,number>={"seaworld-orlando":3,"crayola-experience":3,"legoland":2,"peppa-pig":2,"typhoon-lagoon":3,"blizzard-beach":3,"disney-world":3,"magic-kingdom":3,"epcot":3,"hollywood-studios":3,"animal-kingdom":3};
 function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[]){
  // Ripley’s age 12+ break differs from this form’s 10+ bucket; do not fabricate a family total.
- if(slug==="ripleys")return null;
+ if(slug==="ripleys"||/adult(?: ages?)?\s+(?:12|13)\+|child(?:ren)?\s+ages?\s+3[–-](?:11|12)|^\s*(?:weekday\s+|regular\s+)?child age|child combo/i.test(q.description+" "+q.offerLabel))return null;
  if(q.unit!=="per person"||excludes.test(q.description))return null;
  const childPrice=q.description.match(/child(?:ren)?\s+ages?\s+3[–-]9\s+\$([\d.]+)/i);
  const ageFloor=q.description.match(/ages?\s+(2|3)\+/i);
@@ -29,16 +29,20 @@ function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[
  return subtotal;
 }
 const merchant=(o:ParkOffer)=>/groupon/i.test(o.label)||/15736243/.test(o.href)?"Groupon":/undercover tourist/i.test(o.label)||/11556282/.test(o.href)?"Undercover Tourist":o.affiliate?"Ticket seller":"Official site";
-export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disneySelection?:DisneyPlanSelection|null}){
- const [slug,setSlug]=useState(disneySelection?.slug&&parks.some(p=>p.slug===disneySelection.slug)?disneySelection.slug:"");
+export function ParkDayPlanner({parks,disneySelection,initialParkSlug}:{parks:PlannerPark[];disneySelection?:DisneyPlanSelection|null;initialParkSlug?:string}){
+ const initialSlug=disneySelection?.slug??initialParkSlug??"";
+ const [slug,setSlug]=useState(parks.some(p=>p.slug===initialSlug)?initialSlug:"");
  const [adults,setAdults]=useState(2+(disneySelection?.childAges.filter(age=>age>=10).length??0));
  const [children,setChildren]=useState<number[]>(disneySelection?disneySelection.childAges.filter(age=>age<10):[4,7]);
  useEffect(()=>{if(disneySelection){setSlug(disneySelection.slug);setAdults(2+disneySelection.childAges.filter(age=>age>=10).length);setChildren(disneySelection.childAges.filter(age=>age<10));}},[disneySelection]);
+ const [extrasBudget,setExtrasBudget]=useState({parking:"",meals:"",other:""});
  const [now,setNow]=useState(0);
  useEffect(()=>{const sync=()=>setNow(Date.now());sync();const timer=window.setInterval(sync,15000);window.addEventListener("focus",sync);return()=>{window.clearInterval(timer);window.removeEventListener("focus",sync)}},[]);
  const park=parks.find(p=>p.slug===slug);if(!parks.length)return null;
  const quotes=(park?.quotes??[]).filter(q=>Number.isFinite(q.amount)&&q.amount>0&&Date.parse(q.checkedAt)<=now&&now<Date.parse(q.expiresAt)&&!excludes.test(q.description)&&q.unit==="per person").sort((a,b)=>a.amount-b.amount);
  const known=quotes.map(q=>({q,total:familyEstimate(q,park?.slug??"",adults,children)})).filter(x=>x.total!==null).sort((a,b)=>(a.total??Infinity)-(b.total??Infinity))[0];
+ const enteredExtras=Object.values(extrasBudget).some(v=>v.trim()!=="");
+ const extraTotal=Object.values(extrasBudget).reduce((sum,v)=>sum+(Number.isFinite(Number(v))?Math.max(0,Number(v)):0),0);
  const groups=[...new Set(parks.map(p=>p.group))];
  const changeKids=(n:number)=>setChildren(prev=>Array.from({length:Math.min(8,Math.max(0,n))},(_,i)=>prev[i]??5));
  return <section className="section-wrap park-day-planner-section" id="park-day-planner" aria-label="Compare park tickets">
@@ -70,6 +74,12 @@ export function ParkDayPlanner({parks,disneySelection}:{parks:PlannerPark[];disn
    <ToolSection number={3} title="Budget for the whole park day" hint="Parking, dining, lockers and ticket-bundle advice"><aside aria-label="Complete your park-day budget">
      {park.slug==="discovery-cove"?<p>Discovery Cove includes meals, drinks, lockers and its own parking in day-resort admission. Check the terms for add-on experiences or other parks.</p>:<p>In addition to the tickets, price the meals and drinks your family will need, parking per vehicle and locker rentals (especially for rides or water parks). Check whether your ticket, package or pass already includes any of these costs.</p>}
      {park.offers.some(o=>merchant(o)==="Undercover Tourist")?<p>{park.group==="Walt Disney World"?"Undercover Tourist is our favorite source for discounted Disney World tickets.":"Undercover Tourist is one of our go-to places to look for discounted attraction tickets."} If you&rsquo;re planning a vacation, you can often save even more by bundling your tickets with your hotel stay and a rental car if you need one. Compare the total with booking each part of your trip separately.</p>:null}
+     <div style={{margin:"14px 0",borderTop:"1px solid var(--line)",paddingTop:12}}>
+      <h4>Estimate the complete cost for your family</h4>
+      <p className="planner-note">Enter your own estimated totals for the whole group and the selected ticket’s visit(s). Leave out anything already included in the ticket or pass.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(150px,100%),1fr))",gap:10}}>{([["parking","Parking"],["meals","Meals & drinks"],["other","Lockers, stroller & other extras"]] as const).map(([key,label])=><label key={key} style={{minWidth:0,fontSize:14}}>{label} ($)<input type="number" min="0" step="0.01" inputMode="decimal" placeholder="Not entered" value={extrasBudget[key]} onChange={event=>setExtrasBudget(old=>({...old,[key]:event.target.value}))} style={{display:"block",width:"100%",minWidth:0,marginTop:4}}/></label>)}</div>
+      {enteredExtras?<div aria-live="polite" style={{marginTop:12}}><p>Entered extras: <strong>{dollars(extraTotal)}</strong></p>{known?<><p>Ticket estimate: <strong>{dollars(known.total!)}</strong></p><p style={{fontSize:19}}>Estimated total so far: <strong>{dollars(known.total!+extraTotal)}</strong></p><p className="planner-note">{known.q.description}. {known.q.tax} Unentered costs and any unconfirmed taxes/fees are not included.</p></>:<p className="planner-note">A full total needs verified ticket prices for every guest. The extras above are your estimates only.</p>}</div>:null}
+     </div>
      <Link className="text-link" href={"/parks/"+park.slug+"#booking-advice"}>See our park-specific buying advice</Link>
    </aside></ToolSection>
    <ToolSection title="Make the most of your park day" hint="Our videos, guides and packing advice"><div className="planner-related">
