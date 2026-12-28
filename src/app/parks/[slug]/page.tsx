@@ -92,6 +92,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
       </PricingDisclosure>:null}
       {(universalHub || legolandHub) && resortWaterGuide ? <PricingDisclosure className={styles.block} id="water-parks" eyebrow="Water park admission & combinations" title={resortWaterGuide.name+" tickets & pricing"} hint="Check water park admission, resort combos and family tips.">
         <p>{universalHub ? "Compare admission and multi-park options that specifically include Volcano Bay, and confirm opening dates before you book." : "Compare LEGOLAND resort ticket options that explicitly include the water park. Theme park or SEA LIFE admission alone does not necessarily include the water park."}</p>
+        {legolandHub?<LegoWaterParkPlanning/>:null}
         {resortWaterGuide.featured ? <VideoCard id={resortWaterGuide.featured.id} title={resortWaterGuide.featured.title} /> : null}
         <div className={styles.offers}>{resortWaterGuide.offers.map((offer,index)=><article key={offer.href+offer.label} className={styles.offer}>
           <h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(resortWaterGuide.slug,offer)} primary={index===0} />
@@ -137,11 +138,24 @@ function ParkSpecificOffers({park}:{park:ParkGuide}){
  const universal=isUniversalThemePark(park.slug);
  return <>
  <p>{disney?<>If you're spending the day at <strong>{park.name}</strong>, start with a one-day ticket for that park and your visit date. If you plan to visit Disney World over several days, take a look at multi-day tickets, too. A Park Hopper ticket lets you visit more than one Disney theme park on the same day, so you may not need that extra expense if you're spending the whole day in one park.</>:universal?<>Choose a ticket that specifically includes <strong>{park.name}</strong>. A ticket to another Universal park does not automatically include this one. Check the included parks and the number of days.</>:<>Choose a LEGOLAND resort ticket that specifically includes the water park. Theme Park admission alone does not include it.</>}</p>
+ {park.slug==="legoland-water-park"?<LegoWaterParkPlanning/>:null}
  <div className={styles.offers}>{park.offers.map((offer,index)=>{
   const merchant=offer.href.includes("11556282")?"Undercover Tourist":offer.href.includes("15736243")?"Groupon":disney?"Disney official tickets":universal?"Universal official tickets":"LEGOLAND official tickets";
   return <article key={offer.label+offer.href} className={styles.offer}><h3>{disney?park.name+" · "+merchant:offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} merchantLabel={merchant}/></article>
  })}</div>
  </>;
+}
+
+/** Keep the family-tested water park guide available wherever its tickets are compared. */
+function LegoWaterParkPlanning(){
+  return <div className={styles.offer} style={{margin:"14px 0"}}>
+    <h3>Planning your family's water park day?</h3>
+    <p>We usually make the water park the main event, stopping for a few theme park rides on the way in and out. Our family guide includes finding shade, play areas for little kids, the lazy river, lunch and what to pack.</p>
+    <VisualResourceLink href="/legoland-florida-water-park-with-kids-perfect-day" title="Read our LEGOLAND Water Park family guide" description="Our firsthand advice for making the most of the day with small children." label="Learn more" photo="/images/article-sections/legoland-water-park-entrance.webp"/>
+    <p><strong>Seasonal closure:</strong> LEGOLAND lists February 13, 2027 as the planned reopening date. <a className="text-link" href="https://florida-support.legoland.com/hc/en-us/articles/115000830051-When-is-the-LEGOLAND-Florida-Water-Park-open-or-closed" target="_blank" rel="noopener noreferrer">Check operating dates ↗</a>.</p>
+    <p>There is no water park-only ticket because it is inside the theme park. A regular theme park ticket can be upgraded for $30 plus tax per person on the day of your visit at the water park admission windows, when available. Compare that with a combo ticket or eligible annual pass. <a className="text-link" href="https://florida-support.legoland.com/hc/en-us/articles/115000610492-How-much-does-it-cost-to-add-LEGOLAND-Water-Park-admission-to-my-LEGOLAND-Florida-ticket" target="_blank" rel="noopener noreferrer">Official upgrade details ↗</a>.</p>
+    <p className={styles.finePrint}>Official seasonal and upgrade information checked December 28, 2026. Prices, availability and operating dates may change.</p>
+  </div>;
 }
 
 function UniversalPricingPage() {
