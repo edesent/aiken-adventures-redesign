@@ -3458,6 +3458,27 @@
       ],
       "photoCount": 4,
       "reviewedDate": "2026-12-28"
+    },
+    {
+      "videoId": "IlBvO6InFMo",
+      "slug": "best-things-to-do-in-jupiter-florida",
+      "status": "enriched",
+      "source": "Full public AikenAdventures spoken captions through 13:12 from Oct16 2020 publication, Oct8 archive. Real old-campus Busch Wildlife animal encounters and discovery center, Dune Dog blackened steak and Chicago dog, seasonal pumpkin patch, Harbourside waterfront/art/pink chandelier, Riverwalk, red lighthouse exterior, surprising rocky coast, Bolay bowls and Vivian chia pudding, family underestimated Jupiter. Corrected longstanding 17 original photo placements by visual inspection (lighthouse previously under wildlife, beach under lighthouse, Harbourside under DuBois), retained them all and both embeds; added five genuine original Oct8 photos/silent stills for old wildlife campus, restaurant/seasonal stop. Current official lighthouse rates and child climb restrictions, current sanctuary and restaurants, Riverwalk, DuBois Dec27 advisory and live link, Sawfish park verified. 22 actual images HTTP200 RIFF, article and map/blog HTTP200.",
+      "sources": [
+        "https://www.buschwildlife.org/plan-your-visit",
+        "https://dunedog.com/locations/jupiter",
+        "https://harboursideplace.com/market/",
+        "https://www.jupiter.fl.us/227/Riverwalk",
+        "https://www.jupiterlighthouse.org/directions-hours",
+        "https://www.blm.gov/programs/national-conservation-lands/eastern-states/jupiter-inlet-lighthouse",
+        "https://discover.pbc.gov/parks/Locations/DuBois.aspx",
+        "https://discover.pbc.gov/parks/Locations/Beach-Conditions.aspx",
+        "https://lrdrivercenter.org/visit/",
+        "https://www.jupiter.fl.us/Facilities/Facility/Details/Sawfish-Bay-Park-23",
+        "https://www.bolay.com/locations/jupiter/"
+      ],
+      "photoCount": 5,
+      "reviewedDate": "2026-12-28"
     }
   ],
   "unavailableCaptions": [
