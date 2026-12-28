@@ -10,7 +10,7 @@ const price=(amount:number)=>new Intl.NumberFormat("en-US",{style:"currency",cur
 const stamp=(d:string)=>new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(d));
 const extras=/annual passes?|season(al)? passes?|dining & encounters|dining and upgrades|upgrades|parking only|all.day dining|admission not included|add-on|upgrade alone/i;
 const restricted=/^\s*(?:weekday\s+|regular\s+)?child\s+age|child ages?\s+\d+\s*(?:[–-]\s*\d+)?\s*;/i;
-const merchant=(o:ParkOffer)=>/groupon|15736243/i.test(o.label+" "+o.href)?"Groupon":/undercover tourist|undercovertourist|11556282/i.test(o.label+" "+o.href)?"Undercover Tourist":/citypass/i.test(o.label+" "+o.href)?"CityPASS":/entertainment/i.test(o.label+" "+o.href)?"Entertainment.com":/attractiontickets\.com/i.test(o.href)?"AttractionTickets.com":/bestoforlando|visitorlando/i.test(o.href)?"Visit Orlando":o.affiliate?"Ticket partner":"Official site";
+const merchant=(o:ParkOffer)=>/groupon|15736243/i.test(o.label+" "+o.href)?"Groupon":/undercover tourist|undercovertourist|11556282/i.test(o.label+" "+o.href)?"Undercover Tourist":/citypass/i.test(o.label+" "+o.href)?"CityPASS":/entertainment/i.test(o.label+" "+o.href)?"Entertainment.com":/attractiontickets\.com/i.test(o.href)?"AttractionTickets.com":/bestoforlando|visitorlando/i.test(o.href)?"Visit Orlando":/14533359/.test(o.href)?"Official park":o.affiliate?"Ticket partner":"Official site";
 
 function current(q:TicketPrice|undefined,offer:ParkOffer,now:number):q is TicketPrice{
  return Boolean(q&&q.offerLabel===offer.label&&q.href===offer.href&&Number.isFinite(q.amount)&&q.amount>0&&Date.parse(q.checkedAt)<=now&&now<Date.parse(q.expiresAt));
@@ -39,11 +39,11 @@ export function ParkTicketQuickLook({slug,rows,detailTarget="#tickets"}:{slug:st
       <div style={{display:"flex",flexWrap:"wrap",justifyContent:"space-between",alignItems:"baseline",gap:"5px 12px"}}><strong style={{fontSize:16}}>{merchant(offer)} <span style={{fontWeight:400,fontSize:13,color:"var(--muted)"}}>· {offer.label}</span></strong><strong style={{fontSize:18,color:"var(--blue)"}}>{quote?price(quote.amount):"Check current price"}</strong></div>
       <p style={{fontSize:13,lineHeight:1.45,margin:"5px 0"}}>{quote?quote.description+". "+quote.unit+". "+quote.tax:offer.note}</p>
       {quote?<p style={{fontSize:12,margin:"3px 0",color:"var(--muted)"}}>Checked {stamp(quote.checkedAt)}</p>:null}
-      <a className="text-link" href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>View offer ↗</a>
+      <a className="text-link" href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>View offer</a>
      </li>)}
    </ul>:<p>See the full park guide for available ticket options.</p>}
    {ordered.some(r=>r.offer.affiliate)?<p style={{fontSize:12,color:"var(--muted)",margin:"8px 0"}}>Some offers are affiliate links; we may earn a commission at no extra cost to you.</p>:null}
-   <div style={{display:"flex",gap:"10px 20px",flexWrap:"wrap",marginTop:12}}><a className="text-link" href={detailTarget}>Explore full ticket options, packages &amp; passes →</a><Link className="text-link" href={"/best-deals-attraction-tickets?park="+encodeURIComponent(slug)+"#park-day-planner"}>Estimate your family’s ticket cost →</Link></div>
+   <div style={{display:"flex",gap:"10px 20px",flexWrap:"wrap",marginTop:12}}><a className="text-link" href={detailTarget}>Explore full ticket options, packages &amp; passes</a><Link className="text-link" href={"/best-deals-attraction-tickets?park="+encodeURIComponent(slug)+"#park-day-planner"}>Estimate your family’s ticket cost</Link></div>
   </details>
  </section>;
 }
