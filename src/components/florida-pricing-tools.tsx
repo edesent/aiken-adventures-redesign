@@ -4,7 +4,7 @@ import {HomeDisclosure} from "@/components/home-disclosure";
 import {FloridaParkMatcher} from "@/components/florida-park-matcher";
 import {ParkDayPlanner,type PlannerPark} from "@/components/park-day-planner";
 import type {DisneyPlanSelection} from "@/components/disney-park-matcher";
-export function FloridaPricingTools({parks,embedded=false}:{parks:PlannerPark[];embedded?:boolean}){
+export function FloridaPricingTools({parks,embedded=false,initialParkSlug}:{parks:PlannerPark[];embedded?:boolean;initialParkSlug?:string}){
  const [selection,setSelection]=useState<DisneyPlanSelection|null>(null);
  const selectedName=selection?.parkLabel||parks.find(p=>p.slug===selection?.slug)?.name||"your park";
  return <section className="home-editorial home-discovery-deck" aria-labelledby="pricing-tools-heading" style={{paddingBlock:embedded?"0":"24px",background:embedded?"transparent":undefined,border:embedded?"none":undefined}}>
@@ -15,7 +15,7 @@ export function FloridaPricingTools({parks,embedded=false}:{parks:PlannerPark[];
       <FloridaParkMatcher pricingTarget="#pricing-choose-park" onPlanPark={setSelection}/>
     </HomeDisclosure>
     <HomeDisclosure id="pricing-choose-park" theme="pricing" eyebrow="Compare tickets & pricing" title="I already know where I’m going" description={selection?"Your park match is "+selectedName+". Compare tickets using your family’s quiz choices.":"Choose your park and family size to compare verified ticket prices, passes and packages."} action={selection?"Compare "+selectedName+" tickets":"Compare my ticket prices"} aliases={["park-day-planner"]} media={<img src="/images/portfolio/busch-gardens-colorful-tower.webp" alt="" loading="lazy"/>}>
-      <ParkDayPlanner parks={parks} disneySelection={selection}/>
+      <ParkDayPlanner parks={parks} disneySelection={selection} initialParkSlug={initialParkSlug}/>
     </HomeDisclosure>
    </div>
   </div>
