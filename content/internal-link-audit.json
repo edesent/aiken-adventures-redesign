@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-29",
-  "reviewedCount": 184,
+  "reviewedCount": 185,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 130,
+    "alreadyRelevant": 131,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 184 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 185 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2364,6 +2364,19 @@
         "/legoland-florida-water-park-with-kids-perfect-day"
       ],
       "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-time-to-visit-legoland-florida-march-weekdays-weekends",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/best-restaurants-near-legoland-florida",
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/how-many-days-do-you-need-at-legoland-florida-with-kids"
+      ],
+      "note": "New source-based family Q&A includes pricing guide recommendation before merchant sources."
     }
   ]
 }
