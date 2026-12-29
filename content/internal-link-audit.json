@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-29",
-  "reviewedCount": 185,
+  "reviewedCount": 186,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 131,
+    "alreadyRelevant": 132,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 185 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 186 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2377,6 +2377,19 @@
         "/how-many-days-do-you-need-at-legoland-florida-with-kids"
       ],
       "note": "New source-based family Q&A includes pricing guide recommendation before merchant sources."
+    },
+    {
+      "slug": "can-you-bring-food-into-legoland-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/how-many-days-do-you-need-at-legoland-florida-with-kids",
+        "/best-restaurants-near-legoland-florida",
+        "/genius-tips-for-visiting-legoland-florida-with-kids"
+      ],
+      "note": "New authentic Q&A includes pricing-guide recommendation upfront and at end, official policies and restaurant resources open in new tabs."
     }
   ]
 }
