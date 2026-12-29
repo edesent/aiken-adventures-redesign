@@ -1057,6 +1057,102 @@ export const ticketPrices: TicketPrice[] = [
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
     "checkedAt": "2026-12-29T14:14:24.279Z",
     "expiresAt": "2026-12-30T14:15:00.000Z"
+  },
+  {
+    "park": "seaworld-orlando",
+    "offerLabel": "CityPASS — SeaWorld one-day ticket",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 76.68,
+    "unit": "per person",
+    "description": "SeaWorld Orlando one-day admission, ages 3+",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "disney-world",
+    "offerLabel": "CityPASS — Disney World 3-day base ticket",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 388.73,
+    "unit": "per person for all 3 days",
+    "description": "3-day Disney World base ticket, adult ages 10+; one of the four theme parks per day, no hopping; dates selected",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "universal-orlando",
+    "offerLabel": "CityPASS — Universal 2-day base ticket",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 277.97,
+    "unit": "per person for both days",
+    "description": "2-day base ticket, adult ages 10+; one park per day, Universal Studios Florida or Islands of Adventure; excludes Epic Universe and Volcano Bay",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "legoland",
+    "offerLabel": "CityPASS — LEGOLAND + SEA LIFE",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 68.48,
+    "unit": "per person",
+    "description": "1-day LEGOLAND Florida Theme Park and SEA LIFE Aquarium combo, ages 2+; select date",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "legoland-water-park",
+    "offerLabel": "CityPASS — LEGOLAND + SEA LIFE + Water Park",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 93.09,
+    "unit": "per person for combo ticket",
+    "description": "1-day admission to LEGOLAND Florida Theme Park, SEA LIFE Aquarium and Water Park, ages 2+; seasonal water park dates apply",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "peppa-pig",
+    "offerLabel": "CityPASS — LEGOLAND + SEA LIFE + Peppa Pig",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 90.95,
+    "unit": "per person for combo ticket",
+    "description": "1-day admission to LEGOLAND Florida Theme Park, SEA LIFE Aquarium and Peppa Pig Theme Park, ages 2+; select date",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "kennedy-space-center",
+    "offerLabel": "CityPASS — Kennedy Space Center one-day ticket",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 82.39,
+    "unit": "per person",
+    "description": "1-day Kennedy Space Center Visitor Complex admission, adult ages 12+; check child ages 3–11 rate",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
+  },
+  {
+    "park": "florida-multi-park",
+    "offerLabel": "CityPASS — Florida 2-park ticket",
+    "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+    "amount": 106.43,
+    "unit": "per person for both park visits",
+    "description": "2 separate visits to any 2 of SeaWorld Orlando, Aquatica, Busch Gardens Tampa Bay or Adventure Island, ages 3+; first visit within 6 months, second within 14 days of first",
+    "tax": "Includes the tax shown by CityPASS; confirm checkout total.",
+    "source": "https://www.citypass.com/orlando",
+    "checkedAt": "2026-12-29T14:16:02.674Z",
+    "expiresAt": "2026-12-30T14:16:02.674Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
