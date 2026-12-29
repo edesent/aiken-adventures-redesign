@@ -1,0 +1,2369 @@
+{
+  "reviewedAt": "2026-12-29",
+  "reviewedCount": 184,
+  "summary": {
+    "improved": 45,
+    "alreadyRelevant": 130,
+    "noClearAdditionalPricingCTA": 9
+  },
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 184 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "articles": [
+    {
+      "slug": "cheapest-places-to-travel-in-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa",
+        "/parks/adventure-island",
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure",
+        "/parks/water-parks"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-jensen-beach-florida",
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/florida-aquarium",
+        "/best-deals-for-florida-family-travel",
+        "/best-things-to-do-in-vero-beach-florida",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/best-things-to-do-in-key-largo",
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-honeymoon-cities-in-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-saint-augustine-florida",
+        "/best-things-to-do-in-sanibel-florida",
+        "/our-favorite-things-to-do-in-miami",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/what-can-you-do-in-orlando-besides-theme-parks",
+        "/best-things-to-do-in-delray-florida",
+        "/best-things-to-do-in-naples-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-sanibel-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-childrens-museums-in-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-florida-springs",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/floridas-top-4-natural-springs"
+      ],
+      "note": "Free/outdoor content; travel and lodging rather than irrelevant ticket pitch."
+    },
+    {
+      "slug": "best-florida-beach-towns",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/no-cost-things-to-do-in-flagler-beach-florida",
+        "/best-things-to-do-in-new-smyrna-beach",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/most-family-friendly-resorts-in-fort-lauderdale-florida",
+        "/best-florida-botanical-gardens",
+        "/best-things-to-do-in-delray-florida",
+        "/best-things-to-do-in-destin-florida",
+        "/most-family-friendly-resorts-in-destin-florida",
+        "/best-things-to-do-in-fort-walton-beach-florida",
+        "/best-resorts-in-fort-myers-beach-florida",
+        "/best-things-to-do-in-saint-augustine-florida",
+        "/best-things-to-do-in-vero-beach-florida",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice"
+      ],
+      "note": "Travel and packing next step."
+    },
+    {
+      "slug": "best-zoos-in-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami",
+        "/best-things-to-do-in-jacksonville-florida",
+        "/best-things-to-do-in-melbourne-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-mount-dora-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/florida",
+        "/videos/florida-city-tours"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-resorts-in-miami-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "most-family-friendly-resorts-in-destin-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-destin-florida",
+        "/best-things-to-do-in-fort-walton-beach-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-family-friendly-resorts-in-panama-city-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-panama-city-beach-florida",
+        "/best-resorts-in-panama-city-beach-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-resorts-in-panama-city-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-family-friendly-resorts-in-panama-city-beach-florida",
+        "/best-things-to-do-in-panama-city-beach-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-resorts-in-daytona-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/best-family-friendly-resorts-in-daytona-beach-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-family-friendly-resorts-in-daytona-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/best-resorts-in-daytona-beach-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-resorts-in-fort-myers-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-myers-florida",
+        "/best-things-to-do-in-sanibel-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-things-to-do-in-naples-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/naples-botanical-garden-with-kids",
+        "/naples-zoo-with-toddlers",
+        "/best-things-to-do-in-fort-myers-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-sebastian-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-vero-beach-florida",
+        "/best-things-to-do-in-melbourne-florida"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "ultimate-guide-to-seaworld-pricing-aquatica",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando",
+        "/parks/aquatica-orlando",
+        "/parks/discovery-cove",
+        "/parks/busch-gardens-tampa",
+        "/parks/adventure-island",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-florida-botanical-gardens",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-ocala-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "cruise-reviews-dining-on-carnivals-mardi-gras",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-cocoa-beach-florida",
+        "/videos/cruises"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "no-cost-things-to-do-in-flagler-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-saint-augustine-florida",
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/best-things-to-do-in-titusville-florida",
+        "/kennedy-space-center"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "our-favorite-things-to-do-in-stuart-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/category/florida-by-region/florida-treasure-coast",
+        "/best-places-to-eat-on-the-treasure-coast"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "quiet-alternatives-to-busy-florida-towns",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-wellington-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-things-to-do-at-riviera-beach",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/water-parks",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-savannah-georgia",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/blog"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-foley-alabama",
+      "status": "improved",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-pensacola-florida",
+        "/beyond-florida"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-things-to-do-in-hobe-sound-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-stuart-florida",
+        "/best-things-to-do-in-vero-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "what-can-you-do-in-orlando-besides-theme-parks",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/wild-florida",
+        "/parks/icon-park",
+        "/parks/kennedy-space-center",
+        "/parks/fun-spot"
+      ],
+      "otherInternalLinks": [
+        "/gatorland-orlando-florida",
+        "/wild-florida",
+        "/kennedy-space-center",
+        "/best-things-to-do-on-international-drive-in-orlando",
+        "/best-places-to-eat-on-international-drive",
+        "/icon-park",
+        "/central-florida-with-toddlers-best-things-to-do"
+      ],
+      "note": "Specific in-article attractions link directly to matching price guides."
+    },
+    {
+      "slug": "floridas-top-4-natural-springs",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-florida-springs"
+      ],
+      "note": "Relevant itinerary; no unsupported admission deal."
+    },
+    {
+      "slug": "when-is-the-best-season-to-visit-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Direct seasonal travel planning connection."
+    },
+    {
+      "slug": "visiting-disney-worlds-typhoon-lagoon-with-a-small-child",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/typhoon-lagoon",
+        "/parks/disney-world",
+        "/parks/blizzard-beach",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "must-have-items-for-a-visit-to-florida-with-small-children",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/surviving-disney-essentials-kit",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/a-beginners-guide-to-planning-a-florida-family-vacation",
+        "/which-florida-beaches-allow-dogs",
+        "/best-places-to-eat-on-international-drive",
+        "/genius-tips-for-taking-toddlers-to-disney-world",
+        "/how-to-actually-afford-your-next-florida-vacation"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "where-are-kid-friendly-places-to-eat-in-orlando",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-places-to-eat-on-international-drive"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "5-reasons-florida-is-crazy",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/blog"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "a-brief-history-of-disney-world",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/deciding-on-a-disney-world-resort",
+        "/how-to-afford-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "which-florida-beaches-allow-dogs",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-saint-augustine-florida",
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/best-things-to-do-in-fort-myers-florida",
+        "/best-things-to-do-in-key-west",
+        "/our-favorite-things-to-do-in-miami",
+        "/best-things-to-do-in-jupiter-florida",
+        "/best-things-to-do-in-panama-city-beach-florida",
+        "/best-things-to-do-in-pensacola-florida",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice",
+        "/best-florida-beach-towns"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-marathon-and-islamorada",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/are-the-florida-keys-worth-visiting"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-things-to-do-in-key-largo",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/are-the-florida-keys-worth-visiting"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "best-things-to-do-in-key-west",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/are-the-florida-keys-worth-visiting"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "christmas-in-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa",
+        "/parks/legoland",
+        "/parks/disney-world",
+        "/parks/universal-orlando",
+        "/parks/seaworld-orlando",
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami",
+        "/gaylord-palms-christmas-ice-with-kids-2026",
+        "/category/florida-by-region/florida-space-coast",
+        "/six-florida-christmas-events-which-are-totally-worth-driving-to"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-online-courses-for-travel-content-creation",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/essential-apps-for-cell-phone-vlogging",
+        "/vlogging-with-a-iphone-essential-start-up-kit",
+        "/how-we-afford-to-travel-as-content-creators"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "surviving-the-beach-family-essentials-kit",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-disney-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/work-with-us/case-studies/shibumi-shade"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "essential-apps-for-cell-phone-vlogging",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/vlogging-with-a-iphone-essential-start-up-kit",
+        "/best-online-courses-for-travel-content-creation",
+        "/how-we-afford-to-travel-as-content-creators"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "vlogging-with-a-iphone-essential-start-up-kit",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/essential-apps-for-cell-phone-vlogging",
+        "/best-online-courses-for-travel-content-creation",
+        "/how-we-afford-to-travel-as-content-creators"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "best-things-to-do-on-international-drive-in-orlando",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/icon-park",
+        "/parks/fun-spot",
+        "/parks/ripleys",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-deals-for-florida-family-travel",
+        "/icon-park",
+        "/best-places-to-eat-on-international-drive",
+        "/best-american-style-restaurants-on-international-drive"
+      ],
+      "note": "Specific comparison links for I-Drive attractions and pass shopping."
+    },
+    {
+      "slug": "best-things-to-do-in-new-smyrna-beach",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-daytona-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "most-family-friendly-resorts-in-fort-lauderdale-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/category/florida-by-region/south-east-florida"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "how-to-actually-afford-your-next-florida-vacation",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/how-to-afford-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-sebring-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "six-florida-christmas-events-which-are-totally-worth-driving-to",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/seaworld-orlando",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/gaylord-palms-christmas-ice-with-kids-2026",
+        "/best-things-to-do-in-melbourne-florida",
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/parks/peppa-pig"
+      ],
+      "otherInternalLinks": [
+        "/peppa-pig-theme-park-with-a-preschooler",
+        "/visiting-disney-world-with-a-disability",
+        "/visiting-busch-gardens-with-a-disability",
+        "/a-quick-guide-for-visiting-seaworld-with-a-disability",
+        "/visiting-universal-studios-with-disabilities"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "visiting-busch-gardens-with-a-disability",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [
+        "/visiting-disney-world-with-a-disability",
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "/a-quick-guide-for-visiting-seaworld-with-a-disability",
+        "/visiting-universal-studios-with-disabilities"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "a-quick-guide-for-visiting-seaworld-with-a-disability",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/read-this-before-going-to-seaworld",
+        "/visiting-disney-world-with-a-disability",
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "/visiting-busch-gardens-with-a-disability",
+        "/visiting-universal-studios-with-disabilities"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-west-palm-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/water-parks",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/palm-beach-zoo-with-kids",
+        "/best-things-to-do-in-jupiter-florida",
+        "/cox-science-center-and-aquarium-with-kids",
+        "/florida",
+        "/best-things-to-do-at-riviera-beach"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "visiting-disney-world-with-a-disability",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/visiting-universal-studios-with-disabilities",
+        "/a-quick-guide-for-visiting-seaworld-with-a-disability",
+        "/visiting-busch-gardens-with-a-disability",
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "visiting-universal-studios-with-disabilities",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/universal-orlando"
+      ],
+      "otherInternalLinks": [
+        "/visiting-disney-world-with-a-disability",
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "/visiting-busch-gardens-with-a-disability",
+        "/a-quick-guide-for-visiting-seaworld-with-a-disability"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-jacksonville-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-saint-augustine-florida",
+        "/videos/florida-city-tours"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "a-beginners-guide-to-planning-a-florida-family-vacation",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/",
+        "/category/floridaguides",
+        "/when-is-the-best-season-to-visit-florida",
+        "/category/toddlertravel",
+        "/category/packing-lists"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "deciding-on-a-disney-world-resort",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/surviving-disney-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/how-to-afford-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "which-is-the-best-disney-world-park",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/parks/magic-kingdom",
+        "/parks/hollywood-studios",
+        "/parks/epcot",
+        "/parks/animal-kingdom"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "are-the-florida-keys-worth-visiting",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-key-largo",
+        "/best-things-to-do-in-key-west",
+        "/best-things-to-do-in-marathon-and-islamorada"
+      ],
+      "note": "No existing hotel/planner CTA; helpful lodging and destination-specific next step."
+    },
+    {
+      "slug": "eight-things-to-look-for-when-booking-a-hotel",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/blog"
+      ],
+      "note": "Hotels: stronger direct rate comparison than unrelated ticket guide."
+    },
+    {
+      "slug": "best-things-to-do-in-delray-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-jupiter-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/best-things-to-do-in-hobe-sound-florida",
+        "/our-favorite-things-to-do-in-stuart-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-melbourne-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/florida-attractions-pricing-guides"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-cocoa-beach-florida",
+        "/best-things-to-do-in-titusville-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-port-saint-lucie",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-places-to-eat-on-the-treasure-coast",
+        "/best-things-to-do-in-fort-pierce-florida",
+        "/best-things-to-do-in-jensen-beach-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-titusville-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/kennedy-space-center"
+      ],
+      "otherInternalLinks": [
+        "/kennedy-space-center",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-things-to-do-in-fort-pierce-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-stuart-florida",
+        "/best-things-to-do-in-vero-beach-florida",
+        "/best-things-to-do-in-hobe-sound-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-jensen-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-stuart-florida",
+        "/best-things-to-do-in-fort-pierce-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-vero-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sebastian-florida"
+      ],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-things-to-do-in-kissimmee-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/disney-world",
+        "/parks/fun-spot",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/gaylord-palms-christmas-ice-with-kids-2026",
+        "/videos/florida-city-tours"
+      ],
+      "note": "Kissimmee: clear Disney and Fun Spot connections."
+    },
+    {
+      "slug": "what-was-cypress-gardens-like",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-visiting-legoland-florida-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-places-to-eat-on-international-drive",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/icon-park"
+      ],
+      "otherInternalLinks": [
+        "/best-american-style-restaurants-on-international-drive"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-american-style-restaurants-on-international-drive",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-places-to-eat-on-international-drive"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "read-this-before-going-to-seaworld",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando",
+        "/parks/aquatica-orlando",
+        "/parks/busch-gardens-tampa",
+        "/parks/adventure-island",
+        "/parks/discovery-cove"
+      ],
+      "otherInternalLinks": [
+        "/seaworld-orlando-florida-first-reaction"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "icon-park",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/icon-park"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-on-international-drive-in-orlando"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "wild-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/wild-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "seaworld-orlando-florida-first-reaction",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/read-this-before-going-to-seaworld"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "kennedy-space-center",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/kennedy-space-center",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-titusville-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "florida-aquarium",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [],
+      "note": "Florida Aquarium: avoid confusing aquarium with unrelated Busch Gardens guide; route to city pass comparisons."
+    },
+    {
+      "slug": "gatorland-orlando-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/wild-florida",
+        "/what-can-you-do-in-orlando-besides-theme-parks"
+      ],
+      "note": "No dedicated Gatorland pricing page; truthful local pass shopping."
+    },
+    {
+      "slug": "surviving-disney-essentials-kit",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/best-deals-attraction-tickets",
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/epcot-with-a-toddler-best-rides-and-things-to-do"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-cocoa-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/kennedy-space-center",
+        "/florida-attractions-pricing-guides"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-titusville-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-places-to-eat-on-the-treasure-coast",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-things-to-do-in-panama-city-beach-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/ripleys",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Direct pricing guide has specific Panama City Beach offer."
+    },
+    {
+      "slug": "our-favorite-things-to-do-in-miami",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/zoo-miami-with-a-toddler",
+        "/south-beach-miami-with-kids",
+        "/miami-big-bus-tour-with-kids",
+        "/island-queen-miami-boat-tour-with-kids",
+        "/vizcaya-museum-and-gardens-with-kids",
+        "/frost-science-museum-miami-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-fort-myers-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-resorts-in-fort-myers-beach-florida",
+        "/best-things-to-do-in-sanibel-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-gainesville-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-to-afford-disney-world",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/work-with-us/case-studies/dvc-reservations",
+        "/which-is-the-best-disney-world-park",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-we-afford-to-travel-as-content-creators",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/work-with-us",
+        "/vlogging-with-a-iphone-essential-start-up-kit",
+        "/essential-apps-for-cell-phone-vlogging"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-daytona-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/florida-attractions-pricing-guides"
+      ],
+      "otherInternalLinks": [
+        "/work-with-us"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-coconut-creek",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/butterfly-world-coconut-creek-with-kids",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/videos/florida-city-tours"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-fort-walton-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/florida-attractions-pricing-guides"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-destin-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-destin-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/florida-attractions-pricing-guides"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-walton-beach-florida",
+        "/best-things-to-do-in-pensacola-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-palatka-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-pensacola-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Replace generic repeated promotion with context-specific guide or planner."
+    },
+    {
+      "slug": "best-deals-for-florida-family-travel",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-on-international-drive-in-orlando",
+        "/what-can-you-do-in-orlando-besides-theme-parks",
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-sarasota-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/ringling-museum-of-art-sarasota-with-kids",
+        "/sarasota-jungle-gardens-with-kids",
+        "/mote-aquarium-sarasota-family-visit-and-new-mote-sea",
+        "/marie-selby-botanical-gardens-sarasota-with-kids",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice",
+        "/bayfront-park-sarasota-free-splash-pad-with-kids",
+        "/payne-park-circus-playground-sarasota-with-kids",
+        "/sarasota-family-day-kekes-urfer-park-bookstore",
+        "/florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-saint-augustine-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/ripleys",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-fort-lauderdale-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/jungle-queen-riverboat-dinner-cruise-with-kids",
+        "/las-olas-boulevard-fort-lauderdale-with-kids",
+        "/fort-lauderdale-water-taxi-family-guide",
+        "/museum-of-discovery-and-science-fort-lauderdale-with-kids",
+        "/bonnet-house-museum-and-gardens-with-kids",
+        "/historic-stranahan-house-fort-lauderdale-with-kids",
+        "/flamingo-gardens-davie-florida-with-kids",
+        "/most-family-friendly-resorts-in-fort-lauderdale-florida",
+        "/best-deals-for-florida-family-travel",
+        "/best-things-to-do-in-pompano-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-boca-raton",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/best-things-to-do-in-delray-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "peppa-pig-theme-park-with-a-preschooler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/peppa-pig"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "gaylord-palms-christmas-ice-with-kids-2026",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-kissimmee-florida"
+      ],
+      "note": "Hotel and holiday trip connection without promising ICE ticket price coverage."
+    },
+    {
+      "slug": "magic-kingdom-with-a-toddler-best-rides-and-tips",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/magic-kingdom"
+      ],
+      "otherInternalLinks": [
+        "/which-is-the-best-disney-world-park",
+        "/visiting-disney-world-with-a-disability",
+        "/category/toddlertravel"
+      ],
+      "note": "Direct reader to the exact park guide rather than broad Walt Disney World hub."
+    },
+    {
+      "slug": "genius-tips-for-visiting-legoland-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/peppa-pig-theme-park-with-a-preschooler"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/epcot"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "Direct reader to the exact park guide rather than broad Walt Disney World hub."
+    },
+    {
+      "slug": "genius-tips-for-taking-toddlers-to-disney-world",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-disney-essentials-kit",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/which-is-the-best-disney-world-park",
+        "/blog"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "seaworld-orlando-with-a-toddler-best-things-to-do",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/read-this-before-going-to-seaworld"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "animal-kingdom-with-a-toddler-best-things-to-do",
+      "status": "improved",
+      "relevantLinks": [
+        "/surviving-disney-essentials-kit",
+        "/parks/animal-kingdom"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Direct reader to the exact park guide rather than broad Walt Disney World hub."
+    },
+    {
+      "slug": "central-florida-with-toddlers-best-things-to-do",
+      "status": "improved",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/parks/peppa-pig",
+        "/parks/legoland",
+        "/parks/crayola-experience",
+        "/parks/wild-florida"
+      ],
+      "otherInternalLinks": [
+        "/peppa-pig-theme-park-with-a-preschooler",
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/crayola-experience-orlando-with-kids",
+        "/wild-florida",
+        "/gatorland-orlando-florida",
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Replace generic link with exact Wild Florida rates."
+    },
+    {
+      "slug": "how-to-pack-one-suitcase-for-three-people",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/surviving-disney-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/packing-guide-for-the-forgetful-dad"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "packing-guide-for-the-forgetful-dad",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-disney-essentials-kit",
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/how-to-pack-one-suitcase-for-three-people"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "carnival-sunrise-embarkation-day-with-kids",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/carnival-sunrise-sea-day-with-small-children",
+        "/how-to-pack-one-suitcase-for-three-people",
+        "/packing-guide-for-the-forgetful-dad",
+        "/cruise-reviews-dining-on-carnivals-mardi-gras"
+      ],
+      "note": "Embarkation-specific precruise lodging opportunity."
+    },
+    {
+      "slug": "carnival-sunrise-sea-day-with-small-children",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/how-to-pack-one-suitcase-for-three-people",
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/cruise-reviews-dining-on-carnivals-mardi-gras"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "simple-tips-for-cruising-with-a-toddler",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/carnival-sunrise-sea-day-with-small-children",
+        "/how-to-pack-one-suitcase-for-three-people",
+        "/packing-guide-for-the-forgetful-dad",
+        "/carnival-sunrise-embarkation-day-with-kids"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "margaritaville-at-sea-paradise-honest-family-review",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/cruising-essentials-for-toddlers",
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/viva-fortuna-beach-by-wyndham-with-kids"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "celebrity-silhouette-full-ship-tour-review",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/packing-guide-for-the-forgetful-dad"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "cruising-essentials-for-toddlers",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/celebrity-silhouette-full-ship-tour-review",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/how-to-pack-one-suitcase-for-three-people",
+        "/carnival-sunrise-embarkation-day-with-kids"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "best-things-to-do-in-freeport-bahamas-with-kids",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/cruising-essentials-for-toddlers",
+        "/viva-fortuna-beach-by-wyndham-with-kids"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "dollar-tree-cruise-essentials-family-packing",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/cruising-essentials-for-toddlers",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/how-to-pack-one-suitcase-for-three-people"
+      ],
+      "note": "Existing topic-specific links reviewed; no verified corresponding park price guide or natural additional ticket CTA."
+    },
+    {
+      "slug": "best-restaurants-near-legoland-florida",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/parks/peppa-pig"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/peppa-pig-theme-park-with-a-preschooler"
+      ],
+      "note": "Legoland dining page lacked direct pricing guides."
+    },
+    {
+      "slug": "how-to-do-seaworld-orlando-in-one-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/read-this-before-going-to-seaworld"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "magic-kingdom-itinerary-with-kids-disney-expert",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "3-day-disney-world-itinerary-with-young-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-itinerary-with-kids-disney-expert",
+        "/how-to-get-disney-world-dining-and-bibbidi-bobbidi-boutique-reservations",
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/which-is-the-best-disney-world-park",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-to-get-disney-world-dining-and-bibbidi-bobbidi-boutique-reservations",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/3-day-disney-world-itinerary-with-young-kids",
+        "/magic-kingdom-itinerary-with-kids-disney-expert"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "do-you-need-a-stroller-at-disney-world-for-a-4-year-old",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-taking-toddlers-to-disney-world",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "what-rides-can-a-1-year-old-go-on-at-magic-kingdom",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/how-does-rider-switch-work-at-disney-world-with-a-baby",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/3-day-disney-world-itinerary-with-young-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "is-lightning-lane-worth-it-with-toddlers-at-disney-world",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/3-day-disney-world-itinerary-with-young-kids",
+        "/magic-kingdom-itinerary-with-kids-disney-expert"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/magic-kingdom"
+      ],
+      "otherInternalLinks": [
+        "/do-you-need-a-stroller-at-disney-world-for-a-4-year-old",
+        "/what-rides-can-a-1-year-old-go-on-at-magic-kingdom",
+        "/3-day-disney-world-itinerary-with-young-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/free-things-to-do-at-disney-world-without-park-tickets",
+        "/disney-world-good-neighbor-hotels-guide",
+        "/3-day-disney-world-itinerary-with-young-kids",
+        "/what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "free-things-to-do-at-disney-world-without-park-tickets",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "/which-is-the-best-disney-world-park",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-does-rider-switch-work-at-disney-world-with-a-baby",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/is-lightning-lane-worth-it-with-toddlers-at-disney-world",
+        "/what-rides-can-a-1-year-old-go-on-at-magic-kingdom"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-boynton-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/best-things-to-do-in-boca-raton"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "museum-of-discovery-and-science-fort-lauderdale-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/fort-lauderdale-water-taxi-family-guide"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "fort-lauderdale-water-taxi-family-guide",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/museum-of-discovery-and-science-fort-lauderdale-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "best-things-to-do-in-pompano-beach-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/fort-lauderdale-water-taxi-family-guide",
+        "/museum-of-discovery-and-science-fort-lauderdale-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "las-olas-boulevard-fort-lauderdale-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/fort-lauderdale-water-taxi-family-guide",
+        "/museum-of-discovery-and-science-fort-lauderdale-with-kids",
+        "/best-things-to-do-in-fort-lauderdale-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "flamingo-gardens-davie-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/museum-of-discovery-and-science-fort-lauderdale-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "butterfly-world-coconut-creek-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-coconut-creek",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "bonnet-house-museum-and-gardens-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/fort-lauderdale-water-taxi-family-guide",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "historic-stranahan-house-fort-lauderdale-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/las-olas-boulevard-fort-lauderdale-with-kids",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "jungle-queen-riverboat-dinner-cruise-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/fort-lauderdale-water-taxi-family-guide",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "naples-zoo-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/naples-botanical-garden-with-kids",
+        "/best-things-to-do-in-naples-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "naples-botanical-garden-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/naples-zoo-with-toddlers",
+        "/best-things-to-do-in-naples-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "miami-big-bus-tour-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami",
+        "/best-deals-for-florida-family-travel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "zoo-miami-with-a-toddler",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/miami-big-bus-tour-with-kids",
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Exact verified local price registry: clear ticket-purchase CTA."
+    },
+    {
+      "slug": "island-queen-miami-boat-tour-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/miami-big-bus-tour-with-kids",
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "vizcaya-museum-and-gardens-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "frost-science-museum-miami-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "south-beach-miami-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "palm-beach-zoo-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "cox-science-center-and-aquarium-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/palm-beach-zoo-with-kids",
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "ocho-rios-jamaica-cruise-port-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/carnival-sunrise-sea-day-with-small-children"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "viva-fortuna-beach-by-wyndham-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-freeport-bahamas-with-kids",
+        "/free-bahamas-vacation-hidden-costs-our-family-story",
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/simple-tips-for-cruising-with-a-toddler"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "comparing-sarasota-beaches-siesta-key-lido-key-venice",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [
+        "/which-florida-beaches-allow-dogs",
+        "/best-things-to-do-in-sarasota-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "sarasota-jungle-gardens-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "bayfront-park-sarasota-free-splash-pad-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida",
+        "/sarasota-jungle-gardens-with-kids",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "payne-park-circus-playground-sarasota-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/bayfront-park-sarasota-free-splash-pad-with-kids",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice",
+        "/best-things-to-do-in-sarasota-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "ringling-museum-of-art-sarasota-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/payne-park-circus-playground-sarasota-with-kids",
+        "/bayfront-park-sarasota-free-splash-pad-with-kids",
+        "/best-things-to-do-in-sarasota-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "marie-selby-botanical-gardens-sarasota-with-kids",
+      "status": "improved",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida",
+        "/best-florida-botanical-gardens",
+        "/payne-park-circus-playground-sarasota-with-kids"
+      ],
+      "note": "Exact current Selby quote in Sarasota local registry."
+    },
+    {
+      "slug": "mote-aquarium-sarasota-family-visit-and-new-mote-sea",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida",
+        "/sarasota-jungle-gardens-with-kids",
+        "/marie-selby-botanical-gardens-sarasota-with-kids",
+        "/comparing-sarasota-beaches-siesta-key-lido-key-venice"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "sarasota-family-day-kekes-urfer-park-bookstore",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida",
+        "/payne-park-circus-playground-sarasota-with-kids",
+        "/bayfront-park-sarasota-free-splash-pad-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "legoland-florida-water-park-with-kids-perfect-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland-water-park",
+        "/surviving-the-beach-family-essentials-kit",
+        "/parks/legoland",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-visiting-legoland-florida-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "crayola-experience-orlando-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/crayola-experience",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/central-florida-with-toddlers-best-things-to-do"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "islands-of-adventure-with-a-toddler-best-rides-and-tips",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/islands-of-adventure",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/visiting-universal-studios-with-disabilities"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "busch-gardens-with-a-toddler-best-rides-and-things-to-do",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "hollywood-studios-with-a-toddler-best-rides-and-shows",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/hollywood-studios",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "Direct reader to the exact park guide rather than broad Walt Disney World hub."
+    },
+    {
+      "slug": "things-to-do-in-mount-airy-north-carolina-mayberry",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/blog"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "legoland-florida-with-a-toddler-best-rides-and-play-areas",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/best-restaurants-near-legoland-florida",
+        "/legoland-florida-water-park-with-kids-perfect-day",
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "/central-florida-with-toddlers-best-things-to-do"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-many-days-do-you-need-at-legoland-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/parks/peppa-pig"
+      ],
+      "otherInternalLinks": [
+        "/legoland-florida-with-a-toddler-best-rides-and-play-areas",
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/legoland-florida-water-park-with-kids-perfect-day"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "icon-park-orlando-with-kids-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/icon-park",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-on-international-drive-in-orlando",
+        "/icon-park",
+        "/crayola-experience-orlando-with-kids"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "cocoa-beach-port-canaveral-with-kids-cruise-stop",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/kennedy-space-center",
+        "/surviving-the-beach-family-essentials-kit",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-cocoa-beach-florida",
+        "/best-things-to-do-in-titusville-florida"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "genius-road-trip-tips-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/packing-guide-for-the-forgetful-dad",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-to-survive-a-hotel-stay-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/eight-things-to-look-for-when-booking-a-hotel",
+        "/genius-road-trip-tips-with-toddlers",
+        "/packing-guide-for-the-forgetful-dad"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "free-bahamas-vacation-hidden-costs-our-family-story",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/how-to-survive-a-hotel-stay-with-toddlers",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/viva-fortuna-beach-by-wyndham-with-kids",
+        "/best-things-to-do-in-freeport-bahamas-with-kids",
+        "/how-to-actually-afford-your-next-florida-vacation"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "sea-life-aquarium-legoland-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/visiting-legoland-or-peppa-pig-theme-park-with-disabilities",
+        "/legoland-florida-with-a-toddler-best-rides-and-play-areas",
+        "/how-many-days-do-you-need-at-legoland-florida-with-kids",
+        "/legoland-florida-water-park-with-kids-perfect-day"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "is-seaworld-orlando-worth-it-without-rides",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/seaworld-orlando-with-a-toddler-best-things-to-do"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "should-you-bring-swim-clothes-to-seaworld-orlando-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/how-to-do-seaworld-orlando-in-one-day"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "how-to-save-walking-time-at-seaworld-orlando-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/is-seaworld-orlando-worth-it-without-rides"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "seaworld-orlando-vs-busch-gardens-tampa-with-kids",
+      "status": "improved",
+      "relevantLinks": [
+        "/parks/seaworld-orlando",
+        "/parks/busch-gardens-tampa",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/is-seaworld-orlando-worth-it-without-rides",
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/busch-gardens-with-a-toddler-best-rides-and-things-to-do"
+      ],
+      "note": "User-requested first-stop recommendation to both park pricing guides."
+    },
+    {
+      "slug": "disney-world-good-neighbor-hotels-guide",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/eight-things-to-look-for-when-booking-a-hotel"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    },
+    {
+      "slug": "legoland-vs-disney-world-with-young-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/which-is-the-best-disney-world-park",
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/legoland-florida-water-park-with-kids-perfect-day"
+      ],
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+    }
+  ]
+}
