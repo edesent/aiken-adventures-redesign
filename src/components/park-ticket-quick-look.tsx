@@ -39,7 +39,7 @@ export function ParkTicketQuickLook({slug,rows,detailTarget="#tickets"}:{slug:st
       <div style={{display:"flex",flexWrap:"wrap",justifyContent:"space-between",alignItems:"baseline",gap:"5px 12px"}}><strong style={{fontSize:16}}>{merchant(offer)} <span style={{fontWeight:400,fontSize:13,color:"var(--muted)"}}>· {offer.label}</span></strong><strong style={{fontSize:18,color:"var(--blue)"}}>{quote?price(quote.amount):"Check current price"}</strong></div>
       <p style={{fontSize:13,lineHeight:1.45,margin:"5px 0"}}>{quote?quote.description+". "+quote.unit+". "+quote.tax:offer.note}</p>
       {quote?<p style={{fontSize:12,margin:"3px 0",color:"var(--muted)"}}>Checked {stamp(quote.checkedAt)}</p>:null}
-      <a className="text-link" href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>View offer</a>
+      <a className="text-link" href={offer.href} target="_blank" rel={offer.affiliate?"sponsored noopener noreferrer":"noopener noreferrer"}>{merchant(offer)==="CityPASS"?"View Orlando ticket listing":"View offer"}</a>
      </li>)}
    </ul>:<p>See the full park guide for available ticket options.</p>}
    {ordered.some(r=>r.offer.affiliate)?<p style={{fontSize:12,color:"var(--muted)",margin:"8px 0"}}>Some offers are affiliate links; we may earn a commission at no extra cost to you.</p>:null}
