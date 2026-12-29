@@ -19,6 +19,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://www.jdoqocy.com/click-100656272-11556282?url=https%3A%2F%2Fwww.undercovertourist.com%2Forlando%2Flegoland-florida-resort%2F",
         "note": "Undercover Tourist is one of our go-to places to look for discounted attraction tickets. If you're visiting LEGOLAND, Peppa Pig or the water park, make sure the ticket you choose includes the places your family wants to visit. It's also worth comparing eligible hotel and ticket bundles for your trip.",
         "affiliate": true
+      },
+      {
+        "label": "CityPASS — LEGOLAND + SEA LIFE + Peppa Pig",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Select this exact three-attraction combo in the Orlando CityPASS ticket listing. It is not a Peppa Pig-only ticket.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -53,6 +59,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://disneyworld.disney.go.com/admission/tickets/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "CityPASS — Disney World 3-day base ticket",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Open the Orlando CityPASS ticket listing and choose Walt Disney World and the 3-day base ticket. This is a multi-day option, not a one-day admission price.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -128,6 +140,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://www.legoland.com/florida/tickets-passes/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "CityPASS — LEGOLAND + SEA LIFE",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Open the Orlando CityPASS ticket listing and select the LEGOLAND Florida Resort & SEA LIFE one-day ticket.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -179,6 +197,12 @@ export const parkGuides: ParkGuide[] = [
         "label": "SeaWorld dining & encounters",
         "href": "https://www.anrdoezrs.net/click-100656272-14533359?url=https%3A%2F%2Fseaworld.com%2Forlando%2Fupgrades%2F",
         "note": "Compare optional All-Day Dining, animal encounters and other add-ons.",
+        "affiliate": true
+      },
+      {
+        "label": "CityPASS — SeaWorld one-day ticket",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Select SeaWorld Orlando in the Orlando CityPASS ticket listing. This option is admission only, not a meal bundle.",
         "affiliate": true
       }
     ],
@@ -377,6 +401,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "CityPASS — Universal 2-day base ticket",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Select Universal Orlando in the Orlando CityPASS ticket listing. The 2-day base option covers Universal Studios Florida or Islands of Adventure only, one park per day.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -594,6 +624,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://www.legoland.com/florida/tickets-passes/",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "CityPASS — LEGOLAND + SEA LIFE + Water Park",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Select this exact three-attraction combo in the Orlando CityPASS ticket listing; confirm the water park is open on your chosen date.",
+        "affiliate": true
       }
     ],
     "tips": [
@@ -775,6 +811,12 @@ export const parkGuides: ParkGuide[] = [
         "href": "https://tickets.kennedyspacecenter.com/webstore/shop/viewitems.aspx?c=admission&cg=consumer",
         "note": "Check live prices for your dates and confirm exact inclusions.",
         "affiliate": false
+      },
+      {
+        "label": "CityPASS — Kennedy Space Center one-day ticket",
+        "href": "https://www.anrdoezrs.net/click-100656272-14557052",
+        "note": "Open the Orlando CityPASS ticket listing and choose Kennedy Space Center one-day admission. Child rates differ; confirm the checkout total.",
+        "affiliate": true
       }
     ],
     "tips": [
