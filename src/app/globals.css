@@ -51,15 +51,15 @@
   --ink: #1f2b36;
   --muted: #566572;
   --blue: #28678c;
-  --blue-dark: #14405c;
+  --blue-dark: #153748;
   --night: #0d2f45;
   --sky: #96bfd8;
   --sky-soft: #e4f1f8;
-  --coral: #ef7f5f;
-  /* Darker sibling of the logo coral, for text that has to pass contrast. */
+  /* Exact brand logo/thumbnail coral; dark variant retained for accessible text. */
+  --coral: #f57f5b;
   --coral-ink: #b8441f;
   --sun: #ffc93c;
-  --sand: #fff6e6;
+  --sand: #fff5e5;
   --paper: #ffffff;
   --wash: #f6fafc;
   --line: #d5e3ec;
