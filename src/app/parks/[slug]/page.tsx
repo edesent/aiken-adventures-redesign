@@ -76,6 +76,7 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
         {dayOffers.length>2?<PricingDisclosure level={3} className={styles.ticketMore} title={`Compare ${dayOffers.length-2} more ticket option${dayOffers.length===3?"":"s"}`} hint="See additional sellers, admission types and packages."><div className={styles.offers}>{dayOffers.slice(2).map(offer=><article key={offer.href+offer.label} className={styles.offer}><h3>{offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)}/></article>)}</div></PricingDisclosure>:null}
         <p className={styles.notice}>Check availability, ticket validity, taxes, cancellation rules and included amenities before purchase.</p></>}
         {disneyHub ? <><p>Disney World has four theme parks: Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom. A one-day ticket is priced according to the park and date you choose. If you plan to spend several days at Disney World, compare multi-day tickets. Only pay extra for Park Hopper if you want to visit more than one Disney theme park on the same day.</p><div className={styles.universalTicketList}>{disneyThemeParkSlugs.map(parkSlug=>{const guide=getParkGuide(parkSlug);if(!guide)return null;return <PricingDisclosure key={parkSlug} level={3} id={"ticket-"+parkSlug} title={guide.name+" ticket options"} initialOpen={selectedDisneyPark?.slug===guide.slug} hint={selectedDisneyPark?.slug===guide.slug?"Your selected park · compare its current admission options.":"Compare the current park-specific admission options."}><ParkSpecificOffers park={guide}/><Link className="text-link" href={"/parks/"+guide.slug}>Full {guide.name} pricing & planning guide →</Link></PricingDisclosure>})}</div></>:null}
+        {disneyHub ? <ResortCityPASSOffer park={park}/> : null}
         {universalHub ? <p>Compare Universal Studios Florida, Islands of Adventure and Epic Universe. The displayed one-day base quote for Universal Studios Florida or Islands of Adventure does not represent the price of an Epic Universe ticket; select the parks you want and compare ticket inclusions. For Volcano Bay, see the water park options below.</p>:null}
         {legolandHub ? <p>Check whether your chosen ticket includes the theme park, SEA LIFE or the water park. See dedicated water park options below.</p>:null}
         <p className={styles.finePrint}>Prices vary by date, ages, residency and package. Verified starting prices show the last check time; if a price is unavailable or outdated, use the seller link. Compare the same dates and inclusions.</p>
@@ -137,6 +138,12 @@ export default async function ParkGuidePage({params,searchParams}:Props) {
 }
 
 /** A ticket-first resort page: select a park, then compare the actual sellers. */
+/** Resort-wide package, separate from single-day park-specific tickets. */
+function ResortCityPASSOffer({park}:{park:ParkGuide}){
+ const offer=park.offers.find(o=>o.href.includes("14557052"));
+ if(!offer)return null;
+ return <PricingDisclosure level={3} title={offer.label} hint="Compare a multi-day resort ticket, not a one-day price."><p>{offer.note}</p><p className={styles.finePrint}>We may earn a commission on qualifying purchases at no extra cost to you.</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} merchantLabel="CityPASS"/></PricingDisclosure>;
+}
 function ParkSpecificOffers({park}:{park:ParkGuide}){
  const disney=isDisneyThemePark(park.slug);
  const universal=isUniversalThemePark(park.slug);
@@ -144,7 +151,7 @@ function ParkSpecificOffers({park}:{park:ParkGuide}){
  <p>{disney?<>If you're spending the day at <strong>{park.name}</strong>, start with a one-day ticket for that park and your visit date. If you plan to visit Disney World over several days, take a look at multi-day tickets, too. A Park Hopper ticket lets you visit more than one Disney theme park on the same day, so you may not need that extra expense if you're spending the whole day in one park.</>:universal?<>Choose a ticket that specifically includes <strong>{park.name}</strong>. A ticket to another Universal park does not automatically include this one. Check the included parks and the number of days.</>:<>Choose a LEGOLAND resort ticket that specifically includes the water park. Theme Park admission alone does not include it.</>}</p>
  {park.slug==="legoland-water-park"?<LegoWaterParkPlanning/>:null}
  <div className={styles.offers}>{park.offers.map((offer,index)=>{
-  const merchant=offer.href.includes("11556282")?"Undercover Tourist":offer.href.includes("15736243")?"Groupon":disney?"Disney official tickets":universal?"Universal official tickets":"LEGOLAND official tickets";
+  const merchant=offer.href.includes("11556282")?"Undercover Tourist":offer.href.includes("15736243")?"Groupon":offer.href.includes("14557052")?"CityPASS":disney?"Disney official tickets":universal?"Universal official tickets":"LEGOLAND official tickets";
   return <article key={offer.label+offer.href} className={styles.offer}><h3>{disney?park.name+" · "+merchant:offer.label}</h3><p>{offer.note}</p><PriceButton offer={offer} quote={priceForOffer(park.slug,offer)} primary={index===0} merchantLabel={merchant}/></article>
  })}</div>
  </>;
@@ -195,6 +202,7 @@ function UniversalPricingPage() {
               </div>
             </PricingDisclosure>;
           })}
+          {resortGuide?<ResortCityPASSOffer park={resortGuide}/>:null}
           <PricingDisclosure level={3} title="Entertainment.com member offers" hint="Compare potential membership savings.">
             <p>Entertainment lists an exclusive Universal Orlando Resort offer, with estimated savings of $40. Membership is required; exact ticket prices, eligible parks and dates are shown through the member offer, not publicly confirmed.</p>
             <div className={styles.universalTicketSources}>
