@@ -28,7 +28,7 @@ function familyEstimate(q:TicketPrice,slug:string,adults:number,children:number[
  if(!children.length&&!/adult|ages?\s+[23]\+|one.day|single.day|1.day|day resort|day ticket/i.test(q.description))return null;
  return subtotal;
 }
-const merchant=(o:ParkOffer)=>/groupon/i.test(o.label)||/15736243/.test(o.href)?"Groupon":/undercover tourist/i.test(o.label)||/11556282/.test(o.href)?"Undercover Tourist":o.affiliate?"Ticket seller":"Official site";
+const merchant=(o:ParkOffer)=>/groupon/i.test(o.label)||/15736243/.test(o.href)?"Groupon":/undercover tourist/i.test(o.label)||/11556282/.test(o.href)?"Undercover Tourist":/citypass|14557052/i.test(o.label+" "+o.href)?"CityPASS":o.affiliate?"Ticket seller":"Official site";
 export function ParkDayPlanner({parks,disneySelection,initialParkSlug}:{parks:PlannerPark[];disneySelection?:DisneyPlanSelection|null;initialParkSlug?:string}){
  const initialSlug=disneySelection?.slug??initialParkSlug??"";
  const [slug,setSlug]=useState(parks.some(p=>p.slug===initialSlug)?initialSlug:"");
