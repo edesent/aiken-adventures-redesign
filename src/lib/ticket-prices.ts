@@ -11,8 +11,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Peppa Pig one-day admission",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.peppapigthemepark.com/florida/tickets-passes/tickets/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T16:11:08.449Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-30T04:08:55.692Z"
   },
   {
     "park": "peppa-pig",
@@ -23,8 +23,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "One-day Peppa Pig admission, ages 2+",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T16:11:08.449Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-30T04:08:55.692Z"
   },
   {
     "park": "legoland",
@@ -35,8 +35,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "LEGOLAND + SEA LIFE one-day admission; a separate free-return-visit option is advertised from the same price (return Jan. 11–Feb. 28, 2027)",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.groupon.com/deals/gl-legoland-florida-resort-14",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "legoland",
@@ -47,8 +47,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "One-day LEGOLAND + SEA LIFE, ages 2+, with a second visit free; first visit through Jan. 10, 2027, second Jan. 11–Feb. 28, 2027",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/legoland-florida-resort/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "legoland",
@@ -59,8 +59,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "LEGOLAND + SEA LIFE admission with free second visit; first visit Dec. 7–Jan. 10, 2027, second Jan. 11–Feb. 28, 2027",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.legoland.com/florida/tickets-passes/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T16:11:08.449Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-30T04:08:55.692Z"
   },
   {
     "park": "seaworld-orlando",
@@ -83,8 +83,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "SeaWorld single-day admission, ages 3+",
     "tax": "Taxes or fees may apply.",
     "source": "https://seaworld.com/orlando/tickets/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "seaworld-orlando",
@@ -215,8 +215,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Day Resort package, ages 3+; dolphin swim not included; winter flash sale on visits through March 14, 2027; sale ends Jan. 3",
     "tax": "Taxes or fees may apply.",
     "source": "https://discoverycove.com/orlando/pricing/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "adventure-island",
@@ -659,8 +659,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "2 visits / 2 days, two meal vouchers",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -695,8 +695,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "3 visits / 3 days, three meal vouchers",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -719,8 +719,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Unlimited four-park access for 14 consecutive days; general parking included",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T14:11:08.449Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "florida-multi-park",
@@ -1007,8 +1007,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "SeaWorld one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T22:32:04.000Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "aquatica-orlando",
@@ -1019,8 +1019,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Aquatica Orlando one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T22:32:04.000Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "busch-gardens-tampa",
@@ -1031,8 +1031,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Busch Gardens Tampa Bay one-day date-selected admission (ages 3+) with one entrée meal voucher; limited-time offer",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T22:32:04.000Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "adventure-island",
@@ -1043,8 +1043,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Adventure Island Tampa one-day date-selected admission (ages 3+); limited-time offer",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T22:32:04.000Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   },
   {
     "park": "discovery-cove",
@@ -1055,8 +1055,8 @@ export const ticketPrices: TicketPrice[] = [
     "description": "Discovery Cove Day Resort (ages 3+, no dolphin swim) plus 14 consecutive days of SeaWorld and Aquatica access around reservation; limited-time offer",
     "tax": "Tax included in listed final price.",
     "source": "https://www.undercovertourist.com/orlando/seaworld-orlando/",
-    "checkedAt": "2026-12-28T22:32:04.000Z",
-    "expiresAt": "2026-12-29T02:15:00.000Z"
+    "checkedAt": "2026-12-29T02:08:55.692Z",
+    "expiresAt": "2026-12-29T14:15:00.000Z"
   }
 ];
 export function priceForOffer(park: string, offer: {label:string; href:string}) {
