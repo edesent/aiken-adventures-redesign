@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-29",
-  "reviewedCount": 190,
+  "reviewedCount": 191,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 136,
+    "alreadyRelevant": 137,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 190 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 191 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2444,6 +2444,21 @@
         "/should-you-plan-a-rest-day-at-disney-world-with-toddlers"
       ],
       "note": "Original Q&A, price guide upfront for multi-day ticket comparison, actual family archive and updated official sources; official external links open separately."
+    },
+    {
+      "slug": "what-is-the-least-busy-day-at-disney-world",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/how-many-days-at-magic-kingdom-with-toddlers",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "/3-day-disney-world-itinerary-with-young-kids"
+      ],
+      "note": "Disney crowd Q&A from actual source; verified pricing and planner links, official calendars and reservation guidance, internal same-tab, external new-tab."
     }
   ]
 }
