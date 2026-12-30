@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 196,
+  "reviewedCount": 197,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 142,
+    "alreadyRelevant": 143,
     "noClearAdditionalPricingCTA": 9
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 195 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -1015,7 +1015,8 @@
         "/parks/discovery-cove"
       ],
       "otherInternalLinks": [
-        "/seaworld-orlando-florida-first-reaction"
+        "/seaworld-orlando-florida-first-reaction",
+        "/is-seaworld-orlando-all-day-dining-worth-it"
       ],
       "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
     },
@@ -2542,6 +2543,18 @@
         "/is-seaworld-orlando-worth-it-without-rides"
       ],
       "note": "Actual preschool pass Q&A and official forthcoming registration, precise park pricing CTAs. No outdated 2026 deadlines represented as 2027."
+    },
+    {
+      "slug": "is-seaworld-orlando-all-day-dining-worth-it",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/should-you-bring-swim-clothes-to-seaworld-orlando-with-kids",
+        "/how-to-do-seaworld-orlando-in-one-day"
+      ],
+      "note": "Actual dining and water Q&A, direct pricing CTA plus current official rules. Crosslinked existing main SeaWorld tips."
     }
   ]
 }
