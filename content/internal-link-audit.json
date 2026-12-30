@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-29",
-  "reviewedCount": 188,
+  "reviewedCount": 189,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 134,
+    "alreadyRelevant": 135,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 188 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 189 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2416,6 +2416,19 @@
         "/sea-life-aquarium-legoland-florida-with-kids"
       ],
       "note": "New actual adult Q&A, price guide upfront with helpful internal history and aquarium guides; external official sources separate tabs."
+    },
+    {
+      "slug": "should-you-start-at-the-back-of-legoland-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [
+        "/legoland-florida-with-a-toddler-best-rides-and-play-areas",
+        "/legoland-florida-ride-height-restrictions-with-kids",
+        "/how-many-days-do-you-need-at-legoland-florida-with-kids"
+      ],
+      "note": "New actual Q&A: clear upfront pricing guide, dated closure warning, and official operational/map links open separately."
     }
   ]
 }
