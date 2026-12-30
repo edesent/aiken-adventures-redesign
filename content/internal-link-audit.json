@@ -2558,6 +2558,19 @@
         "/how-to-do-seaworld-orlando-in-one-day"
       ],
       "note": "Actual dining and water Q&A, direct pricing CTA plus current official rules. Crosslinked existing main SeaWorld tips."
+    },
+    {
+      "slug": "does-seaworld-orlando-still-have-orcas",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/is-seaworld-orlando-worth-it-without-rides"
+      ],
+      "note": "Distinct actual viewer orca question, pricing guide and current official information, all internal destination slugs verified in source and external new-tab markup; public page readback unavailable after verified deployment."
     }
   ]
 }
