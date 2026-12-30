@@ -2571,6 +2571,18 @@
         "/is-seaworld-orlando-worth-it-without-rides"
       ],
       "note": "Distinct actual viewer orca question, pricing guide and current official information, all internal destination slugs verified in source and external new-tab markup; public page readback unavailable after verified deployment."
+    },
+    {
+      "slug": "can-you-bring-bottled-water-on-margaritaville-at-sea",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/dollar-tree-cruise-essentials-family-packing",
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/cruising-essentials-for-toddlers",
+        "/simple-tips-for-cruising-with-a-toddler"
+      ],
+      "note": "Authentic viewer question; no corresponding verified cruise pricing guide, topic-specific packing and review links preferred over irrelevant sales CTA."
     }
   ]
 }
