@@ -5,7 +5,7 @@
     "reviewed": [
       {
         "slug": "ultimate-guide-to-seaworld-pricing-aquatica",
-        "reviewed": "2026-12-24",
+        "reviewed": "2026-12-30",
         "sources": [
           "https://seaworld.com/orlando/tickets/",
           "https://seaworld.com/orlando/annual-pass/",
@@ -13,9 +13,11 @@
           "https://aquatica.com/orlando/tickets/",
           "https://aquatica.com/orlando/annual-pass/",
           "https://discoverycove.com/orlando/faq/",
-          "https://seaworld.com/orlando/vacation-packages/"
+          "https://seaworld.com/orlando/vacation-packages/",
+          "https://www.youtube.com/watch?v=CYxsRRUKxHM&t=1599s",
+          "https://discoverycove.com/orlando/park-info/seaworld-and-aquatica/"
         ],
-        "notes": "Removed 2023 price claims; corrected food exception, pass/parking details and hotel partner wording; linked park guides."
+        "notes": "Removed 2023 price claims; corrected food exception, pass/parking details and hotel partner wording; linked park guides. Dec30 supplemental actual SeaWorld Q&A CYxsRRUKxHM 26:39–32:05 (viewer asked ticket cost): Anthony and Alaina rarely pay full gate price; recorded April2025 $64.99/$99 offer clearly historical, illustrative $30.98 comparison before fees/parking, not current quoted prices. Verified current official four-park two-visit and separate 14-day options, Discovery Cove optional packages/window/parking, price-guide and exact source timestamp links. Original article and author preserved. Commit 7518163 verified Live and source readback; no new standalone article or additional original video source."
       },
       {
         "slug": "visiting-disney-worlds-typhoon-lagoon-with-a-small-child",
