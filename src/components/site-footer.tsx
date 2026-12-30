@@ -46,7 +46,7 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link> <span aria-hidden="true"> · </span> <Link href="/photo-credits">Photo credits</Link>
         </p>
       </div>
     </footer>
