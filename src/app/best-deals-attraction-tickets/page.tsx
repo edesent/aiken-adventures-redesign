@@ -8,7 +8,7 @@ import {pricingGuides,disneyThemeParkSlugs,universalThemeParkSlugs,legacyParkSlu
 import { PricingDisclosure } from "@/components/pricing-disclosure";
 import { FloridaPricingTools } from "@/components/florida-pricing-tools";
 import { ResidentPassOptions } from "@/components/resident-pass-options";
-import { ParkResultArtwork } from "@/components/park-result-artwork";
+import { ParkResultArtwork, ParkArtworkCredit } from "@/components/park-result-artwork";
 import {plannerParks} from "@/lib/park-planner";
 import { GuidePriceLink } from "@/components/guide-price-link";
 import { guidePriceQuotes } from "@/lib/ticket-prices";
@@ -53,6 +53,7 @@ export default async function DealsPage({searchParams}:{searchParams:Promise<{pa
                 {park.slug==="universal-orlando" ? <div style={{display:"flex",flexWrap:"wrap",gap:"6px 12px",fontSize:"0.88rem",marginBottom:10}}>{universalThemeParkSlugs.map((slug,index)=><Link key={slug} id={slug} href={"/parks/"+slug}>{["Universal Studios Florida","Islands of Adventure","Epic Universe"][index]}</Link>)}</div>:null}
                 {park.slug==="legoland" ? <div style={{fontSize:"0.88rem",marginBottom:10}}><Link id="legoland-water-park" href="/parks/legoland#water-parks">LEGOLAND Water Park tickets &amp; guide</Link></div>:null}
                 <GuidePriceLink href={"/parks/"+park.slug} quotes={guidePriceQuotes(park)} />
+                <ParkArtworkCredit slug={park.slug}/>
               </div>
             </article>;
           })}
