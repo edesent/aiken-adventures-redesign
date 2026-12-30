@@ -417,10 +417,14 @@
       "status": "improved",
       "relevantLinks": [
         "/plan-your-adventure",
-        "/best-deals-attraction-tickets"
+        "/best-deals-attraction-tickets",
+        "/parks/legoland",
+        "/parks/peppa-pig"
       ],
-      "otherInternalLinks": [],
-      "note": "Direct seasonal travel planning connection."
+      "otherInternalLinks": [
+        "/peppa-pig-theme-park-with-a-preschooler"
+      ],
+      "note": "Direct seasonal travel planning connection. Dec30 seasonal Q&A now links the exact parks and preschooler guide."
     },
     {
       "slug": "visiting-disney-worlds-typhoon-lagoon-with-a-small-child",
