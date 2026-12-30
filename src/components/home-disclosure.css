@@ -276,3 +276,10 @@
  .home-discovery-deck[aria-labelledby="home-discovery-heading"] .home-expand-grid > :is(#home-videos,#home-articles):not([open]) > .home-expand-summary:hover .home-expand-action{background:#edf5f7}
 }
 
+
+/* Keep the portrait-format seaside family photograph framed around all four
+   faces on desktop, including the wider expanded adventure planner. */
+@media(min-width:851px){
+ .home-discovery-deck[aria-labelledby="home-discovery-heading"] #home-adventure > .home-expand-summary .home-expand-image > img[src*="shinn-family-seaside.webp"]{object-position:50% 31%}
+ .home-discovery-deck[aria-labelledby="home-discovery-heading"] #home-adventure[open] > .home-expand-summary .home-expand-image:has(> img[src*="shinn-family-seaside.webp"]){aspect-ratio:2.75/1;max-height:none}
+}
