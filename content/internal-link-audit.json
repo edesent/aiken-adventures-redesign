@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-29",
-  "reviewedCount": 191,
+  "reviewedAt": "2026-12-30",
+  "reviewedCount": 192,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 137,
+    "alreadyRelevant": 138,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 191 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 192 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2459,6 +2459,21 @@
         "/3-day-disney-world-itinerary-with-young-kids"
       ],
       "note": "Disney crowd Q&A from actual source; verified pricing and planner links, official calendars and reservation guidance, internal same-tab, external new-tab."
+    },
+    {
+      "slug": "how-to-plan-theme-park-day-around-shows",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-deals-attraction-tickets",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/what-time-to-arrive-at-magic-kingdom-with-toddlers-for-fireworks",
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows",
+        "/genius-tips-for-visiting-legoland-florida-with-kids"
+      ],
+      "note": "Actual show-first livestream advice, relevant upfront ticket and planner CTA, verified live links with same-tab internal and separate official new tabs."
     }
   ]
 }
