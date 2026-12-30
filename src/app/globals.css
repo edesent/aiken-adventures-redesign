@@ -4270,3 +4270,16 @@ img[src="/images/case-study-dvc-castle.jpg"] {
 .footer-menu-links .footer-menu-overview{color:var(--sun);font-weight:800}
 .footer-menu-group summary:focus-visible,.footer-menu a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 @media(max-width:680px){.site-footer .footer-grid{grid-template-columns:minmax(0,1fr);gap:23px;padding-block:30px}.footer-menu{grid-template-columns:minmax(0,1fr);gap:8px}.footer-menu-group summary,.footer-menu-direct{padding:13px 15px}.footer-menu-links{padding-inline:15px}}
+
+/* Standalone water park planning invitation above the individual directory. */
+.pricing-water-comparison-card{border:1px solid #c8e0e9;box-shadow:0 7px 20px #153f5512}
+.pricing-water-comparison-card .ticket-card-body{align-content:center;gap:10px}
+.pricing-water-comparison-card .ticket-card-body .eyebrow{margin:0;color:#1b657b}
+.pricing-water-comparison-card h2{font-size:clamp(25px,3vw,34px);line-height:1.1}
+.pricing-water-comparison-card .ticket-card-body p{margin:0}
+@media(min-width:851px){
+ .pricing-water-comparison-card{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+ .pricing-water-comparison-card .ticket-card-image{aspect-ratio:16/9;min-height:210px;max-height:255px;height:100%}
+ .pricing-water-comparison-card .ticket-card-body{padding:22px 28px}
+ .pricing-water-comparison-card .ticket-card-body .button{justify-self:start;min-width:260px}
+}
