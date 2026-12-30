@@ -43,14 +43,14 @@ export function ParkDayPlanner({parks,disneySelection,initialParkSlug}:{parks:Pl
  const known=quotes.map(q=>({q,total:familyEstimate(q,park?.slug??"",adults,children)})).filter(x=>x.total!==null).sort((a,b)=>(a.total??Infinity)-(b.total??Infinity))[0];
  const enteredExtras=Object.values(extrasBudget).some(v=>v.trim()!=="");
  const extraTotal=Object.values(extrasBudget).reduce((sum,v)=>sum+(Number.isFinite(Number(v))?Math.max(0,Number(v)):0),0);
- const groups=[...new Set(parks.map(p=>p.group))];
+ const orderedParks=[...parks].sort((a,b)=>Number(b.slug==="disney-world")-Number(a.slug==="disney-world")||a.name.localeCompare(b.name,"en",{sensitivity:"base"}));
  const changeKids=(n:number)=>setChildren(prev=>Array.from({length:Math.min(8,Math.max(0,n))},(_,i)=>prev[i]??5));
  return <section className="section-wrap park-day-planner-section" id="park-day-planner" aria-label="Compare park tickets">
   <div className="park-day-planner">
    <ToolSection number={1} title="Choose your park & family" hint={park?park.name+" · "+(adults+children.length)+" guests":"Select your destination"} initialOpen><div className="park-planner-grid" style={park?undefined:{gridTemplateColumns:"minmax(0,1fr)"}}>
     <div className="park-planner-fields">
      {disneySelection&&park?.slug===disneySelection.slug?<p className="planner-note"><strong>From your park quiz:</strong> We’ve carried over {disneySelection.parkLabel||"your selected park"} and children’s ages. We assumed two adults; guests age 10 and up use adult ticket pricing. Adjust your party below.</p>:null}
-     <label>Where are you headed?<select value={park?.slug??""} onChange={e=>setSlug(e.target.value)}><option value="">Select a park</option>{groups.map(group=><optgroup label={group} key={group}>{parks.filter(p=>p.group===group).map(p=><option key={p.slug} value={p.slug}>{p.name}</option>)}</optgroup>)}</select></label>
+     <label>Where are you headed?<select value={park?.slug??""} onChange={e=>setSlug(e.target.value)}><option value="">Select a park</option>{orderedParks.map(p=><option key={p.slug} value={p.slug}>{p.name}</option>)}</select></label>
      {park?<><div className="planner-party">
       <label>Adults / guests age 10+<select value={adults} onChange={e=>setAdults(Number(e.target.value))}>{Array.from({length:12},(_,i)=>i+1).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
       <label>Children under 10<select value={children.length} onChange={e=>changeKids(Number(e.target.value))}>{Array.from({length:9},(_,i)=>i).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
