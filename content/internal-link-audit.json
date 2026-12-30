@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 195,
+  "reviewedCount": 196,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 141,
+    "alreadyRelevant": 142,
     "noClearAdditionalPricingCTA": 9
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 195 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -2528,6 +2528,20 @@
         "/seaworld-orlando-vs-busch-gardens-tampa-with-kids"
       ],
       "note": "Actual pass-rotation Q&A, general matcher and price guides upfront plus official pass pages, tested expanded live page and exact link targets."
+    },
+    {
+      "slug": "seaworld-aquatica-free-preschool-card-florida",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando",
+        "/parks/aquatica-orlando",
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [
+        "/seaworld-orlando-with-a-toddler-best-things-to-do",
+        "/is-seaworld-orlando-worth-it-without-rides"
+      ],
+      "note": "Actual preschool pass Q&A and official forthcoming registration, precise park pricing CTAs. No outdated 2026 deadlines represented as 2027."
     }
   ]
 }
