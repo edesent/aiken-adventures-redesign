@@ -54,3 +54,31 @@
 .adventure-plan-page .planner-journey-nav a:nth-child(n) b{background:#147d80;box-shadow:0 3px #075961}
 .adventure-plan-page .planner-stage .city-deals,.adventure-plan-page .planner-stage .stay22-card{background:#fff;border-color:#c7dfdc}
 .adventure-plan-page .planner-stroller-offer{border-color:#c7dfdc;background:#e6f5f1}
+
+/* Desktop: show the current question only; all four tools remain mounted
+   so selections and results survive when the reader moves between them. */
+.planner-prompt-desktop,.planner-step-controls{display:none}
+@media(min-width:851px){
+ .planner-prompt-mobile{display:none}
+ .planner-prompt-desktop{display:inline}
+ .adventure-plan-page .planner-card-grid[data-active-step]{grid-template-columns:minmax(0,1fr)}
+ .planner-card-grid[data-active-step="0"] > .home-expand:not(#planner-discover),
+ .planner-card-grid[data-active-step="1"] > .home-expand:not(#planner-tickets),
+ .planner-card-grid[data-active-step="2"] > .home-expand:not(#planner-stays),
+ .planner-card-grid[data-active-step="3"] > .home-expand:not(#planner-prep){display:none}
+ .adventure-plan-page .planner-card-grid[data-active-step] > .home-expand:not([open]) > .home-expand-summary{
+  grid-template-columns:minmax(0,37%) minmax(0,1fr);grid-template-rows:1fr auto;min-height:0;gap:0 24px;padding:14px 22px 14px 14px;align-items:center
+ }
+ .adventure-plan-page .planner-card-grid[data-active-step] > .home-expand:not([open]) > .home-expand-summary .home-expand-image{grid-column:1;grid-row:1/3;max-height:230px;align-self:center;aspect-ratio:16/9}
+ .adventure-plan-page .planner-card-grid[data-active-step] > .home-expand:not([open]) > .home-expand-summary .home-expand-copy{grid-column:2;grid-row:1;align-self:end;min-height:0;padding:12px 0}
+ .adventure-plan-page .planner-card-grid[data-active-step] > .home-expand:not([open]) > .home-expand-summary .home-expand-action{grid-column:2;grid-row:2;align-self:start;max-width:420px;margin:0 0 8px}
+ .adventure-plan-page .planner-journey-nav a small{display:none}
+ .adventure-plan-page .planner-journey-nav a[aria-current="step"]{background:#e1f3ee;border-radius:12px;outline:1px solid #85c4bc;outline-offset:-1px}
+ .adventure-plan-page .planner-journey-nav a[aria-current="step"] strong{color:#075961}
+ .planner-step-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:16px 0 4px}
+ .planner-step-controls > :first-child{justify-self:start}
+ .planner-step-controls > :last-child{justify-self:end}
+ .planner-step-controls .button{min-height:44px;background:#147d80;color:#fff;border-color:#147d80}
+ .planner-step-controls .button.light{background:#fff;color:#075961;border-color:#85c4bc}
+ .planner-step-count{font:800 .92rem/1.2 var(--condensed);color:#386673}
+}
