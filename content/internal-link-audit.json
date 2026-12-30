@@ -1378,12 +1378,13 @@
       "slug": "genius-tips-for-visiting-legoland-florida-with-kids",
       "status": "existing-relevant-planning-link",
       "relevantLinks": [
-        "/parks/legoland"
+        "/parks/legoland",
+        "/plan-your-adventure"
       ],
       "otherInternalLinks": [
         "/peppa-pig-theme-park-with-a-preschooler"
       ],
-      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; existing direct ticket CTA retained. Dec30 actual livestream bundle advice added with corresponding Planner link and no unverified vendor prices."
     },
     {
       "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
