@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 192,
+  "reviewedCount": 194,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 138,
+    "alreadyRelevant": 140,
     "noClearAdditionalPricingCTA": 9
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 192 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 194 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2474,6 +2474,35 @@
         "/genius-tips-for-visiting-legoland-florida-with-kids"
       ],
       "note": "Actual show-first livestream advice, relevant upfront ticket and planner CTA, verified live links with same-tab internal and separate official new tabs."
+    },
+    {
+      "slug": "is-legoland-florida-fastrack-worth-it",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/legoland-florida-ride-height-restrictions-with-kids",
+        "/should-you-start-at-the-back-of-legoland-florida",
+        "/how-to-plan-theme-park-day-around-shows",
+        "/how-many-days-do-you-need-at-legoland-florida-with-kids"
+      ],
+      "note": "Actual family budget Q&A; admission guide upfront, current official Fastrack links in new tabs and internal links same-tab."
+    },
+    {
+      "slug": "is-legoland-florida-worth-it-for-older-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/legoland-florida-ride-height-restrictions-with-kids",
+        "/legoland-florida-water-park-with-kids-perfect-day",
+        "/seaworld-orlando-vs-busch-gardens-tampa-with-kids"
+      ],
+      "note": "Actual ages 7 and 10 Q&A, verified live ticket guide and current ride resources; external opens new tab."
     }
   ]
 }
