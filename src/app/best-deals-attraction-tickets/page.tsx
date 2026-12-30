@@ -19,7 +19,7 @@ export default async function DealsPage({searchParams}:{searchParams:Promise<{pa
   const query=await searchParams;
   const initialParkSlug=typeof query.park==="string"?query.park:undefined;
   const groups=["Walt Disney World","Universal Orlando","Winter Haven","United Parks","Other Florida attractions"];
-  const groupLabel=(group:string)=>group==="Winter Haven"?"LEGOLAND / Peppa Pig":group;
+  const groupLabel=(group:string)=>group==="Winter Haven"?"LEGOLAND / Peppa Pig":group==="United Parks"?"SeaWorld / Busch Gardens":group;
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
       <Breadcrumbs trail={[{label:"Ticket Deals"}]} />
