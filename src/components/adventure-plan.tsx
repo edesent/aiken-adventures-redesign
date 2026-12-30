@@ -1,5 +1,5 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import {FloridaParkMatcher} from "@/components/florida-park-matcher";
 import {DisneyParkMatcher,type DisneyPlanSelection} from "@/components/disney-park-matcher";
 import {PricingDisclosure} from "@/components/pricing-disclosure";
@@ -18,6 +18,14 @@ import {JourneyPrep,prepHero} from "@/components/journey-prep";
 import Link from "next/link";
 import {floridaPlannerCities,beyondPlannerCities,normalizeAdventureCities} from "@/lib/adventure-destinations";
 
+const STEP_IDS=["planner-discover","planner-tickets","planner-stays","planner-prep"] as const;
+function stepForHash(hash:string){
+ const id=hash.replace(/^#/,"");
+ if(id==="adventure-finder")return 0;
+ if(["planner-park-match","park-day-planner","planner-known-park"].includes(id))return 1;
+ return STEP_IDS.findIndex(step=>step===id);
+}
+
 type Region={key:RegionKey;label:string;x?:number;y?:number;count:number};
 type Props={entries:AdventureItem[];regions:Region[];recommendations:ExternalRecommendation[];resources:Record<RegionKey|"any",{title:string;url:string}>;initial:AdventureFilters;parks:PlannerPark[];cityDeals:CityDealGroup[]};
 function startingCities(region:Area,recs:ExternalRecommendation[]){
@@ -30,6 +38,13 @@ function startingCities(region:Area,recs:ExternalRecommendation[]){
 }
 export function AdventurePlan({entries,regions,recommendations,resources,initial,parks,cityDeals}:Props){
  const [area,setArea]=useState<Area>(initial.region);
+ const [activeStep,setActiveStep]=useState(0);
+ useEffect(()=>{
+   const selectFromHash=()=>{const step=stepForHash(window.location.hash);if(step>=0)setActiveStep(step);};
+   selectFromHash();
+   window.addEventListener("hashchange",selectFromHash);
+   return ()=>window.removeEventListener("hashchange",selectFromHash);
+ },[]);
  const [disneySelection,setDisneySelection]=useState<DisneyPlanSelection|null>(null);
  const [hasResults,setHasResults]=useState(Boolean(initial.run));
  const [tripInterest,setTripInterest]=useState<AdventureFilters["interest"]>(initial.interest);
@@ -83,12 +98,12 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
         <span className="planner-current-area">Exploring: {areaName}</span>
       </div>
       <nav className="planner-journey-nav" aria-label="Explore all four planning steps">
-        {ADVENTURE_STEPS.map((step,i)=><a key={step.label} href={["#planner-discover","#planner-tickets","#planner-stays","#planner-prep"][i]}><b>{i+1}</b><span><strong>{step.label}</strong><small>{step.question}</small></span></a>)}
+        {ADVENTURE_STEPS.map((step,i)=><a key={step.label} href={"#"+STEP_IDS[i]} aria-current={activeStep===i?"step":undefined} onClick={()=>setActiveStep(i)}><b>{i+1}</b><span><strong>{step.label}</strong><small>{step.question}</small></span></a>)}
       </nav>
    </header>
    <div className="section-wrap planner-card-deck">
-      <p className="planner-card-prompt">Your choices carry from one step to the next. Open the card you need whenever you're ready.</p>
-      <div className="planner-card-grid">
+      <p className="planner-card-prompt"><span className="planner-prompt-mobile">Your choices carry from one step to the next. Open the card you need whenever you're ready.</span><span className="planner-prompt-desktop">Choose a step above or continue below. Your choices carry through your plan.</span></p>
+      <div className="planner-card-grid" data-active-step={activeStep}>
         <HomeDisclosure id="planner-discover" theme="articles" eyebrow={"Step 1 · "+ADVENTURE_STEPS[0].label} title={ADVENTURE_STEPS[0].question} description={area==="disney-world"?"Explore our Disney World guides, videos and tips. Find your park and compare tickets in Step 2.":area==="theme-parks"?"Discover Florida theme park guides and videos. Find your family’s best park match in Step 2.":`Find memorable places to visit ${area==="any"?"across Florida":worldwide?"beyond Florida":"in "+areaName}, with our guides and videos.`} action={area==="disney-world"?"Discover Disney tips":area==="theme-parks"?"Explore theme park guides":hasResults?"See your adventure ideas":"Choose your adventure"} aliases={["adventure-finder"]} initiallyOpen={Boolean(initial.run)} media={<img src="/images/portfolio/historic-coast-vivian-castillo.jpg" alt="" loading="lazy"/>}>
           <AdventureFinder entries={entries} regions={regions} recommendations={recommendations} resources={resources} variant="planner" initial={initial} onDestinationsChange={updateCities} onRegionChange={changeArea} onCityPick={chooseCity} onPlanPreferences={setPreferences}/>
         </HomeDisclosure>
@@ -111,6 +126,11 @@ export function AdventurePlan({entries,regions,recommendations,resources,initial
           <JourneyPrep context={prepContext}/>
         </HomeDisclosure>
       </div>
+      <nav className="planner-step-controls" aria-label="Previous and next planning steps">
+        {activeStep>0?<a className="button light" href={"#"+STEP_IDS[activeStep-1]} onClick={()=>setActiveStep(activeStep-1)}>← {ADVENTURE_STEPS[activeStep-1].label}</a>:<span/>}
+        <span className="planner-step-count" aria-live="polite">Step {activeStep+1} of {ADVENTURE_STEPS.length}</span>
+        {activeStep<ADVENTURE_STEPS.length-1?<a className="button" href={"#"+STEP_IDS[activeStep+1]} onClick={()=>setActiveStep(activeStep+1)}>{ADVENTURE_STEPS[activeStep+1].label} →</a>:<span/>}
+      </nav>
    </div>
  </div>;
 }
