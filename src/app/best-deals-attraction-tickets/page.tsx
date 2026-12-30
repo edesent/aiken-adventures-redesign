@@ -19,6 +19,7 @@ export default async function DealsPage({searchParams}:{searchParams:Promise<{pa
   const query=await searchParams;
   const initialParkSlug=typeof query.park==="string"?query.park:undefined;
   const groups=["Walt Disney World","Universal Orlando","Winter Haven","United Parks","Other Florida attractions"];
+  const groupLabel=(group:string)=>group==="Winter Haven"?"LEGOLAND / Peppa Pig":group;
   return <>
     <header className="archive-header"><div className="section-wrap archive-header-inner">
       <Breadcrumbs trail={[{label:"Ticket Deals"}]} />
@@ -36,10 +37,10 @@ export default async function DealsPage({searchParams}:{searchParams:Promise<{pa
         <div className="ticket-card-body"><p className="eyebrow">Compare water parks across Florida</p><h2 id="water-comparison-title"><Link href="/parks/water-parks">Florida Water Parks Pricing Comparison</Link></h2><p>Compare Disney, Aquatica, Adventure Island, Volcano Bay, LEGOLAND and regional water parks in one place.</p><Link className="button reverse" href="/parks/water-parks">Compare water park prices →</Link></div>
       </article>
     </section>
-    <div className="section-wrap" style={{paddingBlock:12}}><p className="eyebrow">Browse individual pricing guides</p><nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{group}</a>)}<Link href="/parks/water-parks">Water park comparison</Link></nav></div>
+    <div className="section-wrap" style={{paddingBlock:12}}><p className="eyebrow">Browse individual pricing guides</p><nav className="show-jump" aria-label="Jump to a park group">{groups.map(group=><a key={group} href={"#"+("group-"+group.toLowerCase().replaceAll(" ","-"))}>{groupLabel(group)}</a>)}<Link href="/parks/water-parks">Water park comparison</Link></nav></div>
     <div className="section-wrap pricing-directory">
       {groups.map(group=><section key={group} id={("group-"+group.toLowerCase().replaceAll(" ","-"))} style={{marginBottom:48}}>
-        <div className="section-heading"><h2>{group}</h2></div>
+        <div className="section-heading"><h2>{groupLabel(group)}</h2></div>
         <div className="ticket-grid">
           {pricingGuides.filter(p=>p.group===group).sort((a,b)=>group==="United Parks" ? ["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(a.slug)-["seaworld-orlando","aquatica-orlando","discovery-cove","busch-gardens-tampa","adventure-island"].indexOf(b.slug) : 0).map(park=>{
             const legacy=Object.entries(legacyParkSlugs).find(([,slug])=>slug===park.slug)?.[0]??park.slug;
