@@ -28,6 +28,7 @@ const art:Record<string,{src:string;caption?:boolean}>={
   "adventure-island":{src:"/images/parks/adventure-island-tampa-cc.jpg",caption:true},
   "lion-country-safari":{src:"/images/parks/lion-country-safari-giraffe-cc.png",caption:true},
   "crayola-experience":{src:"/images/article-sections/central-florida-archive-crayola-child.webp",caption:true},
+  "epic-universe":{src:"/images/parks/epic-universe-super-nintendo-world-cc.jpg",caption:true},
 };
 export const parkPhotoCredits:Record<string,{title:string;author:string;year:string;license:string;licenseUrl:string;source:string}>={
   "volcano-bay": {
@@ -62,6 +63,7 @@ export const parkPhotoCredits:Record<string,{title:string;author:string;year:str
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Adventure_Island_(7250781166).jpg"
   },
+  "epic-universe": {"title":"Super Nintendo World, Epic Universe, Orlando, Flórida","author":"Brunnofernando","year":"2026","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","source":"https://commons.wikimedia.org/wiki/File:Super_Nintendo_World,_Epic_Universe,_Orlando,_Fl%C3%B3rida.jpg"},
   "lion-country-safari": {
     "title": "Giraffa camelopardalis 10zz",
     "author": "David J. Stang",
