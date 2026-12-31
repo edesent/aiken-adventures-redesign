@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 313,
+  "reviewedCount": 316,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 236,
-    "noClearAdditionalPricingCTA": 32
+    "alreadyRelevant": 237,
+    "noClearAdditionalPricingCTA": 34
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3768,6 +3768,38 @@
       "otherInternalLinks": [
         "/epcot-100-dollar-food-challenge-family",
         "/epcot-birthday-date-teppan-edo-guardians-of-the-galaxy"
+      ],
+      "note": "New firsthand guide with official current details and source video."
+    },
+    {
+      "slug": "sunshine-seasons-epcot-menu-family-taste-test",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/epcot"
+      ],
+      "otherInternalLinks": [
+        "/best-epcot-quick-service-restaurants-family-ranking",
+        "/epcot-100-dollar-food-challenge-family"
+      ],
+      "note": "New firsthand guide with official current details and source video."
+    },
+    {
+      "slug": "mall-at-millenia-orlando-with-kids-rainy-day",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/what-can-you-do-in-orlando-besides-theme-parks",
+        "/crayola-experience-orlando-with-kids"
+      ],
+      "note": "New firsthand guide with official current details and source video."
+    },
+    {
+      "slug": "orlando-science-center-with-kids-toddlers",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-childrens-museums-in-florida",
+        "/what-can-you-do-in-orlando-besides-theme-parks"
       ],
       "note": "New firsthand guide with official current details and source video."
     }
