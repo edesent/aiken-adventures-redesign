@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 277,
+  "reviewedCount": 281,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 209,
-    "noClearAdditionalPricingCTA": 23
+    "alreadyRelevant": 210,
+    "noClearAdditionalPricingCTA": 26
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3387,6 +3387,49 @@
         "/christmas-in-florida"
       ],
       "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "animal-kingdom-100-dollar-food-challenge-family",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/animal-kingdom-with-a-toddler-best-things-to-do"
+      ],
+      "note": "New firsthand original-video guide; related planning links only."
+    },
+    {
+      "slug": "six-things-to-know-before-visiting-miami-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/frost-science-museum-miami-with-kids",
+        "/south-beach-miami-with-kids",
+        "/our-favorite-things-to-do-in-miami",
+        "/best-resorts-in-miami-florida"
+      ],
+      "note": "New firsthand original-video guide; related planning links only."
+    },
+    {
+      "slug": "worlds-largest-entertainment-mcdonalds-orlando-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-on-international-drive-in-orlando",
+        "/best-places-to-eat-on-international-drive"
+      ],
+      "note": "New firsthand original-video guide; related planning links only."
+    },
+    {
+      "slug": "gulf-breeze-zoo-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-pensacola-florida",
+        "/relaxed-florida-panhandle-family-trip-destin-pensacola-foley"
+      ],
+      "note": "New firsthand original-video guide; related planning links only."
     }
   ]
 }
