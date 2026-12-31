@@ -2622,7 +2622,7 @@
     },
     {
       "slug": "magic-kingdom-or-epcot-toddlers-second-visit",
-      "status": "already-relevant",
+      "status": "existing-relevant-planning-link",
       "relevantLinks": [
         "/parks/disney-world",
         "/plan-your-adventure?region=disney-world"
@@ -2647,7 +2647,7 @@
     },
     {
       "slug": "aquatica-vs-typhoon-lagoon-with-toddlers",
-      "status": "already-relevant",
+      "status": "existing-relevant-planning-link",
       "relevantLinks": [
         "/parks/aquatica-orlando",
         "/parks/typhoon-lagoon"
