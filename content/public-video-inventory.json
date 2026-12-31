@@ -6,8 +6,8 @@
     "publicLongForm": 440,
     "matchedOriginalTranscriptIds": 129,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 4,
-    "unreviewedCandidates": 306
+    "captionExceptions": 5,
+    "unreviewedCandidates": 305
   },
   "ids": [
     {
@@ -140,7 +140,8 @@
     },
     {
       "videoId": "24Auu_3-DFk",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public AikenAdventures owner watch page verified Dec30; documented transcript export reported no transcript available. Use actual owner-supplied speech or visual material if needed; no fabricated article."
     },
     {
       "videoId": "mwbRG8spvDM",
