@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 196,
+    "matchedOriginalTranscriptIds": 211,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 238
+    "unreviewedCandidates": 223
   },
   "ids": [
     {
@@ -642,11 +642,15 @@
     },
     {
       "videoId": "zoU5bdHY3Ok",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "seaworld-seven-seas-food-festival-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "P6776IU8lr8",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "best-things-to-do-in-saint-augustine-florida",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "uxa6amun1Vc",
@@ -655,7 +659,9 @@
     },
     {
       "videoId": "L3_VaZ8vwXg",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "disney-world-ride-hacks-without-lightning-lane",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "6FkdQBf0-30",
@@ -664,7 +670,9 @@
     },
     {
       "videoId": "FGpQjKaYBxw",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "best-florida-botanical-gardens",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "RqcLnutBbXQ",
@@ -674,11 +682,15 @@
     },
     {
       "videoId": "gu-L-4WEkGM",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "hollywood-studios-cold-rainy-day-family-tips",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "JbadF3588t8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "hollywood-studios-100-dollar-food-challenge",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "3fyROHYFSXI",
@@ -687,7 +699,9 @@
     },
     {
       "videoId": "WZ0X2cZTVW0",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dinosaur-world-plant-city-toddler-birthday",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "tV1dRojQC5U",
@@ -696,35 +710,51 @@
     },
     {
       "videoId": "No68ee8hGNI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "bok-tower-gardens-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "dsWoNYZz-jY",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "travel-youtube-channel-search-versus-community",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "n2UMv7pm4Uo",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "how-we-prepare-for-disney-world-with-small-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "YmIMntwy8Lg",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "epcot-100-dollar-food-challenge-family",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "17JaVJucUQA",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "how-we-afford-to-travel-as-content-creators",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "iuOGMVuYAQ0",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "gaylord-palms-christmas-ice-with-kids-2026",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "CndDlf2vVQI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "lights-4-hope-okeeheelee-park-family",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "BFGz58SbC0A",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "wonderland-of-lights-auburndale-family-christmas",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "lLSyQr-GMRU",
@@ -2039,5 +2069,24 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue unreviewed public long-form IDs zoU5bdHY3Ok, P6776IU8lr8, L3_VaZ8vwXg, FGpQjKaYBxw and remaining IDs after RqcLnutBbXQ."
+  "nextPriority": [
+    "lLSyQr-GMRU",
+    "aqKF26xQhwc",
+    "yVj2VoZ7-yk",
+    "CSGfCgNaUtI",
+    "p-yRprPsJ5Y",
+    "YLjwnTF6gBI",
+    "G1bx4rO0reg",
+    "l-COS7Hz9YE",
+    "PHOZGN4-mYM",
+    "nrRG0Fheo7E",
+    "hgtP8WsR2Ec",
+    "42AXYiGL7Hw",
+    "NdGkcJPUQaQ",
+    "xU_TXRPDDxE",
+    "-XsWaLQD6ps",
+    "dj9YW2rC-HE",
+    "LBdBXdB_3_M",
+    "To3EEhLD4ZY"
+  ]
 }
