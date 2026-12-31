@@ -555,5 +555,14 @@
     "posts": [
       "central-florida-zoo-sanford-with-kids"
     ]
+  },
+  {
+    "name": "Deerfield Beach",
+    "lat": 26.32,
+    "lng": -80.1,
+    "region": "south",
+    "posts": [
+      "best-things-to-do-in-deerfield-beach-with-kids"
+    ]
   }
 ]
