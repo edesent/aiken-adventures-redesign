@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 247,
+    "matchedOriginalTranscriptIds": 253,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 187
+    "unreviewedCandidates": 181
   },
   "ids": [
     {
@@ -1011,11 +1011,13 @@
     },
     {
       "videoId": "HLedCzN5Iic",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "zooworld-panama-city-beach-with-kids"
     },
     {
       "videoId": "i4HhTS3CB-g",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-panama-city-beach-florida"
     },
     {
       "videoId": "NJdhqTPhhDg",
@@ -1024,19 +1026,23 @@
     },
     {
       "videoId": "eAbUnTq2HLs",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-cocoa-beach-florida"
     },
     {
       "videoId": "i-B4Ceu6SGg",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "roundup-rodeo-bbq-hollywood-studios-family-review"
     },
     {
       "videoId": "riv8bbwgwTY",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-panama-city-beach-florida"
     },
     {
       "videoId": "9eMJevyqnDo",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "busch-gardens-tampa-when-rides-close-weather"
     },
     {
       "videoId": "x5pKjStfTjE",
@@ -2123,5 +2129,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next verified public-video candidates: HLedCzN5Iic,i4HhTS3CB-g,eAbUnTq2HLs,i-B4Ceu6SGg,riv8bbwgwTY,9eMJevyqnDo; verify public ownership and actual transcript before publication."
+  "nextPriority": "Next verified public-video candidates: x5pKjStfTjE,ScP-8LTWgow,tSkwCwYsp5Y,WTvYbqMraB4,4isHPjo6Lyk,3udBJM2OYmY; verify public ownership and actual transcript before publication."
 }
