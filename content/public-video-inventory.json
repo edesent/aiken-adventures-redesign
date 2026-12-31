@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 115,
+    "matchedOriginalTranscriptIds": 121,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 4,
-    "unreviewedCandidates": 320
+    "unreviewedCandidates": 314
   },
   "ids": [
     {
@@ -30,7 +30,9 @@
     },
     {
       "videoId": "DOxN1m3N6MU",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "unique-family-restaurants-florida",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "r0rYCmbP5hM",
@@ -38,11 +40,15 @@
     },
     {
       "videoId": "fc9YxicjNFs",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "red-barn-flea-market-bradenton-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "hiWVKw7tsHA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "detwilers-farm-market-sarasota-pinecraft-picnic",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "F6Pv28hBeGk",
@@ -75,7 +81,9 @@
     },
     {
       "videoId": "9ybvbKBDOxM",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "national-naval-aviation-museum-pensacola-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "1fUreuF6j2M",
@@ -83,7 +91,9 @@
     },
     {
       "videoId": "cr5wZYYB_hg",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "the-girls-strawberry-patch-delray-beach-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "1pKpLRykJ6E",
@@ -92,7 +102,9 @@
     },
     {
       "videoId": "degnuyScKsc",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "brevard-zoo-melbourne-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "cI1BUdVFrbk",
@@ -1891,5 +1903,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Start with untouched IDs, verify actual owner title and export complete captions, prioritize evergreen/searchable family travel; historical or personal videos may be covered or inappropriate for standalone article. Do not duplicate posts; if existing article based on same actual video, update source ledger instead. Preserve all public original videos. Four documented caption exceptions need actual source before revisiting. Current replay coverage recorded separately in editorial-status."
+  "nextPriority": "Continue newest unreviewed IDs. Verify owner title, original spoken content, and actual dates, exclude duplicates; use source-specific current primary sources. Six completed public long-form sources added on Dec 30. Do not reprocess; remaining candidates need assessment."
 }
