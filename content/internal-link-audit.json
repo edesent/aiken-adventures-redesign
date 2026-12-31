@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 309,
+  "reviewedCount": 311,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 232,
+    "alreadyRelevant": 234,
     "noClearAdditionalPricingCTA": 32
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -2171,7 +2171,8 @@
       ],
       "otherInternalLinks": [
         "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
-        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/fantasmic-hollywood-studios-with-kids-crowds"
       ],
       "note": "Direct reader to the exact park guide rather than broad Walt Disney World hub."
     },
@@ -3725,6 +3726,27 @@
         "/magic-kingdom-with-a-toddler-best-rides-and-tips"
       ],
       "note": "New firsthand guide with official current details and source video."
+    },
+    {
+      "slug": "fantasmic-hollywood-studios-with-kids-crowds",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/hollywood-studios"
+      ],
+      "otherInternalLinks": [
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows"
+      ],
+      "note": "New firsthand guide with current official planning details and source video."
+    },
+    {
+      "slug": "disneys-riviera-resort-with-a-baby-and-toddler",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand guide with current official planning details and source video."
     }
   ]
 }
