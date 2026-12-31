@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 155,
+    "matchedOriginalTranscriptIds": 170,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 279
+    "unreviewedCandidates": 264
   },
   "ids": [
     {
@@ -372,11 +372,13 @@
     },
     {
       "videoId": "uv6uvarX3Hs",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "gatorland-orlando-florida"
     },
     {
       "videoId": "Vb9ha1wJRd4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "clearwater-marine-aquarium-with-kids"
     },
     {
       "videoId": "buln5cDQYko",
@@ -385,7 +387,8 @@
     },
     {
       "videoId": "QedXWF1WyAA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "animal-kingdom-wilderness-explorers-with-kids"
     },
     {
       "videoId": "aQA6JeEmQpk",
@@ -394,51 +397,63 @@
     },
     {
       "videoId": "CVFdx9NLKt0",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "best-things-to-do-in-daytona-beach-florida"
     },
     {
       "videoId": "C-A_9JB_nLQ",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "legoland-florida-christmas-with-toddlers"
     },
     {
       "videoId": "3kufoPu10dA",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "gaylord-palms-christmas-ice-with-kids-2026"
     },
     {
       "videoId": "6ygPA48SJFo",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "epcot-festival-of-the-holidays-with-kids"
     },
     {
       "videoId": "Lj2_WSfsBxM",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "best-things-to-do-in-sebastian-florida"
     },
     {
       "videoId": "9LXv_O9M2zA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-kingdom-main-street-usa-without-rushing"
     },
     {
       "videoId": "nGvTCtsfKVI",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "dollar-tree-christmas-gift-shopping-with-kids"
     },
     {
       "videoId": "qWz3f_5z3D4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "animal-kingdom-lodge-kidani-village-family-tips"
     },
     {
       "videoId": "GRHcA08GUoI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "stuart-christmas-on-main-tree-lighting-with-kids"
     },
     {
       "videoId": "CP82ZFPbhMw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "choosing-a-rescue-cat-as-a-family"
     },
     {
       "videoId": "wGyOBtRGAec",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "seaworld-orlando-christmas-celebration-with-kids"
     },
     {
       "videoId": "dvE1lQx9T3M",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-kingdom-liberty-square-frontierland-family-day"
     },
     {
       "videoId": "x05-FMn_-4w",
