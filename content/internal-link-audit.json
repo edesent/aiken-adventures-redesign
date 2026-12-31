@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 200,
+  "reviewedCount": 202,
   "summary": {
     "improved": 45,
     "alreadyRelevant": 144,
-    "noClearAdditionalPricingCTA": 11
+    "noClearAdditionalPricingCTA": 13
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 195 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
