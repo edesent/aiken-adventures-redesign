@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 281,
+  "reviewedCount": 284,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 210,
-    "noClearAdditionalPricingCTA": 26
+    "alreadyRelevant": 211,
+    "noClearAdditionalPricingCTA": 28
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3430,6 +3430,36 @@
         "/relaxed-florida-panhandle-family-trip-destin-pensacola-foley"
       ],
       "note": "New firsthand original-video guide; related planning links only."
+    },
+    {
+      "slug": "central-florida-zoo-sanford-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/what-can-you-do-in-orlando-besides-theme-parks"
+      ],
+      "note": "New firsthand original-video guide; fit planning links to the reader's actual intent."
+    },
+    {
+      "slug": "disneys-boardwalk-villas-studio-room-tour-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/deciding-on-a-disney-world-resort",
+        "/disney-world-good-neighbor-hotels-guide"
+      ],
+      "note": "New firsthand original-video guide; fit planning links to the reader's actual intent."
+    },
+    {
+      "slug": "magic-kingdom-short-park-day-birthday",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/magic-kingdom"
+      ],
+      "otherInternalLinks": [
+        "/disney-world-ride-hacks-without-lightning-lane"
+      ],
+      "note": "New firsthand original-video guide; fit planning links to the reader's actual intent."
     }
   ]
 }
