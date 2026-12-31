@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 218,
+  "reviewedCount": 229,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 158,
+    "alreadyRelevant": 169,
     "noClearAdditionalPricingCTA": 15
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 218 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2793,6 +2793,125 @@
       ],
       "otherInternalLinks": [],
       "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "heathcote-garden-of-lights-fort-pierce-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/heathcote-botanical-gardens-fort-pierce-with-kids",
+        "/best-things-to-do-in-fort-pierce-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "fau-harbor-branch-ocean-discovery-visitors-center-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-fort-pierce-florida",
+        "/st-lucie-county-aquarium-history-center-with-kids",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "st-lucie-county-aquarium-history-center-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-fort-pierce-florida",
+        "/fau-harbor-branch-ocean-discovery-visitors-center-with-kids"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "steakhouse-71-disney-contemporary-resort-lunch-review",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/free-things-to-do-at-disney-world-without-park-tickets",
+        "/how-to-get-disney-world-dining-and-bibbidi-bobbidi-boutique-reservations",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "legoland-florida-birthday-one-on-one-family-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/genius-tips-for-visiting-legoland-florida-with-kids",
+        "/legoland-florida-water-park-with-kids-perfect-day",
+        "/parks/legoland"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "carnival-sunrise-toddler-seuss-at-sea-last-sea-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/carnival-sunrise-sea-day-with-small-children",
+        "/simple-tips-for-cruising-with-a-toddler",
+        "/cruising-essentials-for-toddlers"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "why-we-let-our-disney-world-annual-passes-expire",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/which-florida-theme-park-annual-pass-is-worth-it",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "grand-cayman-turtle-centre-cruise-port-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/ocho-rios-jamaica-cruise-port-with-kids",
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/simple-tips-for-cruising-with-a-toddler"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "legoland-florida-family-of-four-one-day-route",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/sea-life-aquarium-legoland-florida-with-kids",
+        "/legoland-florida-ride-height-restrictions-with-kids"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "epcot-kidcot-fun-stops-with-young-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/parks/disney-world",
+        "/magic-kingdom-or-epcot-toddlers-second-visit"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "smart-five-night-cruise-packing-checklist",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/dollar-tree-cruise-essentials-family-packing",
+        "/cruising-essentials-for-toddlers",
+        "/packing-guide-for-the-forgetful-dad"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
     }
   ]
 }
