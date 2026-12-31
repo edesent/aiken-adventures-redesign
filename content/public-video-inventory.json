@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 223,
+    "matchedOriginalTranscriptIds": 229,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 211
+    "unreviewedCandidates": 205
   },
   "ids": [
     {
@@ -845,27 +845,39 @@
     },
     {
       "videoId": "NdGkcJPUQaQ",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "central-florida-zoo-sanford-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "xU_TXRPDDxE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "peppa-pig-theme-park-with-a-preschooler",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "-XsWaLQD6ps",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "disneys-boardwalk-villas-studio-room-tour-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "dj9YW2rC-HE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "epcot-with-a-toddler-best-rides-and-things-to-do",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "LBdBXdB_3_M",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "magic-kingdom-short-park-day-birthday",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "To3EEhLD4ZY",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jacksonville-florida",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "q6Zwv8OFEV0",
@@ -2093,5 +2105,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue unreviewed public long-form IDs NdGkcJPUQaQ, xU_TXRPDDxE, -XsWaLQD6ps, dj9YW2rC-HE, LBdBXdB_3_M, To3EEhLD4ZY, q6Zwv8OFEV0, Oyn5cT_nMSc, 3kuQti0X1iM, eO4aLZF-ZZM, 5CgRwUTmyIE, ei2bH1KD7bM, AiUB-OwZjy0, CTJDEay-13M, aRNcqQVzVpI, K9jBHS-TbxI, wxKpReUPmRg, 5pXSHyd5Uhg."
+  "nextPriority": "Continue unreviewed public long-form IDs q6Zwv8OFEV0, Oyn5cT_nMSc, 3kuQti0X1iM, eO4aLZF-ZZM, 5CgRwUTmyIE, ei2bH1KD7bM, AiUB-OwZjy0, CTJDEay-13M, aRNcqQVzVpI, K9jBHS-TbxI, wxKpReUPmRg, 5pXSHyd5Uhg."
 }
