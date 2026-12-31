@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 235,
+    "matchedOriginalTranscriptIds": 241,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 199
+    "unreviewedCandidates": 193
   },
   "ids": [
     {
@@ -916,19 +916,23 @@
     },
     {
       "videoId": "AiUB-OwZjy0",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "best-things-to-do-in-deerfield-beach-with-kids"
     },
     {
       "videoId": "CTJDEay-13M",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "busch-gardens-tampa-tips-before-you-go"
     },
     {
       "videoId": "aRNcqQVzVpI",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "visiting-disney-worlds-typhoon-lagoon-with-a-small-child"
     },
     {
       "videoId": "K9jBHS-TbxI",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "daytona-lagoon-water-park-with-kids"
     },
     {
       "videoId": "IHVAR9WCqiI",
@@ -942,11 +946,13 @@
     },
     {
       "videoId": "wxKpReUPmRg",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "sailfish-splash-waterpark-stuart-with-kids"
     },
     {
       "videoId": "5pXSHyd5Uhg",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "billy-graham-library-charlotte-with-children"
     },
     {
       "videoId": "IVCuPXtXOBE",
@@ -2111,5 +2117,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next verified public-video candidates: AiUB-OwZjy0,CTJDEay-13M,aRNcqQVzVpI,K9jBHS-TbxI,wxKpReUPmRg,5pXSHyd5Uhg; verify public ownership and actual transcript before publication."
+  "nextPriority": "Next verified public-video candidates: IVCuPXtXOBE,PEJDHrtyfSc,pf8GJUEZ2Sg,ShPqvGlL5fI,qp6sqclVhJc,ob9IMUbzLhs; verify public ownership and actual transcript before publication."
 }
