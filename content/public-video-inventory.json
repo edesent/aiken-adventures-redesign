@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 121,
+    "matchedOriginalTranscriptIds": 129,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 4,
-    "unreviewedCandidates": 314
+    "unreviewedCandidates": 306
   },
   "ids": [
     {
@@ -17,11 +17,15 @@
     },
     {
       "videoId": "QAXVFGNDofk",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dollar-tree-christmas-gift-shopping-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "Wdo9BWmqmiA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "seaworld-orlando-christmas-celebration-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "S3Ffz_KhNFY",
@@ -36,7 +40,9 @@
     },
     {
       "videoId": "r0rYCmbP5hM",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "busch-gardens-tampa-christmas-town-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "fc9YxicjNFs",
@@ -77,7 +83,9 @@
     },
     {
       "videoId": "NzCRmfhvgQs",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "seaworld-seven-seas-food-festival-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "9ybvbKBDOxM",
@@ -87,7 +95,9 @@
     },
     {
       "videoId": "1fUreuF6j2M",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "mckee-botanical-garden-childrens-garden-vero-beach",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "cr5wZYYB_hg",
@@ -108,15 +118,21 @@
     },
     {
       "videoId": "cI1BUdVFrbk",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "heathcote-botanical-gardens-fort-pierce-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "sZewplXTdQk",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "disney-springs-christmas-tree-stroll-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "OD7bLh5J5H4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dollar-tree-christmas-gift-shopping-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "LgbuRqypXmA",
@@ -1903,5 +1919,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue newest unreviewed IDs. Verify owner title, original spoken content, and actual dates, exclude duplicates; use source-specific current primary sources. Six completed public long-form sources added on Dec 30. Do not reprocess; remaining candidates need assessment."
+  "nextPriority": "Continue newest unreviewed IDs, confirm owner and full original speech, and avoid duplicate coverage. Eight December 30 sources incorporated into seven articles including both annual family Christmas shopping videos in one guide. Remaining candidates need assessment."
 }
