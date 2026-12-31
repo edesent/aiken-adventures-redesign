@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 290,
+  "reviewedCount": 295,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 216,
-    "noClearAdditionalPricingCTA": 29
+    "alreadyRelevant": 220,
+    "noClearAdditionalPricingCTA": 30
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3532,6 +3532,59 @@
         "/rapids-water-park-mega-mayhem-family-review"
       ],
       "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "best-things-to-do-in-deerfield-beach-with-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida"
+      ],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "busch-gardens-tampa-tips-before-you-go",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [
+        "/busch-gardens-with-a-toddler-best-rides-and-things-to-do"
+      ],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "daytona-lagoon-water-park-with-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/water-parks"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-daytona-beach-florida"
+      ],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "sailfish-splash-waterpark-stuart-with-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/water-parks"
+      ],
+      "otherInternalLinks": [
+        "/our-favorite-things-to-do-in-stuart-florida"
+      ],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "billy-graham-library-charlotte-with-children",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/discover-jesus"
+      ],
+      "note": "Faith-specific museum visit; authentic Discover Jesus link, no unrelated sales CTA."
     }
   ]
 }
