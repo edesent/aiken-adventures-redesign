@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 229,
+    "matchedOriginalTranscriptIds": 235,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 205
+    "unreviewedCandidates": 199
   },
   "ids": [
     {
@@ -881,23 +881,28 @@
     },
     {
       "videoId": "q6Zwv8OFEV0",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "best-disney-world-food-family-favorites"
     },
     {
       "videoId": "Oyn5cT_nMSc",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "disney-world-food-we-would-skip"
     },
     {
       "videoId": "3kuQti0X1iM",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "disney-world-mistakes-we-would-not-repeat"
     },
     {
       "videoId": "eO4aLZF-ZZM",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "holiday-inn-orlando-suites-waterpark-family-review"
     },
     {
       "videoId": "5CgRwUTmyIE",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "disney-world-summer-heat-with-young-kids"
     },
     {
       "videoId": "sumc0PPscoY",
@@ -906,7 +911,8 @@
     },
     {
       "videoId": "ei2bH1KD7bM",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "rapids-water-park-riviera-beach-with-young-kids"
     },
     {
       "videoId": "AiUB-OwZjy0",
@@ -2105,5 +2111,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue unreviewed public long-form IDs q6Zwv8OFEV0, Oyn5cT_nMSc, 3kuQti0X1iM, eO4aLZF-ZZM, 5CgRwUTmyIE, ei2bH1KD7bM, AiUB-OwZjy0, CTJDEay-13M, aRNcqQVzVpI, K9jBHS-TbxI, wxKpReUPmRg, 5pXSHyd5Uhg."
+  "nextPriority": "Next verified public-video candidates: AiUB-OwZjy0,CTJDEay-13M,aRNcqQVzVpI,K9jBHS-TbxI,wxKpReUPmRg,5pXSHyd5Uhg; verify public ownership and actual transcript before publication."
 }
