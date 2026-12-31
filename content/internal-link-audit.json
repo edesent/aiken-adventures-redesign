@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 284,
+  "reviewedCount": 290,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 211,
-    "noClearAdditionalPricingCTA": 28
+    "alreadyRelevant": 216,
+    "noClearAdditionalPricingCTA": 29
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3460,6 +3460,78 @@
         "/disney-world-ride-hacks-without-lightning-lane"
       ],
       "note": "New firsthand original-video guide; fit planning links to the reader's actual intent."
+    },
+    {
+      "slug": "best-disney-world-food-family-favorites",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/how-to-get-disney-world-dining-and-bibbidi-bobbidi-boutique-reservations",
+        "/disney-world-food-we-would-skip"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "disney-world-food-we-would-skip",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/best-disney-world-food-family-favorites"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "disney-world-mistakes-we-would-not-repeat",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/surviving-disney-essentials-kit",
+        "/is-lightning-lane-worth-it-with-toddlers-at-disney-world",
+        "/best-disney-world-food-family-favorites",
+        "/disney-world-food-we-would-skip"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "holiday-inn-orlando-suites-waterpark-family-review",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/plan-your-adventure",
+        "/orlando-world-center-marriott-with-kids-waterpark-review",
+        "/disney-world-good-neighbor-hotels-guide"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "disney-world-summer-heat-with-young-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/magic-kingdom"
+      ],
+      "otherInternalLinks": [
+        "/surviving-disney-essentials-kit",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
+    },
+    {
+      "slug": "rapids-water-park-riviera-beach-with-young-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/water-parks"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/rapids-water-park-mega-mayhem-family-review"
+      ],
+      "note": "New firsthand video guide; relevant links checked, additional sales links only where helpful."
     }
   ]
 }
