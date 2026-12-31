@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 140,
+    "matchedOriginalTranscriptIds": 155,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 294
+    "unreviewedCandidates": 279
   },
   "ids": [
     {
@@ -252,7 +252,9 @@
     },
     {
       "videoId": "GKlJIP-wCW4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "bayside-marketplace-miami-before-your-cruise",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "zDgDXKAUfFY",
@@ -266,43 +268,63 @@
     },
     {
       "videoId": "haZfFfbWvHI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "last-minute-walmart-cruise-shopping-checklist",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "pSlilvUnsXU",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "candy-wonderland-port-st-lucie-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "HPZY-MFv8HQ",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "what-not-to-pack-for-a-carnival-cruise",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "dC_RTE2Q15s",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "pcb-wheel-skywheel-mini-golf-with-a-toddler",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "e9XjhG0YbJw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "hollywood-beach-broadwalk-perfect-family-day",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "2BSnJRyN4j8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "family-beach-day-packing-and-dollar-tree-haul",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "SPyzLp1MLt8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "family-beach-day-packing-and-dollar-tree-haul",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "PH7gGMN1zsU",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dollar-tree-easter-baskets-kids-shop-for-each-other",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "uXwN9bhrAR0",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "wonderworks-panama-city-beach-with-small-children",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "HQdj8rRPu1Y",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "ripleys-panama-city-beach-with-small-children",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "WLqfPRvd4b4",
@@ -316,11 +338,15 @@
     },
     {
       "videoId": "poy89it-DmY",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "legoland-florida-let-each-family-member-choose",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "Bz9H7_s0ZT8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dollar-tree-road-trip-shopping-challenge",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "UuWR7z7zzSU",
@@ -329,7 +355,9 @@
     },
     {
       "videoId": "hJ54dFjKo3M",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "fun-spot-orlando-with-toddlers-and-older-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "WH-mFBivDl8",
@@ -338,7 +366,9 @@
     },
     {
       "videoId": "MWjTlQxLwjg",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "best-things-to-do-in-saint-augustine-florida",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "uv6uvarX3Hs",
@@ -1942,5 +1972,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue next unreviewed video IDs, verify exact actual source and dates; eleven new firsthand videos published Dec30 and reconciled. Do not reprocess completed IDs."
+  "nextPriority": "Next unreviewed public video IDs; fifteen original sources now covered in thirteen new articles and one existing enhanced guide. Do not repeat completed sources."
 }
