@@ -501,5 +501,14 @@
     "posts": [
       "flamingo-gardens-davie-florida-with-kids"
     ]
+  },
+  {
+    "name": "Hollywood Beach",
+    "lat": 26.03,
+    "lng": -80.11,
+    "region": "south",
+    "posts": [
+      "hollywood-beach-broadwalk-perfect-family-day"
+    ]
   }
 ]
