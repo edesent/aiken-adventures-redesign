@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 251,
+  "reviewedCount": 262,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 189,
+    "alreadyRelevant": 200,
     "noClearAdditionalPricingCTA": 17
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -3125,6 +3125,115 @@
       "status": "existing-relevant-planning-link",
       "relevantLinks": [
         "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "daytona-aquarium-and-rainforest-adventure-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-daytona-beach-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "magic-kingdom-tomorrowland-with-kids-full-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "fairy-stone-state-park-and-philpott-lake-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "flamingo-waterpark-resort-kissimmee-honest-family-review",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-kissimmee-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "hollywood-studios-solo-parent-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows",
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "orlando-world-center-marriott-with-kids-waterpark-review",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "seaworld-orlando-with-toddlers-and-thrill-seekers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando",
+        "/how-to-do-seaworld-orlando-in-one-day"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "epcot-character-meet-and-greets-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "fun-spot-kissimmee-old-town-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/fun-spot-orlando-with-toddlers-and-older-kids",
+        "/best-things-to-do-in-kissimmee-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "aquatica-orlando-first-visit-with-small-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/aquatica-orlando"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "disney-world-rides-that-can-scare-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows",
         "/parks/disney-world"
       ],
       "otherInternalLinks": [],
