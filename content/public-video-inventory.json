@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 267,
+    "matchedOriginalTranscriptIds": 270,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 166
+    "unreviewedCandidates": 163
   },
   "ids": [
     {
@@ -1159,7 +1159,9 @@
     },
     {
       "videoId": "1jwJpuqiEcE",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "animal-kingdom-with-a-toddler-best-things-to-do",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "6AgVWStYXgw",
@@ -1168,11 +1170,15 @@
     },
     {
       "videoId": "IF-l9q2B7Ro",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "epcot-birthday-date-teppan-edo-guardians-of-the-galaxy",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "rK5cnpniIBc",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "best-epcot-quick-service-restaurants-family-ranking",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "Mpjjtm3dWow",
@@ -2147,5 +2153,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched public videos: 1jwJpuqiEcE, IF-l9q2B7Ro, rK5cnpniIBc. Continue in public inventory order and verify exact owner captions."
+  "nextPriority": "Next untouched public videos: Mpjjtm3dWow, fej3R5jDXDw, 9oVz7EJrlaw, JnqVjzlZmN0, YwJLTBwX5PA, Az87Fq6Ophc, fb4dCEQopp0, T9rYsmeW9E0. Continue inventory order and verify exact owner captions."
 }
