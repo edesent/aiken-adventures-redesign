@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 253,
+    "matchedOriginalTranscriptIds": 259,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 181
+    "unreviewedCandidates": 175
   },
   "ids": [
     {
@@ -1046,7 +1046,8 @@
     },
     {
       "videoId": "x5pKjStfTjE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-daytona-beach-florida"
     },
     {
       "videoId": "9pdsDW5ics4",
@@ -1060,11 +1061,13 @@
     },
     {
       "videoId": "ScP-8LTWgow",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "be-our-guest-restaurant-disney-world-worth-it"
     },
     {
       "videoId": "tSkwCwYsp5Y",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "essential-florida-experiences-family-vacation"
     },
     {
       "videoId": "HYxZsuz5OKA",
@@ -1073,7 +1076,8 @@
     },
     {
       "videoId": "WTvYbqMraB4",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "star-wars-galaxys-edge-hollywood-studios-date-day"
     },
     {
       "videoId": "01oTLCOWISY",
@@ -1087,11 +1091,13 @@
     },
     {
       "videoId": "4isHPjo6Lyk",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "disney-world-babys-first-haircut-harmony-barber-shop"
     },
     {
       "videoId": "3udBJM2OYmY",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "christmas-at-biltmore-estate-asheville-our-visit"
     },
     {
       "videoId": "OA1WGq84W9k",
@@ -2129,5 +2135,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next verified public-video candidates: x5pKjStfTjE,ScP-8LTWgow,tSkwCwYsp5Y,WTvYbqMraB4,4isHPjo6Lyk,3udBJM2OYmY; verify public ownership and actual transcript before publication."
+  "nextPriority": "Next verified public-video candidates: OA1WGq84W9k,GcANgL3NMyE,vOaq1EGX_I0,1lbQXkXK1tg,8juWPIovuVM,nIhpU1W0qM8; verify public ownership and actual transcript before publication."
 }
