@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 259,
+    "matchedOriginalTranscriptIds": 264,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 5,
-    "unreviewedCandidates": 175
+    "captionExceptions": 6,
+    "unreviewedCandidates": 169
   },
   "ids": [
     {
@@ -1101,27 +1101,33 @@
     },
     {
       "videoId": "OA1WGq84W9k",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "legoland-florida-christmas-with-toddlers"
     },
     {
       "videoId": "GcANgL3NMyE",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public owner video verified; English transcript export returned no transcript available. No article fabricated."
     },
     {
       "videoId": "vOaq1EGX_I0",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "night-of-a-million-lights-island-h2o-kissimmee-2022"
     },
     {
       "videoId": "1lbQXkXK1tg",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "mickeys-very-merry-christmas-party-with-young-kids"
     },
     {
       "videoId": "8juWPIovuVM",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "animal-kingdom-lodge-kidani-village-family-tips"
     },
     {
       "videoId": "nIhpU1W0qM8",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "seaworld-orlando-christmas-celebration-with-kids"
     },
     {
       "videoId": "bU74ycsoyPc",
@@ -2135,5 +2141,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next verified public-video candidates: OA1WGq84W9k,GcANgL3NMyE,vOaq1EGX_I0,1lbQXkXK1tg,8juWPIovuVM,nIhpU1W0qM8; verify public ownership and actual transcript before publication."
+  "nextPriority": "Next untouched public videos bU74ycsoyPc,GVY3Vj7ejdY,E_J5uqsAIHA,1jwJpuqiEcE,IF-l9q2B7Ro,rK5cnpniIBc. Verify actual owner-channel transcript before publishing."
 }
