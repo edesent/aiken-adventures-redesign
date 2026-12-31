@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 295,
+  "reviewedCount": 299,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 220,
+    "alreadyRelevant": 224,
     "noClearAdditionalPricingCTA": 30
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 299 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -3585,6 +3585,42 @@
         "/discover-jesus"
       ],
       "note": "Faith-specific museum visit; authentic Discover Jesus link, no unrelated sales CTA."
+    },
+    {
+      "slug": "zootampa-lowry-park-with-kids-family-guide",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "winter-park-florida-date-day-park-avenue-tiffany",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "disney-boardwalk-hidden-walks-behind-epcot",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "busch-gardens-tampa-best-roller-coasters-ranked",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
     }
   ]
 }
