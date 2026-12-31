@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 302,
+  "reviewedCount": 307,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 227,
-    "noClearAdditionalPricingCTA": 30
+    "alreadyRelevant": 231,
+    "noClearAdditionalPricingCTA": 31
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3648,6 +3648,65 @@
       ],
       "otherInternalLinks": [],
       "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "be-our-guest-restaurant-disney-world-worth-it",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/best-disney-world-food-family-favorites"
+      ],
+      "note": "New transcript guide, useful exact planning link included."
+    },
+    {
+      "slug": "essential-florida-experiences-family-vacation",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/best-deals-attraction-tickets"
+      ],
+      "otherInternalLinks": [
+        "/gatorland-orlando-florida",
+        "/wild-florida",
+        "/best-florida-beach-towns",
+        "/best-zoos-in-florida",
+        "/best-florida-botanical-gardens",
+        "/wild-florida",
+        "/best-florida-springs"
+      ],
+      "note": "New transcript guide, useful exact planning link included."
+    },
+    {
+      "slug": "star-wars-galaxys-edge-hollywood-studios-date-day",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/how-does-rider-switch-work-at-disney-world-with-a-baby",
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows"
+      ],
+      "note": "New transcript guide, useful exact planning link included."
+    },
+    {
+      "slug": "disney-world-babys-first-haircut-harmony-barber-shop",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New transcript guide, useful exact planning link included."
+    },
+    {
+      "slug": "christmas-at-biltmore-estate-asheville-our-visit",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [],
+      "note": "Historical firsthand visit with official event and ticket information; no unsupported affiliate CTA."
     }
   ]
 }
