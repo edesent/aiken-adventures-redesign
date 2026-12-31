@@ -5,6 +5,7 @@ import postsJson from "../../content/posts.json";
 import videoPostsJson from "../../content/video-posts.json";
 import videoPosts002Json from "../../content/video-posts-002.json";
 import videoPosts003Json from "../../content/video-posts-003.json";
+import videoPosts004Json from "../../content/video-posts-004.json";
 import editorialPostsJson from "../../content/editorial-posts.json";
 import guideUpdatesJson from "../../content/guide-updates.json";
 import guideUpdates002Json from "../../content/guide-updates-002.json";
