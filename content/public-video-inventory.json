@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 264,
+    "matchedOriginalTranscriptIds": 267,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 169
+    "unreviewedCandidates": 166
   },
   "ids": [
     {
@@ -1131,11 +1131,15 @@
     },
     {
       "videoId": "bU74ycsoyPc",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "fantasmic-hollywood-studios-with-kids-crowds",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "GVY3Vj7ejdY",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "hollywood-studios-with-a-toddler-best-rides-and-shows",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "fJvte9U7pd4",
@@ -1149,7 +1153,9 @@
     },
     {
       "videoId": "E_J5uqsAIHA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "disneys-riviera-resort-with-a-baby-and-toddler",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "1jwJpuqiEcE",
@@ -2141,5 +2147,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched public videos bU74ycsoyPc,GVY3Vj7ejdY,E_J5uqsAIHA,1jwJpuqiEcE,IF-l9q2B7Ro,rK5cnpniIBc. Verify actual owner-channel transcript before publishing."
+  "nextPriority": "Next untouched public videos: 1jwJpuqiEcE, IF-l9q2B7Ro, rK5cnpniIBc. Continue in public inventory order and verify exact owner captions."
 }
