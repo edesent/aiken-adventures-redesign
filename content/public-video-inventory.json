@@ -1,0 +1,1895 @@
+{
+  "capturedAt": "2026-12-30",
+  "channel": "https://www.youtube.com/@AikenAdventures/videos",
+  "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
+  "counts": {
+    "publicLongForm": 440,
+    "matchedOriginalTranscriptIds": 115,
+    "alreadyCoveredDerivative": 1,
+    "captionExceptions": 4,
+    "unreviewedCandidates": 320
+  },
+  "ids": [
+    {
+      "videoId": "VsA_nQN0Zzw",
+      "status": "already-covered-derivative",
+      "note": "Edited Q&A release already embedded in should-you-plan-a-rest-day-at-disney-world-with-toddlers; no duplicate article needed."
+    },
+    {
+      "videoId": "QAXVFGNDofk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Wdo9BWmqmiA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "S3Ffz_KhNFY",
+      "status": "published-transcript",
+      "articleSlug": "gaylord-palms-christmas-ice-with-kids-2026"
+    },
+    {
+      "videoId": "DOxN1m3N6MU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "r0rYCmbP5hM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "fc9YxicjNFs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "hiWVKw7tsHA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "F6Pv28hBeGk",
+      "status": "published-transcript",
+      "articleSlug": "ringling-museum-of-art-sarasota-with-kids"
+    },
+    {
+      "videoId": "r3k6Ypr2_JQ",
+      "status": "published-transcript",
+      "articleSlug": "bayfront-park-sarasota-free-splash-pad-with-kids"
+    },
+    {
+      "videoId": "VxZiYqtoaI0",
+      "status": "published-transcript",
+      "articleSlug": "payne-park-circus-playground-sarasota-with-kids"
+    },
+    {
+      "videoId": "QLkHczasAng",
+      "status": "published-transcript",
+      "articleSlug": "sarasota-family-day-kekes-urfer-park-bookstore"
+    },
+    {
+      "videoId": "WHB2MylIJzs",
+      "status": "published-transcript",
+      "articleSlug": "comparing-sarasota-beaches-siesta-key-lido-key-venice"
+    },
+    {
+      "videoId": "NzCRmfhvgQs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9ybvbKBDOxM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "1fUreuF6j2M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "cr5wZYYB_hg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "1pKpLRykJ6E",
+      "status": "published-transcript",
+      "articleSlug": "museum-of-discovery-and-science-fort-lauderdale-with-kids"
+    },
+    {
+      "videoId": "degnuyScKsc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "cI1BUdVFrbk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "sZewplXTdQk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "OD7bLh5J5H4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "LgbuRqypXmA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "24Auu_3-DFk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "mwbRG8spvDM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "NESMUswk-30",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "QCpNi_QoOCA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "OzWsCtXHYlw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "m8oUiQRNaEk",
+      "status": "caption-exception",
+      "note": "Public owner video verified, September9 2025, 2,412 views. Show transcript panel click did not return text; official transcript export reported no transcript. No source article fabricated; prior first-visit guide distinct. Retry only when actual speech available or owner-provided text."
+    },
+    {
+      "videoId": "e8DzlWu9nyo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PAPcrUbddc8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3y6YK1qBO9M",
+      "status": "caption-exception",
+      "note": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
+    },
+    {
+      "videoId": "e83dBQK4fGE",
+      "status": "published-transcript",
+      "articleSlug": "legoland-florida-water-park-with-kids-perfect-day"
+    },
+    {
+      "videoId": "3nJ1XQsHy2I",
+      "status": "published-transcript",
+      "articleSlug": "icon-park-orlando-with-kids-toddlers"
+    },
+    {
+      "videoId": "KQq_b586r6Q",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PlkDJnW0ryY",
+      "status": "caption-exception",
+      "note": "Verified public owner video; no transcript available in export. Retry when captions are available or use owner-provided text. Do not fabricate."
+    },
+    {
+      "videoId": "Hi9JTT45huU",
+      "status": "published-transcript",
+      "articleSlug": "ocho-rios-jamaica-cruise-port-with-kids"
+    },
+    {
+      "videoId": "M2WwEcxS-gE",
+      "status": "published-transcript",
+      "articleSlug": "carnival-sunrise-sea-day-with-small-children"
+    },
+    {
+      "videoId": "Cr4ltURPfLA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "nd6PJqqGpFk",
+      "status": "published-transcript",
+      "articleSlug": "carnival-sunrise-embarkation-day-with-kids"
+    },
+    {
+      "videoId": "As_k5vsjI5Q",
+      "status": "published-transcript",
+      "articleSlug": "sea-life-aquarium-legoland-florida-with-kids"
+    },
+    {
+      "videoId": "04Tt3deUy2E",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "woaudYSluJ8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "GKlJIP-wCW4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zDgDXKAUfFY",
+      "status": "published-transcript",
+      "articleSlug": "dollar-tree-cruise-essentials-family-packing"
+    },
+    {
+      "videoId": "fQ1ze--v2u0",
+      "status": "published-transcript",
+      "articleSlug": "cruising-essentials-for-toddlers"
+    },
+    {
+      "videoId": "haZfFfbWvHI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "pSlilvUnsXU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "HPZY-MFv8HQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dC_RTE2Q15s",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "e9XjhG0YbJw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2BSnJRyN4j8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "SPyzLp1MLt8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PH7gGMN1zsU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "uXwN9bhrAR0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "HQdj8rRPu1Y",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "WLqfPRvd4b4",
+      "status": "published-transcript",
+      "articleSlug": "magic-kingdom-itinerary-with-kids-disney-expert"
+    },
+    {
+      "videoId": "iaMGAg4lEKI",
+      "status": "published-transcript",
+      "articleSlug": "packing-guide-for-the-forgetful-dad"
+    },
+    {
+      "videoId": "poy89it-DmY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Bz9H7_s0ZT8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "UuWR7z7zzSU",
+      "status": "published-transcript",
+      "articleSlug": "how-to-pack-one-suitcase-for-three-people"
+    },
+    {
+      "videoId": "hJ54dFjKo3M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "WH-mFBivDl8",
+      "status": "published-transcript",
+      "articleSlug": "how-to-survive-a-hotel-stay-with-toddlers"
+    },
+    {
+      "videoId": "MWjTlQxLwjg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "uv6uvarX3Hs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Vb9ha1wJRd4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "buln5cDQYko",
+      "status": "published-transcript",
+      "articleSlug": "simple-tips-for-cruising-with-a-toddler"
+    },
+    {
+      "videoId": "QedXWF1WyAA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "aQA6JeEmQpk",
+      "status": "published-transcript",
+      "articleSlug": "genius-road-trip-tips-with-toddlers"
+    },
+    {
+      "videoId": "CVFdx9NLKt0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "C-A_9JB_nLQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3kufoPu10dA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6ygPA48SJFo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Lj2_WSfsBxM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9LXv_O9M2zA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "nGvTCtsfKVI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qWz3f_5z3D4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "GRHcA08GUoI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "CP82ZFPbhMw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "wGyOBtRGAec",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dvE1lQx9T3M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "x05-FMn_-4w",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "_lWPEwt2Rc4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "J0nqqj9Dn6I",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dknNi2rEHzs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "VflryRZ1m2o",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ej0kp8txN5M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "i9nUz-dLeaQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "nb59xG0vvA4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "K3UfGEE23ko",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Dh2pzamBnQ4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9TzA69jtFd4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "QfV2iIkHN7A",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "vF4VdR3eSRc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "mDwIxVtDFhk",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-freeport-bahamas-with-kids"
+    },
+    {
+      "videoId": "589mTv_B3fE",
+      "status": "published-transcript",
+      "articleSlug": "margaritaville-at-sea-paradise-honest-family-review"
+    },
+    {
+      "videoId": "bQCjKaRd2Vk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "oBwsRPPqVtQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "wqaYgUP4as4",
+      "status": "published-transcript",
+      "articleSlug": "viva-fortuna-beach-by-wyndham-with-kids"
+    },
+    {
+      "videoId": "eZtr1CoOxOI",
+      "status": "published-transcript",
+      "articleSlug": "genius-tips-for-taking-toddlers-to-disney-world"
+    },
+    {
+      "videoId": "b5YSCofQ66M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "LCfRRmc1jo0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "rj1KvAo_LUQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "X_S3w67S0UY",
+      "status": "published-transcript",
+      "articleSlug": "free-bahamas-vacation-hidden-costs-our-family-story"
+    },
+    {
+      "videoId": "F7_Od-ttMPM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JZ_vIxfwRJk",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jacksonville-florida"
+    },
+    {
+      "videoId": "zCC5cnTvR4U",
+      "status": "published-transcript",
+      "articleSlug": "which-is-the-best-disney-world-park"
+    },
+    {
+      "videoId": "tiA0cZYl-Zs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3MhuLulB54c",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "28q4zwifsZ8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Pqn5sUAMLbo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ijonr7B6iZQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "eExk1gVvGek",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zoU5bdHY3Ok",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "P6776IU8lr8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "uxa6amun1Vc",
+      "status": "published-transcript",
+      "articleSlug": "naples-botanical-garden-with-kids"
+    },
+    {
+      "videoId": "L3_VaZ8vwXg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6FkdQBf0-30",
+      "status": "published-transcript",
+      "articleSlug": "naples-zoo-with-toddlers"
+    },
+    {
+      "videoId": "FGpQjKaYBxw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "RqcLnutBbXQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "gu-L-4WEkGM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JbadF3588t8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3fyROHYFSXI",
+      "status": "published-transcript",
+      "articleSlug": "best-restaurants-near-legoland-florida"
+    },
+    {
+      "videoId": "WZ0X2cZTVW0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "tV1dRojQC5U",
+      "status": "caption-exception",
+      "note": "Verified public owner video, captions unavailable in public export. Retry only if captions are available or owner supplies text. Do not fabricate."
+    },
+    {
+      "videoId": "No68ee8hGNI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dsWoNYZz-jY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "n2UMv7pm4Uo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "YmIMntwy8Lg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "17JaVJucUQA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "iuOGMVuYAQ0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "CndDlf2vVQI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "BFGz58SbC0A",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "lLSyQr-GMRU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "aqKF26xQhwc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "yVj2VoZ7-yk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "lfSXpKXYph8",
+      "status": "published-transcript",
+      "articleSlug": "read-this-before-going-to-seaworld"
+    },
+    {
+      "videoId": "CSGfCgNaUtI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "MhOUt3satUY",
+      "status": "published-transcript",
+      "articleSlug": "celebrity-silhouette-full-ship-tour-review"
+    },
+    {
+      "videoId": "p-yRprPsJ5Y",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "YLjwnTF6gBI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "G1bx4rO0reg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "l-COS7Hz9YE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PHOZGN4-mYM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "nrRG0Fheo7E",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "hgtP8WsR2Ec",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "42AXYiGL7Hw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qV5O0ovBoUM",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-mount-dora-florida"
+    },
+    {
+      "videoId": "NdGkcJPUQaQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "xU_TXRPDDxE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "-XsWaLQD6ps",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dj9YW2rC-HE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "LBdBXdB_3_M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "To3EEhLD4ZY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "q6Zwv8OFEV0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Oyn5cT_nMSc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3kuQti0X1iM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "eO4aLZF-ZZM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "5CgRwUTmyIE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "sumc0PPscoY",
+      "status": "published-transcript",
+      "articleSlug": "hollywood-studios-with-a-toddler-best-rides-and-shows"
+    },
+    {
+      "videoId": "ei2bH1KD7bM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "AiUB-OwZjy0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "CTJDEay-13M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "aRNcqQVzVpI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "K9jBHS-TbxI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "IHVAR9WCqiI",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-west-palm-beach-florida"
+    },
+    {
+      "videoId": "otoIhz8XciI",
+      "status": "published-transcript",
+      "articleSlug": "frost-science-museum-miami-with-kids"
+    },
+    {
+      "videoId": "wxKpReUPmRg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "5pXSHyd5Uhg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "IVCuPXtXOBE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "MAnbuHIQFKw",
+      "status": "published-transcript",
+      "articleSlug": "busch-gardens-with-a-toddler-best-rides-and-things-to-do"
+    },
+    {
+      "videoId": "zDpaIHoejTA",
+      "status": "published-transcript",
+      "articleSlug": "cocoa-beach-port-canaveral-with-kids-cruise-stop"
+    },
+    {
+      "videoId": "rCN9tHJB7LU",
+      "status": "published-transcript",
+      "articleSlug": "our-favorite-things-to-do-in-miami"
+    },
+    {
+      "videoId": "2S-rdu0yHQo",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-saint-augustine-florida"
+    },
+    {
+      "videoId": "7FX0C2ojCfQ",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-palatka-florida"
+    },
+    {
+      "videoId": "PEJDHrtyfSc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "pf8GJUEZ2Sg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ShPqvGlL5fI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qp6sqclVhJc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ob9IMUbzLhs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "HLedCzN5Iic",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "i4HhTS3CB-g",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "NJdhqTPhhDg",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-pompano-beach-florida"
+    },
+    {
+      "videoId": "eAbUnTq2HLs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "i-B4Ceu6SGg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "riv8bbwgwTY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9eMJevyqnDo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "x5pKjStfTjE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9pdsDW5ics4",
+      "status": "published-transcript",
+      "articleSlug": "central-florida-with-toddlers-best-things-to-do"
+    },
+    {
+      "videoId": "QkXIN-oe2AA",
+      "status": "published-transcript",
+      "articleSlug": "surviving-the-beach-family-essentials-kit"
+    },
+    {
+      "videoId": "ScP-8LTWgow",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "tSkwCwYsp5Y",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "HYxZsuz5OKA",
+      "status": "published-transcript",
+      "articleSlug": "animal-kingdom-with-a-toddler-best-things-to-do"
+    },
+    {
+      "videoId": "WTvYbqMraB4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "01oTLCOWISY",
+      "status": "published-transcript",
+      "articleSlug": "our-favorite-things-to-do-in-stuart-florida"
+    },
+    {
+      "videoId": "UkyV_gM-lTA",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-hobe-sound-florida"
+    },
+    {
+      "videoId": "4isHPjo6Lyk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3udBJM2OYmY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "OA1WGq84W9k",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "GcANgL3NMyE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "vOaq1EGX_I0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "1lbQXkXK1tg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "8juWPIovuVM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "nIhpU1W0qM8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "bU74ycsoyPc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "GVY3Vj7ejdY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "fJvte9U7pd4",
+      "status": "published-transcript",
+      "articleSlug": "islands-of-adventure-with-a-toddler-best-rides-and-tips"
+    },
+    {
+      "videoId": "EYR1bW2imY4",
+      "status": "published-transcript",
+      "articleSlug": "south-beach-miami-with-kids"
+    },
+    {
+      "videoId": "E_J5uqsAIHA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "1jwJpuqiEcE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6AgVWStYXgw",
+      "status": "published-transcript",
+      "articleSlug": "how-to-actually-afford-your-next-florida-vacation"
+    },
+    {
+      "videoId": "IF-l9q2B7Ro",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "rK5cnpniIBc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Mpjjtm3dWow",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "fej3R5jDXDw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9oVz7EJrlaw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JnqVjzlZmN0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "YwJLTBwX5PA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Az87Fq6Ophc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "fb4dCEQopp0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "T9rYsmeW9E0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "_2NZtP0pilI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "juLJoZbNIag",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "FdrhNTgoSus",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "KLHas0Eft3g",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "8ELXmOi3R98",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "H4_mT7jQoCo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Odx3AFC_qso",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "CgXTEdCPcv4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Q7FO4CRQVWI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "kpp6XVNSr-s",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "jJr3pQpEO68",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-gainesville-florida"
+    },
+    {
+      "videoId": "90sNTsOuTYk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "FO7bFi9XsNU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "bdW1yZgGjbw",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-myers-florida"
+    },
+    {
+      "videoId": "36oNZDcpUMk",
+      "status": "published-transcript",
+      "articleSlug": "palm-beach-zoo-with-kids"
+    },
+    {
+      "videoId": "B7p0kdcfSwU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "81SUYkatI2g",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "pnAL9sNxxX0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "a-edHP0QU_s",
+      "status": "published-transcript",
+      "articleSlug": "jungle-queen-riverboat-dinner-cruise-with-kids"
+    },
+    {
+      "videoId": "BwFoI2QzgnU",
+      "status": "published-transcript",
+      "articleSlug": "bonnet-house-museum-and-gardens-with-kids"
+    },
+    {
+      "videoId": "anraYUX_qHQ",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-lauderdale-florida"
+    },
+    {
+      "videoId": "bT1gyw07k0w",
+      "status": "published-transcript",
+      "articleSlug": "epcot-with-a-toddler-best-rides-and-things-to-do"
+    },
+    {
+      "videoId": "plEGrODnzvI",
+      "status": "published-transcript",
+      "articleSlug": "butterfly-world-coconut-creek-with-kids"
+    },
+    {
+      "videoId": "lvBbrHTC3hk",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-coconut-creek"
+    },
+    {
+      "videoId": "DFpkjZPNjT0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qLzfJ69i-Iw",
+      "status": "published-transcript",
+      "articleSlug": "magic-kingdom-with-a-toddler-best-rides-and-tips"
+    },
+    {
+      "videoId": "CumAugZKVAI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "4L4Zhb-VYic",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JpZHaYtE4XE",
+      "status": "published-transcript",
+      "articleSlug": "crayola-experience-orlando-with-kids"
+    },
+    {
+      "videoId": "zpuSzWQfuWY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "cVvzYZvf2Lg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Yo_rimWpa8M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "0DU9q5XqpMg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "243ZsbphOoE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "kjeT6vfMy6s",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "hv2nB7MUWVs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "WFNO9eLgYik",
+      "status": "published-transcript",
+      "articleSlug": "seaworld-orlando-with-a-toddler-best-things-to-do"
+    },
+    {
+      "videoId": "DPSGyeM0m80",
+      "status": "published-transcript",
+      "articleSlug": "fort-lauderdale-water-taxi-family-guide"
+    },
+    {
+      "videoId": "v-wNeelkaFY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "sdB3ApKHo6Y",
+      "status": "published-transcript",
+      "articleSlug": "las-olas-boulevard-fort-lauderdale-with-kids"
+    },
+    {
+      "videoId": "mRU3fD9ubjw",
+      "status": "published-transcript",
+      "articleSlug": "legoland-florida-with-a-toddler-best-rides-and-play-areas"
+    },
+    {
+      "videoId": "vBKJvN1ChxE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "-YkJS23p_Gk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "dFN2ZLTaL60",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "85s66ADlw-A",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-destin-florida"
+    },
+    {
+      "videoId": "YsIPDuS-g_0",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-walton-beach-florida"
+    },
+    {
+      "videoId": "U168ruPumuU",
+      "status": "published-transcript",
+      "articleSlug": "peppa-pig-theme-park-with-a-preschooler"
+    },
+    {
+      "videoId": "iqmmm3ZtAYA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Ytj59rBYY-M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "SXj6xdph_fg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6YaDTxVLFFw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "eAw6K8ojrww",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jupiter-florida"
+    },
+    {
+      "videoId": "pLoByVcEsSM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "uIA_YWMRLjo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "RNFvkf5xMlk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qcbvpcr3ay0",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-kissimmee-florida"
+    },
+    {
+      "videoId": "BDAgf2IRPQg",
+      "status": "published-transcript",
+      "articleSlug": "what-can-you-do-in-orlando-besides-theme-parks"
+    },
+    {
+      "videoId": "pb0_uqse2GI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "kaz0Ft8cKSY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Hv-8IklUeEQ",
+      "status": "published-transcript",
+      "articleSlug": "seaworld-orlando-florida-first-reaction"
+    },
+    {
+      "videoId": "jx3Mjf83OdQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "SBknVNDLzvc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Un8xgJphioM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Hj0Gen-RAGs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "jstr8uDr5cc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "HVQm4rMIckE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "U_6uaRBigPs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "cLwbLKONEUw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "SzPiQsjCMxM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Wiu3ADUhWak",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "5phS_awkkVo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JgjZGIJ_P8o",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "KgMT0xpfZAU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "lLm7XIJ2684",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "g_Kn0_zGy0s",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "bpgBRca9Igs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "_mz7ZHxo2s4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6kh551dCDv4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Foby3zFdJ8E",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "rdeLbOwJsZg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ifKZTcT_f0s",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "FscA_xPjs1o",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Ks34Sl4ytmI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "udT7EDfG87M",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "emDMMegyubw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "XF5jRfXG5ds",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "EmnsvW_x0qI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3P81HF9i9U0",
+      "status": "published-transcript",
+      "articleSlug": "historic-stranahan-house-fort-lauderdale-with-kids"
+    },
+    {
+      "videoId": "8qulUkAiDIo",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jensen-beach-florida"
+    },
+    {
+      "videoId": "5uIpYhW9tTQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "bre_lprdxno",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-boca-raton"
+    },
+    {
+      "videoId": "fLkidDxHp94",
+      "status": "published-transcript",
+      "articleSlug": "vizcaya-museum-and-gardens-with-kids"
+    },
+    {
+      "videoId": "3JXD3jOIaNs",
+      "status": "published-transcript",
+      "articleSlug": "best-places-to-eat-on-international-drive"
+    },
+    {
+      "videoId": "nwMXqNgO3ps",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-on-international-drive-in-orlando"
+    },
+    {
+      "videoId": "1ziPOMy4uKc",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-boynton-beach-florida"
+    },
+    {
+      "videoId": "5hvPZyIuNTg",
+      "status": "published-transcript",
+      "articleSlug": "wild-florida"
+    },
+    {
+      "videoId": "6kiCo2bCBlk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "5u_y-6tOy_Y",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zRNOvIE5N3E",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ceb06InnOoM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "S-aEhMaQNng",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "3v2_NzkJM_s",
+      "status": "published-transcript",
+      "articleSlug": "gatorland-orlando-florida"
+    },
+    {
+      "videoId": "4L-2RWmPiQE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "YNGSx3vOzjU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ZE9DYcWNTQs",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "-G2FfJgYAmY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2PHxhp6JbNA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JDzFwRvlUHU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2sK54EZ4W4k",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "mugIsmkb6LQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "YJ9nUl1mReE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Ktg892ud3OI",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-pierce-florida"
+    },
+    {
+      "videoId": "dRSFv2iv7Ec",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "NlN7gO-XPug",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Gu3tZsgyTvs",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-sarasota-florida"
+    },
+    {
+      "videoId": "PT05-BLh0Hw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "X_30ZVU4MsM",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-titusville-florida"
+    },
+    {
+      "videoId": "X-yNT_3ZtX4",
+      "status": "published-transcript",
+      "articleSlug": "kennedy-space-center"
+    },
+    {
+      "videoId": "bekGrVfHNJQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "wkVq3RyUZfM",
+      "status": "published-transcript",
+      "articleSlug": "florida-aquarium"
+    },
+    {
+      "videoId": "IxqAnbO6z5Q",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "VLiWGv3YpP4",
+      "status": "published-transcript",
+      "articleSlug": "cox-science-center-and-aquarium-with-kids"
+    },
+    {
+      "videoId": "2vko7PTnUcY",
+      "status": "published-transcript",
+      "articleSlug": "marie-selby-botanical-gardens-sarasota-with-kids"
+    },
+    {
+      "videoId": "Ic27kpIWYeo",
+      "status": "published-transcript",
+      "articleSlug": "mote-aquarium-sarasota-family-visit-and-new-mote-sea"
+    },
+    {
+      "videoId": "zd1E91pGc0U",
+      "status": "published-transcript",
+      "articleSlug": "flamingo-gardens-davie-florida-with-kids"
+    },
+    {
+      "videoId": "uy87M9iufWY",
+      "status": "published-transcript",
+      "articleSlug": "sarasota-jungle-gardens-with-kids"
+    },
+    {
+      "videoId": "gt9H8cJJQq4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "5czo9wom-d4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PPqWgnhZWFA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "P0cSz3oPoPM",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-sebring-florida"
+    },
+    {
+      "videoId": "fUz9ymBbzvM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "50woDQ5aByo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ej8aXxuxpnU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "rKTIDK8q7bo",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-vero-beach-florida"
+    },
+    {
+      "videoId": "L6JmZ3zQg14",
+      "status": "published-transcript",
+      "articleSlug": "genius-tips-for-visiting-legoland-florida-with-kids"
+    },
+    {
+      "videoId": "UAm3qaf_Tpc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "uI6c92uJjPs",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-port-saint-lucie"
+    },
+    {
+      "videoId": "LUepT0k_e6A",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "jzD4jFg-H-c",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "z5QI-jUsLo8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "jJSrd3cbguY",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-savannah-georgia"
+    },
+    {
+      "videoId": "zgnnDU6jzJg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "FO8NBtyGZSw",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-foley-alabama"
+    },
+    {
+      "videoId": "dmxKJ0xgxZw",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-daytona-beach-florida"
+    },
+    {
+      "videoId": "_3Fji-Xs48Q",
+      "status": "published-transcript",
+      "articleSlug": "miami-big-bus-tour-with-kids"
+    },
+    {
+      "videoId": "FFshVcF5HSE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "8dnMif38KDk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "z4YOoQgbaEI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "vko3lpBGU4A",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-panama-city-beach-florida"
+    },
+    {
+      "videoId": "ZrIJla8Zob0",
+      "status": "published-transcript",
+      "articleSlug": "zoo-miami-with-a-toddler"
+    },
+    {
+      "videoId": "hx_HMS8y0Xw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ctNh6xqGgEI",
+      "status": "published-transcript",
+      "articleSlug": "island-queen-miami-boat-tour-with-kids"
+    },
+    {
+      "videoId": "KP7rqdtRDp0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "lLixqxFMQG8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "wQDRThiHOPA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "aUR3u_ZXggg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zvl_0bkcNa8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "fhF1HvuKl48",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "MeNSftRFIIA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "obgKq_jPmGI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "1zxtPOvGPZQ",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9ZhEHmufAzY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ZMhW5GXkR6k",
+      "status": "published-transcript",
+      "articleSlug": "things-to-do-in-mount-airy-north-carolina-mayberry"
+    },
+    {
+      "videoId": "sypQOHUZ7qo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "GWhahFyd6o0",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-melbourne-florida"
+    },
+    {
+      "videoId": "M_UT01trDQU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2Ex44QZVSA4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "M0VPokUqKcM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "CwUgfGSoBBM",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "L2faTWgrUfY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "55lpUIiEHHo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Jye1VTt2eps",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "OsQzWgL33Mk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "qg23oUVv9D4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "LvY5TqO4YYE",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-cocoa-beach-florida"
+    },
+    {
+      "videoId": "Am9VVUBYK1c",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "W7VVWgvViI0",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "pPRvbqbTvW4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ngTR0MgVuls",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ZvgvluiJsB4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "WOIuO9pOTa4",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "7k3FA4eWEbA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Tyk6X3B0-Mk",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-hobe-sound-florida"
+    },
+    {
+      "videoId": "wmAJNUvNWFA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "xwGTJhs9H0M",
+      "status": "published-transcript",
+      "articleSlug": "icon-park"
+    },
+    {
+      "videoId": "0mQ3QjWTBaU",
+      "status": "published-transcript",
+      "articleSlug": "our-favorite-things-to-do-in-stuart-florida"
+    },
+    {
+      "videoId": "jz1AsFgOXso",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "7r7pdkDAe-U",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "gl4DP95mITA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "6AEsav1RDqg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Oh6qUmPiMdE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "7xMMr8TlvPU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "ksZrQhNTXxg",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "JfdRjxffY1k",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "KjS2OTey9Bo",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-pierce-florida"
+    },
+    {
+      "videoId": "0nZaR9vQ6hY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "IlBvO6InFMo",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jupiter-florida"
+    },
+    {
+      "videoId": "SDe8aRa5ijc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Pi9PJefBABA",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zA8MBb9syaE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "xkN7jYFS42Q",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "L2Tp6eEjJPI",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "Htrd4y4bqeY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2zn6DK-zZvY",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "_mS0uHYgfnE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "WGKbozMDKrc",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "k-AQWqiEt-4",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jensen-beach-florida"
+    },
+    {
+      "videoId": "kLOi9wyKBt8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "2MR6s85vYkk",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "djaZ_ngTYO8",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "b6eewmwrHCE",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "zoDtK28btRw",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "9pM_Ej_6swU",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "cbFgj2uOa9c",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "F7hOyqonoTs",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-vero-beach-florida"
+    },
+    {
+      "videoId": "sAKGhyfQeIo",
+      "status": "unreviewed"
+    },
+    {
+      "videoId": "PxQABJlof1I",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-jensen-beach-florida"
+    },
+    {
+      "videoId": "HAJkYY-ITGc",
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-fort-pierce-florida"
+    },
+    {
+      "videoId": "WY1Ofw96TL4",
+      "status": "unreviewed"
+    }
+  ],
+  "nextPriority": "Start with untouched IDs, verify actual owner title and export complete captions, prioritize evergreen/searchable family travel; historical or personal videos may be covered or inappropriate for standalone article. Do not duplicate posts; if existing article based on same actual video, update source ledger instead. Preserve all public original videos. Four documented caption exceptions need actual source before revisiting. Current replay coverage recorded separately in editorial-status."
+}
