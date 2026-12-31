@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 267,
+  "reviewedCount": 277,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 204,
-    "noClearAdditionalPricingCTA": 18
+    "alreadyRelevant": 209,
+    "noClearAdditionalPricingCTA": 23
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3290,6 +3290,103 @@
       ],
       "otherInternalLinks": [],
       "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "disney-world-ride-hacks-without-lightning-lane",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "hollywood-studios-cold-rainy-day-family-tips",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/hollywood-studios-with-a-toddler-best-rides-and-shows"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "hollywood-studios-100-dollar-food-challenge",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "dinosaur-world-plant-city-toddler-birthday",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/central-florida-with-toddlers-best-things-to-do"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "bok-tower-gardens-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-florida-botanical-gardens"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "travel-youtube-channel-search-versus-community",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/how-we-afford-to-travel-as-content-creators",
+        "/vlogging-with-a-iphone-essential-start-up-kit"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "how-we-prepare-for-disney-world-with-small-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/genius-tips-for-taking-toddlers-to-disney-world"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "epcot-100-dollar-food-challenge-family",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "lights-4-hope-okeeheelee-park-family",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/christmas-in-florida"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+    },
+    {
+      "slug": "wonderland-of-lights-auburndale-family-christmas",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/christmas-in-florida"
+      ],
+      "note": "New firsthand original-video guide; useful existing planning or related article links only."
     }
   ]
 }
