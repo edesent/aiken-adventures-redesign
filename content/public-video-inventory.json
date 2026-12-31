@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 129,
+    "matchedOriginalTranscriptIds": 140,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 305
+    "unreviewedCandidates": 294
   },
   "ids": [
     {
@@ -136,7 +136,9 @@
     },
     {
       "videoId": "LgbuRqypXmA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "heathcote-garden-of-lights-fort-pierce-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "24Auu_3-DFk",
@@ -145,19 +147,27 @@
     },
     {
       "videoId": "mwbRG8spvDM",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "fau-harbor-branch-ocean-discovery-visitors-center-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "NESMUswk-30",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "st-lucie-county-aquarium-history-center-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "QCpNi_QoOCA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "steakhouse-71-disney-contemporary-resort-lunch-review",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "OzWsCtXHYlw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "legoland-florida-birthday-one-on-one-family-day",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "m8oUiQRNaEk",
@@ -166,11 +176,15 @@
     },
     {
       "videoId": "e8DzlWu9nyo",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "carnival-sunrise-toddler-seuss-at-sea-last-sea-day",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "PAPcrUbddc8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "why-we-let-our-disney-world-annual-passes-expire",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "3y6YK1qBO9M",
@@ -189,7 +203,9 @@
     },
     {
       "videoId": "KQq_b586r6Q",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "grand-cayman-turtle-centre-cruise-port-with-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "PlkDJnW0ryY",
@@ -208,7 +224,9 @@
     },
     {
       "videoId": "Cr4ltURPfLA",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "legoland-florida-family-of-four-one-day-route",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "nd6PJqqGpFk",
@@ -222,11 +240,15 @@
     },
     {
       "videoId": "04Tt3deUy2E",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "epcot-kidcot-fun-stops-with-young-kids",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "woaudYSluJ8",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "smart-five-night-cruise-packing-checklist",
+      "reviewedDate": "2026-12-30"
     },
     {
       "videoId": "GKlJIP-wCW4",
@@ -1920,5 +1942,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue newest unreviewed IDs, confirm owner and full original speech, and avoid duplicate coverage. Eight December 30 sources incorporated into seven articles including both annual family Christmas shopping videos in one guide. Remaining candidates need assessment."
+  "nextPriority": "Continue next unreviewed video IDs, verify exact actual source and dates; eleven new firsthand videos published Dec30 and reconciled. Do not reprocess completed IDs."
 }
