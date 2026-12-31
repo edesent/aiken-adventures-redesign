@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 185,
+    "matchedOriginalTranscriptIds": 196,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 249
+    "unreviewedCandidates": 238
   },
   "ids": [
     {
@@ -567,15 +567,21 @@
     },
     {
       "videoId": "b5YSCofQ66M",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "margaritaville-at-sea-paradise-honest-family-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "LCfRRmc1jo0",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "simple-tips-for-cruising-with-a-toddler",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "rj1KvAo_LUQ",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "insta360-go-3-family-vlogging-pov-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "X_S3w67S0UY",
@@ -584,7 +590,9 @@
     },
     {
       "videoId": "F7_Od-ttMPM",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "genius-tips-for-taking-toddlers-to-disney-world",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "JZ_vIxfwRJk",
@@ -598,27 +606,39 @@
     },
     {
       "videoId": "tiA0cZYl-Zs",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "rapids-water-park-mega-mayhem-family-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "3MhuLulB54c",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "weeki-wachee-springs-mermaids-with-toddlers",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "28q4zwifsZ8",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "seaworld-orlando-with-a-toddler-best-things-to-do",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "Pqn5sUAMLbo",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "relaxed-florida-panhandle-family-trip-destin-pensacola-foley",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "ijonr7B6iZQ",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "seaworld-seven-seas-food-festival-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "eExk1gVvGek",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-kingdom-100-dollar-food-budget-family",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "zoU5bdHY3Ok",
@@ -648,7 +668,9 @@
     },
     {
       "videoId": "RqcLnutBbXQ",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "best-florida-beach-towns",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "gu-L-4WEkGM",
@@ -2017,5 +2039,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue unreviewed public long-form records after oBwsRPPqVtQ, beginning b5YSCofQ66M, LCfRRmc1jo0, rj1KvAo_LUQ."
+  "nextPriority": "Continue unreviewed public long-form IDs zoU5bdHY3Ok, P6776IU8lr8, L3_VaZ8vwXg, FGpQjKaYBxw and remaining IDs after RqcLnutBbXQ."
 }
