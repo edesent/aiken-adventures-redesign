@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 270,
+    "matchedOriginalTranscriptIds": 273,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 163
+    "unreviewedCandidates": 160
   },
   "ids": [
     {
@@ -1182,15 +1182,21 @@
     },
     {
       "videoId": "Mpjjtm3dWow",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "sunshine-seasons-epcot-menu-family-taste-test",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "fej3R5jDXDw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "mall-at-millenia-orlando-with-kids-rainy-day",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "9oVz7EJrlaw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "orlando-science-center-with-kids-toddlers",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "JnqVjzlZmN0",
@@ -2153,5 +2159,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched public videos: Mpjjtm3dWow, fej3R5jDXDw, 9oVz7EJrlaw, JnqVjzlZmN0, YwJLTBwX5PA, Az87Fq6Ophc, fb4dCEQopp0, T9rYsmeW9E0. Continue inventory order and verify exact owner captions."
+  "nextPriority": "Next untouched public videos: JnqVjzlZmN0, YwJLTBwX5PA, Az87Fq6Ophc, fb4dCEQopp0, T9rYsmeW9E0. Continue inventory order and verify exact owner captions."
 }
