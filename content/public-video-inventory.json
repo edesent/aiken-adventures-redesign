@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 211,
+    "matchedOriginalTranscriptIds": 223,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 223
+    "unreviewedCandidates": 211
   },
   "ids": [
     {
@@ -758,15 +758,21 @@
     },
     {
       "videoId": "lLSyQr-GMRU",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "epcot-with-a-toddler-best-rides-and-things-to-do",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "aqKF26xQhwc",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "animal-kingdom-100-dollar-food-challenge-family",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "yVj2VoZ7-yk",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "dollar-tree-christmas-gift-shopping-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "lfSXpKXYph8",
@@ -775,7 +781,9 @@
     },
     {
       "videoId": "CSGfCgNaUtI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "six-things-to-know-before-visiting-miami-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "MhOUt3satUY",
@@ -784,35 +792,51 @@
     },
     {
       "videoId": "p-yRprPsJ5Y",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "celebrity-silhouette-full-ship-tour-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "YLjwnTF6gBI",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "celebrity-silhouette-full-ship-tour-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "G1bx4rO0reg",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "celebrity-silhouette-full-ship-tour-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "l-COS7Hz9YE",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "celebrity-silhouette-full-ship-tour-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "PHOZGN4-mYM",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "smart-five-night-cruise-packing-checklist",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "nrRG0Fheo7E",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "worlds-largest-entertainment-mcdonalds-orlando-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "hgtP8WsR2Ec",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "gulf-breeze-zoo-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "42AXYiGL7Hw",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "peppa-pig-theme-park-with-a-preschooler",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "qV5O0ovBoUM",
@@ -2069,5 +2093,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Continue unreviewed public long-form IDs lLSyQr-GMRU, aqKF26xQhwc, yVj2VoZ7-yk, CSGfCgNaUtI, p-yRprPsJ5Y, YLjwnTF6gBI, G1bx4rO0reg, l-COS7Hz9YE, PHOZGN4-mYM, nrRG0Fheo7E, hgtP8WsR2Ec, 42AXYiGL7Hw, NdGkcJPUQaQ, xU_TXRPDDxE, -XsWaLQD6ps, dj9YW2rC-HE, LBdBXdB_3_M, To3EEhLD4ZY."
+  "nextPriority": "Continue unreviewed public long-form IDs NdGkcJPUQaQ, xU_TXRPDDxE, -XsWaLQD6ps, dj9YW2rC-HE, LBdBXdB_3_M, To3EEhLD4ZY, q6Zwv8OFEV0, Oyn5cT_nMSc, 3kuQti0X1iM, eO4aLZF-ZZM, 5CgRwUTmyIE, ei2bH1KD7bM, AiUB-OwZjy0, CTJDEay-13M, aRNcqQVzVpI, K9jBHS-TbxI, wxKpReUPmRg, 5pXSHyd5Uhg."
 }
