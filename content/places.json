@@ -564,5 +564,14 @@
     "posts": [
       "best-things-to-do-in-deerfield-beach-with-kids"
     ]
+  },
+  {
+    "name": "Winter Park",
+    "lat": 28.59,
+    "lng": -81.35,
+    "region": "central",
+    "posts": [
+      "winter-park-florida-date-day-park-avenue-tiffany"
+    ]
   }
 ]
