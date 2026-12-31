@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 299,
+  "reviewedCount": 302,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 224,
+    "alreadyRelevant": 227,
     "noClearAdditionalPricingCTA": 30
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 299 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -3615,6 +3615,33 @@
     },
     {
       "slug": "busch-gardens-tampa-best-roller-coasters-ranked",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/busch-gardens-tampa"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "zooworld-panama-city-beach-with-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "roundup-rodeo-bbq-hollywood-studios-family-review",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New transcript-based guide; current relevant pricing or adventure planning link included."
+    },
+    {
+      "slug": "busch-gardens-tampa-when-rides-close-weather",
       "status": "already-relevant",
       "relevantLinks": [
         "/parks/busch-gardens-tampa"
