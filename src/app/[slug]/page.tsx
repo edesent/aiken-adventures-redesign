@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { DiscoveryCarousels } from "@/components/article-hub-footer";
 import { ArticleBody } from "@/components/article-body";
 import { ArticleCover } from "@/components/article-cover";
+import { EditorialAd } from "@/components/editorial-ad";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PostCard } from "@/components/post-card";
 import { Stay22HotelMap } from "@/components/stay22-hotel-map";
@@ -218,6 +219,9 @@ function PostArticle({ post }: { post: Post }) {
         </aside>
       </div>
 
+      {/* One labeled display ad on substantial travel editorials, never functional tools or pricing guides. */}
+      {["floridaguides", "themeparkguides", "toddlertravel", "cruises", "family-adventures"].includes(post.category) && readingMinutes(post.contentHtml) >= 3 && !/pricing-guide|price-comparison|which-is-the-best-disney-world-park|discount-ticket|ticket-pric/.test(post.slug) ? <EditorialAd key={post.slug} /> : null}
+
       <div className="article-discovery-footer" aria-label="Plan and discover more adventures">
         {related.length ? (
           <section className="article-recommendations-section" aria-labelledby="related-articles-heading">
@@ -272,6 +276,7 @@ function ContentPage({ page }: { page: Page }) {
       ) : null}
       <div className="post-body post-body-solo">
         <ArticleBody html={page.contentHtml} storySliders={page.slug === "about-us"} />
+        {page.slug === "privacy-policy" ? <section><h2>Advertising and privacy choices</h2><p>Some of our travel articles display advertising through Google AdSense. Google and participating ad technology providers may use cookies, web beacons, IP addresses and other identifiers to deliver and measure ads, prevent fraud, and, where permitted and consented to, personalize ads. Learn <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a> and review <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google ad preferences</a>. In applicable regions, the Google privacy and cookie settings or Do Not Sell or Share My Personal Information link on pages with advertising allows visitors to manage, withdraw or opt out of the applicable data uses. Our separate analytics choice remains voluntary.</p></section> : null}
         {page.slug==="privacy-policy"?<section><h2>Optional hotel maps and booking links</h2><p>Our destination guides offer optional hotel and vacation rental maps powered by Stay22. The embedded map connects to Stay22 only when you choose to show it. Stay22 and booking providers may process technical information, destination and search details, and referral or cookie information according to their own policies. We may receive a commission on eligible bookings. You may use our guides without opening the map or following booking links. Read <a href="https://www.stay22.com/privacy" target="_blank" rel="noopener noreferrer">Stay22’s privacy policy</a> for more information.</p></section>:null}
       </div>
       {page.slug === "florida-attractions-pricing-guides" ? <DiscoveryCarousels first="videos"/> : null}
