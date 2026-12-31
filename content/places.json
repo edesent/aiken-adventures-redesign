@@ -546,5 +546,14 @@
     "posts": [
       "gulf-breeze-zoo-with-kids"
     ]
+  },
+  {
+    "name": "Sanford",
+    "lat": 28.8,
+    "lng": -81.27,
+    "region": "central",
+    "posts": [
+      "central-florida-zoo-sanford-with-kids"
+    ]
   }
 ]
