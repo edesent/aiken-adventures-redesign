@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2026-12-30",
-  "reviewedCount": 211,
+  "reviewedCount": 218,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 152,
-    "noClearAdditionalPricingCTA": 14
+    "alreadyRelevant": 158,
+    "noClearAdditionalPricingCTA": 15
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 211 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 218 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2720,6 +2720,79 @@
       ],
       "otherInternalLinks": [],
       "note": "New firsthand article, directly relevant local planning and/or destination guides; verified exact internal destinations."
+    },
+    {
+      "slug": "dollar-tree-christmas-gift-shopping-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [],
+      "note": "Family giving tradition, no unrelated travel or affiliate pitch."
+    },
+    {
+      "slug": "seaworld-orlando-christmas-celebration-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/ultimate-guide-to-seaworld-pricing-aquatica",
+        "/seaworld-orlando-with-a-toddler-best-things-to-do"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "busch-gardens-tampa-christmas-town-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/busch-gardens-with-a-toddler-best-rides-and-things-to-do",
+        "/seaworld-orlando-vs-busch-gardens-tampa-with-kids",
+        "/ultimate-guide-to-seaworld-pricing-aquatica"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "seaworld-seven-seas-food-festival-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/how-to-do-seaworld-orlando-in-one-day",
+        "/ultimate-guide-to-seaworld-pricing-aquatica",
+        "/is-seaworld-orlando-all-day-dining-worth-it"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "mckee-botanical-garden-childrens-garden-vero-beach",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-vero-beach-florida",
+        "/best-florida-botanical-gardens",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "heathcote-botanical-gardens-fort-pierce-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-fort-pierce-florida",
+        "/best-florida-botanical-gardens",
+        "/mckee-botanical-garden-childrens-garden-vero-beach"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+    },
+    {
+      "slug": "disney-springs-christmas-tree-stroll-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/free-things-to-do-at-disney-world-without-park-tickets",
+        "/gaylord-palms-christmas-ice-with-kids-2026",
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
     }
   ]
 }
