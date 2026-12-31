@@ -519,5 +519,23 @@
     "posts": [
       "weeki-wachee-springs-mermaids-with-toddlers"
     ]
+  },
+  {
+    "name": "Lake Wales",
+    "lat": 27.91,
+    "lng": -81.58,
+    "region": "central",
+    "posts": [
+      "bok-tower-gardens-with-kids"
+    ]
+  },
+  {
+    "name": "Auburndale",
+    "lat": 28.07,
+    "lng": -81.8,
+    "region": "central",
+    "posts": [
+      "wonderland-of-lights-auburndale-family-christmas"
+    ]
   }
 ]
