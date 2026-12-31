@@ -1,10 +1,10 @@
 {
-  "reviewedAt": "2026-12-30",
-  "reviewedCount": 229,
+  "reviewedAt": "2026-12-31",
+  "reviewedCount": 242,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 169,
-    "noClearAdditionalPricingCTA": 15
+    "alreadyRelevant": 181,
+    "noClearAdditionalPricingCTA": 16
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -1311,7 +1311,7 @@
       "otherInternalLinks": [
         "/florida"
       ],
-      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added. Dec 31: original guide enhanced with 2025 roundup, current aquarium and menu links; existing relevant CTA retained."
     },
     {
       "slug": "best-things-to-do-in-fort-lauderdale-florida",
@@ -2912,6 +2912,138 @@
       ],
       "otherInternalLinks": [],
       "note": "New firsthand article; verified exact category, related guides and relevant ticket/planning pages."
+    },
+    {
+      "slug": "bayside-marketplace-miami-before-your-cruise",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/island-queen-miami-boat-tour-with-kids",
+        "/miami-big-bus-tour-with-kids",
+        "/carnival-sunrise-embarkation-day-with-kids",
+        "/our-favorite-things-to-do-in-miami"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "last-minute-walmart-cruise-shopping-checklist",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/smart-five-night-cruise-packing-checklist",
+        "/dollar-tree-cruise-essentials-family-packing",
+        "/cruising-essentials-for-toddlers"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "candy-wonderland-port-st-lucie-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-port-saint-lucie",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "what-not-to-pack-for-a-carnival-cruise",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/smart-five-night-cruise-packing-checklist",
+        "/dollar-tree-cruise-essentials-family-packing"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "pcb-wheel-skywheel-mini-golf-with-a-toddler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-panama-city-beach-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "hollywood-beach-broadwalk-perfect-family-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/surviving-the-beach-family-essentials-kit",
+        "/family-beach-day-packing-and-dollar-tree-haul"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "family-beach-day-packing-and-dollar-tree-haul",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/hollywood-beach-broadwalk-perfect-family-day",
+        "/surviving-the-beach-family-essentials-kit"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "dollar-tree-easter-baskets-kids-shop-for-each-other",
+      "status": "no-clear-additional-pricing-CTA",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/dollar-tree-christmas-gift-shopping-with-kids",
+        "/dollar-tree-road-trip-shopping-challenge"
+      ],
+      "note": "Family holiday tradition; related posts are natural links, no unrelated ticket CTA."
+    },
+    {
+      "slug": "wonderworks-panama-city-beach-with-small-children",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-panama-city-beach-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "ripleys-panama-city-beach-with-small-children",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/ripleys",
+        "/best-things-to-do-in-panama-city-beach-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "legoland-florida-let-each-family-member-choose",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/legoland-florida-with-a-toddler-best-rides-and-play-areas",
+        "/genius-tips-for-visiting-legoland-florida-with-kids"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "dollar-tree-road-trip-shopping-challenge",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/packing-guide-for-the-forgetful-dad"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "fun-spot-orlando-with-toddlers-and-older-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/fun-spot"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
     }
   ]
 }
