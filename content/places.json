@@ -431,6 +431,15 @@
     ]
   },
   {
+    "name": "Bradenton",
+    "lat": 27.4901,
+    "lng": -82.5765,
+    "region": "gulf",
+    "posts": [
+      "red-barn-flea-market-bradenton-with-kids"
+    ]
+  },
+  {
     "name": "Sarasota",
     "lat": 27.34,
     "lng": -82.53,
