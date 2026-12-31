@@ -2595,6 +2595,27 @@
         "/can-you-bring-bottled-water-on-margaritaville-at-sea"
       ],
       "note": "Actual viewer parking question; official current port prices and exact source, contextual family cruise links rather than artificial park-ticket CTA."
+    },
+    {
+      "slug": "is-margaritaville-at-sea-paradise-a-party-cruise",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/viva-fortuna-beach-by-wyndham-with-kids"
+      ],
+      "note": "Actual family atmosphere and entertainment Q&A, current official program links; avoid irrelevant ticket pitch."
+    },
+    {
+      "slug": "how-to-choose-a-quiet-cruise-cabin-with-kids",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/celebrity-silhouette-full-ship-tour-review",
+        "/simple-tips-for-cruising-with-a-toddler"
+      ],
+      "note": "Actual family experience, official ship deck plan links and related family cruises; no artificial pricing link."
     }
   ]
 }
