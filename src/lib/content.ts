@@ -4,6 +4,7 @@ import pagesJson from "../../content/pages.json";
 import postsJson from "../../content/posts.json";
 import videoPostsJson from "../../content/video-posts.json";
 import videoPosts002Json from "../../content/video-posts-002.json";
+import videoPosts003Json from "../../content/video-posts-003.json";
 import editorialPostsJson from "../../content/editorial-posts.json";
 import guideUpdatesJson from "../../content/guide-updates.json";
 import guideUpdates002Json from "../../content/guide-updates-002.json";
@@ -181,7 +182,7 @@ function withStrollerReferral(post: Post, html: string) {
 
 // Keep original imported WordPress content intact; publish reviewed revisions and
 // transcript-derived video stories from separate editorial files.
-const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[]), ...(videoPosts002Json as Post[]), ...(editorialPostsJson as Post[])]
+const allPosts: Post[] = [...(postsJson as Post[]).map(post=>({...post,...(guideUpdates[post.slug]??{})})),...(videoPostsJson as Post[]), ...(videoPosts002Json as Post[]), ...(videoPosts003Json as Post[]), ...(editorialPostsJson as Post[])]
   .map((post) => withTitleFix({ ...post, tags: [...new Set([...post.tags,...playlistTagsForVideo(post.videoId)])], originalAuthor: originalAuthors[post.slug] ?? post.originalAuthor, image: (coverUpdatesJson as Record<string,string>)[post.slug] ?? post.image, excerpt: tidyExcerpt(post.excerpt), contentHtml: withStrollerReferral(post, seaWorldAffiliateHtml(refreshAffiliateLinks(post.contentHtml))) }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
