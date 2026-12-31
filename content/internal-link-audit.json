@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 242,
+  "reviewedCount": 251,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 181,
-    "noClearAdditionalPricingCTA": 16
+    "alreadyRelevant": 189,
+    "noClearAdditionalPricingCTA": 17
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3044,6 +3044,91 @@
       ],
       "otherInternalLinks": [],
       "note": "New firsthand article; exact relevant ticket or planning guides; no invented savings."
+    },
+    {
+      "slug": "clearwater-marine-aquarium-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "animal-kingdom-wilderness-explorers-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/animal-kingdom-with-a-toddler-best-things-to-do",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "legoland-florida-christmas-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/legoland",
+        "/legoland-florida-with-a-toddler-best-rides-and-play-areas"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "epcot-festival-of-the-holidays-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/epcot-with-a-toddler-best-rides-and-things-to-do"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "magic-kingdom-main-street-usa-without-rushing",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/magic-kingdom-itinerary-with-kids-disney-expert"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "animal-kingdom-lodge-kidani-village-family-tips",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/deciding-on-a-disney-world-resort",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "stuart-christmas-on-main-tree-lighting-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/our-favorite-things-to-do-in-stuart-florida"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "choosing-a-rescue-cat-as-a-family",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [],
+      "note": "Family lifestyle story; no manufactured sales CTA."
+    },
+    {
+      "slug": "magic-kingdom-liberty-square-frontierland-family-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
     }
   ]
 }
