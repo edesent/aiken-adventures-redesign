@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 307,
+  "reviewedCount": 309,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 231,
-    "noClearAdditionalPricingCTA": 31
+    "alreadyRelevant": 232,
+    "noClearAdditionalPricingCTA": 32
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3707,6 +3707,24 @@
       "relevantLinks": [],
       "otherInternalLinks": [],
       "note": "Historical firsthand visit with official event and ticket information; no unsupported affiliate CTA."
+    },
+    {
+      "slug": "night-of-a-million-lights-island-h2o-kissimmee-2022",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [],
+      "note": "New firsthand guide with official current details and source video."
+    },
+    {
+      "slug": "mickeys-very-merry-christmas-party-with-young-kids",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New firsthand guide with official current details and source video."
     }
   ]
 }
