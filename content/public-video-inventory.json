@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 170,
+    "matchedOriginalTranscriptIds": 185,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 5,
-    "unreviewedCandidates": 264
+    "unreviewedCandidates": 249
   },
   "ids": [
     {
@@ -457,55 +457,81 @@
     },
     {
       "videoId": "x05-FMn_-4w",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "daytona-aquarium-and-rainforest-adventure-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "_lWPEwt2Rc4",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "animal-kingdom-lodge-kidani-village-family-tips",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "J0nqqj9Dn6I",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-kingdom-tomorrowland-with-kids-full-day",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "dknNi2rEHzs",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "fairy-stone-state-park-and-philpott-lake-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "VflryRZ1m2o",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "flamingo-waterpark-resort-kissimmee-honest-family-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "ej0kp8txN5M",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "hollywood-studios-solo-parent-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "i9nUz-dLeaQ",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "orlando-world-center-marriott-with-kids-waterpark-review",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "nb59xG0vvA4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "seaworld-orlando-with-toddlers-and-thrill-seekers",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "K3UfGEE23ko",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "epcot-character-meet-and-greets-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "Dh2pzamBnQ4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "fun-spot-kissimmee-old-town-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "9TzA69jtFd4",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "animal-kingdom-with-a-toddler-best-things-to-do",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "QfV2iIkHN7A",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "how-to-save-walking-time-at-seaworld-orlando-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "vF4VdR3eSRc",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "aquatica-orlando-first-visit-with-small-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "mDwIxVtDFhk",
@@ -519,11 +545,15 @@
     },
     {
       "videoId": "bQCjKaRd2Vk",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "viva-fortuna-beach-by-wyndham-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "oBwsRPPqVtQ",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "disney-world-rides-that-can-scare-toddlers",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "wqaYgUP4as4",
@@ -1987,5 +2017,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next unreviewed public video IDs; fifteen original sources now covered in thirteen new articles and one existing enhanced guide. Do not repeat completed sources."
+  "nextPriority": "Continue unreviewed public long-form records after oBwsRPPqVtQ, beginning b5YSCofQ66M, LCfRRmc1jo0, rj1KvAo_LUQ."
 }
