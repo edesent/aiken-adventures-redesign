@@ -2584,6 +2584,17 @@
         "/simple-tips-for-cruising-with-a-toddler"
       ],
       "note": "Authentic viewer question; no corresponding verified cruise pricing guide, topic-specific packing and review links preferred over irrelevant sales CTA."
+    },
+    {
+      "slug": "margaritaville-at-sea-paradise-port-of-palm-beach-parking",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/margaritaville-at-sea-paradise-honest-family-review",
+        "/cruising-essentials-for-toddlers",
+        "/can-you-bring-bottled-water-on-margaritaville-at-sea"
+      ],
+      "note": "Actual viewer parking question; official current port prices and exact source, contextual family cruise links rather than artificial park-ticket CTA."
     }
   ]
 }
