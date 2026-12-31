@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 262,
+  "reviewedCount": 267,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 200,
-    "noClearAdditionalPricingCTA": 17
+    "alreadyRelevant": 204,
+    "noClearAdditionalPricingCTA": 18
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 229 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3235,6 +3235,58 @@
         "/magic-kingdom-with-a-toddler-best-rides-and-tips",
         "/hollywood-studios-with-a-toddler-best-rides-and-shows",
         "/parks/disney-world"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "insta360-go-3-family-vlogging-pov-review",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/vlogging-with-a-iphone-essential-start-up-kit",
+        "/essential-apps-for-cell-phone-vlogging"
+      ],
+      "note": "Firsthand product review; no invented sales CTA or tracking link."
+    },
+    {
+      "slug": "rapids-water-park-mega-mayhem-family-review",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "weeki-wachee-springs-mermaids-with-toddlers",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-florida-springs",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "relaxed-florida-panhandle-family-trip-destin-pensacola-foley",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-destin-florida",
+        "/best-things-to-do-in-fort-walton-beach-florida",
+        "/best-things-to-do-in-pensacola-florida",
+        "/best-things-to-do-in-foley-alabama"
+      ],
+      "otherInternalLinks": [],
+      "note": "New firsthand original-video article; relevant planning links only."
+    },
+    {
+      "slug": "magic-kingdom-100-dollar-food-budget-family",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/genius-tips-for-taking-toddlers-to-disney-world"
       ],
       "otherInternalLinks": [],
       "note": "New firsthand original-video article; relevant planning links only."
