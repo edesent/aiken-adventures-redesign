@@ -2619,6 +2619,45 @@
         "/simple-tips-for-cruising-with-a-toddler"
       ],
       "note": "Actual family experience, official ship deck plan links and related family cruises; no artificial pricing link."
+    },
+    {
+      "slug": "magic-kingdom-or-epcot-toddlers-second-visit",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/disney-world",
+        "/plan-your-adventure?region=disney-world"
+      ],
+      "otherInternalLinks": [
+        "/how-many-days-at-magic-kingdom-with-toddlers",
+        "/epcot-with-a-toddler-best-rides-and-things-to-do",
+        "/which-is-the-best-disney-world-park"
+      ],
+      "note": "Distinct viewer second-visit question, appropriate pricing and planner links."
+    },
+    {
+      "slug": "flat-tire-disney-world-disney-springs-roadside-assistance",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/disney-world-good-neighbor-hotels-guide",
+        "/genius-road-trip-tips-with-toddlers",
+        "/how-to-survive-a-hotel-stay-with-toddlers"
+      ],
+      "note": "Roadside assistance and emergency planning; relevant lodging guide and family road-trip tips instead of irrelevant ticket sale."
+    },
+    {
+      "slug": "aquatica-vs-typhoon-lagoon-with-toddlers",
+      "status": "already-relevant",
+      "relevantLinks": [
+        "/parks/aquatica-orlando",
+        "/parks/typhoon-lagoon"
+      ],
+      "otherInternalLinks": [
+        "/visiting-disney-worlds-typhoon-lagoon-with-a-small-child",
+        "/seaworld-aquatica-free-preschool-card-florida",
+        "/legoland-florida-water-park-with-kids-perfect-day"
+      ],
+      "note": "Authentic family preference and dated current operating schedule, two directly relevant ticket guides."
     }
   ]
 }
