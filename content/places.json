@@ -537,5 +537,14 @@
     "posts": [
       "wonderland-of-lights-auburndale-family-christmas"
     ]
+  },
+  {
+    "name": "Gulf Breeze",
+    "lat": 30.35,
+    "lng": -87.17,
+    "region": "panhandle",
+    "posts": [
+      "gulf-breeze-zoo-with-kids"
+    ]
   }
 ]
