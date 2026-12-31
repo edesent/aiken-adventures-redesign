@@ -56,7 +56,7 @@ export const ticketPrices: TicketPrice[] = [
     "href": "https://www.legoland.com/florida/tickets-passes/",
     "amount": 69,
     "unit": "per person",
-    "description": "LEGOLAND + SEA LIFE admission with free second visit; first visit Dec. 7–Jan. 10, 2027, second Jan. 11–Feb. 28, 2027",
+    "description": "LEGOLAND + SEA LIFE with free return: buy by Jan. 3, 2027; first visit by Jan. 10, return Jan. 11–Feb. 28. Parking, Peppa Pig and Water Park not included.",
     "tax": "Taxes or fees may apply.",
     "source": "https://www.legoland.com/florida/tickets-passes/",
     "checkedAt": "2026-12-31T14:10:00.635Z",
