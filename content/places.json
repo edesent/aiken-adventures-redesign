@@ -510,5 +510,14 @@
     "posts": [
       "hollywood-beach-broadwalk-perfect-family-day"
     ]
+  },
+  {
+    "name": "Weeki Wachee",
+    "lat": 28.52,
+    "lng": -82.57,
+    "region": "central",
+    "posts": [
+      "weeki-wachee-springs-mermaids-with-toddlers"
+    ]
   }
 ]
