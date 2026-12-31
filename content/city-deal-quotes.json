@@ -13,8 +13,8 @@
     "amount": 44.95,
     "unit": "per person / 12 months",
     "description": "Standard 12-month membership; check current included venues. Plus tier $74.95 includes select water parks. Check renewal terms before redeeming.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -28,8 +28,8 @@
     "amount": 28.8,
     "unit": "starting tour ticket",
     "description": "90-minute daytime cruise; select date and guest ages.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -61,8 +61,8 @@
     "amount": 18.99,
     "unit": "per person",
     "description": "75-minute timed arcade wristband, excluding prize games and e-tickets. Cannot be redeemed within two hours of purchase.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -79,8 +79,8 @@
     "amount": 42.99,
     "unit": "for four people",
     "description": "Four 30-minute timed arcade cards and a large one-topping pizza; excludes prize games and e-tickets. Cannot be redeemed within two hours of purchase.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -111,8 +111,8 @@
     "amount": 54.6,
     "unit": "starting tour ticket",
     "description": "75-minute illuminated guided kayak tour with fish feeding; nonrefundable.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -158,8 +158,8 @@
     "amount": 26,
     "unit": "per child (3–12)",
     "description": "Official regular admission, sales tax included; ages 13+ $30, ages 2 and younger free.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Official tickets"
   },
   {
@@ -173,8 +173,8 @@
     "amount": 45,
     "unit": "starting encounter ticket",
     "description": "Bunny Buddies experience with general admission; select dates.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Groupon"
   },
   {
@@ -188,8 +188,8 @@
     "amount": 20.99,
     "unit": "per child (3–11)",
     "description": "Published general admission; adults ages 12+ $35.99. Confirm taxes and extras at checkout.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Official tickets"
   },
   {
@@ -203,8 +203,8 @@
     "amount": 12,
     "unit": "per child (5–17)",
     "description": "Daytime general admission only; adults $28, ages 4 and under free. Special events sold separately.",
-    "checkedAt": "2026-12-29T14:14:32.971Z",
-    "expiresAt": "2026-12-30T14:14:32.971Z",
+    "checkedAt": "2026-12-31T14:10:06.295Z",
+    "expiresAt": "2027-01-01T14:10:06.295Z",
     "merchant": "Official tickets"
   }
 ]
