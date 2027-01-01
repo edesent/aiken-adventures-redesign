@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 324,
+    "matchedOriginalTranscriptIds": 327,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 8,
-    "unreviewedCandidates": 107
+    "unreviewedCandidates": 104
   },
   "ids": [
     {
@@ -1591,15 +1591,21 @@
     },
     {
       "videoId": "5phS_awkkVo",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "holiday-fantasy-of-lights-tradewinds-park-coconut-creek",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "JgjZGIJ_P8o",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "legoland-florida-christmas-with-toddlers",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "KgMT0xpfZAU",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "seaworld-orlando-christmas-celebration-with-kids",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "lLm7XIJ2684",
@@ -2228,5 +2234,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched cLwbLKONEUw,SzPiQsjCMxM,Wiu3ADUhWak; verify owner, expand more and export actual transcript even if initial player reports captions unavailable."
+  "nextPriority": "Next untouched lLm7XIJ2684,g_Kn0_zGy0s,bpgBRca9Igs; expand description and verify exact owner, date, actual transcript or caption exception."
 }
