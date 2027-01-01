@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 329,
+    "matchedOriginalTranscriptIds": 331,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 12,
-    "unreviewedCandidates": 98
+    "unreviewedCandidates": 96
   },
   "ids": [
     {
@@ -1641,11 +1641,15 @@
     },
     {
       "videoId": "rdeLbOwJsZg",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "sandi-tree-holiday-in-paradise-west-palm-beach-with-kids",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "ifKZTcT_f0s",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-of-lights-daytona-international-speedway-with-kids",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "FscA_xPjs1o",
@@ -2242,5 +2246,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched rdeLbOwJsZg, ifKZTcT_f0s, FscA_xPjs1o; recover previously recorded caption timeouts only from an authorized source if available."
+  "nextPriority": "Next untouched FscA_xPjs1o, Ks34Sl4ytmI, then inventory; recover earlier caption exceptions only from authorized available transcripts."
 }
