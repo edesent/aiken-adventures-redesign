@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 299,
+    "matchedOriginalTranscriptIds": 301,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 6,
-    "unreviewedCandidates": 134
+    "captionExceptions": 7,
+    "unreviewedCandidates": 131
   },
   "ids": [
     {
@@ -1398,15 +1398,18 @@
     },
     {
       "videoId": "0DU9q5XqpMg",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "first-epcot-day-baby-toddler-garden-grill"
     },
     {
       "videoId": "243ZsbphOoE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "first-magic-kingdom-day-with-a-baby-and-toddler"
     },
     {
       "videoId": "kjeT6vfMy6s",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Verified public owner video, export reported no transcript available. Retry if authorized captions or source notes available."
     },
     {
       "videoId": "hv2nB7MUWVs",
@@ -2198,5 +2201,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched 0DU9q5XqpMg, 243ZsbphOoE, kjeT6vfMy6s, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched hv2nB7MUWVs, v-wNeelkaFY, vBKJvN1ChxE, then inventory; verify exact owner and real speech."
 }
