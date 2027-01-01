@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 355,
+  "reviewedCount": 357,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 260,
+    "alreadyRelevant": 262,
     "noClearAdditionalPricingCTA": 50
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 355 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 357 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -4235,6 +4235,28 @@
         "/harry-p-leu-gardens-orlando-with-kids"
       ],
       "note": "Firsthand seasonal family visit, current official organizer dates and admission/parking information; existing Adventure Planner and related garden guide, no misleading affiliate claims."
+    },
+    {
+      "slug": "sandi-tree-holiday-in-paradise-west-palm-beach-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Historical waterfront family experience, next-season update and official city source; no misleading ticket offer."
+    },
+    {
+      "slug": "magic-of-lights-daytona-international-speedway-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-daytona-beach-florida"
+      ],
+      "note": "Historical drive-through family experience with current official organizer information, not unverified discounted tickets."
     }
   ]
 }
