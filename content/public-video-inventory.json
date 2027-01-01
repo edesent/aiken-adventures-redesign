@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 315,
+    "matchedOriginalTranscriptIds": 318,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 11,
-    "unreviewedCandidates": 113
+    "unreviewedCandidates": 110
   },
   "ids": [
     {
@@ -1558,15 +1558,18 @@
     },
     {
       "videoId": "jstr8uDr5cc",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "santas-enchanted-forest-miami-what-happened"
     },
     {
       "videoId": "HVQm4rMIckE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "zoo-miami-zoo-lights-with-kids"
     },
     {
       "videoId": "U_6uaRBigPs",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "st-augustine-nights-of-lights-with-kids"
     },
     {
       "videoId": "cLwbLKONEUw",
