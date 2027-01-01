@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 334,
+  "reviewedCount": 337,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 241,
+    "alreadyRelevant": 244,
     "noClearAdditionalPricingCTA": 48
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 334 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -3984,6 +3984,43 @@
       ],
       "otherInternalLinks": [
         "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "florida-mall-orlando-with-kids-crayola-experience",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/crayola-experience-orlando-with-kids"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "what-to-do-at-seaworld-orlando-rides-shows-animal-exhibits",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/seaworld-orlando"
+      ],
+      "otherInternalLinks": [
+        "/does-seaworld-orlando-still-have-orcas",
+        "/is-seaworld-orlando-worth-it-without-rides",
+        "/how-to-save-walking-time-at-seaworld-orlando-with-kids",
+        "/is-seaworld-orlando-all-day-dining-worth-it"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "first-animal-kingdom-day-with-baby-and-toddler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/animal-kingdom-with-a-toddler-best-things-to-do",
+        "/animal-kingdom-wilderness-explorers-with-kids"
       ],
       "note": "New original-caption family guide includes exact relevant planning and pricing links."
     }
