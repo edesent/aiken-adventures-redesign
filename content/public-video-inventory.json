@@ -6,8 +6,8 @@
     "publicLongForm": 440,
     "matchedOriginalTranscriptIds": 315,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 8,
-    "unreviewedCandidates": 116
+    "captionExceptions": 11,
+    "unreviewedCandidates": 113
   },
   "ids": [
     {
@@ -1543,15 +1543,18 @@
     },
     {
       "videoId": "SBknVNDLzvc",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
     },
     {
       "videoId": "Un8xgJphioM",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
     },
     {
       "videoId": "Hj0Gen-RAGs",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
     },
     {
       "videoId": "jstr8uDr5cc",
