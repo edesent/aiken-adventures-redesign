@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 287,
+    "matchedOriginalTranscriptIds": 290,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 146
+    "unreviewedCandidates": 143
   },
   "ids": [
     {
@@ -1280,7 +1280,9 @@
     },
     {
       "videoId": "kpp6XVNSr-s",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "carson-springs-wildlife-conservation-foundation-gainesville-family-tour",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "jJr3pQpEO68",
@@ -1289,11 +1291,15 @@
     },
     {
       "videoId": "90sNTsOuTYk",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "edison-and-ford-winter-estates-fort-myers-family-tour",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "FO7bFi9XsNU",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "imag-history-science-center-fort-myers-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "bdW1yZgGjbw",
@@ -2183,5 +2189,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched kpp6XVNSr-s, 90sNTsOuTYk, FO7bFi9XsNU, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched B7p0kdcfSwU, 81SUYkatI2g, pnAL9sNxxX0, then inventory; verify exact owner and real speech."
 }
