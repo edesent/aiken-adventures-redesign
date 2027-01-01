@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 307,
+    "matchedOriginalTranscriptIds": 310,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 7,
-    "unreviewedCandidates": 125
+    "unreviewedCandidates": 122
   },
   "ids": [
     {
@@ -1478,15 +1478,18 @@
     },
     {
       "videoId": "Ytj59rBYY-M",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "seaworld-seven-seas-food-festival-with-kids"
     },
     {
       "videoId": "SXj6xdph_fg",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "legoland-florida-water-park-with-kids-perfect-day"
     },
     {
       "videoId": "6YaDTxVLFFw",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "first-legoland-florida-day-with-a-baby-and-preschooler"
     },
     {
       "videoId": "eAw6K8ojrww",
@@ -2207,5 +2210,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched Ytj59rBYY-M,SXj6xdph_fg,6YaDTxVLFFw; verify exact owner and original speech."
+  "nextPriority": "Next untouched pLoByVcEsSM,uIA_YWMRLjo,RNFvkf5xMlk; verify actual owner and captions."
 }
