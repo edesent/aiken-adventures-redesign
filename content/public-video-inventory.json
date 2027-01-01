@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 284,
+    "matchedOriginalTranscriptIds": 287,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 149
+    "unreviewedCandidates": 146
   },
   "ids": [
     {
@@ -1262,15 +1262,21 @@
     },
     {
       "videoId": "Odx3AFC_qso",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "santa-fe-college-teaching-zoo-gainesville-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "CgXTEdCPcv4",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "florida-museum-natural-history-gainesville-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "Q7FO4CRQVWI",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "kanapaha-botanical-gardens-gainesville-with-kids",
+      "reviewedDate": "2026-12-31"
     },
     {
       "videoId": "kpp6XVNSr-s",
@@ -2177,5 +2183,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched Odx3AFC_qso, CgXTEdCPcv4, Q7FO4CRQVWI, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched kpp6XVNSr-s, 90sNTsOuTYk, FO7bFi9XsNU, then inventory; verify exact owner and real speech."
 }
