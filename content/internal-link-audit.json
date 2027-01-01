@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-31",
-  "reviewedCount": 321,
+  "reviewedAt": "2027-01-01",
+  "reviewedCount": 334,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 237,
-    "noClearAdditionalPricingCTA": 39
+    "alreadyRelevant": 241,
+    "noClearAdditionalPricingCTA": 48
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 334 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -3852,6 +3852,140 @@
         "/jacksonville-zoo-and-gardens-with-kids"
       ],
       "note": "New distinct firsthand guide with official current information; no artificial extra sales CTA."
+    },
+    {
+      "slug": "celebrating-a-family-birthday-across-multiple-trips",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/category/family-adventures"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "eating-around-epcot-in-one-day-family-food-tour",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-epcot-quick-service-restaurants-family-ranking",
+        "/epcot-100-dollar-food-challenge-family"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "best-places-to-eat-in-gainesville-florida-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-gainesville-florida"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "santa-fe-college-teaching-zoo-gainesville-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-gainesville-florida",
+        "/best-places-to-eat-in-gainesville-florida-with-kids"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "florida-museum-natural-history-gainesville-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-gainesville-florida"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "kanapaha-botanical-gardens-gainesville-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-gainesville-florida",
+        "/best-places-to-eat-in-gainesville-florida-with-kids"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "carson-springs-wildlife-conservation-foundation-gainesville-family-tour",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-gainesville-florida",
+        "/santa-fe-college-teaching-zoo-gainesville-with-kids"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "edison-and-ford-winter-estates-fort-myers-family-tour",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-myers-florida"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "imag-history-science-center-fort-myers-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-myers-florida",
+        "/edison-and-ford-winter-estates-fort-myers-family-tour"
+      ],
+      "note": "New original-caption experience linked to related context; no artificial additional pricing CTA."
+    },
+    {
+      "slug": "magic-kingdom-quick-service-food-ranking-family",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-100-dollar-food-budget-family",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "letting-toddler-choose-magic-kingdom-day",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-quick-service-food-ranking-family",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "five-hours-at-magic-kingdom-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-quick-service-food-ranking-family",
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "sebastians-bistro-caribbean-beach-resort-family-dinner",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/parks/disney-world"
+      ],
+      "otherInternalLinks": [
+        "/magic-kingdom-with-a-toddler-best-rides-and-tips"
+      ],
+      "note": "New original-caption family guide includes exact relevant planning and pricing links."
     }
   ]
 }
