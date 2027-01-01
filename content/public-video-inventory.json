@@ -4,9 +4,9 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 318,
+    "matchedOriginalTranscriptIds": 321,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 11,
+    "captionExceptions": 8,
     "unreviewedCandidates": 110
   },
   "ids": [
@@ -1543,18 +1543,18 @@
     },
     {
       "videoId": "SBknVNDLzvc",
-      "status": "caption-exception",
-      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
+      "status": "published-transcript",
+      "articleSlug": "hollywild-holiday-lights-safari-magic-of-lights-with-kids"
     },
     {
       "videoId": "Un8xgJphioM",
-      "status": "caption-exception",
-      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
+      "status": "published-transcript",
+      "articleSlug": "upstate-holiday-light-show-easley-south-carolina-with-kids"
     },
     {
       "videoId": "Hj0Gen-RAGs",
-      "status": "caption-exception",
-      "note": "Public owner video verified; subtitles/closed captions explicitly unavailable. No invented transcript-based article."
+      "status": "published-transcript",
+      "articleSlug": "flamingo-gardens-garden-of-lights-winter-wonderland-with-kids"
     },
     {
       "videoId": "jstr8uDr5cc",
@@ -2222,5 +2222,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched SBknVNDLzvc,Un8xgJphioM,Hj0Gen-RAGs; verify original public owner and speech."
+  "nextPriority": "Next untouched cLwbLKONEUw,SzPiQsjCMxM,Wiu3ADUhWak; verify owner, expand more and export actual transcript even if initial player reports captions unavailable."
 }
