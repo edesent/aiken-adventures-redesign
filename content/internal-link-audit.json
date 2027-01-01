@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2026-12-31",
-  "reviewedCount": 317,
+  "reviewedCount": 318,
   "summary": {
     "improved": 45,
     "alreadyRelevant": 237,
-    "noClearAdditionalPricingCTA": 35
+    "noClearAdditionalPricingCTA": 36
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 302 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -3812,6 +3812,16 @@
         "/best-things-to-do-on-international-drive-in-orlando"
       ],
       "note": "Historical family story with current official safety sources. No disaster-related sales CTA."
+    },
+    {
+      "slug": "harry-p-leu-gardens-orlando-with-kids",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/best-florida-botanical-gardens",
+        "/what-can-you-do-in-orlando-besides-theme-parks"
+      ],
+      "note": "New firsthand destination-specific guide with current official admission and closure guidance."
     }
   ]
 }
