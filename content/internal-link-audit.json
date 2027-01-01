@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 343,
+  "reviewedCount": 344,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 249,
+    "alreadyRelevant": 250,
     "noClearAdditionalPricingCTA": 49
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 334 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 344 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -4091,6 +4091,20 @@
         "/first-legoland-florida-day-with-a-baby-and-preschooler"
       ],
       "note": "Personal lifestyle family story; no artificial sales CTA. Genuine continuation link only."
+    },
+    {
+      "slug": "meeting-santa-in-florida-with-a-preschooler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/christmas-in-florida",
+        "/six-florida-christmas-events-which-are-totally-worth-driving-to",
+        "/stuart-christmas-on-main-tree-lighting-with-kids",
+        "/legoland-florida-christmas-with-toddlers"
+      ],
+      "note": "Original historical family Christmas memories, helpful related seasonal guides and planner; no unverified event claims."
     }
   ]
 }
