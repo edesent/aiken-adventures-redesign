@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 304,
+    "matchedOriginalTranscriptIds": 307,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 7,
-    "unreviewedCandidates": 128
+    "unreviewedCandidates": 125
   },
   "ids": [
     {
@@ -1448,11 +1448,13 @@
     },
     {
       "videoId": "-YkJS23p_Gk",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "gulfarium-marine-adventure-park-fort-walton-beach-with-kids"
     },
     {
       "videoId": "dFN2ZLTaL60",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "legoland-florida-water-park-with-kids-perfect-day"
     },
     {
       "videoId": "85s66ADlw-A",
@@ -1471,7 +1473,8 @@
     },
     {
       "videoId": "iqmmm3ZtAYA",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "what-to-do-at-seaworld-orlando-rides-shows-animal-exhibits"
     },
     {
       "videoId": "Ytj59rBYY-M",
@@ -2204,5 +2207,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched -YkJS23p_Gk, dFN2ZLTaL60, iqmmm3ZtAYA; verify exact owner and real speech."
+  "nextPriority": "Next untouched Ytj59rBYY-M,SXj6xdph_fg,6YaDTxVLFFw; verify exact owner and original speech."
 }
