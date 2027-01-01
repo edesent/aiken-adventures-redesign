@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 310,
+    "matchedOriginalTranscriptIds": 313,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 7,
-    "unreviewedCandidates": 122
+    "unreviewedCandidates": 119
   },
   "ids": [
     {
@@ -1498,15 +1498,18 @@
     },
     {
       "videoId": "pLoByVcEsSM",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "our-family-grows-from-one-child-to-two"
     },
     {
       "videoId": "uIA_YWMRLjo",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "our-family-grows-from-one-child-to-two"
     },
     {
       "videoId": "RNFvkf5xMlk",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "our-family-grows-from-one-child-to-two"
     },
     {
       "videoId": "qcbvpcr3ay0",
@@ -2210,5 +2213,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched pLoByVcEsSM,uIA_YWMRLjo,RNFvkf5xMlk; verify actual owner and captions."
+  "nextPriority": "Next untouched pb0_uqse2GI,kaz0Ft8cKSY,jx3Mjf83OdQ; verify original public owner and speech."
 }
