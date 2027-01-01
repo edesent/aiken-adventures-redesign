@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 296,
+    "matchedOriginalTranscriptIds": 299,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 137
+    "unreviewedCandidates": 134
   },
   "ids": [
     {
@@ -1383,15 +1383,18 @@
     },
     {
       "videoId": "zpuSzWQfuWY",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "florida-mall-orlando-with-kids-crayola-experience"
     },
     {
       "videoId": "cVvzYZvf2Lg",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "what-to-do-at-seaworld-orlando-rides-shows-animal-exhibits"
     },
     {
       "videoId": "Yo_rimWpa8M",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "first-animal-kingdom-day-with-baby-and-toddler"
     },
     {
       "videoId": "0DU9q5XqpMg",
@@ -2195,5 +2198,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched zpuSzWQfuWY, cVvzYZvf2Lg, Yo_rimWpa8M, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched 0DU9q5XqpMg, 243ZsbphOoE, kjeT6vfMy6s, then inventory; verify exact owner and real speech."
 }
