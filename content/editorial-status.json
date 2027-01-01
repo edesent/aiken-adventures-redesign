@@ -7153,6 +7153,63 @@
       ],
       "photoCount": 0,
       "reviewedDate": "2027-01-01"
+    },
+    {
+      "videoId": "DFpkjZPNjT0",
+      "slug": "no-cost-things-to-do-in-flagler-beach-florida",
+      "status": "published",
+      "source": "Verified exact public owner English captions and June 30 2022 publication; existing guide already embeds actual video, added family food/beach/preserve firsthand details without duplicating article, current official pier and restaurant evidence.",
+      "sources": [
+        "https://www.youtube.com/watch?v=DFpkjZPNjT0",
+        "https://www.whaamburger.com/menu",
+        "https://www.thewafflecone.com/",
+        "https://www.cityofflaglerbeach.com/thepier",
+        "https://www.visitflagler.com/our-communities/flagler-beach/"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01"
+    },
+    {
+      "videoId": "CumAugZKVAI",
+      "slug": "five-hours-at-magic-kingdom-with-kids",
+      "status": "published",
+      "source": "Verified exact original owner English captions and June 23 2022 publication; actual five-hour day including Astro Orbiter, flatbread, weather, missed Ariel and indoor breaks; current official attraction/menu and Carousel refurbishment guidance.",
+      "sources": [
+        "https://www.youtube.com/watch?v=CumAugZKVAI",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/astro-orbiter/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/walt-disney-carousel-of-progress/",
+        "https://disneyworld.disney.go.com/dining/magic-kingdom/pinocchio-village-haus/",
+        "https://disneyworld.disney.go.com/dining/magic-kingdom/sleepy-hollow/",
+        "https://disneyworld.disney.go.com/attractions/magic-kingdom/hall-of-presidents/",
+        "https://disneyworld.disney.go.com/o/kid-friendly-rides-at-magic-kingdom-park.html"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "Only five hours at Magic Kingdom? Here's how our family made the most of a rainy summer visit without rushing through every ride. https://aikenadventures.com/five-hours-at-magic-kingdom-with-kids",
+        "status": "draft; not published"
+      }
+    },
+    {
+      "videoId": "4L4Zhb-VYic",
+      "slug": "sebastians-bistro-caribbean-beach-resort-family-dinner",
+      "status": "published",
+      "source": "Verified exact original owner English captions and June 17 2022 publication; actual Sebastian's family-style dinner, resort walk and first Skyliner reaction; compared historical menu to official current dining, parking and transport sources.",
+      "sources": [
+        "https://www.youtube.com/watch?v=4L4Zhb-VYic",
+        "https://disneyworld.disney.go.com/dining/caribbean-beach-resort/sebastians-bistro/",
+        "https://disneyworld.disney.go.com/dining/caribbean-beach-resort/sebastians-bistro/menus/nbsp/",
+        "https://disneyworld.disney.go.com/skyliner/",
+        "https://disneyworld.disney.go.com/guest-services/parking/"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "A Disney evening without a theme park? Our family tried Sebastian's Bistro, took a waterfront stroll, and had our first Skyliner ride. https://aikenadventures.com/sebastians-bistro-caribbean-beach-resort-family-dinner",
+        "status": "draft; not published"
+      }
     }
   ],
   "unavailableCaptions": [
