@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 313,
+    "matchedOriginalTranscriptIds": 315,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 7,
-    "unreviewedCandidates": 119
+    "captionExceptions": 8,
+    "unreviewedCandidates": 116
   },
   "ids": [
     {
@@ -1523,11 +1523,13 @@
     },
     {
       "videoId": "pb0_uqse2GI",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "meeting-santa-in-florida-with-a-preschooler"
     },
     {
       "videoId": "kaz0Ft8cKSY",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Public owner source verified; caption export timed out. Retry from authorized transcript if available; no invented source."
     },
     {
       "videoId": "Hv-8IklUeEQ",
@@ -1536,7 +1538,8 @@
     },
     {
       "videoId": "jx3Mjf83OdQ",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "meeting-santa-in-florida-with-a-preschooler"
     },
     {
       "videoId": "SBknVNDLzvc",
@@ -2213,5 +2216,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched pb0_uqse2GI,kaz0Ft8cKSY,jx3Mjf83OdQ; verify original public owner and speech."
+  "nextPriority": "Next untouched SBknVNDLzvc,Un8xgJphioM,Hj0Gen-RAGs; verify original public owner and speech."
 }
