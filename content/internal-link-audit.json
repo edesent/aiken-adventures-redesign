@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 347,
+  "reviewedCount": 350,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 253,
+    "alreadyRelevant": 256,
     "noClearAdditionalPricingCTA": 49
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 347 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 350 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -4140,6 +4140,43 @@
         "/best-things-to-do-in-saint-augustine-florida"
       ],
       "note": "New source-verified family holiday article with current official information and relevant destination/planner links."
+    },
+    {
+      "slug": "hollywild-holiday-lights-safari-magic-of-lights-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/upstate-holiday-light-show-easley-south-carolina-with-kids",
+        "/christmas-at-biltmore-estate-asheville-our-visit"
+      ],
+      "note": "Original family seasonal visit, current official event information, relevant verified destination and planner links."
+    },
+    {
+      "slug": "upstate-holiday-light-show-easley-south-carolina-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/hollywild-holiday-lights-safari-magic-of-lights-with-kids",
+        "/christmas-at-biltmore-estate-asheville-our-visit"
+      ],
+      "note": "Original family seasonal visit, current official event information, relevant verified destination and planner links."
+    },
+    {
+      "slug": "flamingo-gardens-garden-of-lights-winter-wonderland-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/flamingo-gardens-davie-florida-with-kids",
+        "/best-things-to-do-in-fort-lauderdale-florida",
+        "/meeting-santa-in-florida-with-a-preschooler"
+      ],
+      "note": "Original family seasonal visit, current official event information, relevant verified destination and planner links."
     }
   ]
 }
