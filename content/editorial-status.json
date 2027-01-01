@@ -7556,6 +7556,38 @@
         "text": "From one child to two: a favorite Aiken family memory from our original 2022 vlogs. https://aikenadventures.com/our-family-grows-from-one-child-to-two",
         "status": "draft; not published"
       }
+    },
+    {
+      "videoId": "jx3Mjf83OdQ",
+      "slug": "meeting-santa-in-florida-with-a-preschooler",
+      "status": "published",
+      "source": "Public original AikenAdventures English captions verified Jan 1; historical family holiday observations, no current event promises or invented visit details.",
+      "sources": [
+        "https://www.youtube.com/watch?v=jx3Mjf83OdQ"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "We visited 25 Christmas displays and met about a dozen Santas. Here’s what we learned about Christmas outings with a preschooler: https://aikenadventures.com/meeting-santa-in-florida-with-a-preschooler",
+        "status": "draft; not published"
+      }
+    },
+    {
+      "videoId": "pb0_uqse2GI",
+      "slug": "meeting-santa-in-florida-with-a-preschooler",
+      "status": "published",
+      "source": "Public original AikenAdventures English captions verified Jan 1; historical family holiday observations, no current event promises or invented visit details.",
+      "sources": [
+        "https://www.youtube.com/watch?v=pb0_uqse2GI"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "We visited 25 Christmas displays and met about a dozen Santas. Here’s what we learned about Christmas outings with a preschooler: https://aikenadventures.com/meeting-santa-in-florida-with-a-preschooler",
+        "status": "draft; not published"
+      }
     }
   ],
   "unavailableCaptions": [
@@ -7615,6 +7647,11 @@
       "videoId": "kjeT6vfMy6s",
       "checkedDate": "2027-01-01",
       "status": "Public owner watch page verified (May 21, 2022); English caption export reported no transcript available. No new article fabricated."
+    },
+    {
+      "videoId": "kaz0Ft8cKSY",
+      "checkedDate": "2027-01-01",
+      "status": "Verified public owner video We Went to 25 Christmas Events in 1 Month. Transcript export timed out; captions control unavailable. No new article attributed; retry if captions become available."
     }
   ],
   "process": "Review existing posts against official current sources, preserve original experiences, write from public owner video transcripts and source data; do not invent opinions, private facts, stale ticket rates or sponsored claims.",
