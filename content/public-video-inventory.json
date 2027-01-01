@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 328,
+    "matchedOriginalTranscriptIds": 329,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 12,
-    "unreviewedCandidates": 99
+    "unreviewedCandidates": 98
   },
   "ids": [
     {
@@ -1635,7 +1635,9 @@
     },
     {
       "videoId": "Foby3zFdJ8E",
-      "status": "unreviewed"
+      "status": "merged",
+      "slug": "gaylord-palms-christmas-ice-with-kids-2026",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "rdeLbOwJsZg",
@@ -2240,5 +2242,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched Foby3zFdJ8E, rdeLbOwJsZg, then inventory; four latest caption timeouts may be retried from an authorized source if available."
+  "nextPriority": "Next untouched rdeLbOwJsZg, ifKZTcT_f0s, FscA_xPjs1o; recover previously recorded caption timeouts only from an authorized source if available."
 }
