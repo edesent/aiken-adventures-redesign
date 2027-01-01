@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 353,
+  "reviewedCount": 354,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 258,
+    "alreadyRelevant": 259,
     "noClearAdditionalPricingCTA": 50
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 353 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 354 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -2738,7 +2738,7 @@
         "/seaworld-orlando-with-a-toddler-best-things-to-do"
       ],
       "otherInternalLinks": [],
-      "note": "New firsthand article; exact existing local articles and practical planning destinations verified."
+      "note": "Original family guide expanded by separately verified 2021 source; relevant existing planning links preserved."
     },
     {
       "slug": "busch-gardens-tampa-christmas-town-with-kids",
@@ -3073,7 +3073,7 @@
         "/legoland-florida-with-a-toddler-best-rides-and-play-areas"
       ],
       "otherInternalLinks": [],
-      "note": "New firsthand original-video article; relevant planning links only."
+      "note": "Original family guide expanded by separately verified 2021 source; relevant existing planning links preserved."
     },
     {
       "slug": "epcot-festival-of-the-holidays-with-kids",
@@ -4211,6 +4211,19 @@
         "/best-things-to-do-in-vero-beach-florida"
       ],
       "note": "Actual family seasonal visit; current official access verified; no misleading admission or pricing claims."
+    },
+    {
+      "slug": "holiday-fantasy-of-lights-tradewinds-park-coconut-creek",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-coconut-creek",
+        "/butterfly-world-coconut-creek-with-kids",
+        "/flamingo-gardens-garden-of-lights-winter-wonderland-with-kids"
+      ],
+      "note": "Historical family drive-through, current official dates and direct event tickets; related destination and planner links."
     }
   ]
 }
