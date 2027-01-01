@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 354,
+  "reviewedCount": 355,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 259,
+    "alreadyRelevant": 260,
     "noClearAdditionalPricingCTA": 50
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 354 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 355 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -4224,6 +4224,17 @@
         "/flamingo-gardens-garden-of-lights-winter-wonderland-with-kids"
       ],
       "note": "Historical family drive-through, current official dates and direct event tickets; related destination and planner links."
+    },
+    {
+      "slug": "dazzling-nights-harry-p-leu-gardens-orlando-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/harry-p-leu-gardens-orlando-with-kids"
+      ],
+      "note": "Firsthand seasonal family visit, current official organizer dates and admission/parking information; existing Adventure Planner and related garden guide, no misleading affiliate claims."
     }
   ]
 }
