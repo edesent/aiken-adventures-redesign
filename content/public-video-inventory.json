@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 321,
+    "matchedOriginalTranscriptIds": 324,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 8,
-    "unreviewedCandidates": 110
+    "unreviewedCandidates": 107
   },
   "ids": [
     {
@@ -1573,15 +1573,21 @@
     },
     {
       "videoId": "cLwbLKONEUw",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "mounts-botanical-garden-of-lights-west-palm-beach",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "SzPiQsjCMxM",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "night-of-a-million-lights-give-kids-the-world-village-2021",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "Wiu3ADUhWak",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "magic-of-mckee-festival-of-lights-jungle-lights-vero-beach",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "5phS_awkkVo",
