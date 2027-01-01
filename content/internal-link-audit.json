@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 350,
+  "reviewedCount": 353,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 256,
-    "noClearAdditionalPricingCTA": 49
+    "alreadyRelevant": 258,
+    "noClearAdditionalPricingCTA": 50
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 350 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 353 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -4177,6 +4177,40 @@
         "/meeting-santa-in-florida-with-a-preschooler"
       ],
       "note": "Original family seasonal visit, current official event information, relevant verified destination and planner links."
+    },
+    {
+      "slug": "mounts-botanical-garden-of-lights-west-palm-beach",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-west-palm-beach-florida",
+        "/meeting-santa-in-florida-with-a-preschooler"
+      ],
+      "note": "Actual family seasonal visit; current official access verified; no misleading admission or pricing claims."
+    },
+    {
+      "slug": "night-of-a-million-lights-give-kids-the-world-village-2021",
+      "status": "existing-related-content-no-clear-pricing-guide",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/night-of-a-million-lights-island-h2o-kissimmee-2022",
+        "/best-things-to-do-in-kissimmee-florida"
+      ],
+      "note": "Actual family seasonal visit; current official access verified; no misleading admission or pricing claims."
+    },
+    {
+      "slug": "magic-of-mckee-festival-of-lights-jungle-lights-vero-beach",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/mckee-botanical-garden-childrens-garden-vero-beach",
+        "/best-things-to-do-in-vero-beach-florida"
+      ],
+      "note": "Actual family seasonal visit; current official access verified; no misleading admission or pricing claims."
     }
   ]
 }
