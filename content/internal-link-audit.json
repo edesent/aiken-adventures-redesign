@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 342,
+  "reviewedCount": 343,
   "summary": {
     "improved": 45,
     "alreadyRelevant": 249,
-    "noClearAdditionalPricingCTA": 48
+    "noClearAdditionalPricingCTA": 49
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 334 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -4082,6 +4082,15 @@
         "/genius-tips-for-visiting-legoland-florida-with-kids"
       ],
       "note": "Original family visit and baby care planning, linked directly to relevant ticket guide."
+    },
+    {
+      "slug": "our-family-grows-from-one-child-to-two",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/first-legoland-florida-day-with-a-baby-and-preschooler"
+      ],
+      "note": "Personal lifestyle family story; no artificial sales CTA. Genuine continuation link only."
     }
   ]
 }
