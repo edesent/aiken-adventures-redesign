@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 327,
+    "matchedOriginalTranscriptIds": 328,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 8,
-    "unreviewedCandidates": 104
+    "captionExceptions": 12,
+    "unreviewedCandidates": 99
   },
   "ids": [
     {
@@ -1609,23 +1609,29 @@
     },
     {
       "videoId": "lLm7XIJ2684",
-      "status": "unreviewed"
+      "status": "published",
+      "slug": "dazzling-nights-harry-p-leu-gardens-orlando-with-kids",
+      "reviewedDate": "2027-01-01"
     },
     {
       "videoId": "g_Kn0_zGy0s",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Exact public watch page from verified AikenAdventures roster opened (Holiday Lights at Port Saint Lucie Botanical Gardens | 25 Nights of Lights 12 of 25); official transcript export timed out waiting for captions. No caption file produced and no article attributed. Retry from a valid authorized transcript or owner notes; not a declaration that captions permanently do not exist."
     },
     {
       "videoId": "bpgBRca9Igs",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Exact public watch page from verified AikenAdventures roster opened (Heathcote Botanical Garden of Lights | Fort Pierce, FL | 25 Nights of Lights 11 of 25); official transcript export timed out waiting for captions. No caption file produced and no article attributed. Retry from a valid authorized transcript or owner notes; not a declaration that captions permanently do not exist."
     },
     {
       "videoId": "_mz7ZHxo2s4",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Exact public watch page from verified AikenAdventures roster opened (Festival of Lights | Port Saint Lucie, FL | 25 Nights of Lights 10 of 25); official transcript export timed out waiting for captions. No caption file produced and no article attributed. Retry from a valid authorized transcript or owner notes; not a declaration that captions permanently do not exist."
     },
     {
       "videoId": "6kh551dCDv4",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "note": "Exact public watch page from verified AikenAdventures roster opened (Christmas at Old Town and Fun Spot | Kissimmee, FL | 25 Nights of Lights 9 of 25); official transcript export timed out waiting for captions. No caption file produced and no article attributed. Retry from a valid authorized transcript or owner notes; not a declaration that captions permanently do not exist."
     },
     {
       "videoId": "Foby3zFdJ8E",
@@ -2234,5 +2240,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched lLm7XIJ2684,g_Kn0_zGy0s,bpgBRca9Igs; expand description and verify exact owner, date, actual transcript or caption exception."
+  "nextPriority": "Next untouched Foby3zFdJ8E, rdeLbOwJsZg, then inventory; four latest caption timeouts may be retried from an authorized source if available."
 }
