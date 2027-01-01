@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 293,
+    "matchedOriginalTranscriptIds": 296,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 140
+    "unreviewedCandidates": 137
   },
   "ids": [
     {
@@ -1358,7 +1358,8 @@
     },
     {
       "videoId": "DFpkjZPNjT0",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "no-cost-things-to-do-in-flagler-beach-florida"
     },
     {
       "videoId": "qLzfJ69i-Iw",
@@ -1367,11 +1368,13 @@
     },
     {
       "videoId": "CumAugZKVAI",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "five-hours-at-magic-kingdom-with-kids"
     },
     {
       "videoId": "4L4Zhb-VYic",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "sebastians-bistro-caribbean-beach-resort-family-dinner"
     },
     {
       "videoId": "JpZHaYtE4XE",
@@ -2192,5 +2195,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched DFpkjZPNjT0, CumAugZKVAI, 4L4Zhb-VYic, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched zpuSzWQfuWY, cVvzYZvf2Lg, Yo_rimWpa8M, then inventory; verify exact owner and real speech."
 }
