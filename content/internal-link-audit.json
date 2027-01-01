@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 339,
+  "reviewedCount": 340,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 246,
+    "alreadyRelevant": 247,
     "noClearAdditionalPricingCTA": 48
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 334 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -4047,6 +4047,17 @@
         "/letting-toddler-choose-magic-kingdom-day"
       ],
       "note": "New original-caption family guide includes exact relevant planning and pricing links."
+    },
+    {
+      "slug": "sarasota-shopping-malls-utc-sarasota-square-siesta-key",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-sarasota-florida"
+      ],
+      "note": "New transcript-based Sarasota shopping comparison links to appropriate destination and trip planner."
     }
   ]
 }
