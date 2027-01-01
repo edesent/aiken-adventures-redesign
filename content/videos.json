@@ -1,6 +1,14 @@
 {
   "latest": [
     {
+      "id": "DYJMW9b8J1Q",
+      "title": "Is This the Best New Year’s Eve for Kids? | LEGOLAND Florida",
+      "published": "2027-01-01T05:27:49Z",
+      "views": 36,
+      "isShort": false,
+      "description": "Our first New Year’s Eve at LEGOLAND Florida, including the family’s holiday activities and early fireworks."
+    },
+    {
       "id": "VsA_nQN0Zzw",
       "title": "Do You Need a Rest Day at Disney World With Toddlers?",
       "published": "",
@@ -473,12 +481,12 @@
       "description": "We attempt to have a perfect day at Legoland as a family of four with small children!"
     },
     {
+      "id": "3EHUSRK_vQU",
+      "title": "Midnight at 7 PM?! New Year’s Eve at LEGOLAND Florida 🎆 #Shorts",
       "published": "",
-      "views": 864,
-      "description": "",
-      "id": "Bz9H7_s0ZT8",
-      "title": "Our $20 Dollar Tree Road Trip Haul",
-      "isShort": false
+      "views": 405,
+      "isShort": true,
+      "description": "LEGOLAND Florida’s early New Year’s Eve fireworks."
     },
     {
       "id": "WcmdeifknWM",
@@ -3530,6 +3538,22 @@
         "views": 0,
         "isShort": false,
         "description": ""
+      },
+      {
+        "id": "DYJMW9b8J1Q",
+        "title": "Is This the Best New Year’s Eve for Kids? | LEGOLAND Florida",
+        "published": "2027-01-01T05:27:49Z",
+        "views": 36,
+        "isShort": false,
+        "description": "Our first New Year’s Eve at LEGOLAND Florida, including the family’s holiday activities and early fireworks."
+      },
+      {
+        "id": "3EHUSRK_vQU",
+        "title": "Midnight at 7 PM?! New Year’s Eve at LEGOLAND Florida 🎆 #Shorts",
+        "published": "",
+        "views": 405,
+        "isShort": true,
+        "description": "LEGOLAND Florida’s early New Year’s Eve fireworks."
       }
     ]
   }
