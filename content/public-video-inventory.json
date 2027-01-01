@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 290,
+    "matchedOriginalTranscriptIds": 293,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 6,
-    "unreviewedCandidates": 143
+    "unreviewedCandidates": 140
   },
   "ids": [
     {
@@ -1313,15 +1313,18 @@
     },
     {
       "videoId": "B7p0kdcfSwU",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "magic-kingdom-quick-service-food-ranking-family"
     },
     {
       "videoId": "81SUYkatI2g",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "letting-toddler-choose-magic-kingdom-day"
     },
     {
       "videoId": "pnAL9sNxxX0",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "museum-of-discovery-and-science-fort-lauderdale-with-kids"
     },
     {
       "videoId": "a-edHP0QU_s",
@@ -2189,5 +2192,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched B7p0kdcfSwU, 81SUYkatI2g, pnAL9sNxxX0, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched DFpkjZPNjT0, CumAugZKVAI, 4L4Zhb-VYic, then inventory; verify exact owner and real speech."
 }
