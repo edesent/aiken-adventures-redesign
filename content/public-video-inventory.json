@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 301,
+    "matchedOriginalTranscriptIds": 304,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 7,
-    "unreviewedCandidates": 131
+    "unreviewedCandidates": 128
   },
   "ids": [
     {
@@ -1413,7 +1413,8 @@
     },
     {
       "videoId": "hv2nB7MUWVs",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "sarasota-shopping-malls-utc-sarasota-square-siesta-key"
     },
     {
       "videoId": "WFNO9eLgYik",
@@ -1427,7 +1428,8 @@
     },
     {
       "videoId": "v-wNeelkaFY",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-sebastian-florida"
     },
     {
       "videoId": "sdB3ApKHo6Y",
@@ -1441,7 +1443,8 @@
     },
     {
       "videoId": "vBKJvN1ChxE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-pensacola-florida"
     },
     {
       "videoId": "-YkJS23p_Gk",
@@ -2201,5 +2204,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched hv2nB7MUWVs, v-wNeelkaFY, vBKJvN1ChxE, then inventory; verify exact owner and real speech."
+  "nextPriority": "Next untouched -YkJS23p_Gk, dFN2ZLTaL60, iqmmm3ZtAYA; verify exact owner and real speech."
 }
