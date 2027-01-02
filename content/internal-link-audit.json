@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2027-01-02",
-  "reviewedCount": 368,
+  "reviewedCount": 369,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 272,
+    "alreadyRelevant": 273,
     "noClearAdditionalPricingCTA": 51
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 368 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -4373,6 +4373,20 @@
         "/our-family-grows-from-one-child-to-two"
       ],
       "note": "Personal family celebration; no artificial sales CTA or product claim."
+    },
+    {
+      "slug": "is-universal-citywalk-worth-visiting-with-a-toddler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure",
+        "/parks/universal-orlando"
+      ],
+      "otherInternalLinks": [
+        "/fun-spot-orlando-with-toddlers-and-older-kids",
+        "/best-things-to-do-on-international-drive-in-orlando",
+        "/best-places-to-eat-on-international-drive"
+      ],
+      "note": "Original first CityWalk family reaction and authentic I-Drive itinerary; official parking, map and Fun Spot schedule, no historical prices."
     }
   ]
 }
