@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 337,
+    "matchedOriginalTranscriptIds": 340,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 12,
-    "unreviewedCandidates": 90
+    "unreviewedCandidates": 87
   },
   "ids": [
     {
@@ -1696,7 +1696,9 @@
     },
     {
       "videoId": "5uIpYhW9tTQ",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "alaina-everyday-makeup-routine-for-florida-humidity",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "bre_lprdxno",
@@ -1730,11 +1732,15 @@
     },
     {
       "videoId": "6kiCo2bCBlk",
-      "status": "unreviewed"
+      "status": "matched",
+      "slug": "fun-spot-kissimmee-old-town-with-kids",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "5u_y-6tOy_Y",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "what-to-do-when-family-day-trip-goes-wrong-disney-springs",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "zRNOvIE5N3E",
@@ -2255,5 +2261,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched FscA_xPjs1o, Ks34Sl4ytmI, then inventory; recover earlier caption exceptions only from authorized available transcripts."
+  "nextPriority": "Next untouched zRNOvIE5N3E, ceb06InnOoM, S-aEhMaQNng, 4L-2RWmPiQE; recover caption exceptions only from authorized actual captions."
 }
