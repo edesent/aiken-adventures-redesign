@@ -8367,6 +8367,63 @@
         "text": "Is living in Florida just one big vacation? Our original behind-the-scenes vlog tells the other side of our family adventures, from errands and work to getting our van ready. https://aikenadventures.com/what-living-in-florida-is-really-like-for-our-family",
         "status": "draft; not published"
       }
+    },
+    {
+      "videoId": "5czo9wom-d4",
+      "slug": "best-things-to-do-in-sarasota-florida",
+      "status": "merged",
+      "source": "Original 2021 Aiken public English captions; Mote former aquarium first stingray touch, flamingos, Serving Spoon lunch, Selby koi and play, Ringling galleries and missed mansion, St Armands and Siesta sunset. Merged into current Sarasota guide, retained existing sources and historical/current distinction.",
+      "sources": [
+        "https://www.youtube.com/watch?v=5czo9wom-d4",
+        "https://www.ringling.org/",
+        "https://mote.org/aquarium/",
+        "https://selby.org/dsc/visit-downtown-sarasota-campus/"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-02",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "Our first Sarasota adventures still inspire our favorite family stops. See our original itinerary and updated attraction guides. https://aikenadventures.com/best-things-to-do-in-sarasota-florida",
+        "status": "draft; not published"
+      }
+    },
+    {
+      "videoId": "PPqWgnhZWFA",
+      "slug": "magic-kingdom-with-a-toddler-best-rides-and-tips",
+      "status": "merged",
+      "source": "Original owner English captions: Vivian's first Magic Kingdom visit; Barnstormer dislike, Haunted Mansion/Pirates better than expected, PhilharMagic, carousel, mobile order and afternoon nap before PeopleMover/Buzz. Merged into existing guide with genuine disclosed sponsorship and clarified ride reactions.",
+      "sources": [
+        "https://www.youtube.com/watch?v=PPqWgnhZWFA",
+        "https://disneyworld.disney.go.com/faq/parks/height-requirements/",
+        "https://disneyworld.disney.go.com/destinations/magic-kingdom/"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-02",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "What did our toddler actually love on her first Magic Kingdom day? We added the rides, surprises and nap-time lessons. https://aikenadventures.com/magic-kingdom-with-a-toddler-best-rides-and-tips",
+        "status": "draft; not published"
+      }
+    },
+    {
+      "videoId": "fUz9ymBbzvM",
+      "slug": "solomons-castle-ona-florida-with-kids",
+      "status": "published",
+      "source": "Original owner English captions: rural Ona, reclaimed aluminum printing plates, guided tour and puns, outdoor grounds, Boat-in-the-Moat lunch, Vivian's ice cream, second gallery/vintage autos. Current official hours, payment and ticket rules verified; historical no-photography experience not claimed as current policy.",
+      "sources": [
+        "https://www.youtube.com/watch?v=fUz9ymBbzvM",
+        "https://solomonscastle.com/TourInfo.aspx",
+        "https://solomonscastle.com/Tickets_Mobile.aspx",
+        "https://solomonscastle.com/Restaurant.aspx",
+        "https://solomonscastle.com/ContactUs_Mobile.aspx"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-02",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "A castle in rural Florida, a restaurant in a ship and clever recycled art? Here's our family's unexpected Ona adventure. https://aikenadventures.com/solomons-castle-ona-florida-with-kids",
+        "status": "draft; not published"
+      }
     }
   ],
   "unavailableCaptions": [
