@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 351,
+    "matchedOriginalTranscriptIds": 352,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 13,
-    "unreviewedCandidates": 75
+    "unreviewedCandidates": 74
   },
   "ids": [
     {
@@ -1826,7 +1826,8 @@
     },
     {
       "videoId": "dRSFv2iv7Ec",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "our-family-grows-from-one-child-to-two"
     },
     {
       "videoId": "NlN7gO-XPug",
@@ -2285,5 +2286,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched source roster: dRSFv2iv7Ec,NlN7gO-XPug,PT05-BLh0Hw then remaining unreviewed public longform candidates; retry caption gaps only using authorized original evidence."
+  "nextPriority": "Next untouched source roster: NlN7gO-XPug,PT05-BLh0Hw then remaining unreviewed public longform candidates; retry caption gaps only using authorized original evidence."
 }
