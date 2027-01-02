@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 340,
+    "matchedOriginalTranscriptIds": 343,
     "alreadyCoveredDerivative": 1,
-    "captionExceptions": 12,
-    "unreviewedCandidates": 87
+    "captionExceptions": 13,
+    "unreviewedCandidates": 83
   },
   "ids": [
     {
@@ -1744,15 +1744,21 @@
     },
     {
       "videoId": "zRNOvIE5N3E",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "gumbo-limbo-nature-center-sea-turtles-with-kids",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "ceb06InnOoM",
-      "status": "unreviewed"
+      "status": "caption-exception",
+      "reviewedDate": "2027-01-02",
+      "reason": "Owner video confirmed; native English transcript export unavailable and no actual panel captions."
     },
     {
       "videoId": "S-aEhMaQNng",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "jungle-adventures-christmas-florida-with-kids",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "3v2_NzkJM_s",
@@ -1761,7 +1767,9 @@
     },
     {
       "videoId": "4L-2RWmPiQE",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "slug": "boggy-creek-airboat-adventures-with-a-toddler",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "YNGSx3vOzjU",
@@ -2261,5 +2269,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched zRNOvIE5N3E, ceb06InnOoM, S-aEhMaQNng, 4L-2RWmPiQE; recover caption exceptions only from authorized actual captions."
+  "nextPriority": "Next untouched source roster: YNGSx3vOzjU, ZE9DYcWNTQs, -G2FfJgYAmY, 2PHxhp6JbNA, JDzFwRvlUHU, 2sK54EZ4W4k; retry caption gaps only with authorized original evidence."
 }
