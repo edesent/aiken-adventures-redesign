@@ -1,10 +1,10 @@
 {
   "reviewedAt": "2027-01-02",
-  "reviewedCount": 366,
+  "reviewedCount": 368,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 271,
-    "noClearAdditionalPricingCTA": 50
+    "alreadyRelevant": 272,
+    "noClearAdditionalPricingCTA": 51
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 361 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
@@ -4352,6 +4352,26 @@
       ],
       "otherInternalLinks": [],
       "note": "Verified current provider tour and safety details; historical rate not quoted."
+    },
+    {
+      "slug": "westgate-blue-tree-resort-orlando-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/should-you-plan-a-rest-day-at-disney-world-with-toddlers",
+        "/parks/disney-world",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Verified original resort experience and official current villa information, no invented rate."
+    },
+    {
+      "slug": "a-simple-family-gender-reveal-party",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/our-family-grows-from-one-child-to-two"
+      ],
+      "note": "Personal family celebration; no artificial sales CTA or product claim."
     }
   ]
 }
