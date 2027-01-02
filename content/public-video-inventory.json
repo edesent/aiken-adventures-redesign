@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 334,
+    "matchedOriginalTranscriptIds": 337,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 12,
-    "unreviewedCandidates": 93
+    "unreviewedCandidates": 90
   },
   "ids": [
     {
@@ -1671,15 +1671,18 @@
     },
     {
       "videoId": "emDMMegyubw",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "carnival-of-lights-martin-county-fairgrounds-with-kids"
     },
     {
       "videoId": "XF5jRfXG5ds",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "stuart-christmas-on-main-tree-lighting-with-kids"
     },
     {
       "videoId": "EmnsvW_x0qI",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-at-disney-springs-with-a-toddler"
     },
     {
       "videoId": "3P81HF9i9U0",
