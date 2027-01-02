@@ -1906,11 +1906,15 @@
     },
     {
       "videoId": "5czo9wom-d4",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "best-things-to-do-in-sarasota-florida",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "PPqWgnhZWFA",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "magic-kingdom-with-a-toddler-best-rides-and-tips",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "P0cSz3oPoPM",
@@ -1919,7 +1923,9 @@
     },
     {
       "videoId": "fUz9ymBbzvM",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "solomons-castle-ona-florida-with-kids",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "50woDQ5aByo",
