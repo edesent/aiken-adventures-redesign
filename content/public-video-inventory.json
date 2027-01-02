@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 354,
+    "matchedOriginalTranscriptIds": 357,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 13,
-    "unreviewedCandidates": 72
+    "unreviewedCandidates": 69
   },
   "ids": [
     {
@@ -1858,7 +1858,9 @@
     },
     {
       "videoId": "bekGrVfHNJQ",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "dinosaur-world-plant-city-toddler-birthday",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "wkVq3RyUZfM",
@@ -1867,7 +1869,9 @@
     },
     {
       "videoId": "IxqAnbO6z5Q",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "sawgrass-mills-with-kids-rainforest-cafe",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "VLiWGv3YpP4",
@@ -1896,7 +1900,9 @@
     },
     {
       "videoId": "gt9H8cJJQq4",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "what-living-in-florida-is-really-like-for-our-family",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "5czo9wom-d4",
@@ -2290,5 +2296,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched source roster: bekGrVfHNJQ,IxqAnbO6z5Q,gt9H8cJJQq4 then remaining unreviewed public longform candidates; retry caption gaps only using authorized original evidence."
+  "nextPriority": "Next untouched source roster: 5czo9wom-d4,PPqWgnhZWFA,fUz9ymBbzvM then remaining unreviewed public longform candidates; retry caption gaps only using authorized original evidence."
 }
