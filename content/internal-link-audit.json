@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-02",
-  "reviewedCount": 371,
+  "reviewedCount": 373,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 273,
-    "noClearAdditionalPricingCTA": 53
+    "alreadyRelevant": 274,
+    "noClearAdditionalPricingCTA": 54
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 371 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 373 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -3331,7 +3331,7 @@
       "otherInternalLinks": [
         "/central-florida-with-toddlers-best-things-to-do"
       ],
-      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+      "note": "Two firsthand visits combined; original 2021 first-visit captions enrich the 2024 birthday guide, current Florida map/hours and verified related Central Florida guide. No artificial sales CTA."
     },
     {
       "slug": "bok-tower-gardens-with-kids",
@@ -4406,6 +4406,27 @@
         "/alaina-everyday-makeup-routine-for-florida-humidity"
       ],
       "note": "Authentic historical lifestyle tutorial, sibling makeup guide and official styling guidance; no artificial ticket CTA or obsolete affiliate link."
+    },
+    {
+      "slug": "sawgrass-mills-with-kids-rainforest-cafe",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-fort-lauderdale-florida"
+      ],
+      "note": "Firsthand nearby Sunrise shopping and dining experience, official mall family services, directory, hours and restaurant booking; direct Fort Lauderdale context and planner."
+    },
+    {
+      "slug": "what-living-in-florida-is-really-like-for-our-family",
+      "status": "no-clear-additional-pricing-cta",
+      "relevantLinks": [],
+      "otherInternalLinks": [
+        "/genius-road-trip-tips-with-toddlers",
+        "/a-beginners-guide-to-planning-a-florida-family-vacation"
+      ],
+      "note": "Personal historical family lifestyle and organization story, natural road trip and general family planning links; not an attraction ticket article."
     }
   ]
 }
