@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2027-01-02",
-  "reviewedCount": 363,
+  "reviewedCount": 366,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 268,
+    "alreadyRelevant": 271,
     "noClearAdditionalPricingCTA": 50
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 361 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -4322,6 +4322,36 @@
       ],
       "otherInternalLinks": [],
       "note": "Actual family mishap; practical current transport and roadside context without ticket pressure."
+    },
+    {
+      "slug": "gumbo-limbo-nature-center-sea-turtles-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-boca-raton",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Free attraction; former rehab closed and replacement opened, verified official."
+    },
+    {
+      "slug": "jungle-adventures-christmas-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/gatorland-orlando-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Official seasonal closure; no immediate ticket promotion."
+    },
+    {
+      "slug": "boggy-creek-airboat-adventures-with-a-toddler",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/best-things-to-do-in-kissimmee-florida",
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [],
+      "note": "Verified current provider tour and safety details; historical rate not quoted."
     }
   ]
 }
