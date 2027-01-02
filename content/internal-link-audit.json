@@ -1,12 +1,12 @@
 {
   "reviewedAt": "2027-01-01",
-  "reviewedCount": 357,
+  "reviewedCount": 358,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 262,
-    "noClearAdditionalPricingCTA": 50
+    "alreadyRelevant": 264,
+    "noClearAdditionalPricingCTA": 49
   },
-  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 357 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
+  "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 358 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
   "articles": [
     {
       "slug": "cheapest-places-to-travel-in-florida",
@@ -3373,12 +3373,15 @@
     },
     {
       "slug": "lights-4-hope-okeeheelee-park-family",
-      "status": "no-clear-additional-pricing-cta",
-      "relevantLinks": [],
-      "otherInternalLinks": [
-        "/christmas-in-florida"
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
       ],
-      "note": "New firsthand original-video guide; useful existing planning or related article links only."
+      "otherInternalLinks": [
+        "/christmas-in-florida",
+        "/best-things-to-do-in-west-palm-beach-florida"
+      ],
+      "note": "Two original experiences merged; official organizer planning dates, city guide and Adventure Planner."
     },
     {
       "slug": "wonderland-of-lights-auburndale-family-christmas",
@@ -4257,6 +4260,17 @@
         "/best-things-to-do-in-daytona-beach-florida"
       ],
       "note": "Historical drive-through family experience with current official organizer information, not unverified discounted tickets."
+    },
+    {
+      "slug": "space-coast-lightfest-wickham-park-melbourne-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-melbourne-florida"
+      ],
+      "note": "Historic family holiday outing; separate 2026 event and official county park verified, no unsupported ticket offer."
     }
   ]
 }
