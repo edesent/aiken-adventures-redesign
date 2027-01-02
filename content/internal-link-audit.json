@@ -4427,6 +4427,17 @@
         "/a-beginners-guide-to-planning-a-florida-family-vacation"
       ],
       "note": "Personal historical family lifestyle and organization story, natural road trip and general family planning links; not an attraction ticket article."
+    },
+    {
+      "slug": "solomons-castle-ona-florida-with-kids",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/florida"
+      ],
+      "note": "Original Ona hidden-gem family experience; official visitor and tour pages, natural Florida guide and planner links. No unrelated ticket CTA."
     }
   ]
 }
