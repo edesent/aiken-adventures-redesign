@@ -4,10 +4,10 @@
   "scope": "Public videos tab including 440 unique long-form uploads, latest to oldest, all loaded until end. Shorts and live replay tabs not included. Reconcile with current editorial-status.json on each batch; this is a baseline snapshot, not a final determination all candidates are suitable standalone stories.",
   "counts": {
     "publicLongForm": 440,
-    "matchedOriginalTranscriptIds": 347,
+    "matchedOriginalTranscriptIds": 348,
     "alreadyCoveredDerivative": 1,
     "captionExceptions": 13,
-    "unreviewedCandidates": 79
+    "unreviewedCandidates": 78
   },
   "ids": [
     {
@@ -1797,7 +1797,9 @@
     },
     {
       "videoId": "JDzFwRvlUHU",
-      "status": "unreviewed"
+      "status": "published-transcript",
+      "articleSlug": "westgate-blue-tree-resort-orlando-with-kids",
+      "reviewedDate": "2027-01-02"
     },
     {
       "videoId": "2sK54EZ4W4k",
@@ -2277,5 +2279,5 @@
       "status": "unreviewed"
     }
   ],
-  "nextPriority": "Next untouched source roster: JDzFwRvlUHU, 2sK54EZ4W4k, mugIsmkb6LQ; retry caption gaps only using authorized original evidence."
+  "nextPriority": "Next untouched source roster: 2sK54EZ4W4k, mugIsmkb6LQ; retry caption gaps only using authorized original evidence."
 }
