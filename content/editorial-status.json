@@ -7879,6 +7879,43 @@
         "text": "Christmas lights with dinosaurs? We drove through Daytona's Magic of Lights and shared what made it memorable with kids: https://aikenadventures.com/magic-of-lights-daytona-international-speedway-with-kids",
         "status": "draft; not published"
       }
+    },
+    {
+      "videoId": "FscA_xPjs1o",
+      "slug": "space-coast-lightfest-wickham-park-melbourne-with-kids",
+      "status": "published",
+      "source": "Actual owner-channel English auto-caption export, premiere Dec 5 2021. Family experience: Florida-themed displays, Santa, $20 historical vehicle entry, Christmas village, train, repeat loop; current park and separate 2026 event announcement distinguished.",
+      "sources": [
+        "https://www.youtube.com/watch?v=FscA_xPjs1o",
+        "https://www.brevardfl.gov/ParksAndRecreation/ParkDirectory/WickhamPark",
+        "https://melbournefl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId%3D10228%2CplainText%3Dfalse%29#page=3",
+        "https://spacecoastdaily.com/2026/12/junnys-heavenly-christmas-light-fest-returns-dec-6-at-new-wickham-park-location/"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "A Florida Santa on a lawnmower train? Our family's 2021 Space Coast Lightfest visit had that and more. Here's what we loved and what's changed: https://aikenadventures.com/space-coast-lightfest-wickham-park-melbourne-with-kids",
+        "status": "draft; not published"
+      }
+    },
+    {
+      "videoId": "Ks34Sl4ytmI",
+      "slug": "lights-4-hope-okeeheelee-park-family",
+      "status": "merged",
+      "source": "Actual owner-channel English auto-caption export, premiere Dec 4 2021. Anthony and Vivian family outing, long line, $15 historical vehicle entry, synchronized trees and character jokes; organizer 2027 dates TBD and park location verified.",
+      "sources": [
+        "https://www.youtube.com/watch?v=Ks34Sl4ytmI",
+        "https://lights4hope.org/about/",
+        "https://discover.pbc.gov/parks/locations/okeeheelee.aspx"
+      ],
+      "photoCount": 0,
+      "reviewedDate": "2027-01-01",
+      "socialDraft": {
+        "channel": "X/Threads",
+        "text": "A drive-through Christmas show can be an especially easy night out with a preschooler. We've added memories from our first Lights 4 Hope visit to our family guide: https://aikenadventures.com/lights-4-hope-okeeheelee-park-family",
+        "status": "draft; not published"
+      }
     }
   ],
   "unavailableCaptions": [
