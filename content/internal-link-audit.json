@@ -1,9 +1,9 @@
 {
   "reviewedAt": "2027-01-02",
-  "reviewedCount": 374,
+  "reviewedCount": 375,
   "summary": {
     "improved": 45,
-    "alreadyRelevant": 275,
+    "alreadyRelevant": 276,
     "noClearAdditionalPricingCTA": 54
   },
   "principle": "Recommend AikenAdventures' exact pricing guide first when a clear ticket connection exists. For local attractions and lodging, use the relevant Adventure Planner rather than imply unsupported discounts. Preserve natural editorial flow; no generic sales pitch on unrelated subjects. Internal links stay same-tab, external links open separately. All 374 current article records reviewed, preserve genuine experiences and affiliate disclosures.",
@@ -967,9 +967,10 @@
       ],
       "otherInternalLinks": [
         "/gaylord-palms-christmas-ice-with-kids-2026",
-        "/videos/florida-city-tours"
+        "/videos/florida-city-tours",
+        "/medieval-times-orlando-with-a-toddler-worth-it"
       ],
-      "note": "Kissimmee: clear Disney and Fun Spot connections."
+      "note": "Kissimmee: clear Disney and Fun Spot connections. Added exact dedicated dinner theater family review."
     },
     {
       "slug": "what-was-cypress-gardens-like",
@@ -1150,7 +1151,7 @@
         "/vizcaya-museum-and-gardens-with-kids",
         "/frost-science-museum-miami-with-kids"
       ],
-      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added."
+      "note": "Relevant existing ticket, lodging, itinerary or packing link; no duplicate sales CTA added. Historic Seaquarium closure and current alternative linked."
     },
     {
       "slug": "best-things-to-do-in-fort-myers-florida",
@@ -4438,6 +4439,17 @@
         "/florida"
       ],
       "note": "Original Ona hidden-gem family experience; official visitor and tour pages, natural Florida guide and planner links. No unrelated ticket CTA."
+    },
+    {
+      "slug": "medieval-times-orlando-with-a-toddler-worth-it",
+      "status": "existing-relevant-planning-link",
+      "relevantLinks": [
+        "/plan-your-adventure"
+      ],
+      "otherInternalLinks": [
+        "/best-things-to-do-in-kissimmee-florida"
+      ],
+      "note": "Actual 2021 family show and meal, official venue, seating and arrival details; planner and Kissimmee context."
     }
   ]
 }
